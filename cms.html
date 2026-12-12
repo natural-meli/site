@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Natural MELI — Content Management System • MADDDDDD</title>
+<!-- MADDDDDD EDITION: Royal Red + Hot Pink + Royal Purple + Royal Gold | Aurora | Neon glow | Bento | Diamond-morph -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans:['Inter','system-ui','sans-serif'], display:['"Space Grotesk"','Inter','sans-serif'] },
+    }}};
+</script>
+<style type="text/tailwindcss">
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .x-glass { @apply border border-pink-400/25 bg-white/[0.08] backdrop-blur-xl; }
+  .x-bento { @apply x-glass rounded-[28px] shadow-[inset_0_1px_0_rgb(255_255_255/0.15),0_0_0_1px_rgb(236_72_153/0.15),0_24px_60px_-20px_rgb(190_24_93/0.65)]; }
+  .x-lift { @apply   hover:border-pink-400/60  }
+  .x-grad { @apply bg-gradient-to-br from-rose-700 via-fuchsia-600 to-pink-500 text-white; }
+  .x-field { @apply w-full min-w-0 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-base text-[color:var(--ink)] backdrop-blur placeholder:text-neutral-400 focus:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-500/50; }
+}
+
+/* Variables the untouched script uses in its inline styles */
+:root { color-scheme: dark; --ink:#fff5f8; --muted:#f9a8d4; --line:rgb(255 255 255 / .1); --tile:rgb(255 255 255 / .09);
+  --b7:#fde047; --yellow:#fbbf24; --serif:'Space Grotesk',sans-serif; --aurora:.45; }
+[data-theme="dark"] { --aurora:.2; }
+
+html, body { @apply h-full w-full overflow-hidden; }
+body { @apply m-0 overscroll-none bg-[#12030d] font-sans text-sm leading-normal text-[color:var(--ink)] antialiased md:text-[15px] !top-0; }
+html::after, body::before, body::after { content:''; @apply pointer-events-none fixed -z-10 size-[55vmax]  rounded-full opacity-[var(--aurora)] blur-[120px]; }
+body::before { @apply -left-[15vmax] -top-[20vmax] bg-rose-700; }
+body::after { @apply -right-[20vmax] top-[10vmax] bg-fuchsia-600;  }
+html::after { @apply -bottom-[30vmax] left-[20vw] size-[45vmax] bg-pink-500;  }
+button { @apply cursor-pointer; }
+:focus-visible { @apply outline outline-[3px] outline-offset-2 outline-pink-300; }
+select option { @apply bg-neutral-900 text-white; }
+[hidden] { @apply !hidden; }
+
+  svg.i { @apply inline-block size-[1em] shrink-0 fill-none stroke-current [stroke-width:1.7] align-[-0.125em]; stroke-linecap: round; stroke-linejoin: round; }
+  #gt, .goog-te-banner-frame, .skiptranslate iframe { @apply !hidden; }
+
+  /* Login */
+  #login { @apply fixed inset-0 grid place-items-center overflow-y-auto overflow-x-hidden p-4; }
+  .login-card { @apply x-glass  w-full max-w-[430px] rounded-[36px] p-6 shadow-2xl backdrop-blur-2xl md:p-9; }
+  
+  .maddd-title { @apply font-display font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-pink-400 via-fuchsia-400 to-amber-300 drop-shadow-[0_0_18px_rgb(236_72_153/0.55)]; }
+  .maddd-glow { box-shadow: 0 0 0 1px rgb(236 72 153 / .35), 0 0 32px -6px rgb(236 72 153 / .65), 0 0 60px -12px rgb(217 70 239 / .5); }
+  .btn-royal { @apply maddd-glow bg-gradient-to-r from-rose-600 via-pink-500 to-fuchsia-600 text-white; }
+  .crest { @apply maddd-glow; }
+
+  .crest { @apply mx-auto mb-5 grid size-20 place-items-center rounded-[28px] bg-gradient-to-br from-rose-950 via-rose-700 via-fuchsia-600 to-amber-300 text-white shadow-[0_16px_50px_-8px_rgb(236_72_153/0.85)]; }
+  .crest svg.rk { @apply size-11; }
+  .login-card h1 { @apply mb-6 text-center font-display text-2xl font-bold leading-tight tracking-tight md:text-4xl; }
+  .login-card h1 .w { @apply inline-block whitespace-nowrap; }
+  .field { @apply mb-3.5; }
+  .field label, .fmr label { @apply mb-1.5 block text-[13px] font-bold; }
+  .inp { @apply relative; }
+  .inp input { @apply x-field pr-12; }
+  .eye { @apply absolute right-1.5 top-1/2 -translate-y-1/2 p-2 text-lg text-slate-300; }
+  .err { @apply mb-2 min-h-5 text-[13px] font-semibold text-rose-300; }
+
+  /* Buttons and chips */
+  .btn { clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%); @apply inline-flex w-full items-center justify-center gap-2 rounded-none px-6 py-3 text-sm font-bold      disabled:pointer-events-none disabled:opacity-30 md:w-auto; }
+  .btn-sm { @apply px-4 py-2 text-[13px]; }
+  .btn-royal { @apply w-full bg-white py-3.5 text-base text-black hover:bg-pink-400 md:w-full; }
+  .btn-pending { @apply bg-amber-400 text-amber-950; }
+  .btn-decline { @apply bg-rose-600 text-white; }
+  .btn-approve { @apply bg-rose-600 text-white; }
+  .btn-blue { @apply bg-white text-black hover:bg-pink-400; }
+  .btn-ghost { @apply border border-white/20 bg-white/10 hover:bg-pink-400 hover:text-black; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12.5px] font-bold; }
+  .chip.y { @apply bg-amber-400 text-amber-950; }
+  .chip.r { @apply bg-rose-600 text-white; }
+  .chip.g { @apply bg-rose-600 text-white; }
+  .chip.n { @apply bg-white/10 text-[color:var(--ink)]; }
+
+  /* Shell */
+  #app { @apply fixed inset-0 flex w-full min-w-0 flex-col overflow-hidden; }
+  .hdr { @apply sticky top-0 z-50 flex h-16 w-full flex-none items-center justify-between gap-2 border-b border-pink-500/30 bg-[#1a0412]/80 px-3 backdrop-blur-xl md:px-5; }
+  .hdr .brand { @apply min-w-0 flex-1 cursor-pointer text-center font-display text-sm font-bold leading-tight tracking-tight sm:text-lg md:text-xl lg:text-2xl; }
+  .hdr-btn { clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%); @apply inline-flex shrink-0 items-center gap-2 rounded-none border border-pink-400/25 bg-white/[0.08] p-2.5 text-sm font-semibold    hover:bg-pink-400 hover:text-black lg:px-4; }
+  .hdr-btn span { @apply hidden lg:inline; }
+  .hdr-btn .i { @apply text-[18px]; }
+  .hdr-tools { @apply flex shrink-0 gap-1.5 md:gap-2; }
+  .pos { @apply relative; }
+  .dropdown { @apply absolute top-[calc(100%+12px)] z-[80] max-h-[70dvh] min-w-[220px] overflow-y-auto rounded-3xl border border-white/10 bg-neutral-900/95 p-2 shadow-2xl; }
+  .dropdown.left { @apply left-0; }
+  .dropdown.right { @apply right-0; }
+  .dropdown button { @apply flex w-full items-center gap-3 rounded-2xl px-3.5 py-3 text-left font-semibold hover:bg-white/10; }
+  .dropdown button.on { @apply bg-white text-black; }
+  .dropdown button .i { @apply text-[19px] text-amber-300; }
+  .dropdown hr { @apply mx-2 my-1 border-white/10; }
+
+  .notif { @apply mx-auto grid w-full max-w-[1600px] flex-none grid-cols-3 gap-2 px-3 pt-3 md:px-6 lg:grid-cols-6 lg:gap-3 lg:px-8; }
+  .nbtn { @apply x-glass relative flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl px-1 py-2 text-center text-[10.5px] font-semibold leading-tight   sm:flex-row sm:gap-2 sm:text-xs xl:text-[13px]; }
+  .nbtn .i { @apply shrink-0 text-lg text-amber-300 sm:text-xl; }
+  .nbtn:hover, .nbtn.active { @apply border-amber-300/70 bg-amber-300/15 shadow-[0_0_30px_-6px_rgb(251_191_36/0.6)]; }
+
+  .badge { @apply absolute -right-1 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-rose-500 px-1.5 text-[11px] font-extrabold leading-none text-white; }
+
+  .main { @apply relative flex min-h-0 w-full min-w-0 flex-1 overflow-hidden; }
+  .side { @apply fixed inset-y-0 left-0 z-[70] flex w-[280px] max-w-[85vw] -translate-x-full invisible flex-col overflow-y-auto overflow-x-hidden overscroll-contain border-r border-white/10 bg-neutral-950/90 px-3 pb-6 pt-3 backdrop-blur-2xl   [scrollbar-width:none] md:visible md:static md:z-auto md:w-[150px] md:max-w-none md:shrink-0 md:translate-x-0 md:bg-white/[0.04] md:px-2; }
+  .side > * { @apply flex-none; }
+  .grp { @apply mt-3 flex w-full items-center justify-center gap-1 rounded-2xl border border-pink-400/25 bg-white/[0.08] px-1 py-2.5 text-center text-xs font-bold leading-tight transition hover:border-amber-300/60 md:text-[11px]; }
+  .grp > span:first-child { @apply min-w-0; }
+  .grp .gch { @apply grid shrink-0 text-sm transition-transform; }
+  .grp.open .gch { @apply rotate-180; }
+  .grp.open, .grp.has { @apply border-amber-300/60 bg-amber-300/15 text-amber-200; }
+  .gbody { @apply hidden; }
+  .gbody.open { @apply block; }
+  .key { @apply flex w-full flex-col items-center gap-1.5 rounded-2xl px-0.5 py-2.5 text-center; }
+  .key .ic { @apply grid size-16 place-items-center rounded-[22px] border border-pink-400/25 bg-white/[0.08] text-4xl text-amber-200  ; }
+  .key:hover .ic { @apply scale-105 border-amber-300/70 shadow-[0_0_28px_-6px_rgb(251_191_36/0.8)]; }
+  .key.active .ic { @apply border-amber-300 bg-amber-300 text-black shadow-[0_0_30px_-4px_rgb(251_191_36/0.8)]; }
+  .key .nm { @apply text-[13px] font-bold leading-tight break-words; }
+  .key.active .nm { @apply text-amber-300; }
+  .bankwrap { @apply mt-5 grid justify-items-center gap-1.5; }
+  .bank { @apply relative grid size-16 place-items-center rounded-[22px] bg-amber-400 text-4xl text-amber-950; }
+  .bank.on { @apply  bg-emerald-500 text-white; }
+  .bank .bc { @apply absolute -top-1.5 -right-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-rose-500 px-1.5 text-xs font-extrabold text-white; }
+  .bn { @apply text-xs font-extrabold; }
+  .lowrap { @apply mt-auto pt-5; }
+  .lo { @apply flex w-full flex-col items-center gap-1.5 rounded-2xl border border-rose-400/60 bg-rose-500/10 px-1 py-2.5 text-xs font-extrabold text-rose-300 hover:bg-rose-600 hover:text-white; }
+  .lo .i { @apply text-2xl; }
+
+  /* Page area: x-bento grid, 1 / 2 / 3 columns */
+  .view { @apply mx-auto grid h-full w-full min-w-0 max-w-[1600px] flex-1 auto-rows-max grid-cols-1 content-start gap-x-4 overflow-y-auto overflow-x-hidden overscroll-contain p-4 pb-24 md:grid-cols-2 md:gap-x-6 md:p-6 md:pb-24 lg:grid-cols-3 lg:p-8 lg:pb-24; }
+  .view > * { @apply col-span-full min-w-0; }
+  .view > button.btn { @apply justify-self-start; }
+  .view > div.rk { @apply col-span-1 self-start; }
+  .view > div.rk.open { @apply col-span-full; }
+  .view.flush { @apply flex flex-col overflow-hidden pb-4; }
+  .crumb { @apply mb-1 text-xs font-semibold text-[color:var(--muted)]; }
+  .view h2 { @apply mb-5 font-display text-2xl font-bold leading-[1.05] tracking-tight md:text-4xl lg:text-6xl; }
+  h3.sec { @apply mt-5 mb-3 text-[15px] font-bold text-amber-200; }
+  .intro { @apply -mt-2 mb-4 max-w-xl text-sm text-[color:var(--muted)]; }
+  .mut { @apply text-sm text-[color:var(--muted)]; }
+  .card { @apply x-bento p-4 md:p-6; }
+
+  .rows { @apply grid min-w-0 grid-cols-1 items-start gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3; }
+  .row { @apply x-bento x-lift flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2.5 self-stretch p-4 md:p-6; }
+  .row .i { @apply text-[22px] text-amber-300; }
+  .row .btn .i, .row.secbtn .i { @apply text-current; }
+  .row .btn .i { @apply text-base; }
+  .row b { @apply min-w-0 flex-[1_1_100px] [overflow-wrap:anywhere]; }
+  .row .fn { @apply grid min-w-0 flex-[1_1_100px]; }
+  .row .fn small { @apply text-[color:var(--muted)]; }
+  .row .cth .pb .i { @apply text-lg text-white; }
+  .secbtn { @apply w-full justify-between text-left hover:bg-white/10; }
+  .secbtn svg:last-child { @apply -rotate-90; }
+
+  /* Dashboard x-bento */
+  .card:has(> .guide) { @apply border-0 bg-transparent p-0 shadow-none backdrop-blur-none md:p-0; }
+  .card:has(> .guide) > h3.sec:first-child { @apply mt-0; }
+  .card:has(> .guide) > .rows > .row { @apply min-h-40 content-between p-5; }
+  .card:has(> .guide) > .rows > .row > .i { @apply text-4xl; }
+  .card:has(> .guide) > .rows > .row > b { @apply basis-full font-display text-xl font-bold md:text-2xl; }
+  .card:has(> .guide) > .rows > .row:first-child { @apply bg-gradient-to-br from-purple-600/40 via-blue-500/20 to-cyan-400/10 md:col-span-2; }
+  .card:has(> .guide) > .rows > .row:last-child { @apply md:col-span-2 lg:col-span-3; }
+  .guide { @apply grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3; }
+  .guide > div { @apply x-bento grid gap-2.5 p-5; }
+  .guide > div:last-child { @apply md:col-span-2 lg:col-span-1; }
+  .guide small { @apply text-center text-[color:var(--muted)]; }
+
+  .empty { @apply grid justify-items-center gap-2.5 px-4 py-11 text-center; }
+  .empty .big { @apply x-grad grid size-20 place-items-center rounded-[28px] text-4xl; }
+  .empty h3 { @apply text-lg font-bold; }
+  .empty p { @apply max-w-md text-sm text-[color:var(--muted)]; }
+  .av { @apply grid shrink-0 place-items-center rounded-full bg-amber-300 font-extrabold text-slate-900; }
+  .av2 { @apply grid shrink-0 place-items-center rounded-full border-2 border-[color:var(--c)] bg-white/10 text-[color-mix(in_srgb,var(--c)_40%,white)]; }
+
+  /* Search and fans */
+  .sbox { @apply relative mb-3.5; }
+  .sbox .i { @apply absolute left-4 top-1/2 -translate-y-1/2 text-lg text-[color:var(--muted)]; }
+  .sbox input { @apply x-field pl-11; }
+  .frow { @apply x-bento flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 self-stretch p-4; }
+  .fid { @apply flex min-w-0 flex-[1_1_170px] items-center gap-3 text-left; }
+  .fid .fn { @apply grid min-w-0; }
+  .fid b { @apply [overflow-wrap:anywhere]; }
+  .fid small { @apply text-xs text-[color:var(--muted)]; }
+  .fchips { @apply flex flex-wrap gap-1.5; }
+  div.rk { @apply x-bento x-lift mb-4 overflow-hidden; }
+  .rk-h { @apply flex w-full items-center gap-3 [background-image:var(--g)] p-4 text-left text-white; }
+  .rk-h .ric { @apply grid size-11 shrink-0 place-items-center rounded-2xl border border-white/40 bg-white/20 text-2xl; }
+  .rk-h b { @apply flex-1 text-base font-extrabold leading-tight; }
+  .rk-h .cnt { @apply text-lg font-extrabold; }
+  .rk-h .ch { @apply grid text-[22px] transition-transform; }
+  .rk.open .ch { @apply rotate-180; }
+  .rk-b { @apply hidden p-3; }
+  .rk.open .rk-b { @apply grid grid-cols-1 gap-2.5 md:grid-cols-2 lg:grid-cols-3; }
+  .rk.free { --g: linear-gradient(135deg, rgb(148 163 184 / .5), rgb(71 85 105 / .45)); }
+  .rk.premium { --g: linear-gradient(135deg, rgb(59 130 246 / .7), rgb(6 182 212 / .4)); }
+  .rk.vip { --g: linear-gradient(135deg, rgb(217 119 6 / .75), rgb(236 72 153 / .45)); }
+  .rk.vvip { --g: linear-gradient(135deg, rgb(139 92 246 / .8), rgb(217 70 239 / .5)); }
+  .pgrid { @apply grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-3; }
+  .ptile { @apply x-glass grid justify-items-center gap-2 rounded-3xl px-1 py-3 text-center hover:bg-white/15; }
+  .ptile span { @apply text-[13px] font-bold leading-tight [overflow-wrap:anywhere]; }
+  .info { @apply mb-3.5 flex items-start gap-3 rounded-3xl border border-amber-300/40 bg-amber-300/10 px-4 py-3.5 text-[13.5px] text-amber-100; }
+  .info .i { @apply mt-0.5 text-[22px]; }
+
+  /* Messages */
+  .chat { @apply grid min-h-0 flex-1 grid-cols-1 gap-3 md:grid-cols-[min(320px,40%)_minmax(0,1fr)]; }
+  .cl { @apply flex min-h-0 flex-col; }
+  .cls { @apply grid content-start gap-1.5 overflow-y-auto overscroll-contain; }
+  .ci { @apply flex w-full items-center gap-3 rounded-2xl border border-transparent p-2.5 text-left hover:bg-white/10; }
+  .ci.on { @apply border-amber-300/60 bg-white/10; }
+  .ci .cn { @apply grid min-w-0 flex-1; }
+  .ci small { @apply truncate text-[color:var(--muted)]; }
+  .ci .badge { @apply static; }
+  .ct { @apply x-bento flex min-h-0 min-w-0 flex-col overflow-hidden; }
+  .ct .empty { @apply m-auto; }
+  .th { @apply flex items-center gap-3 border-b border-white/10 px-3 py-2.5; }
+  .th .bk { @apply grid p-1.5 text-[22px] md:hidden; }
+  .tm { @apply flex flex-1 flex-col gap-2 overflow-y-auto overscroll-contain p-3.5; }
+  .bb { @apply max-w-[82%] rounded-3xl px-3.5 py-2 text-sm [overflow-wrap:anywhere]; }
+  .bb small { @apply mt-0.5 block text-[11px] opacity-70; }
+  .bb.fan { @apply self-start rounded-bl-md bg-white/10; }
+  .bb.me { @apply x-grad self-end rounded-br-md; }
+  .cmp { @apply flex gap-2 border-t border-white/10 p-2.5; }
+  .cmp input { @apply x-field flex-1; }
+  @media (width < 48rem) {
+    .chat .ct, .chat.show .cl { @apply hidden; }
+    .chat.show .ct { @apply flex; }
+  }
+
+  /* Wallet, proofs, posts */
+  .wcard { @apply x-bento grid min-w-0 content-start gap-2.5 self-stretch p-4; }
+  .wtop { @apply flex flex-wrap items-center gap-3; }
+  .wtop .fn { @apply grid min-w-32 flex-1; }
+  .wtop small { @apply text-[color:var(--muted)]; }
+  .wact { @apply flex flex-wrap items-center gap-2; }
+  .wbox { @apply whitespace-pre-wrap rounded-2xl border border-dashed border-white/15 bg-black/20 px-3 py-2.5 text-[13px] text-[color:var(--muted)] [overflow-wrap:anywhere]; }
+  .thumb { @apply h-[84px] w-16 cursor-pointer rounded-xl border border-white/15 object-cover; }
+  .pgrid2 { @apply grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3; }
+  .pcard { @apply x-bento grid content-start gap-2 p-3 text-left; }
+  .pcard img { @apply aspect-[3/4] max-h-80 w-full rounded-[22px] bg-white object-contain; }
+  .pcard small { @apply text-[color:var(--muted)]; }
+
+  /* Forms */
+  .fm { @apply grid content-start gap-3; }
+  .card.fm { @apply grid-cols-1 md:grid-cols-2 lg:grid-cols-3; }
+  .card.fm > * { @apply col-span-full min-w-0; }
+  .card.fm > .fmr { @apply col-span-1; }
+  .card.fm > .fmr:has(textarea, .seg, .dgrid, .trow), .card.fm > .fmr:only-of-type { @apply col-span-full; }
+  .fm input, .fm textarea, .fm select, .modal select, .modal textarea, .modal .field input, .modal .fmr input { @apply x-field; }
+  .fm textarea, .modal textarea { @apply resize-y; }
+  .fm .btn { @apply justify-self-start; }
+  .seg { @apply mb-2 flex gap-1.5; }
+  .seg button { @apply flex-1 rounded-2xl border border-white/[0.12] bg-white/5 px-2 py-2.5 text-[13px] font-bold; }
+  .seg button.on { @apply x-grad; }
+  .seg.big { @apply mb-3.5; }
+  .trow { @apply mb-2 flex gap-2; }
+  .trow input { @apply flex-1; }
+  .trow select { @apply flex-[1.3]; }
+  .trow .btn { @apply w-auto shrink-0; }
+  .qk { @apply mb-2 flex flex-wrap gap-1.5; }
+  .qk .chip { @apply cursor-pointer border border-white/15 hover:border-amber-300; }
+  .dgrid { @apply mb-2 grid grid-cols-[repeat(auto-fill,minmax(78px,1fr))] gap-2 empty:hidden; }
+  .dth { @apply relative aspect-square; }
+  .dth img { @apply size-full rounded-xl object-cover; }
+  .dth button { @apply absolute top-1 right-1 grid size-6 place-items-center rounded-full bg-slate-900/85 text-white; }
+  .prows { @apply grid gap-2.5; }
+  .prow { @apply flex items-center gap-1.5 md:gap-2; }
+  .prow .plab { @apply flex-[1_1_0]; }
+  .prow .pm { @apply relative flex-[0_0_92px] md:flex-[0_0_140px]; }
+  .prow .pm span { @apply pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-[color:var(--muted)]; }
+  .prow .pm input { @apply pl-9 pr-1; }
+  .prow .btn { @apply w-auto shrink-0 px-3; }
+  @media (width < 48rem) { .prow { @apply flex-wrap; } .prow .plab { @apply basis-full; } .prow .pm { @apply flex-1; } }
+
+  /* Content */
+  .tbw { @apply x-bento min-w-0 overflow-hidden; }
+  .tb { @apply w-full border-collapse text-[13.5px]; }
+  .tb th { @apply whitespace-nowrap border-b border-white/10 px-1.5 py-3 text-left text-xs text-[color:var(--muted)]; }
+  .tb th button { @apply inline-flex items-center gap-0.5 text-[17px] font-extrabold; }
+  .tb th button i { @apply text-[10px] not-italic; }
+  .tb th.cur, .tb td.cur { @apply font-extrabold text-amber-300; }
+  .tb td { @apply border-b border-white/[0.08] px-1.5 py-2 align-middle; }
+  .tb tr:last-child td { @apply border-b-0; }
+  .tb td:first-child, .tb th:first-child { @apply pl-3; }
+  .tb td:nth-child(n+3) { @apply font-bold; }
+  .tc { @apply flex min-w-0 items-center gap-2; }
+  .tc > span:last-child { @apply grid min-w-0 text-[13px] font-bold leading-tight [overflow-wrap:anywhere]; }
+  .tc small { @apply text-[11px] font-medium text-[color:var(--muted)]; }
+  @media (width < 48rem) { .tc .cth { @apply hidden; } .tb { @apply text-xs; } .tb th, .tb td { @apply px-0.5; } }
+  span.rk { @apply inline-grid size-6 place-items-center rounded-full border border-white/15 bg-white/10 text-xs font-extrabold; }
+  span.rk.r1 { @apply bg-amber-300 text-amber-950; }
+  span.rk.r2 { @apply bg-slate-300 text-slate-900; }
+  span.rk.r3 { @apply bg-orange-300 text-orange-950; }
+  .cth { @apply relative inline-block shrink-0 overflow-hidden rounded-xl bg-white/10; }
+  .cth img { @apply block size-full object-cover; }
+  .cth .pb { @apply absolute inset-0 grid place-items-center bg-black/30 text-lg text-white; }
+  .cgrid { @apply grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3; }
+  .ctile { @apply x-bento grid content-start gap-2.5 p-3; }
+  .ctile .cth { @apply !h-auto !w-full aspect-square rounded-[22px] md:aspect-[4/3]; }
+  .ctile b { @apply [overflow-wrap:anywhere]; }
+  .pmt { @apply grid gap-2; }
+  .pmb { @apply max-w-[90%] rounded-2xl border border-white/10 bg-white/[0.08] px-3 py-2 text-sm [overflow-wrap:anywhere]; }
+  .pmb small { @apply block text-[11px] text-[color:var(--muted)]; }
+  .pmb.me { @apply x-grad justify-self-end; }
+  .pmb.me small { @apply text-white/75; }
+
+  /* Modal and toast */
+  .ov { @apply fixed inset-0 z-[200] grid place-items-center bg-black/60 p-4 backdrop-blur-sm; }
+  .modal { @apply x-bento w-full max-w-[420px] bg-neutral-900/90 p-5 shadow-2xl backdrop-blur-2xl  md:p-6; }
+  .sheet { @apply max-h-[88dvh] max-w-[520px] overflow-auto; }
+  .modal h3 { @apply mb-3.5 font-display text-2xl font-bold leading-tight; }
+  .modal p.cm { @apply mb-4; }
+  .modal .acts { @apply mt-1.5 flex flex-wrap gap-2.5; }
+  .modal .acts .btn { @apply flex-[1_1_90px]; }
+  .modal .tg { @apply mb-2 flex items-center gap-3 rounded-2xl border border-white/[0.12] bg-white/5 px-3 py-2.5 font-semibold; }
+  .modal .tg input { @apply size-5 shrink-0 accent-purple-500; }
+  .sheet .hd { @apply mb-3.5 flex items-center gap-3.5; }
+  .sheet .hd h3 { @apply m-0; }
+  .sheet .hd small { @apply !text-slate-400; }
+  .sheet .x { @apply sticky top-0 float-right p-1 text-[22px] text-slate-300; }
+  .dl > div { @apply flex justify-between gap-3.5 border-b border-white/10 py-2.5; }
+  .dl span { @apply text-[13px] text-slate-400; }
+  .dl b { @apply text-right [overflow-wrap:anywhere]; }
+  .proofimg { @apply mb-3.5 max-h-[52dvh] w-full rounded-3xl bg-white object-contain; }
+  .toast { @apply x-glass fixed bottom-5 left-1/2 z-[300] w-max max-w-[90vw] -translate-x-1/2 rounded-full bg-slate-900/90 px-5 py-3 text-sm font-semibold; }
+
+  /* Preloader */
+  #pre { @apply fixed inset-0 z-[1000] grid place-items-center overflow-hidden bg-[radial-gradient(900px_620px_at_50%_38%,#33208a_0,#0f0d33_55%,#03030c_100%)] text-white opacity-0 transition-opacity ; }
+  #pre.on { @apply opacity-100; }
+  #pre.out { @apply opacity-0; }
+  #preCv { @apply absolute inset-0 size-full ; }
+  .pre-stage { @apply relative z-[2] grid w-full max-w-[400px] justify-items-center gap-3.5 px-5 py-4 transition-transform ; }
+  #pre.out .pre-stage { @apply scale-[1.22]; }
+  .core { @apply relative aspect-square w-[min(60vw,250px)]; }
+  .core .rings { @apply absolute inset-0 size-full overflow-visible; }
+  .rings circle { @apply origin-center fill-none; transform-box: view-box; }
+  .rings .r1 { stroke: #fcd34d; stroke-dasharray: 2 7; animation: cms-spin 16s linear infinite; }
+  .rings .r2 { stroke: rgba(216,180,254,.8); stroke-width: 2; stroke-dasharray: 46 14 8 14; animation: cms-spin 9s linear infinite reverse; }
+  .rings .r3 { stroke: rgba(34,211,238,.5); stroke-width: 7; stroke-dasharray: 1.2 6; animation: cms-spin 22s linear infinite; }
+  .rings .trk { @apply stroke-white/10 stroke-[5]; }
+  .rings .prg { @apply -rotate-90 [stroke:url(#pg)] stroke-[5] drop-shadow-[0_0_6px_rgb(103_232_249/0.8)]; stroke-linecap: round; }
+  .hub { @apply absolute left-1/2 top-1/2 grid aspect-square w-[54%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-gradient-to-br from-purple-500 via-blue-600 to-amber-500 text-white; }
+  .hub svg { @apply relative size-[52%] overflow-visible; }
+  .hub .shk { @apply origin-[7.5px_10.5px] transition-transform ; }
+  #pre.open .shk { transform: translateY(-2.4px) rotate(-34deg); }
+  .pl { @apply absolute -inset-0.5  rounded-full border-2 border-amber-300 opacity-0; }
+  .bm { @apply pointer-events-none absolute left-1/2 top-1/2 -mt-[10%] -ml-[10%] aspect-square w-1/5 rounded-full bg-[radial-gradient(circle,#fff_0,#cffafe_30%,rgb(139_92_246/0.7)_55%,transparent_72%)] opacity-0; }
+  #pre.boom .bm { opacity: 1; }
+  .pct { @apply mt-1.5 font-display text-[clamp(46px,13vw,64px)] font-bold leading-none tabular-nums; }
+  .pct i { @apply ml-1 text-[.5em] not-italic text-amber-300; }
+  .pst { @apply min-h-[22px] text-[15px] font-bold text-amber-100; }
+  .pst::after { content: ''; @apply ml-1.5 inline-block h-[15px] w-[7px]  bg-amber-300 align-[-2px]; }
+  .chk { @apply mt-1 grid w-full list-none gap-1.5; }
+  .chk li { @apply grid grid-cols-[12px_1fr_auto] items-center gap-2.5 rounded-2xl border border-white/10 bg-white/5 px-3 py-2 text-[13px] font-semibold text-white/55 backdrop-blur-xl; }
+  .chk b { @apply size-2.5 rounded-full bg-amber-400 opacity-40; }
+  .chk em { @apply text-[11.5px] font-bold not-italic text-amber-300 opacity-60; }
+  .chk li.act { @apply border-amber-300/50 text-white; }
+  .chk li.act b { @apply  opacity-100; }
+  .chk li.act em { @apply opacity-100; }
+  .chk li.done { @apply border-emerald-400/50 text-white; }
+  .chk li.done b { @apply bg-emerald-500 opacity-100; }
+  .chk li.done em { @apply text-emerald-300 opacity-100; }
+  @media (max-height: 700px) { .chk li:nth-child(n+3) { @apply hidden; } .core { @apply w-[min(46vw,190px)]; } }
+  @media (max-height: 520px) { .chk { @apply hidden; } }
+
+  .side.drawer { @apply visible translate-x-0 shadow-2xl; }
+  .scrim { @apply fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm md:hidden; }
+  #sideBtn { @apply md:hidden; }
+
+  .cmp .btn { @apply w-auto shrink-0; }
+  .row .btn-sm[aria-label] { @apply w-auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, html::after, body::before, body::after { transition:none !important;  }
+  .bank.on { transition: none !important; }
+}
+@keyframes cms-spin { to { transform: rotate(360deg); } }
+</style>
+
+<style>
+.cms-login-spinner{width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:cms-login-spin .65s linear infinite;vertical-align:-2px}
+@keyframes cms-login-spin{to{transform:rotate(360deg)}}
+#loginForm button[aria-busy="true"]{opacity:.82;cursor:wait}
+</style>
+</head>
+
+<body class="nm-cms">
+<div id="login" class="min-h-screen grid place-items-center p-4">
+  <form id="loginForm" class="login-card w-full max-w-md">
+    <div class="crest"><span class="text-4xl">✦</span></div>
+    <div class="text-center text-xs uppercase tracking-[.3em] text-amber-300 mb-2">Natural MELI</div>
+    <h1 class="text-3xl font-bold text-center mb-2">Control Centre</h1>
+    <p class="text-center text-neutral-400 mb-6">Sign in with your server administrator account.</p>
+    <label class="block mb-2 font-semibold" for="adminEmail">Admin email</label>
+    <input id="adminEmail" class="x-field mb-4" type="email" autocomplete="username" required placeholder="admin@example.com">
+    <label class="block mb-2 font-semibold" for="adminPassword">Password</label>
+    <input id="adminPassword" class="x-field mb-3" type="password" autocomplete="current-password" required placeholder="Your admin password">
+    <div id="loginErr" class="err" role="alert"></div>
+    <button class="btn btn-royal" type="submit">Secure sign in</button>
+    <p class="text-xs text-neutral-500 text-center mt-5">Protected by the Natural MELI API · Admin sessions expire automatically.</p>
+  </form>
+</div>
+<div id="app" hidden class="min-h-screen">
+  <header class="hdr">
+    <button class="hdr-btn" id="menuToggle">☰ <span>Sections</span></button>
+    <h1 class="brand maddd-title">NATURAL MELI <span class="text-amber-300">/ CMS</span></h1>
+    <div class="hdr-tools">
+      <span id="who" class="hidden md:inline text-xs text-neutral-300"></span>
+      <button class="hdr-btn" id="refreshBtn">↻ <span>Refresh</span></button>
+      <button class="hdr-btn" id="logoutBtn">⇥ <span>Logout</span></button>
+    </div>
+  </header>
+  <div class="main min-h-0">
+    <aside class="side drawer" id="side">
+      <div class="text-center py-3 mb-2"><div class="text-amber-300 text-xs uppercase tracking-widest">Management</div><div id="role" class="font-bold text-sm mt-1">Administrator</div></div>
+      <div id="nav"></div>
+      <div class="lowrap"><div class="text-[11px] text-neutral-500 text-center mb-3">API connected · D1 database</div><button class="lo" id="sideLogout">⇥<span>Sign out</span></button></div>
+    </aside>
+    <main class="view" id="view"><div class="card">Loading…</div></main>
+  </div>
+</div>
+<div id="modalRoot"></div>
+<div id="toastRoot" aria-live="polite"></div>
+<style>
+.nm-cms .side{width:245px;max-width:86vw;visibility:visible;transform:none;position:sticky;top:0;height:calc(100vh - 64px);background:rgba(10,10,15,.94)}
+.nm-cms .side button.nav{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;margin:3px 0;border-radius:13px;text-align:left;font-weight:650;color:#d4d4d8}
+.nm-cms .side button.nav:hover,.nm-cms .side button.nav.on{background:rgba(251,191,36,.15);color:#fde68a;border:1px solid rgba(251,191,36,.28)}
+.nm-cms .view{display:block;overflow-y:auto;padding:20px;max-width:none}
+.nm-cms .view h2{font-size:clamp(27px,4vw,44px);margin-bottom:8px}
+.nm-cms .view h3{font-size:16px}
+.nm-cms .panel{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.055);border-radius:22px;padding:16px;min-width:0}
+.nm-cms .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.nm-cms .stat{border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025))}
+.nm-cms .stat b{display:block;font-size:28px;color:#fcd34d;margin-top:8px}
+.nm-cms .toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:16px 0}
+.nm-cms .toolbar input,.nm-cms .toolbar select{max-width:260px}
+.nm-cms .tablewrap{overflow:auto;border:1px solid rgba(255,255,255,.1);border-radius:18px}
+.nm-cms table{width:100%;border-collapse:collapse;min-width:680px;font-size:13px}
+.nm-cms th,.nm-cms td{padding:12px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:middle}
+.nm-cms th{color:#fcd34d;font-size:11px;text-transform:uppercase;letter-spacing:.08em;background:rgba(0,0,0,.2)}
+.nm-cms td .btn{width:auto;padding:7px 12px;font-size:12px}
+.nm-cms .pill{display:inline-block;padding:4px 9px;border-radius:30px;background:rgba(255,255,255,.1);font-size:11px;font-weight:800}
+.nm-cms .pill.good{background:#064e3b;color:#a7f3d0}.nm-cms .pill.bad{background:#881337;color:#fecdd3}.nm-cms .pill.warn{background:#78350f;color:#fde68a}
+.nm-cms .fieldgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.nm-cms .fieldgrid label{display:block;font-size:12px;font-weight:700;color:#fcd34d;margin-bottom:5px}
+.nm-cms .fieldgrid textarea{min-height:90px}
+.nm-cms .modalbox{width:min(760px,96vw);max-height:90vh;overflow:auto;background:#111116;border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:20px;box-shadow:0 30px 100px #000}
+.nm-cms .modalshade{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:rgba(0,0,0,.72);padding:12px}
+.nm-cms .toastmsg{position:fixed;z-index:400;bottom:20px;left:50%;transform:translateX(-50%);background:#171717;border:1px solid #525252;padding:12px 18px;border-radius:30px;box-shadow:0 10px 40px #000}
+.nm-cms .empty{padding:30px;color:#a3a3a3;text-align:center}
+.nm-cms .actions{display:flex;flex-wrap:wrap;gap:7px}
+@media(max-width:767px){.nm-cms .side{position:fixed;left:0;top:64px;bottom:0;height:auto;z-index:150;transform:translateX(-110%);transition:transform .25s}.nm-cms .side.open{transform:translateX(0)}.nm-cms .view{padding:14px}.nm-cms .hdr .brand{font-size:13px}}
+</style>
+
+<style id="responsive-scroll-fix">
+/* Responsive layout: fit content to the viewport without horizontal scrolling. */
+html, body.nm-cms {width:100%;min-width:0;min-height:100%;height:100%;overflow:hidden!important;overscroll-behavior:none}
+.nm-cms #app{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.nm-cms .hdr{flex:0 0 64px;min-height:64px;padding-top:env(safe-area-inset-top,0px)}
+.nm-cms .main{display:flex;flex:1 1 auto;min-width:0;min-height:0;height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow:hidden}
+.nm-cms .side{flex:0 0 245px;width:245px;min-width:0;min-height:0;height:100%;max-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.nm-cms .view{display:block;flex:1 1 0%;width:0;min-width:0;min-height:0;height:100%;max-height:100%;box-sizing:border-box;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:clamp(12px,2.2vw,28px);padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.nm-cms .view>*{min-width:0;max-width:100%;box-sizing:border-box}
+.nm-cms .panel,.nm-cms .card,.nm-cms .tablewrap{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.nm-cms .tablewrap{display:block;width:100%;overflow-x:hidden!important;overflow-y:visible;border:1px solid rgba(255,255,255,.1);border-radius:16px}
+.nm-cms table{width:100%;min-width:0!important;table-layout:fixed;border-collapse:collapse;font-size:13px}
+.nm-cms th,.nm-cms td{padding:10px 9px;white-space:normal!important;overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
+.nm-cms .actions{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.nm-cms .actions .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.nm-cms .fieldgrid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.nm-cms .statgrid{grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+.nm-cms img,.nm-cms video,.nm-cms iframe{max-width:100%}
+@media(min-width:768px) and (max-width:1100px){.nm-cms .side{flex-basis:190px;width:190px}.nm-cms .view{padding:18px}}
+@media(max-width:767px){
+ .nm-cms .hdr{flex-basis:64px;padding-left:10px;padding-right:10px}
+ .nm-cms .hdr .brand{font-size:clamp(11px,3.1vw,15px)}
+ .nm-cms .hdr-tools{gap:5px}.nm-cms .hdr-btn{padding:9px}
+ .nm-cms .main{width:100%}
+ .nm-cms .side{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));bottom:0;left:0;z-index:150;width:min(285px,86vw);height:auto;max-height:none;flex:none;transform:translateX(-110%);transition:transform .25s ease;visibility:visible;overflow-y:auto;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+ .nm-cms .side.open{transform:translateX(0)}
+ .nm-cms .view{width:100%;flex:1 1 100%;padding:14px;padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+ .nm-cms .statgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .nm-cms .stat{min-width:0;padding:14px}.nm-cms .stat b{font-size:clamp(23px,6vw,30px)}
+ .nm-cms .view h2{font-size:clamp(25px,7vw,34px)}
+ /* Turn data rows into stacked cards on phones instead of forcing a sideways table. */
+ .nm-cms .tablewrap{border:0;overflow:visible!important}
+ .nm-cms table,.nm-cms tbody{display:block;width:100%}
+ .nm-cms thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ .nm-cms tbody tr{display:block;width:100%;margin:0 0 12px;padding:8px 12px;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:rgba(255,255,255,.045);box-sizing:border-box}
+ .nm-cms tbody td{display:grid;grid-template-columns:minmax(82px,34%) minmax(0,1fr);gap:10px;width:100%;padding:8px 0;border:0;border-bottom:1px solid rgba(255,255,255,.07);box-sizing:border-box;text-align:left}
+ .nm-cms tbody td:last-child{border-bottom:0}
+ .nm-cms tbody td::before{content:attr(data-label);font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fcd34d;overflow-wrap:anywhere}
+ .nm-cms tbody td .actions{grid-column:2}
+}
+@media(max-width:360px){.nm-cms .statgrid{grid-template-columns:minmax(0,1fr)}.nm-cms .hdr-btn{padding:8px 7px}.nm-cms tbody td{grid-template-columns:minmax(70px,32%) minmax(0,1fr);gap:7px}}
+</style>
+<script>
+(()=>{
+'use strict';
+const API='https://api.melinatural.com';
+const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let token=sessionStorage.getItem('nm_cms_token')||'', admin=null, page='dashboard', cache={}, modalBusy=false;
+const navItems=[
+ ['dashboard','Overview'],['members','Members'],['payment-requests','Payment requests'],['receipts','Payment receipts'],['payments','Completed payments'],['wallet-transactions','Wallet ledger'],['content','Content posts'],['pages','Website pages'],['homepage','Homepage sections'],['banners','Banners & notices'],['plans','Membership plans'],['token-packages','Token packages'],['feature-prices','Feature prices & token costs'],['themes','Themes'],['theme-moods','Theme moods'],['theme-limits','Theme limits'],['payment-methods','Payment methods'],['comments','Comment moderation'],['live-shows','Live shows'],['campaigns','Campaigns'],['advertisements','Advertisements'],['conversations','Member messages'],['appeals','Member appeals'],['cloud9-keys','Cloud9 keys'],['notifications','Send notification'],['settings','Site settings'],['instructions','CMS instructions'],['admins','Admin accounts'],['activity-logs','Audit log']
+];
+const resourceFields={
+ plans:[['name','Plan name'],['description','Description','textarea'],['price','Cash price','number'],['token_price','Token price (0 disables token payment)','number'],['currency','Currency'],['duration_days','Duration (days)','number'],['benefits','Benefits (JSON)','textarea'],['is_active','Active (1/0)','number'],['display_order','Display order','number']],
+ 'feature-prices':[['feature_key','Feature key (tip, ppv, custom, shout, visit)'],['item_key','Item key (unique per feature)'],['title','Item title'],['description','Description','textarea'],['cash_price','Cash price','number'],['currency','Currency'],['token_price','Token cost (0 disables token payment)','number'],['is_active','Active (1/0)','number'],['display_order','Display order','number']],
+ 'token-packages':[['name','Package name'],['description','Description','textarea'],['token_amount','Token amount','number'],['price','Price','number'],['currency','Currency'],['bonus_tokens','Bonus tokens','number'],['is_active','Active (1/0)','number'],['display_order','Display order','number']],
+ themes:[['theme_name','Theme name'],['description','Description','textarea'],['is_active','Active (1/0)','number'],['display_order','Display order','number']],
+ 'theme-moods':[['theme_id','Theme ID'],['mood_name','Mood name'],['description','Description','textarea'],['is_active','Active (1/0)','number'],['display_order','Display order','number']],
+ 'theme-limits':[['tier_name','Membership tier'],['theme_id','Theme ID'],['max_moods','Maximum moods','number']],
+ 'payment-methods':[['method_name','Method name'],['method_type','Method type'],['instructions','Instructions','textarea'],['account_name','Account name'],['account_number','Account number'],['bank_name','Bank name'],['routing_number','Routing number'],['paypal_email','PayPal email'],['payment_url','Payment URL'],['currency','Currency'],['is_active','Active (1/0)','number'],['display_order','Display order','number'],['payment_details','Additional details','textarea'],['logo_url','Logo URL'],['qr_code_url','QR code URL']],
+ banners:[['title','Title'],['message','Message','textarea'],['image_url','Image URL'],['destination_url','Destination URL'],['is_active','Active (1/0)','number'],['display_order','Display order','number']],
+ homepage:[['section_name','Section key'],['heading','Heading'],['body_text','Body text','textarea'],['image_url','Image URL'],['button_text','Button text'],['button_url','Button URL'],['is_active','Active (1/0)','number'],['display_order','Display order','number']],
+ pages:[['title','Title'],['slug','URL slug'],['content','Page content','textarea'],['meta_description','SEO description','textarea'],['status','Status','select:draft,published,archived'],['visibility','Visibility','select:public,members,subscribers'],['sort_order','Display order','number']],
+ content:[['title','Title'],['slug','URL slug'],['excerpt','Excerpt','textarea'],['body','Body / content','textarea'],['cover_image_url','Cover image URL'],['content_type','Content type','select:article,photo,video,story'],['category','Category'],['status','Status','select:draft,published,archived'],['visibility','Visibility','select:public,members,subscribers']],
+ 'live-shows':[['title','Title'],['description','Description','textarea'],['streaming_url','Streaming URL'],['scheduled_at','Scheduled at','datetime-local'],['status','Status','select:scheduled,live,ended,cancelled'],['visibility','Visibility','select:public,members,subscribers']],
+ campaigns:[['title','Campaign title'],['message','Message','textarea'],['campaign_type','Type'],['target_audience','Audience (all / premium / vip / vvip)'],['scheduled_at','Schedule (ISO date/time)','datetime-local']],
+ advertisements:[['advertiser_name','Advertiser'],['title','Ad title'],['image_url','Image URL'],['destination_url','Destination URL'],['placement','Placement'],['ad_type','Ad type'],['start_date','Start date','date'],['end_date','End date','date'],['status','Status','select:active,inactive,paused,ended']],
+ instructions:[['instruction_key','Instruction key'],['title','Title'],['instruction_text','Instruction text','textarea'],['is_active','Active (1/0)','number']]
+};
+const resourceTitles=Object.fromEntries(Object.entries(resourceFields).map(([k])=>[k,navItems.find(n=>n[0]===k)?.[1]||k]));
+async function api(path,method='GET',data){
+ const h={Accept:'application/json'}; if(token)h.Authorization='Bearer '+token;
+ if(data!==undefined)h['Content-Type']='application/json';
+ const r=await fetch(API+path,{method,headers:h,body:data===undefined?undefined:JSON.stringify(data)});
+ let j={};try{j=await r.json()}catch{}
+ if(!r.ok||j.success===false)throw new Error(j.message||`Request failed (${r.status})`);
+ return j;
+}
+function toast(m){const d=document.createElement('div');d.className='toastmsg';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),3000)}
+function busy(on){$('#refreshBtn').disabled=on}
+function nav(){ $('#nav').innerHTML=navItems.map(([id,n])=>`<button class="nav ${page===id?'on':''}" data-page="${id}"><span class="text-amber-300">◆</span>${esc(n)}</button>`).join(''); }
+function shell(){ $('#login').hidden=true;$('#app').hidden=false;$('#who').textContent=admin?.full_name+' · '+admin?.email;$('#role').textContent=(admin?.role||'admin').replace('_',' ');nav();startIdleWatch(); }
+function pageHead(title,desc,actions=''){return `<div class="mb-2"><div class="crumb">NATURAL MELI / CONTROL CENTRE</div><div class="flex flex-wrap items-end justify-between gap-3"><div><h2>${esc(title)}</h2><p class="mut">${esc(desc||'Manage live platform data stored in the backend.')}</p></div>${actions}</div></div>`}
+function btn(label,act,cls='btn-blue',id=''){return `<button class="btn ${cls} btn-sm" data-act="${act}" ${id?`data-id="${esc(id)}"`:''}>${label}</button>`}
+function table(items,cols,acts=''){if(!items?.length)return '<div class="empty">No records found in the live database.</div>';return `<div class="tablewrap"><table><thead><tr>${cols.map(c=>`<th>${esc(c[1])}</th>`).join('')}<th>Actions</th></tr></thead><tbody>${items.map(x=>`<tr>${cols.map(c=>`<td data-label="${esc(c[1])}">${c[2]==='pill'?`<span class="pill ${/active|published|visible|approved|live|completed/i.test(x[c[0]])?'good':/pending|review|draft|scheduled/i.test(x[c[0]])?'warn':'bad'}">${esc(x[c[0]]??'—')}</span>`:esc(typeof x[c[0]]==='string'?x[c[0]].slice(0,160):x[c[0]]??'—')}</td>`).join('')}<td data-label="Actions"><div class="actions">${acts.replaceAll('%%ID%%',esc(x.id))}</div></td></tr>`).join('')}</tbody></table></div>`}
+async function list(path,query=''){const r=await api(path+(query?'?'+query:''));return r.items||[]}
+async function dashboard(){
+ const r=await api('/api/admin/dashboard'),s=r.stats||{};
+ const cards=[['Total members',s.members],['Active members',s.active_members],['Pending members',s.pending_members],['Suspended',s.suspended_members],['Payment requests',s.pending_payment_requests],['Receipts to review',s.receipts_under_review],['Open conversations',s.open_conversations],['Pending appeals',s.pending_appeals],['Published posts',s.published_posts],['Visible comments',s.visible_comments],['Upcoming live shows',s.upcoming_live_shows],['Active subscribers',s.active_subscribers]];
+ return pageHead('Platform overview','Live statistics from the deployed D1 backend.')+`<div class="statgrid">${cards.map(c=>`<div class="stat"><span class="mut">${c[0]}</span><b>${Number(c[1]||0).toLocaleString()}</b></div>`).join('')}</div><div class="panel"><h3 class="sec">Backend status</h3><div class="flex flex-wrap gap-3 text-sm"><span class="pill good">Authenticated</span><span class="pill good">D1 API online</span><span class="pill">Role: ${esc(admin.role)}</span><span class="pill">Session: 12 hours max</span></div><p class="mut mt-4">Changes made here are saved to the backend and served through the existing public/member API. The customer website should be deployed with the matching connected Frontier build.</p></div>`;
+}
+function searchBar(placeholder='Search records…'){return `<div class="toolbar"><input id="q" class="x-field" placeholder="${esc(placeholder)}"><button class="btn btn-blue btn-sm" data-act="search">Search</button><button class="btn btn-ghost btn-sm" data-act="reload">Refresh</button></div>`}
+function modal(title,fields,record={},onSave){
+ const fhtml=fields.map(([k,label,type])=>{let v=record[k]??(k==='is_active'?1:k==='display_order'?0:k==='currency'?'USD':k==='duration_days'?30:'');if(type==='datetime-local'&&v)v=String(v).slice(0,16);if(type==='textarea')return `<div><label>${esc(label)}</label><textarea class="x-field" data-field="${k}" rows="4">${esc(v)}</textarea></div>`;if(type?.startsWith('select:'))return `<div><label>${esc(label)}</label><select class="x-field" data-field="${k}">${type.slice(7).split(',').map(o=>`<option ${v===o?'selected':''}>${o}</option>`).join('')}</select></div>`;return `<div><label>${esc(label)}</label><input class="x-field" data-field="${k}" type="${type||'text'}" value="${esc(v)}"></div>`}).join('');
+ $('#modalRoot').innerHTML=`<div class="modalshade"><div class="modalbox"><div class="flex justify-between gap-3 mb-5"><h3 class="font-bold text-2xl">${esc(title)}</h3><button class="btn btn-ghost btn-sm" data-act="modal-close">✕</button></div><div class="fieldgrid">${fhtml}</div><div class="actions justify-end mt-5"><button class="btn btn-ghost btn-sm" data-act="modal-close">Cancel</button><button class="btn btn-approve btn-sm" data-act="modal-save">Save to backend</button></div></div></div>`;
+ $('#modalRoot').dataset.save=onSave; $('#modalRoot').dataset.fields=fields.map(x=>x[0]).join(','); $('#modalRoot').dataset.editid='';
+}
+async function resourcePage(key,search=''){
+ const title=resourceTitles[key]||key, fields=resourceFields[key]; let items=await list('/api/admin/'+key,search?`q=${encodeURIComponent(search)}`:'');
+ const acts=btn('Edit','edit','btn-blue','%%ID%%')+(key==='campaigns'?btn('Send now','campaign-send','btn-approve','%%ID%%'):'')+btn('Delete / deactivate','delete','btn-decline','%%ID%%');
+ return pageHead(title,'Manage records stored in the existing backend.',btn('+ Add new','add','btn-approve'))+searchBar('Search '+title.toLowerCase())+table(items,(key==='content'?[['title','Title'],['category','Category'],['status','Status','pill'],['visibility','Visibility']]:key==='pages'?[['title','Title'],['slug','Slug'],['status','Status','pill'],['visibility','Visibility']]:key==='plans'?[['name','Plan'],['price','Price'],['currency','Currency'],['is_active','Active']]:key==='payment-methods'?[['method_name','Name'],['method_type','Type'],['currency','Currency'],['is_active','Active']]:key==='live-shows'?[['title','Title'],['scheduled_at','Schedule'],['status','Status','pill'],['visibility','Visibility']]:key==='campaigns'?[['title','Title'],['campaign_type','Type'],['target_audience','Audience'],['status','Status','pill']]:key==='advertisements'?[['title','Title'],['placement','Placement'],['status','Status','pill'],['start_date','Start']]:key==='instructions'?[['title','Title'],['instruction_key','Key'],['is_active','Active']]:fields.slice(0,4).map(f=>[f[0],f[1]])),acts);
+}
+async function membersPage(q=''){
+ const r=await api('/api/admin/members?limit=100'+(q?'&q='+encodeURIComponent(q):'')),items=r.items||[];
+ return pageHead('Members','Member accounts and controls are managed on the server.')+searchBar('Search name, email, username or member ID')+table(items,[['full_name','Name'],['email','Email'],['username','Username'],['account_status','Status','pill'],['plan_name','Plan'],['token_balance','Tokens']],btn('View / manage','member','btn-blue','%%ID%%'));
+}
+async function paymentPage(kind){
+ let path=kind==='payment-requests'?'/api/admin/payment-requests?limit=100':'/api/admin/receipts?limit=100';
+ const items=await list(path);
+ const cols=kind==='payment-requests'?[['member_name','Member'],['item_title','Item'],['purchase_type','Type'],['payment_mode','Pay with'],['amount','Cash amount'],['token_cost','Tokens'],['status','Status','pill'],['method_name','Method']]:[['member_name','Member'],['transaction_reference','Reference'],['amount_paid','Paid'],['status','Status','pill'],['purchase_type','Purchase']];
+ const act=kind==='payment-requests'?(btn('Send details','send-payment','btn-approve','%%ID%%')+btn('Review','request','btn-blue','%%ID%%')):btn('Review','receipt','btn-blue','%%ID%%');
+ return pageHead(kind==='payment-requests'?'Payment requests':'Payment receipts','Cash requests appear here for payment instructions. Send details to the member, then review the receipt. Token requests are reserved and approved here.')+`<div class="toolbar"><select id="statusFilter" class="x-field"><option value="">All statuses</option><option>pending</option><option>awaiting_payment</option><option>under_review</option><option>approved</option><option>rejected</option></select><button class="btn btn-blue btn-sm" data-act="filter">Apply</button></div>`+table(items,cols,act);
+}
+async function specialPage(key){
+ if(key==='dashboard')return dashboard();
+ if(key==='members')return membersPage();
+ if(key==='payment-requests'||key==='receipts')return paymentPage(key);
+ if(resourceFields[key])return resourcePage(key);
+ if(key==='comments'){let items=await list('/api/admin/comments?limit=100');return pageHead('Comment moderation','Approve, hide or remove member comments.')+table(items,[['member_name','Member'],['content_title','Post'],['comment_text','Comment'],['status','Status','pill']],btn('Approve','comment-ok','btn-approve','%%ID%%')+btn('Hide','comment-hide','btn-decline','%%ID%%'))}
+ if(key==='conversations'){let items=await list('/api/admin/conversations?limit=100');return pageHead('Member messages','Open conversations and reply to members.')+table(items,[['member_name','Member'],['subject','Subject'],['status','Status','pill'],['last_message_at','Last message']],btn('Open','conversation','btn-blue','%%ID%%'))}
+ if(key==='appeals'){let items=await list('/api/admin/appeals?limit=100');return pageHead('Member appeals','Review appeals submitted by members.')+table(items,[['member_name','Member'],['appeal_message','Appeal'],['status','Status','pill'],['created_at','Submitted']],btn('Review','appeal','btn-blue','%%ID%%'))}
+ if(key==='cloud9-keys'){let items=await list('/api/admin/cloud9-keys');return pageHead('Cloud9 access keys','Generate or revoke member access keys.')+`<div class="panel mb-4"><div class="fieldgrid"><div><label>Member ID</label><input id="keyMember" class="x-field" placeholder="Member UUID"></div><div><label>Service type</label><input id="keyService" class="x-field" value="cloud9"></div><div><label>Expires at (optional)</label><input id="keyExpiry" class="x-field" type="datetime-local"></div><div><label>Max uses</label><input id="keyUses" class="x-field" type="number" value="1" min="1"></div></div><button class="btn btn-approve btn-sm mt-3" data-act="key-create">Generate key</button></div>`+table(items,[['member_name','Member'],['service_type','Service'],['status','Status','pill'],['expires_at','Expires'],['usage_count','Uses']],btn('Revoke','key-revoke','btn-decline','%%ID%%'))}
+ if(key==='notifications')return pageHead('Send notification','Send an in-app notification to all members or a membership audience.')+`<div class="panel"><div class="fieldgrid"><div><label>Audience</label><select id="nAudience" class="x-field"><option value="all">All members</option><option value="regular">Regular</option><option value="premium">Premium</option><option value="vip">VIP</option><option value="vvip">VVIP</option></select></div><div><label>Title</label><input id="nTitle" class="x-field" maxlength="200"></div><div class="col-span-full"><label>Message</label><textarea id="nMessage" class="x-field" rows="5"></textarea></div></div><button class="btn btn-approve mt-4" data-act="notify-send">Send notification</button></div>`;
+ if(key==='settings'){let r=await api('/api/admin/settings'),items=r.items||[];return pageHead('Site settings','Edit public settings consumed by the Frontier API.')+`<div class="panel mb-4"><h3 class="sec mt-0">Add a setting</h3><div class="fieldgrid"><div><label>Setting key</label><input id="newSettingKey" class="x-field" placeholder="contact_email"></div><div><label>Value</label><input id="newSettingValue" class="x-field" placeholder="hello@example.com"></div><div><label>Group</label><input id="newSettingGroup" class="x-field" value="general"></div></div><button class="btn btn-blue btn-sm mt-3" data-act="settings-add">Add setting</button></div><div class="panel"><div class="fieldgrid">${items.map(x=>`<div><label>${esc(x.setting_key)} <small class="text-neutral-500">(${esc(x.setting_group)})</small></label><input class="x-field" data-setting="${esc(x.setting_key)}" value="${esc(x.setting_value||'')}"></div>`).join('')}</div><button class="btn btn-approve mt-4" data-act="settings-save">Save settings</button></div>`}
+ if(key==='admins'){let items=await list('/api/admin/admins');return pageHead('Admin accounts','Create and manage server-side administrator accounts. Only authorized roles can manage admins.',`<button class="btn btn-approve btn-sm" data-act="admin-add">+ Create admin</button>`)+table(items,[['full_name','Name'],['email','Email'],['role','Role','pill'],['account_status','Status','pill']],btn('Edit','admin-edit','btn-blue','%%ID%%'))}
+ if(key==='activity-logs'){let items=await list('/api/admin/activity-logs?limit=100');return pageHead('Audit log','Append-only administrative activity recorded by the backend.')+table(items,[['actor_type','Actor'],['action','Action'],['target_type','Target'],['details','Details'],['created_at','Time']],'')}
+ return pageHead(key,'This module is not available in the deployed API build.');
+}
+async function render(){
+ nav(); $('#view').innerHTML='<div class="panel">Loading live records…</div>';
+ try{$('#view').innerHTML=await specialPage(page);$('#view').scrollTop=0}
+ catch(e){$('#view').innerHTML=pageHead('Could not load this section',e.message)+`<div class="panel"><button class="btn btn-blue" data-act="reload">Try again</button></div>`; if(/session|admin|authoriz|token/i.test(e.message)){logout(false)}}
+}
+async function refresh(){busy(true);try{await api('/api/admin/me');await render();toast('Live data refreshed')}catch(e){toast(e.message)}finally{busy(false)}}
+function logout(callApi=true){clearTimeout(idleTimer);idleTimer=null;if(callApi&&token)api('/api/admin/logout','POST').catch(()=>{});token='';admin=null;sessionStorage.removeItem('nm_cms_token');$('#app').hidden=true;$('#login').hidden=false;$('#adminPassword').value='';}
+let idleTimer=null,lastActivity=Date.now();
+const IDLE_LIMIT=2*60*1000;
+function startIdleWatch(){clearTimeout(idleTimer);lastActivity=Date.now();idleTimer=setTimeout(()=>logout(false),IDLE_LIMIT);}
+function recordActivity(){if(!admin||!token)return;lastActivity=Date.now();clearTimeout(idleTimer);idleTimer=setTimeout(()=>logout(false),IDLE_LIMIT);}
+['pointerdown','keydown','touchstart','wheel','scroll','click'].forEach(type=>document.addEventListener(type,recordActivity,{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&admin&&token){if(Date.now()-lastActivity>=IDLE_LIMIT)logout(false);else recordActivity();}});
+async function signIn(email,password){const r=await api('/api/admin/login','POST',{email,password});token=r.token;admin=r.admin;sessionStorage.setItem('nm_cms_token',token);shell();await render()}
+async function initSession(){if(!token)return;try{const r=await api('/api/admin/me');admin=r.admin;shell();await render()}catch(e){logout(false)}}
+async function openMember(id){const r=await api('/api/admin/members/'+id);const m=r.member,w=r.wallet||{},p=r.payment_requests||[];$('#modalRoot').innerHTML=`<div class="modalshade"><div class="modalbox"><div class="flex justify-between"><h3 class="text-2xl font-bold">${esc(m.full_name)}</h3><button class="btn btn-ghost btn-sm" data-act="modal-close">✕</button></div><p class="mut mb-4">${esc(m.email)} · ${esc(m.username||'')} · ${esc(m.id)}</p><div class="statgrid"><div class="stat">Status<b class="text-xl">${esc(m.account_status)}</b></div><div class="stat">Tokens<b>${Number(w.token_balance||0)}</b></div><div class="stat">Email verified<b class="text-xl">${m.email_verified?'Yes':'No'}</b></div></div><div class="fieldgrid"><div><label>Account action</label><select id="mStatus" class="x-field"><option>active</option><option>restricted</option><option>suspended</option></select></div><div><label>Restriction types (comma separated)</label><input id="mRestrictions" class="x-field" placeholder="comment,message,content"></div><div><label>Reason / note</label><input id="mReason" class="x-field"></div><div><label>Expires at (optional)</label><input id="mExpires" class="x-field" type="datetime-local"></div></div><div class="actions mt-3"><button class="btn btn-approve btn-sm" data-act="member-control" data-id="${esc(id)}">Save account control</button><button class="btn btn-blue btn-sm" data-act="member-warning" data-id="${esc(id)}">Issue warning</button></div><hr class="my-5 border-white/10"><h3 class="font-bold mb-2">Adjust wallet</h3><div class="fieldgrid"><div><label>Action</label><select id="wAction" class="x-field"><option value="credit">Credit</option><option value="debit">Debit</option></select></div><div><label>Token amount</label><input id="wAmount" class="x-field" type="number" min="1"></div><div><label>Reason</label><input id="wReason" class="x-field"></div></div><button class="btn btn-approve btn-sm mt-3" data-act="member-wallet" data-id="${esc(id)}">Apply wallet change</button><hr class="my-5 border-white/10"><h3 class="font-bold mb-2">Grant membership plan</h3><div class="fieldgrid"><div><label>Plan</label><select id="mPlan" class="x-field">${(await list('/api/admin/plans')).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select></div><div><label>Duration override (days, optional)</label><input id="mDays" class="x-field" type="number"></div></div><button class="btn btn-blue btn-sm mt-3" data-act="member-plan" data-id="${esc(id)}">Grant plan</button><hr class="my-5 border-white/10"><h3 class="font-bold mb-2">Recent payment requests</h3>${table(p,[['purchase_type','Type'],['amount','Amount'],['status','Status','pill']], '')}</div></div>`;$('#mStatus').value=m.account_status}
+function formData(fields){const out={};for(const [k,,type] of fields){const el=document.querySelector(`[data-field="${k}"]`);if(!el)continue;let v=el.value;if(type==='number')v=v===''?null:Number(v);if(type==='datetime-local'&&v)v=new Date(v).toISOString();if(k==='benefits'&&v){try{v=JSON.parse(v)}catch{}}out[k]=v}return out}
+async function action(act,id){
+ if(act==='reload'){await render();return}
+ if(act==='search'){const q=$('#q')?.value||'';$('#view').innerHTML=await (page==='members'?membersPage(q):resourcePage(page,q));return}
+ if(act==='filter'){const st=$('#statusFilter')?.value||'';const items=await list('/api/admin/'+page+(st?'?status='+encodeURIComponent(st):''));$('#view').innerHTML=pageHead(page,'Filtered live records')+table(items,page==='receipts'?[['member_name','Member'],['transaction_reference','Reference'],['status','Status','pill']]:[['member_name','Member'],['purchase_type','Purchase'],['amount','Amount'],['status','Status','pill']],btn('Review',page==='receipts'?'receipt':'request','btn-blue','%%ID%%'));return}
+ if(act==='add'){modal('Create '+resourceTitles[page],resourceFields[page]);return}
+ if(act==='edit'){const r=await api('/api/admin/'+page+'/'+id);modal('Edit '+resourceTitles[page],resourceFields[page],r.item);$('#modalRoot').dataset.editid=id;return}
+ if(act==='delete'){if(!confirm('Delete or deactivate this backend record?'))return;await api('/api/admin/'+page+'/'+id,'DELETE');toast('Record updated');await render();return}
+ if(act==='modal-close'){$('#modalRoot').innerHTML='';return}
+ if(act==='modal-save'){const fields=resourceFields[page],data=formData(fields),id0=$('#modalRoot').dataset.editid;const path='/api/admin/'+page+(id0?'/'+id0:'');await api(path,id0?'PATCH':'POST',data);$('#modalRoot').innerHTML='';toast('Saved to backend');await render();return}
+ if(act==='member'){await openMember(id);return}
+ if(act==='member-control'){await api('/api/admin/members/'+id+'/control','POST',{account_status:$('#mStatus').value,restriction_types:$('#mRestrictions').value.split(',').map(x=>x.trim()).filter(Boolean),reason:$('#mReason').value,admin_note:$('#mReason').value,expires_at:$('#mExpires').value?new Date($('#mExpires').value).toISOString():null});toast('Account controls updated');await openMember(id);return}
+ if(act==='member-warning'){const reason=prompt('Warning reason');if(!reason)return;await api('/api/admin/members/'+id+'/warnings','POST',{reason});toast('Warning issued');return}
+ if(act==='member-wallet'){await api('/api/admin/members/'+id+'/wallet','POST',{action_type:$('#wAction').value,token_amount:Number($('#wAmount').value),reason:$('#wReason').value});toast('Wallet updated');await openMember(id);return}
+ if(act==='member-plan'){await api('/api/admin/members/'+id+'/plan','POST',{plan_id:$('#mPlan').value,days:$('#mDays').value?Number($('#mDays').value):undefined});toast('Membership plan granted');await openMember(id);return}
+ if(act==='send-payment'){const r=await api('/api/admin/payment-requests?limit=100');const x=(r.items||[]).find(v=>v.id===id);if(!x)return;if(x.payment_mode==='tokens'){toast('This request is paid with tokens; approve or reject it instead.');return;}const instructions=prompt(`Send payment details to ${x.member_name||'member'} for ${x.item_title||x.purchase_type} (${x.amount} ${x.currency}).\n\nEnter the bank/account/wallet details and payment instructions:` ,x.admin_instructions||'');if(!instructions||!instructions.trim())return;await api('/api/admin/payment-requests/'+id+'/instructions','POST',{admin_instructions:instructions.trim()});toast('Payment details sent to member Wallet and notifications.');await render();return}
+ if(act==='request'||act==='receipt'){const r=await api('/api/admin/'+(act==='request'?'payment-requests':'receipts')+'?limit=100');const x=(r.items||[]).find(v=>v.id===id);if(!x)return;const decision=prompt(`Request for ${x.member_name||'member'} · ${x.amount??x.amount_paid??''} ${x.currency||''}\\nEnter APPROVED or REJECTED`);if(!decision)return;const note=prompt('Admin response / review note (optional)')||'';const d=decision.toLowerCase()==='approved'?'approved':decision.toLowerCase()==='rejected'?'rejected':null;if(!d){toast('Decision must be APPROVED or REJECTED');return}await api('/api/admin/'+(act==='request'?'payment-requests/'+id+'/decision':'receipts/'+id+'/review'),'POST',act==='request'?{decision:d,admin_response:note}:{decision:d,admin_note:note});toast('Payment decision saved');await render();return}
+ if(act==='comment-ok'||act==='comment-hide'){await api('/api/admin/comments/'+id,'PATCH',{status:act==='comment-ok'?'visible':'hidden',moderation_reason:act==='comment-hide'?'Hidden by administrator':''});toast('Comment moderation saved');await render();return}
+ if(act==='campaign-send'){if(!confirm('Send this campaign to its selected audience now?'))return;const r=await api('/api/admin/campaigns/'+id+'/send','POST',{});toast(`Campaign delivered to ${r.delivered||0} members`);await render();return}
+ if(act==='notify-send'){const title=$('#nTitle').value.trim(),message=$('#nMessage').value.trim();if(!title||!message)throw Error('Enter a title and message');await api('/api/admin/notifications','POST',{title,message,audience:$('#nAudience').value});toast('Notification delivered');return}
+ if(act==='key-create'){const r=await api('/api/admin/cloud9-keys','POST',{member_id:$('#keyMember').value,service_type:$('#keyService').value,expires_at:$('#keyExpiry').value?new Date($('#keyExpiry').value).toISOString():null,max_uses:Number($('#keyUses').value||1)});alert('New access key (copy now): '+r.access_key);await render();return}
+ if(act==='key-revoke'){await api('/api/admin/cloud9-keys/'+id,'DELETE');toast('Key revoked');await render();return}
+ if(act==='settings-add'){const key=$('#newSettingKey').value.trim(),value=$('#newSettingValue').value,group=$('#newSettingGroup').value.trim()||'general';if(!key)throw Error('Enter a setting key');await api('/api/admin/settings','PUT',{settings:[{key,value,group}]});toast('Setting added');await render();return}
+ if(act==='settings-save'){const settings=[...document.querySelectorAll('[data-setting]')].map(e=>({key:e.dataset.setting,value:e.value}));await api('/api/admin/settings','PUT',{settings});toast('Settings saved');return}
+ if(act==='conversation'){const r=await api('/api/admin/conversations/'+id+'/messages');const body=prompt((r.messages||[]).map(m=>`${m.sender_type}: ${m.message_body}`).join('\\n\\n')+'\\n\\nWrite a reply:');if(!body)return;await api('/api/admin/conversations/'+id+'/messages','POST',{message_body:body});toast('Reply sent');return}
+ if(act==='appeal'){const r=await api('/api/admin/appeals?limit=100'),x=(r.items||[]).find(v=>v.id===id);if(!x)return;const d=prompt('Approve or reject this appeal?');if(!d)return;const status=d.toLowerCase()==='approve'?'approved':d.toLowerCase()==='reject'?'rejected':null;if(!status)throw Error('Enter approve or reject');const response=prompt('Response to member (optional)')||'';await api('/api/admin/appeals/'+id+'/review','POST',{status,admin_response:response});toast('Appeal reviewed');await render();return}
+ if(act==='admin-add'){const email=prompt('New admin email');if(!email)return;const full_name=prompt('Full name')||'Administrator',password=prompt('Temporary password (minimum 12 characters)');if(!password)return;const role=prompt('Role: admin, moderator, finance, editor','editor')||'editor';await api('/api/admin/admins','POST',{email,full_name,password,role});toast('Admin created');await render();return}
+ if(act==='admin-edit'){const role=prompt('New role (super_admin, admin, moderator, finance, editor)');if(!role)return;await api('/api/admin/admins/'+id,'PATCH',{role});toast('Admin updated');await render();return}
+}
+document.addEventListener('click',async e=>{const p=e.target.closest('[data-page]');if(p){page=p.dataset.page;$('#side').classList.remove('open');await render();return}const b=e.target.closest('[data-act]');if(!b)return;try{await action(b.dataset.act,b.dataset.id)}catch(x){toast(x.message||'Action failed')}});
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const submitBtn=e.currentTarget.querySelector('button[type=submit]');if(submitBtn.disabled)return;const original=submitBtn.innerHTML;submitBtn.disabled=true;submitBtn.setAttribute('aria-busy','true');submitBtn.innerHTML='<span class="cms-login-spinner" aria-hidden="true"></span><span>Signing in…</span>';$('#loginErr').textContent='';try{await signIn($('#adminEmail').value.trim(),$('#adminPassword').value)}catch(x){$('#loginErr').textContent=x.message}finally{submitBtn.disabled=false;submitBtn.removeAttribute('aria-busy');submitBtn.innerHTML=original}});
+$('#logoutBtn').onclick=$('#sideLogout').onclick=()=>logout();
+$('#refreshBtn').onclick=refresh;$('#menuToggle').onclick=()=>$('#side').classList.toggle('open');
+$('#view').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='q'){render()}})
+$('#view').addEventListener('input',e=>{if(e.target.id==='q'){clearTimeout(window.nmSearchTimer);window.nmSearchTimer=setTimeout(()=>{if(['members',...Object.keys(resourceFields)].includes(page))render()},350)}})
+initSession();
+})();
+</script>
+</body>
+</html>
