@@ -380,6 +380,15 @@ html[data-theme][data-mood] .foot :is(.mut,p,button,b){color:var(--tx)}
 .ib.bell{background:#ffc928;color:#2d2100;border-color:#e0a800}
 .ib.bell .i{fill:#fff0a8}
 .ib.mail{background:#0f766e;color:#fff;border-color:#0b5d57}
+.sbar{position:sticky;top:0;z-index:1200;background:var(--s1);border-bottom:1px solid var(--line);padding:8px 0}
+.sbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sbar .sbt{flex:1;min-width:0;text-align:center;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.nm-standalone main{padding-bottom:40px}
+.adspace{display:grid;gap:12px;margin:14px 0;max-width:100%}
+.adslot{position:relative;border:1px solid var(--line);background:color-mix(in srgb,var(--s1) 85%,transparent);border-radius:14px;padding:8px 10px 10px;overflow:hidden;text-align:center}
+.adslot .adlbl{display:block;font-size:10px;letter-spacing:1.4px;opacity:.6;text-align:left;margin-bottom:4px}
+.adslot .adframe{display:block;width:100%;border:0;background:transparent;border-radius:10px;min-height:50px}
+.ib.mail.on{box-shadow:0 0 0 3px color-mix(in srgb,#0f766e 35%,transparent);filter:brightness(1.12)}
 .ib em{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:#d90429;color:#fff;border:2px solid #fff;font:800 10.5px/15px var(--sans);text-align:center}
 @media(max-height:520px){.top{position:relative}}
 /* popovers */
@@ -1073,13 +1082,44 @@ function tick(){ const els=$$('.cdv'); if(!els.length) return; const n=nextShow(
 setInterval(tick,1000);
 
 /* ---------- shared pieces ---------- */
+/* ---------- ad spaces ----------
+   Ads are managed in the CMS (Advertisements). Each ad has a "space": homepage, content or footer.
+   An ad is either a picture + link, or pasted ad-network code. Code ads run inside a sandboxed frame
+   (no access to this site's data or member sessions). A space with no active ad stays hidden. */
+const AD_SEEN=new Set(); let adFlushT=0;
+function adFlush(){ clearTimeout(adFlushT); adFlushT=setTimeout(()=>{ $$('[data-ad-id]').forEach(n=>{ const id=n.getAttribute('data-ad-id'); if(!id||AD_SEEN.has(id))return; AD_SEEN.add(id); try{nmApi('/api/ads/'+encodeURIComponent(id)+'/event',{event_type:'impression',visitor_id:'nm-'+Date.now()}).catch(()=>{});}catch(e){} }); },600); }
+function adFrameDoc(a){
+  const id=String(a.id).replace(/[^a-zA-Z0-9-]/g,'');
+  return '<!doctype html><html><head><meta charset="utf-8"><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}body{display:flex;justify-content:center}</style></head><body>'+String(a.ad_code||'')+'<script>(function(){function s(){var h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);try{parent.postMessage({nmAd:"'+id+'",h:h},"*")}catch(e){}}addEventListener("load",s);setTimeout(s,700);setTimeout(s,2500);setTimeout(s,6000);})();<\/script></body></html>';
+}
+function adCard(a){
+  if(a.ad_code){
+    const h=Math.min(900,Math.max(50,parseInt(a.ad_height,10)||250));
+    return `<div class="adslot" data-ad-id="${esc(a.id)}"><small class="adlbl">ADVERTISEMENT</small><iframe class="adframe" data-adframe="${esc(String(a.id).replace(/[^a-zA-Z0-9-]/g,''))}" title="Advertisement" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms" style="height:${h}px" srcdoc="${esc(adFrameDoc(a))}"></iframe></div>`;
+  }
+  if(!a.image_url&&!a.title) return '';
+  const card=`<div class="adslot" data-ad-id="${esc(a.id)}"><small class="adlbl">SPONSORED</small>${a.image_url?`<img decoding="async" src="${esc(a.image_url)}" alt="${esc(a.title||'Sponsored')}" loading="lazy" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:6px">`:''}${a.title&&!a.image_url?`<div><b>${esc(a.title)}</b></div>`:''}</div>`;
+  return a.destination_url?`<a href="${esc(a.destination_url)}" target="_blank" rel="noopener noreferrer sponsored" data-ad-click="${esc(a.id)}" style="display:block;text-decoration:none;color:inherit">${card}</a>`:card;
+}
+function adSlot(place){
+  const want=String(place).toLowerCase();
+  const ads=(DB.site.remoteAds||[]).filter(a=>{const p=String(a.placement||'').toLowerCase(); return want==='homepage'?(!p||/home|front|banner/.test(p)):p===want;});
+  if(!ads.length) return '';
+  adFlush();
+  return `<div class="adspace" data-adspace="${esc(want)}" aria-label="Advertisement">${ads.map(adCard).join('')}</div>`;
+}
+window.addEventListener('message',e=>{
+  const d=e.data; if(!d||typeof d!=='object'||!d.nmAd)return;
+  const fr=[...document.querySelectorAll('iframe.adframe')].find(f=>f.contentWindow===e.source); if(!fr)return;
+  const h=Math.round(Number(d.h)); if(h>=30) fr.style.height=Math.min(900,h)+'px';
+});
 function banners(f){
   let h='';
   if(f.flagged) h+=`<div class="ban warn" role="alert">${I('alert')}<div><b>Warning from management</b><p>Your account has been flagged for violating the committee rules. Please be careful to avoid further action such as suspension.</p></div></div>`;
   if((f.restrictions||[]).length) h+=`<div class="ban rest">${I('lock')}<div><b>Some features are restricted on your account</b><p>${f.restrictions.map(esc).join(' · ')}</p><small>Until the restriction is lifted by management.</small></div></div>`;
   (DB.site.remoteBanners||[]).forEach(b=>{const card=`<div class="ban" style="margin:10px 0;overflow:hidden">${b.image_url?`<img decoding="async" src="${esc(b.image_url)}" alt="" style="width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-bottom:8px">`:''}<div><b>${esc(b.title||'Announcement')}</b>${b.message?`<p>${esc(b.message)}</p>`:''}</div></div>`;h+=b.destination_url?`<a href="${esc(b.destination_url)}" target="_blank" rel="noopener noreferrer">${card}</a>`:card;});
   (DB.site.remoteInstructions||[]).forEach(x=>{h+=`<div class="ban" style="margin:10px 0"><div><b>${esc(x.title||'Management update')}</b><p>${esc(x.instruction_text||'')}</p></div></div>`;});
-  (DB.site.remoteAds||[]).filter(a=>!a.placement||/home|front|banner/i.test(a.placement)).forEach(a=>{const card=`<div class="ban" style="margin:10px 0;overflow:hidden"><small style="letter-spacing:1px">SPONSORED</small>${a.image_url?`<img decoding="async" src="${esc(a.image_url)}" alt="" loading="lazy" style="width:100%;max-height:210px;object-fit:cover;border-radius:12px;margin:7px 0">`:''}<div><b>${esc(a.title||'Sponsored')}</b></div></div>`;h+=a.destination_url?`<a href="${esc(a.destination_url)}" target="_blank" rel="noopener noreferrer" data-ad-click="${esc(a.id)}">${card}</a>`:card;});
+  h+=adSlot('homepage');
   return h;
 }
 function mediaTile(i,f){
@@ -1091,7 +1131,7 @@ function postCard(p,f){
   const open=sectionOpen(p.sid,f);
   return `<div class="post ${open?'':'lk'}">${p.img?`<img decoding="async" src="${p.img}" alt="" loading="lazy">`:''}<div>${p.title?`<b>${esc(p.title)}</b>`:''}${p.caption?`<p class="mut" style="font-size:14px">${esc(p.caption)}</p>`:''}<small class="mut">${ago(p.at)}</small></div></div>`;
 }
-const footer=()=>{const c=DB.site.contact; return `<footer class="foot"><div class="wrap"><div class="fglass"><div class="cols"><div>${LOGO}<p style="margin-top:8px">Adults only (18+). Please respect the community rules.</p></div>
+const footer=()=>{const c=DB.site.contact; return adSlot('footer')+`<footer class="foot"><div class="wrap"><div class="fglass"><div class="cols"><div>${LOGO}<p style="margin-top:8px">Adults only (18+). Please respect the community rules.</p></div>
   <div><b>Contact</b>${c.email?`<div>${esc(c.email)}</div>`:''}${c.phone?`<div>${esc(c.phone)}</div>`:''}${c.address?`<div>${esc(c.address)}</div>`:''}${c.hours?`<div>${esc(c.hours)}</div>`:''}</div>
   <div><b>Follow</b>${socials()}</div></div>
   <div class="flinks">${[['terms','Terms & Conditions'],['privacy','Privacy Policy'],['rules','Community Rules'],['faq','FAQ'],['s2257','18 U.S.C. § 2257'],['dmca','DMCA']].map(l=>`<button data-act="legal" data-k="${l[0]}">${l[1]}</button>`).join('')}</div>
@@ -1105,8 +1145,10 @@ function viewLanding(){
   return topPublic()+`<main class="pub"><div class="wrap">
   <section class="hero"><div class="hud" aria-hidden="true"><i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bR"></i></div><div class="hero-pic" role="img" aria-label="Natural MELI"><h1 class="hero-title glass"><span class="ht">${esc(home.subhead||'Welcome')}</span></h1><div class="hero-glass glass"><div class="hg-row"><span>Exclusive photos</span><span>Videos</span><span>Chat</span></div><div class="hg-row"><span>Weekly live shows</span><span>VIP content</span><span>VVIP club</span></div><p class="hg3">Come closer&hellip; join free and take a look around.</p></div></div><div class="hero-copy"><h1 class="hc-title"><span class="ht">${esc(home.subhead||'Welcome')}</span></h1><div class="hc-brand notranslate" aria-hidden="true">${LOGO}</div><div class="cta"><button class="btn gold" data-go="register">Join for free</button><button class="btn line" data-go="login">I have an account</button></div><div class="hc-glass hero-glass" aria-hidden="true"><div class="hg-row"><span>Exclusive photos</span><span>Videos</span><span>Chat</span></div><div class="hg-row"><span>Weekly live shows</span><span>VIP content</span><span>VVIP club</span></div><p class="hg3">Come closer&hellip; join free and take a look around.</p></div></div></section>
   <div class="stats"><div class="stat"><b>${SHOWS.length}</b><small>Live shows a week</small></div><div class="stat"><b>Weekly</b><small>New content</small></div><div class="stat"><b>18+</b><small>Adults only</small></div></div>
+  ${adSlot('homepage')}
   <div class="h-sec"><h2>A look inside</h2></div>
   <div class="mgrid">${IMG_PUBLIC.map(p=>`<button class="mt" data-go="register" aria-label="${esc(p.title)}"><div class="im"><img decoding="async" src="${p.tn}" alt="" loading="lazy" width="420" height="540"></div><div class="meta"><b>${esc(p.title)}</b></div></button>`).join('')}${IMG_TEASE.map(p=>`<button class="mt lk" data-go="register" aria-label="Members only"><div class="im"><img decoding="async" src="${p.tn}" alt="" loading="lazy" width="420" height="540"><span class="lkb">${I('lock')}Members</span></div><div class="meta"><b>${esc(p.title)}</b></div></button>`).join('')}</div>
+  ${adSlot('content')}
   <div class="h-sec"><h2>What you get</h2></div>
   <div class="grid2">${gets.map(t=>`<div class="tile"><span class="ic">${I(t[0])}</span><b>${t[1]}</b><small>${t[2]}</small></div>`).join('')}</div>
   <div class="h-sec"><h2>How it works</h2></div>
@@ -1231,6 +1273,7 @@ function viewHome(f){
   ${slideSection(f,'vip')}
   ${slideSection(f,'vvip')}
   ${roomSection()}
+  ${adSlot('content')}
   <div class="h-sec"><h2>About</h2></div>
   <div class="card"><div style="display:flex;gap:14px;align-items:center;margin-bottom:12px"><span class="about-emblem">NM</span><div><div class="eyebrow">${esc((about&&about.subhead)||'Get to know me')}</div><h3 style="font-size:20px;margin-top:2px">Natural MELI</h3></div></div><p class="mut" style="margin:6px 0 0">${esc((about&&about.context)||'')}</p>${factsBlock()}<div class="eyebrow" style="margin-bottom:10px">Follow me</div>${socials()}</div>
   </div>${footer()}
@@ -1262,6 +1305,7 @@ function viewExplore(f){
     if(s.id==='rules') body+=rulesBlock();
     if(items.length) body+=`<div class="mgrid">${items.map(i=>mediaTile(i,f)).join('')}</div>`;
     if(posts.length) body+=`<div class="stack" style="margin-top:12px">${posts.map(p=>postCard(p,f)).join('')}</div>`;
+    if(items.length||posts.length) body+=adSlot('content');
     if(!items.length&&!posts.length&&!['contact','schedule','subscription','faq','rules'].includes(s.id)) body+=`<p class="mut" style="padding:10px 2px">No content has been published here yet. New photos and videos will appear after the creator posts them.</p>`;
   }
   return `<main><div class="wrap">${banners(f)}<div class="pills" role="tablist">${secs.map(x=>`<button class="pill ${x.id===S.sec?'on':''}" data-act="sec" data-id="${x.id}">${esc(x.name)}</button>`).join('')}</div>${body}</div></main>`;
@@ -1411,13 +1455,35 @@ function render(keep){
     root.innerHTML=S.page==='login'?viewLogin():S.page==='register'?viewRegister():S.page==='gjoin'?viewGoogleJoin():S.page==='verify'?viewVerifyEmail():viewLanding(); initGoogle(); initCaptcha(); }
   else { if(['landing','login','register','gjoin','verify'].includes(S.page)) S.page='home';
     const V={home:viewHome,live:viewLive,explore:viewExplore,features:viewFeatures,feat:viewFeat,all:viewAll,wallet:viewWallet,messages:viewMessages,profile:viewProfile,regular:viewRegular,token:viewToken,unlocks:viewUnlocks,room:viewRoom,cloud9:viewCloud9,cloud9inside:viewCloud9Inside}[S.page]||viewHome;
-    root.innerHTML=topMember(fan)+V(fan)+navBar(fan);
+    /* Only the dashboard shows the pinned header, profile container and the 5 bottom buttons.
+       Every other page opens standalone with a slim Back / Dashboard bar. */
+    const standalone=S.page!=='home';
+    root.innerHTML=standalone?standaloneBar(fan)+V(fan):topMember(fan)+V(fan)+navBar(fan);
+    document.documentElement.classList.toggle('nm-standalone',standalone);
     if(S.page==='messages'){ try{ localStorage.setItem('nm_seen_'+fan.id,String(Date.now())); }catch(e){} const c=$('#chat'); if(c) c.scrollTop=c.scrollHeight; } }
-  const solo=!fan&&(S.page==='login'||S.page==='register'||S.page==='gjoin'); document.documentElement.classList.toggle('nm-solo',solo); document.documentElement.classList.toggle('nm-pub',!fan); if(fan) loadThemeFonts(); closePop(); chatWidget(!fan&&!solo); window.scrollTo(0,keep?y:0); if(!NM_RESTORING_VIEW)nmWriteView({page:S.page,y:keep?y:0}); lpHead();
+  const solo=!fan&&(S.page==='login'||S.page==='register'||S.page==='gjoin'); document.documentElement.classList.toggle('nm-solo',solo); document.documentElement.classList.toggle('nm-pub',!fan); if(!fan) document.documentElement.classList.remove('nm-standalone'); if(fan) loadThemeFonts(); closePop(); chatWidget(!fan&&!solo); window.scrollTo(0,keep?y:0); if(!NM_RESTORING_VIEW)nmWriteView({page:S.page,y:keep?y:0}); lpHead();
+}
+/* Chat (messages) toggle: opening remembers the page the member was on, closing puts them back exactly there. */
+const MSG_KEEP=['sec','feat','list','tab','room'];
+function openChat(){
+  if(S.page==='messages')return;
+  closeModal(); go('messages');
+}
+function closeChat(){
+  if(S.page!=='messages')return;
+  const snap=S.msgReturn||{page:'home',y:0};
+  S.msgReturn=null;
+  MSG_KEEP.forEach(k=>{if(k in snap)S[k]=snap[k];});
+  const target=(snap.page&&snap.page!=='messages')?snap.page:'home', y=Math.max(0,+snap.y||0);
+  try{history.replaceState({nmPage:target,nmY:y},'',location.href);}catch(e){} /* the inbox entry is replaced, so Back never lands on a closed inbox */
+  S.page=target; render(true);
+  requestAnimationFrame(()=>window.scrollTo(0,y));
+  nmWriteView({page:S.page,y});
 }
 function go(p){
   if(p===S.page)return;
-  try{history.replaceState(Object.assign({},history.state||{},{nmPage:S.page,nmY:window.scrollY||0}),'',location.href);history.pushState({nmPage:p,nmY:0},'',location.href);}catch(e){}
+  if(p==='messages'&&S.page!=='messages'){ const snap={page:S.page,y:window.scrollY||0}; MSG_KEEP.forEach(k=>{snap[k]=S[k];}); S.msgReturn=snap; }
+  try{history.replaceState(Object.assign({},history.state||{},{nmPage:S.page,nmY:window.scrollY||0}),'',location.href);history.pushState({nmPage:p,nmY:0},'',location.href);S.hasPrev=true;}catch(e){}
   S.page=p; render();
 }
 window.addEventListener('popstate',e=>{
@@ -1703,6 +1769,10 @@ const menuBtn=()=>`<button class="hbtn sm menu" data-act="menu" data-pop aria-la
 const row1=(go,btn)=>`<div class="tw-flex tw-items-center tw-justify-between tw-gap-2"><button class="notranslate tw-min-w-0" data-go="${go}" aria-label="Home">${LOGO}</button><div class="tw-flex tw-items-center tw-gap-2">${themeBtn()}${btn}</div></div>`;
 function topPublic(){ return `<header class="top"><div class="wrap">${row1('landing',`<button class="hbtn main" data-go="login">${I('login')}Log in</button>`)}
   <div class="tw-flex tw-items-center tw-justify-between tw-mt-2">${menuBtn()}<div class="tw-flex tw-gap-2"><button class="hbtn sm" data-go="register">Join free</button>${langBtn()}</div></div></div></header>`; }
+const PAGE_TITLES={live:'Live',explore:'Explore',features:'Features',feat:'Features',all:'All content',wallet:'Wallet',messages:'Inbox',profile:'My profile',regular:'My level',token:'Tokens',unlocks:'Unlocked',room:'Room',cloud9:'Cloud9',cloud9inside:'Cloud9'};
+function standaloneBar(f){
+  return `<div class="sbar"><div class="wrap"><button type="button" class="btn line sm" data-act="pageback" aria-label="Go back">${I('back',14)} Back</button><b class="sbt">${esc(PAGE_TITLES[S.page]||'')}</b><button type="button" class="btn gold sm" data-go="home" aria-label="Go to dashboard">${I('home',14)} Dashboard</button></div></div>`;
+}
 function topMember(f){ const r=RANKS[f.rank]||RANKS.free, v=level(f), seen=seenSet(f), nn=notifs(f).filter(x=>!seen.has(x.id)).length, nm=S.page==='messages'?0:unreadMsgs(f);
   return `<header class="top member-pinned"><div class="wrap">${row1('home',`<button class="hbtn main" data-act="logout">${I('logout')}Log out</button>`)}
   <div class="tw-flex tw-items-center tw-justify-between tw-mt-2">${menuBtn()}${langBtn()}</div>
@@ -1711,7 +1781,7 @@ function topMember(f){ const r=RANKS[f.rank]||RANKS.free, v=level(f), seen=seenS
    <div class="tw-flex-1 tw-min-w-0"><div class="mut" style="font-size:12px">Welcome back</div><h2 class="notranslate">${esc(f.name)}</h2>
      <button class="lvl" data-act="lvlinfo" data-pop><span><b>${r.short} · Level ${v.n}</b><b>${v.n===10?'Max':v.pct+'%'}</b></span><i role="progressbar" aria-label="Level progress" aria-valuenow="${v.pct}" aria-valuemin="0" aria-valuemax="100"><u style="width:${v.pct}%"></u></i></button></div>
    <button class="ib bell" data-act="notifs" data-pop aria-label="Notifications, ${nn} new">${I('bell')}${badge(nn)}</button>
-   <button class="ib mail" data-go="messages" aria-label="Messages, ${nm} new">${I('msg')}${badge(nm)}</button>
+   <button class="ib mail${S.page==='messages'?' on':''}" data-act="togglechat" aria-pressed="${S.page==='messages'}" aria-label="${S.page==='messages'?'Close messages':'Open messages, '+nm+' new'}">${I('msg')}${badge(nm)}</button>
   </div></div></header>`; }
 
 /* ---------- profile editing ---------- */
@@ -2776,7 +2846,7 @@ function setCache(fn){load();mutate(fn);load();}
 async function nmSyncPublic(){
  try{
   const [hp,plans,packs,banners,pages,posts,shows,settings,ads,instructions]=await Promise.all([
-   get('/api/homepage'),get('/api/plans'),get('/api/token-packages'),get('/api/banners'),get('/api/pages'),get('/api/content?limit=100'),get('/api/live-shows'),get('/api/settings'),get('/api/ads?placement=homepage'),get('/api/instructions')
+   get('/api/homepage'),get('/api/plans'),get('/api/token-packages'),get('/api/banners'),get('/api/pages'),get('/api/content?limit=100'),get('/api/live-shows'),get('/api/settings'),get('/api/ads'),get('/api/instructions')
   ]);
   setCache(d=>{
    const sections=(hp.sections||[]);
@@ -2870,6 +2940,8 @@ const oldAccept=acceptApiMember;
 acceptApiMember=function(m,t){const r=oldAccept(m,t);nmSyncMember();return r;};
 const oldRender=render;
 render=function(keep){oldRender(keep);};
+ACTS.pageback=function(){ if(S.page==='messages'){ closeChat(); return; } if(S.hasPrev&&history.length>1){ history.back(); return; } go('home'); };
+ACTS.togglechat=function(){ if(S.page==='messages') closeChat(); else openChat(); };
 ACTS.notifs=function(d,el){const items=DB.site.serverNotifications||[];const html=items.slice(0,30).map(n=>`<button class="it" data-notice="${esc(n.id)}"><span>${n.is_read?'':'● '}${esc(n.title)}<small>${esc(n.message)}</small></span></button>`).join('')||'<p class="it">No server notifications yet.</p>';if(!openPop('notifs',el,html))return;document.querySelectorAll('#pop [data-notice]').forEach(b=>b.onclick=async()=>{try{await nmApi('/api/member/notifications/read',{id:b.dataset.notice});await nmSyncMember();closePop();0;}catch(e){apiErr(e)}});};
 ACTS.like=async function(){
  const f=me(),i=DB.content.items.find(x=>x.id===S.openItem);if(!f||!i)return;
