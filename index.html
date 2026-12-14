@@ -1491,7 +1491,7 @@ const ACTS={
   all(el){ S.list=el.k; S.page='all'; render(); },
   unlock(el){ const k=LOCK[el.sid]; if(k){ toast('Unlock this section to view it'); S.feat=k; S.page='feat'; render(); } },
   close(){ closeModal(); render(true); },
-  play(){ toast('Video playback starts once media storage is connected.'); },
+  play(){ const i=DB.content.items.find(x=>x.id===S.openItem), u=String(i?.body||'').match(/https:\/\/[^\s"'<>]+\.(?:mp4|webm|m4v|mov)(?:\?[^\s"'<>]*)?/i), box=$('.sheet .big'); if(!u||!box){ toast('This video is not available yet.'); return; } const v=document.createElement('video'); v.src=u[0]; v.controls=true; v.autoplay=true; v.playsInline=true; v.setAttribute('controlslist','nodownload'); v.style.width='100%'; v.preload='auto';v.onerror=()=>toast('The video could not be loaded. Close it and open it again to refresh your access.'); box.replaceChildren(v); },
   ctab(el){ S.tab=el.t; drawItem(); },
   like(){ const f=me(); mutate(d=>{ const x=d.content.items.find(y=>y.id===S.openItem); if(!x) return; x.likedBy=x.likedBy||[]; const n=x.likedBy.indexOf(f.id); if(n>=0){ x.likedBy.splice(n,1); x.likes=Math.max(0,x.likes-1); } else { x.likedBy.push(f.id); x.likes++; } }); drawItem(); },
   comment(){ const f=me(), t=$('#cin').value.trim(); if(!t) return; if(isRestricted(f,'Post comments')){ toast('Commenting is restricted on your account'); return; }
@@ -2797,7 +2797,7 @@ async function nmSyncPublic(){
    if(ap.length){d.prices.token=ap.map(x=>({id:x.id,label:`${Number(x.token_amount||0)+Number(x.bonus_tokens||0)} tokens`,price:Number(x.price||0),token_amount:Number(x.token_amount||0)}));}
    const cmsPosts=posts.items||[];
    if(cmsPosts.length){
-    d.content.items=cmsPosts.map(p=>({id:p.id,title:p.title,caption:p.excerpt||'',thumb:p.cover_image_url||'',type:p.content_type==='video'?'video':'photo',category:p.category||'',sid:p.category||'gallery',views:Number(p.views||0),likes:Number(p.likes||0),locked:!!p.locked,visibility:p.visibility||'public',body:''}));
+    d.content.items=cmsPosts.map(p=>({id:p.id,title:p.title,caption:p.excerpt||'',thumb:p.cover_image_url||'',type:p.content_type==='video'?'video':'photo',category:p.category||'',sid:['gallery','ppv','vip','vvip'].includes(String(p.category||'').trim().toLowerCase())?String(p.category).trim().toLowerCase():'gallery',views:Number(p.views||0),likes:Number(p.likes||0),locked:!!p.locked,visibility:p.visibility||'public',body:''}));
    }
    d.site.schedules=(shows.items||[]).map(s=>({id:s.id,title:s.title,desc:s.description||'',at:Date.parse(s.scheduled_at)||Date.now(),status:s.status,url:s.streaming_url||'',visibility:s.visibility||'public'}));
    if((shows.items||[]).length&&Array.isArray(SHOWS)){const live=(shows.items||[]).filter(x=>x.status!=='cancelled').map(x=>{const d=new Date(x.scheduled_at||Date.now());return {day:d.getDay(),at:d.toTimeString().slice(0,5),len:60,title:x.title,desc:x.description||'',tier:x.visibility==='public'?'free':'premium',streaming_url:x.streaming_url||'',status:x.status};});if(live.length)SHOWS.splice(0,SHOWS.length,...live);}
@@ -2830,19 +2830,40 @@ async function nmSyncMember(){
    get('/api/member/me'),get('/api/member/wallet'),get('/api/member/notifications?limit=50'),get('/api/member/subscription'),get('/api/member/payment-requests?limit=50'),get('/api/member/payment-methods'),get('/api/member/conversations'),get('/api/member/feature-prices'),get('/api/member/feature-access')
   ]);
   const member=m.member||{},rank=(()=>{const p=(sub.active?.plan_name||'').toLowerCase();return /vvip|diamond/.test(p)?'vvip':/\bvip\b/.test(p)?'vip':/\bplus\b/.test(p)?'plus':/premium/.test(p)?'premium':'free'})();
+  const thread=await nmThread(convs.items).catch(e=>{console.warn('Natural MELI chat:',e.message);return null;});
   setCache(d=>{
    const f=d.fans.find(x=>x.id===S.fanId);if(f){Object.assign(f,{name:member.full_name||f.name,username:member.username||f.username,email:member.email||f.email,phone:member.phone||f.phone,country:member.country||f.country,state:member.state||f.state,photo:member.profile_image||f.photo,rank});f.access=(f.access||[]).filter(x=>!/tokens?$/i.test(x));if(Number(w.token_balance||0)>0)f.access.push(Number(w.token_balance).toLocaleString()+' tokens');}
    d.site.payments=(methods.items||[]).map(p=>({id:p.id,type:p.method_name,provider:p.method_type,accName:p.account_name||'',accNo:p.account_number||p.paypal_email||'',note:p.instructions||p.payment_details||'',on:true,bank:p.bank_name||'',url:p.payment_url||'',currency:p.currency}));
    d.site.serverFeatureAccess=featureAccess.items||[];
    (featurePrices.items||[]).forEach(x=>{const k=x.feature_key;if(!d.prices[k])d.prices[k]=[];if(!d.prices[k].some(p=>p.id===x.id))d.prices[k].push({id:x.id,label:x.title,price:Number(x.cash_price||0),currency:x.currency,token_price:Number(x.token_price||0),item_key:x.item_key});});
    for(const k of ['tip','ppv','custom','shout','visit']){const rows=(featurePrices.items||[]).filter(x=>x.feature_key===k);d.prices[k]=rows.map(x=>({id:x.id,label:x.title,price:Number(x.cash_price||0),currency:x.currency,token_price:Number(x.token_price||0),item_key:x.item_key}));}
-   d.wallet=(reqs.items||[]).map(x=>{const st=({pending:x.payment_mode==='cash'?'requested':'requested',awaiting_payment:'sent',under_review:'proof',approved:'approved',rejected:'declined',cancelled:'declined'})[x.status]||'requested';return {id:x.id,fanId:S.fanId,activity:(x.item_title||({tokens:'Token purchase',subscription:'Subscription'}[x.purchase_type]||x.purchase_type))+' · '+(x.payment_mode==='tokens'?x.token_cost+' tokens':(x.amount||0)+' '+(x.currency||'')),status:st,date:Date.parse(x.created_at)||Date.now(),purchaseType:x.purchase_type,reference:x.purchase_reference,amount:x.payment_mode==='tokens'?(x.token_cost+' tokens'):((x.amount||0)+' '+(x.currency||'')),wallet:x.admin_instructions||'',feature:x.item_title|| (x.purchase_type==='tokens'?'Token package':'Membership'),adminInstructions:x.admin_instructions||'',adminResponse:x.admin_response||'',paymentMethod:x.method_name||'',paymentMode:x.payment_mode||'cash',requestNote:x.request_note||'',tokenCost:x.token_cost||0,receiptStatus:x.receipt_status||''};});
+   d.wallet=(reqs.items||[]).map(x=>{const st=({pending:x.payment_mode==='cash'?'requested':'requested',awaiting_payment:(x.payment_mode==='paygate'?'requested':'sent'),under_review:'proof',approved:'approved',rejected:'declined',cancelled:'declined'})[x.status]||'requested';return {id:x.id,fanId:S.fanId,activity:(x.item_title||({tokens:'Token purchase',subscription:'Subscription'}[x.purchase_type]||x.purchase_type))+' · '+(x.payment_mode==='tokens'?x.token_cost+' tokens':(x.amount||0)+' '+(x.currency||'')),status:st,date:Date.parse(x.created_at)||Date.now(),purchaseType:x.purchase_type,reference:x.purchase_reference,amount:x.payment_mode==='tokens'?(x.token_cost+' tokens'):((x.amount||0)+' '+(x.currency||'')),wallet:x.admin_instructions||'',feature:x.item_title|| (x.purchase_type==='tokens'?'Token package':'Membership'),adminInstructions:x.admin_instructions||'',adminResponse:x.admin_response||'',paymentMethod:x.method_name||'',paymentMode:x.payment_mode||'cash',requestNote:x.request_note||'',tokenCost:x.token_cost||0,receiptStatus:x.receipt_status||''};});
    d.site.serverNotifications=n.items||[];
    d.site.serverSubscription=sub.active||null;
-   d.msgs[S.fanId]=(convs.items||[]).map(c=>({id:c.id,subject:c.subject||'Support',from:'admin',text:c.last_message_at?'Conversation updated':'Conversation',t:Date.parse(c.last_message_at||c.created_at)||Date.now(),read:true,conversationId:c.id}));
+   if(thread)d.msgs[S.fanId]=thread;
   });
  }catch(e){console.warn('Natural MELI member sync:',e.message);}
 }
+/* full chat history: every message in the member's recent conversations */
+async function nmThread(convs){
+ const list=await Promise.all((convs||[]).slice(0,10).map(async c=>{
+  const r=await get('/api/member/conversations/'+encodeURIComponent(c.id)+'/messages');
+  return (r.messages||r.items||[]).map(m=>{let w=String(m.created_at||'');if(/^\d{4}-\d\d-\d\d \d\d:\d\d(:\d\d(\.\d+)?)?$/.test(w))w=w.replace(' ','T')+'Z';
+   return {id:m.id,from:/admin|staff|creator|system|moderator|editor|finance/i.test(m.sender_type||'')?'creator':'fan',text:m.message_body||'',t:Date.parse(w)||Date.now(),conversationId:c.id};});
+ }));
+ return list.flat().sort((a,b)=>a.t-b.t);
+}
+async function nmRefreshChat(){
+ const id=S.fanId; if(!id||S.page!=='messages'||document.hidden)return;
+ try{
+  const msgs=await nmThread((await get('/api/member/conversations')).items);
+  if(S.fanId!==id||S.page!=='messages'||JSON.stringify((load().msgs||{})[id]||[])===JSON.stringify(msgs))return;
+  const box=$('#msgIn'),draft=box?.value||'',typing=document.activeElement===box;
+  mutate(d=>{d.msgs[id]=msgs}); render(true);
+  const n=$('#msgIn'); if(n){n.value=draft; if(typing)n.focus();} const c=$('#chat'); if(c)c.scrollTop=c.scrollHeight;
+ }catch(e){console.warn('Natural MELI chat:',e.message);}
+}
+setInterval(nmRefreshChat,15000);
 const oldRestore=nmRestoreSession;
 nmRestoreSession=async function(){await oldRestore();if(S.fanId)await nmSyncMember();};
 const oldAccept=acceptApiMember;
@@ -2882,11 +2903,32 @@ ACTS.saveprofile=async function(){
  if(!v.full_name||v.full_name.length<2){$('#perr').textContent='Enter your full name.';return;}
  try{const r=await nmApi('/api/member/me',v,'PATCH');acceptApiMember(r.member,sessionStorage.getItem('nm_api_token')||'');render(true);0;}catch(e){$('#perr').textContent=e.message;}
 };
+/* Online payment (Paygate): open checkout, then watch for the automatic confirmation */
+async function nmPayOnline(type,ref){
+ const w=window.open('','_blank');
+ try{
+  const r=await nmApi('/api/member/paygate/checkout',{purchase_type:type,purchase_reference:ref});
+  closeModal();
+  if(w&&!w.closed){w.location.href=r.url;toast('Checkout opened in a new tab. Your purchase activates automatically after payment.');nmWatchPayment(r.id);}
+  else{location.href=r.url;}
+ }catch(e){if(w)w.close();toast(e.message||'Online payment is not available right now.');}
+}
+function nmWatchPayment(id){
+ let n=0;const t=setInterval(async()=>{
+  if(++n>120){clearInterval(t);return;}
+  try{
+   const r=await get('/api/member/payment-requests?limit=50'),x=(r.items||[]).find(v=>v.id===id);
+   if(x&&x.status==='approved'){clearInterval(t);await nmSyncMember();toast('Payment confirmed. Thank you!');render(true);}
+   else if(x&&(x.status==='rejected'||x.status==='cancelled'))clearInterval(t);
+  }catch(e){}
+ },5000);
+}
 ACTS.ask=async function(el){
  const k=el.k,arr=DB.prices[k]||[],p=arr.find(x=>x.id===el.id);if(!p)return;
  if(k==='sub'||k==='vip'){
-  try{const methods=(await get('/api/member/payment-methods')).items||[];const wallet=await get('/api/member/wallet');
-   const o=modal(`<button class="x" data-act="close">✕</button><h3>Choose how to pay</h3><p>${esc(p.label)} · ${money(p.price)}</p><div class="stack">${Number(p.token_price||0)>0?`<button class="row" id="planTokens"><b>Pay with tokens</b><small>${Number(p.token_price).toLocaleString()} tokens · balance ${Number(wallet.token_balance||0).toLocaleString()}</small></button>`:''}${methods.map(m=>`<button class="row" data-pm="${esc(m.id)}"><b>Pay with cash · ${esc(m.method_name)}</b><small>Management will send payment details to your Wallet</small></button>`).join('')}</div>`);
+  try{const methods=(await get('/api/member/payment-methods')).items||[];const wallet=await get('/api/member/wallet');const pgOn=!!(await get('/api/paygate/status').catch(()=>({}))).enabled;
+   const o=modal(`<button class="x" data-act="close">✕</button><h3>Choose how to pay</h3><p>${esc(p.label)} · ${money(p.price)}</p><div class="stack">${pgOn&&Number(p.price)>0?`<button class="row" id="planOnline"><b>Pay online · card or crypto</b><small>Secure checkout. Your plan activates automatically after payment.</small></button>`:''}${Number(p.token_price||0)>0?`<button class="row" id="planTokens"><b>Pay with tokens</b><small>${Number(p.token_price).toLocaleString()} tokens · balance ${Number(wallet.token_balance||0).toLocaleString()}</small></button>`:''}${methods.map(m=>`<button class="row" data-pm="${esc(m.id)}"><b>Pay with cash · ${esc(m.method_name)}</b><small>Management will send payment details to your Wallet</small></button>`).join('')}</div>`);
+   o.querySelector('#planOnline')?.addEventListener('click',()=>nmPayOnline('subscription',p.id));
    o.querySelector('#planTokens')?.addEventListener('click',async()=>{try{await nmApi('/api/member/payment-requests',{purchase_type:'subscription',purchase_reference:p.id,payment_mode:'tokens'});closeModal();await nmSyncMember();S.page='wallet';render();toast('Token payment request sent for approval.');}catch(e){toast(e.message)}});
    o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=async()=>{try{await nmApi('/api/member/payment-requests',{purchase_type:'subscription',purchase_reference:p.id,payment_method_id:b.dataset.pm,payment_mode:'cash'});closeModal();await nmSyncMember();S.page='wallet';render();toast('Request sent. Payment details will be sent to your Wallet.');}catch(e){toast(e.message)}});
   }catch(e){apiErr(e)}return;
@@ -2903,8 +2945,9 @@ ACTS.ask=async function(el){
 ACTS.tokenpay=async function(){
  const n=Number(S.tokenAmount||0),pkg=(DB.prices.token||[]).find(x=>Number(x.token_amount||String(x.label).replace(/\D/g,''))>=n);
  if(!pkg){toast('Choose a token package configured by management.');return;}
- try{const methods=(await get('/api/member/payment-methods')).items||[];if(!methods.length){toast('No active payment methods configured.');return;}
- const o=modal(`<button class="x" data-act="close">✕</button><h3>Choose payment option</h3><p>${esc(pkg.label)} · ${money(pkg.price)}</p><div class="stack">${methods.map(m=>`<button class="row" data-pm="${esc(m.id)}"><b>${esc(m.method_name)}</b><small>${esc(m.method_type)}</small></button>`).join('')}</div>`);
+ try{const methods=(await get('/api/member/payment-methods')).items||[];const pgOn=!!(await get('/api/paygate/status').catch(()=>({}))).enabled;if(!methods.length&&!pgOn){toast('No active payment methods configured.');return;}
+ const o=modal(`<button class="x" data-act="close">✕</button><h3>Choose payment option</h3><p>${esc(pkg.label)} · ${money(pkg.price)}</p><div class="stack">${pgOn&&Number(pkg.price)>0?`<button class="row" id="pkgOnline"><b>Pay online · card or crypto</b><small>Secure checkout. Tokens are added automatically after payment.</small></button>`:''}${methods.map(m=>`<button class="row" data-pm="${esc(m.id)}"><b>${esc(m.method_name)}</b><small>${esc(m.method_type)}</small></button>`).join('')}</div>`);
+ o.querySelector('#pkgOnline')?.addEventListener('click',()=>nmPayOnline('tokens',pkg.id));
  o.querySelectorAll('[data-pm]').forEach(b=>b.onclick=async()=>{try{await nmApi('/api/member/payment-requests',{purchase_type:'tokens',purchase_reference:pkg.id,payment_method_id:b.dataset.pm});closeModal();await nmSyncMember();S.page='wallet';render();toast('Token purchase request submitted.');}catch(e){toast(e.message)}});
  }catch(e){apiErr(e);}
 };
@@ -3598,7 +3641,6 @@ html:not(#x):not(#y):not(#z) main.pub section.hero>.hero-copy .cta .btn.line{bac
 <style id="nm-protect">
 img,video,.hero-pic{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 html.nm-hide #app,html.nm-hide body>*:not(script):not(style){filter:blur(40px)!important}
-#nm-wm{position:fixed;inset:0;z-index:2147483647;pointer-events:none;opacity:.16}
 @media print{body{display:none!important}}
 </style>
 <script id="nm-protect-js">
@@ -3616,22 +3658,12 @@ html.nm-hide #app,html.nm-hide body>*:not(script):not(style){filter:blur(40px)!i
   document.addEventListener('keyup',function(e){
     if(e.key==='PrintScreen'){ hide(true); if(navigator.clipboard) navigator.clipboard.writeText('').catch(function(){}); setTimeout(function(){hide(false);},1500); }
   });
-  /* members see their own Fan ID tiled faintly across the screen, so a leak can be traced */
-  var wm=document.createElement('div'), last=''; wm.id='nm-wm'; wm.setAttribute('aria-hidden','true'); wm.className='notranslate';
-  function mark(){
-    var f=null; try{ f=me(); }catch(e){}
-    var id=f?String(f.fid||f.username||f.id):'';
-    if(!id){ wm.remove(); last=''; return; }
-    if(id!==last){
-      last=id;
-      var t=id.replace(/[^\w@. -]/g,'');
-      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="220" height="150"><text x="20" y="90" transform="rotate(-25 110 75)" font-family="sans-serif" font-size="15" fill="white" stroke="black" stroke-width=".6">'+t+'</text></svg>';
-      wm.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
-    }
-    if(!wm.isConnected) de.appendChild(wm);
-  }
-  setInterval(mark,1000);
 })();
 </script>
+<style id="nm-popup-layer">
+/* popups sit above the pinned header, bottom menu and chat; messages sit above popups */
+.ovl{z-index:2500!important}
+#toast{z-index:2600!important}
+</style>
 </body>
 </html>
