@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-tailwind.config = { theme: { extend: {
+window.tailwind = window.tailwind || {}; tailwind.config = { theme: { extend: {
   fontFamily: { sans:['Inter','system-ui','sans-serif'], display:['"Space Grotesk"','Inter','sans-serif'] },
     }}};
 </script>
@@ -386,6 +386,8 @@ select option { @apply bg-neutral-900 text-white; }
 @keyframes cms-login-spin{to{transform:rotate(360deg)}}
 #loginForm button[aria-busy="true"]{opacity:.82;cursor:wait}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body class="nm-cms">
@@ -406,8 +408,8 @@ select option { @apply bg-neutral-900 text-white; }
 </div>
 <div id="app" hidden class="min-h-screen">
   <header class="hdr">
-    <button class="hdr-btn" id="menuToggle">☰ <span>Sections</span></button>
-    <h1 class="brand maddd-title">NATURAL MELI <span class="text-amber-300">/ CMS</span></h1>
+    <button class="hdr-btn" id="backHome" hidden aria-label="Back to management home">‹ <span>Back</span></button>
+    <h1 class="brand maddd-title" id="headerTitle">NATURAL MELI <span class="text-amber-300">/ CMS</span></h1>
     <div class="hdr-tools">
       <span id="who" class="hidden md:inline text-xs text-neutral-300"></span>
       <button class="hdr-btn" id="refreshBtn">↻ <span>Refresh</span></button>
@@ -415,7 +417,7 @@ select option { @apply bg-neutral-900 text-white; }
     </div>
   </header>
   <div class="main min-h-0">
-    <aside class="side drawer" id="side">
+    <aside class="side drawer" id="side" hidden>
       <div class="text-center py-3 mb-2"><div class="text-amber-300 text-xs uppercase tracking-widest">Management</div><div id="role" class="font-bold text-sm mt-1">Administrator</div></div>
       <div id="nav"></div>
       <div class="lowrap"><div class="text-[11px] text-neutral-500 text-center mb-3">API connected · D1 database</div><button class="lo" id="sideLogout">⇥<span>Sign out</span></button></div>
@@ -498,6 +500,61 @@ html, body.nm-cms {width:100%;min-width:0;min-height:100%;height:100%;overflow:h
 }
 @media(max-width:360px){.nm-cms .statgrid{grid-template-columns:minmax(0,1fr)}.nm-cms .hdr-btn{padding:8px 7px}.nm-cms tbody td{grid-template-columns:minmax(70px,32%) minmax(0,1fr);gap:7px}}
 </style>
+
+<style id="three-department-cms">
+.nm-cms .hdr{position:sticky;top:0;z-index:180;min-height:68px}
+.nm-cms .main{display:block;min-height:calc(100dvh - 68px);overflow:visible}
+.nm-cms .view{display:block;width:100%;max-width:1600px;margin:0 auto;padding:clamp(14px,2.5vw,30px)}
+.nm-cms #backHome{font-size:22px;min-width:42px;justify-content:center}
+.nm-cms #backHome[hidden]{display:none}
+.nm-cms .department-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;margin-top:20px}
+.nm-cms .department{min-width:0;overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:0 18px 55px rgba(0,0,0,.2)}
+.nm-cms .dept-head{display:flex;align-items:center;gap:12px;padding:18px 16px;border-bottom:1px solid rgba(255,255,255,.1);background:linear-gradient(120deg,rgba(251,191,36,.13),rgba(139,92,246,.09))}
+.nm-cms .dept-icon{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:15px;background:rgba(251,191,36,.16);color:#fcd34d;font-size:25px}
+.nm-cms .dept-head h3{font-size:clamp(15px,1.35vw,19px);font-weight:850;color:#fff;line-height:1.2}
+.nm-cms .dept-head p{font-size:11px;color:#a1a1aa;margin-top:5px;line-height:1.4}
+.nm-cms .dept-count{margin-left:auto;white-space:nowrap;border:1px solid rgba(252,211,77,.25);border-radius:99px;padding:5px 8px;color:#fcd34d;font-size:10px;font-weight:800}
+.nm-cms .dept-links{display:grid;gap:7px;padding:12px}
+.nm-cms .dept-link{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;width:100%;padding:12px 13px;border:1px solid rgba(255,255,255,.07);border-radius:13px;background:rgba(0,0,0,.17);text-align:left;font-size:13px;font-weight:700;color:#e5e7eb;transition:background .15s,border-color .15s}
+.nm-cms .dept-link b{font-size:21px;color:#fcd34d}
+.nm-cms .dept-link:hover{background:rgba(251,191,36,.12);border-color:rgba(252,211,77,.42);color:#fff}
+.nm-cms .crumb{color:#fcd34d}
+.nm-cms .view>div:first-child:has(h2){margin-bottom:16px}
+@media(max-width:900px){.nm-cms .department-grid{grid-template-columns:1fr}.nm-cms .dept-head h3{font-size:17px}.nm-cms .dept-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.nm-cms .dept-links{grid-template-columns:1fr}.nm-cms .dept-count{font-size:9px}.nm-cms .hdr{padding-inline:10px}.nm-cms .brand{font-size:12px}}
+</style>
+<style id="department-color-system">
+/* Distinct department identities: membership = sapphire, content = violet, finance = emerald */
+:root{--dept:#d4a63b;--dept-rgb:212,166,59;--dept-soft:rgba(212,166,59,.13);--dept-border:rgba(212,166,59,.38)}
+:root[data-dept="membership"]{--dept:#60a5fa;--dept-rgb:96,165,250;--dept-soft:rgba(59,130,246,.15);--dept-border:rgba(96,165,250,.42)}
+:root[data-dept="content"]{--dept:#c084fc;--dept-rgb:192,132,252;--dept-soft:rgba(168,85,247,.16);--dept-border:rgba(192,132,252,.43)}
+:root[data-dept="finance"]{--dept:#4ade80;--dept-rgb:74,222,128;--dept-soft:rgba(34,197,94,.15);--dept-border:rgba(74,222,128,.43)}
+.nm-cms .hdr{border-bottom:1px solid var(--dept-border);box-shadow:0 8px 32px rgba(var(--dept-rgb),.10)}
+.nm-cms .dept-title-accent,.nm-cms #backHome{color:var(--dept)!important}
+.nm-cms #backHome{border-color:var(--dept-border)!important;background:var(--dept-soft)!important}
+.nm-cms .view:has(.crumb){--tw-ring-color:var(--dept)}
+.nm-cms .view .crumb{color:var(--dept)!important}
+.nm-cms .view .panel,.nm-cms .view .stat,.nm-cms .view .tablewrap,.nm-cms .view .toolbar{border-color:var(--dept-border)!important}
+.nm-cms .view .panel{box-shadow:0 12px 35px rgba(var(--dept-rgb),.055)}
+.nm-cms .view .btn-blue,.nm-cms .view .btn-approve{background:linear-gradient(135deg,rgba(var(--dept-rgb),.95),rgba(var(--dept-rgb),.68))!important;border-color:var(--dept)!important;color:#10131b!important}
+.nm-cms .view .x-field:focus{border-color:var(--dept)!important;box-shadow:0 0 0 3px var(--dept-soft)!important}
+.nm-cms .department{position:relative}
+.nm-cms .department:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--dept-card);z-index:1}
+.nm-cms .department.dept-membership{--dept-card:linear-gradient(90deg,#2563eb,#60a5fa)}
+.nm-cms .department.dept-content{--dept-card:linear-gradient(90deg,#9333ea,#c084fc)}
+.nm-cms .department.dept-finance{--dept-card:linear-gradient(90deg,#16a34a,#4ade80)}
+.nm-cms .department.dept-membership .dept-head{background:linear-gradient(120deg,rgba(37,99,235,.28),rgba(96,165,250,.08))}
+.nm-cms .department.dept-content .dept-head{background:linear-gradient(120deg,rgba(147,51,234,.28),rgba(192,132,252,.08))}
+.nm-cms .department.dept-finance .dept-head{background:linear-gradient(120deg,rgba(22,163,74,.28),rgba(74,222,128,.08))}
+.nm-cms .department.dept-membership .dept-icon,.nm-cms .department.dept-membership .dept-count{color:#93c5fd;background:rgba(37,99,235,.2);border-color:rgba(96,165,250,.4)}
+.nm-cms .department.dept-content .dept-icon,.nm-cms .department.dept-content .dept-count{color:#d8b4fe;background:rgba(147,51,234,.2);border-color:rgba(192,132,252,.4)}
+.nm-cms .department.dept-finance .dept-icon,.nm-cms .department.dept-finance .dept-count{color:#86efac;background:rgba(22,163,74,.2);border-color:rgba(74,222,128,.4)}
+.nm-cms .department.dept-membership .dept-link:hover{background:rgba(37,99,235,.2);border-color:rgba(96,165,250,.5)}
+.nm-cms .department.dept-content .dept-link:hover{background:rgba(147,51,234,.2);border-color:rgba(192,132,252,.5)}
+.nm-cms .department.dept-finance .dept-link:hover{background:rgba(22,163,74,.2);border-color:rgba(74,222,128,.5)}
+.nm-cms .department.dept-membership .dept-link b{color:#93c5fd}.nm-cms .department.dept-content .dept-link b{color:#d8b4fe}.nm-cms .department.dept-finance .dept-link b{color:#86efac}
+</style>
+
 <script>
 (()=>{
 'use strict';
@@ -535,7 +592,26 @@ async function api(path,method='GET',data){
 }
 function toast(m){const d=document.createElement('div');d.className='toastmsg';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),3000)}
 function busy(on){$('#refreshBtn').disabled=on}
-function nav(){ $('#nav').innerHTML=navItems.map(([id,n])=>`<button class="nav ${page===id?'on':''}" data-page="${id}"><span class="text-amber-300">◆</span>${esc(n)}</button>`).join(''); }
+function nav(){ $('#nav').innerHTML=''; }
+const groups=[
+ {id:'membership',title:'Membership Management',sub:'Members, accounts, access and community',icon:'♙',items:['members','conversations','appeals','cloud9-keys','notifications','admins']},
+ {id:'content',title:'Content Management',sub:'Posts, pages, media, campaigns and site presentation',icon:'▤',items:['content','pages','homepage','banners','live-shows','comments','campaigns','advertisements','themes','theme-moods','theme-limits','instructions','settings']},
+ {id:'finance',title:'Financial Management',sub:'Payments, subscriptions, pricing and wallet activity',icon:'₦',items:['payment-requests','receipts','payments','wallet-transactions','plans','token-packages','feature-prices','paygate','payment-methods']}
+];
+function sectionHome(s){
+ const stats=s||{};
+ const cards=[['Members',stats.members],['Active members',stats.active_members],['Published posts',stats.published_posts],['Pending payments',stats.pending_payment_requests],['Active subscribers',stats.active_subscribers],['Receipts to review',stats.receipts_under_review]];
+ return pageHead('Management Centre','Choose a department. Every module opens in its own full page.')+
+ `<div class="statgrid">${cards.map(c=>`<div class="stat"><span class="mut">${c[0]}</span><b>${Number(c[1]||0).toLocaleString()}</b></div>`).join('')}</div>`+
+ `<div class="department-grid">${groups.map(g=>`<section class="department dept-${g.id}" data-dept="${g.id}"><div class="dept-head"><span class="dept-icon">${g.icon}</span><div><h3>${g.title}</h3><p>${g.sub}</p></div><span class="dept-count">${g.items.length} modules</span></div><div class="dept-links">${g.items.map(id=>{const n=navItems.find(x=>x[0]===id);return `<button class="dept-link" data-page="${id}"><span>${esc(n?.[1]||id)}</span><b>›</b></button>`}).join('')}</div></section>`).join('')}</div>`;
+}
+function updateHeader(){
+ const home=page==='dashboard';
+ const group=groups.find(g=>g.items.includes(page));
+ document.documentElement.dataset.dept=home?'home':(group?.id||'home');
+ $('#backHome').hidden=home;
+ $('#headerTitle').innerHTML=home?'NATURAL MELI <span class="dept-title-accent">/ CMS</span>':`<span class="dept-title-accent">NATURAL MELI /</span> ${esc(navItems.find(x=>x[0]===page)?.[1]||page)}`;
+}
 function shell(){ $('#login').hidden=true;$('#app').hidden=false;$('#who').textContent=admin?.full_name+' · '+admin?.email;$('#role').textContent=(admin?.role||'admin').replace('_',' ');nav();startIdleWatch(); }
 function pageHead(title,desc,actions=''){return `<div class="mb-2"><div class="crumb">NATURAL MELI / CONTROL CENTRE</div><div class="flex flex-wrap items-end justify-between gap-3"><div><h2>${esc(title)}</h2><p class="mut">${esc(desc||'Manage live platform data stored in the backend.')}</p></div>${actions}</div></div>`}
 function btn(label,act,cls='btn-blue',id=''){return `<button class="btn ${cls} btn-sm" data-act="${act}" ${id?`data-id="${esc(id)}"`:''}>${label}</button>`}
@@ -596,8 +672,12 @@ async function specialPage(key){
  return pageHead(key,'This module is not available in the deployed API build.');
 }
 async function render(){
- nav(); $('#view').innerHTML='<div class="panel">Loading live records…</div>';
- try{$('#view').innerHTML=await specialPage(page);$('#view').scrollTop=0}
+ nav(); updateHeader(); $('#view').innerHTML='<div class="panel">Loading live records…</div>';
+ try{
+  if(page==='dashboard'){const r=await api('/api/admin/dashboard');$('#view').innerHTML=sectionHome(r.stats||{});}
+  else $('#view').innerHTML=await specialPage(page);
+  $('#view').scrollTop=0;
+ }
  catch(e){$('#view').innerHTML=pageHead('Could not load this section',e.message)+`<div class="panel"><button class="btn btn-blue" data-act="reload">Try again</button></div>`; if(/session|admin|authoriz|token/i.test(e.message)){logout(false)}}
 }
 async function refresh(){busy(true);try{await api('/api/admin/me');await render();toast('Live data refreshed')}catch(e){toast(e.message)}finally{busy(false)}}
@@ -704,10 +784,180 @@ document.addEventListener('change',async e=>{
 document.addEventListener('click',async e=>{const p=e.target.closest('[data-page]');if(p){page=p.dataset.page;$('#side').classList.remove('open');await render();return}const b=e.target.closest('[data-act]');if(!b)return;try{await action(b.dataset.act,b.dataset.id)}catch(x){toast(x.message||'Action failed')}});
 $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const submitBtn=e.currentTarget.querySelector('button[type=submit]');if(submitBtn.disabled)return;const original=submitBtn.innerHTML;submitBtn.disabled=true;submitBtn.setAttribute('aria-busy','true');submitBtn.innerHTML='<span class="cms-login-spinner" aria-hidden="true"></span><span>Signing in…</span>';$('#loginErr').textContent='';try{await signIn($('#adminEmail').value.trim(),$('#adminPassword').value)}catch(x){$('#loginErr').textContent=x.message}finally{submitBtn.disabled=false;submitBtn.removeAttribute('aria-busy');submitBtn.innerHTML=original}});
 $('#logoutBtn').onclick=$('#sideLogout').onclick=()=>logout();
-$('#refreshBtn').onclick=refresh;$('#menuToggle').onclick=()=>$('#side').classList.toggle('open');
+$('#refreshBtn').onclick=refresh;$('#backHome').onclick=async()=>{page='dashboard';await render()};
 $('#view').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='q'){render()}})
 $('#view').addEventListener('input',e=>{if(e.target.id==='q'){clearTimeout(window.nmSearchTimer);window.nmSearchTimer=setTimeout(()=>{if(['members',...Object.keys(resourceFields)].includes(page))render()},350)}})
 initSession();
+})();
+</script>
+<style id="agent-theme">
+/* Agent Portal look: royal blue, gold, ivory. Design only. */
+:root,:root[data-dept],[data-theme="dark"]{
+ color-scheme:light;--b9:#071655;--b8:#0B2073;--b6:#1B43B8;--b7:#12308F;--gold:#D9B043;--gold2:#B98A12;--goldsoft:#F6E9BC;
+ --bg:#F3EFE0;--paper:#fff;--ivory:#FBF8EE;--ink:#0D1A47;--muted:#5B6490;--line:#E3DCC3;--tile:#EAEFFD;--red:#D62839;--green:#14935A;--yellow:#F2C318;
+ --serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--aurora:0;
+ --dept:#B98A12;--dept-rgb:27,67,184;--dept-soft:#F6E9BC;--dept-border:#E3DCC3}
+html,body.nm-cms{background:var(--bg)!important;color:var(--ink)!important;font-family:var(--sans)!important}
+body::before,body::after,html::after{display:none!important}
+.nm-cms :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nm-cms h2,.nm-cms h3,.nm-cms .modalbox .text-2xl{font-family:var(--serif)!important;color:var(--b7)!important;letter-spacing:0}
+.nm-cms h3,.nm-cms h3.sec{font-size:22px}
+.nm-cms .mut,.nm-cms .intro,.nm-cms small,.nm-cms .text-neutral-300,.nm-cms .text-neutral-400,.nm-cms .text-neutral-500{color:var(--muted)!important}
+.nm-cms .text-amber-300,.nm-cms .crumb,.nm-cms .view .crumb{color:var(--gold2)!important}
+
+/* Login */
+.nm-cms #login:not([hidden]){position:fixed;inset:0;overflow:auto;background:radial-gradient(1100px 600px at 80% -10%,#2a55d6 0,transparent 60%),linear-gradient(160deg,var(--b9),var(--b7))}
+.nm-cms .login-card{background:var(--ivory)!important;border:2px solid var(--gold)!important;border-radius:20px!important;box-shadow:0 30px 70px rgba(0,0,0,.4)!important;backdrop-filter:none!important;color:var(--ink);padding:34px 28px 28px}
+.nm-cms .crest{width:64px;height:64px;border-radius:50%!important;border:3px solid var(--gold);background:linear-gradient(145deg,var(--b8),var(--b6))!important;color:var(--gold)!important;box-shadow:none!important}
+.nm-cms .login-card h1{font-family:var(--serif);font-size:30px;color:var(--b8)}
+.nm-cms .err{color:var(--red)}
+
+/* Inputs */
+.nm-cms input:not([type=checkbox]):not([type=radio]),.nm-cms select,.nm-cms textarea{background:#fff!important;color:var(--ink)!important;border:1.5px solid #CFC7A8!important;border-radius:10px!important;padding:12px 14px;backdrop-filter:none}
+.nm-cms input:focus,.nm-cms select:focus,.nm-cms textarea:focus{outline:3px solid rgba(217,176,67,.5)!important;border-color:var(--b6)!important;box-shadow:none!important}
+.nm-cms input::placeholder,.nm-cms textarea::placeholder{color:#8A91B5}
+.nm-cms option{background:#fff;color:var(--ink)}
+.nm-cms label,.nm-cms .fieldgrid label{color:var(--ink)!important}
+
+/* Buttons */
+.nm-cms .btn,.nm-cms .hdr-btn{clip-path:none!important;border-radius:10px!important;font-weight:700;border:1.5px solid transparent;box-shadow:none!important}
+.nm-cms .btn-royal,.nm-cms .view .btn-blue,.nm-cms .btn-blue{background:linear-gradient(135deg,var(--b6),var(--b8))!important;color:var(--gold)!important;border-color:var(--gold)!important}
+.nm-cms .btn-approve,.nm-cms .view .btn-approve{background:var(--green)!important;color:#fff!important;border-color:transparent!important}
+.nm-cms .btn-decline{background:var(--red)!important;color:#fff!important}
+.nm-cms .btn-pending{background:var(--yellow)!important;color:#2B2200!important}
+.nm-cms .btn-ghost{background:transparent!important;color:var(--ink)!important;border-color:var(--line)!important}
+.nm-cms .btn:hover{filter:brightness(1.07)}
+.nm-cms .btn-ghost:hover{border-color:var(--gold)!important}
+
+/* Header */
+.nm-cms .hdr{background:linear-gradient(90deg,var(--b9),var(--b7))!important;border-bottom:3px solid var(--gold)!important;box-shadow:none!important;backdrop-filter:none;color:#fff}
+.nm-cms .brand,.nm-cms .brand span{font-family:var(--serif)!important;background:none!important;color:var(--goldsoft)!important;text-transform:uppercase;letter-spacing:.08em;filter:none!important}
+.nm-cms .hdr-btn,.nm-cms .hdr #backHome{color:var(--goldsoft)!important;border-color:rgba(217,176,67,.7)!important;background:rgba(255,255,255,.06)!important}
+.nm-cms .hdr-btn:hover{background:rgba(217,176,67,.18)!important}
+.nm-cms #who{color:var(--goldsoft)!important}
+
+/* Sidebar */
+.nm-cms .side{background:radial-gradient(120px 140px at 0 0,rgba(217,176,67,.28),transparent 70%),radial-gradient(140px 180px at 100% 45%,rgba(27,67,184,.22),transparent 70%),#fff!important;border-right:1.5px solid var(--line);color:var(--ink);backdrop-filter:none}
+.nm-cms .side button.nav{color:var(--ink);border:1px solid transparent;border-radius:12px;font-weight:600}
+.nm-cms .side button.nav:hover{background:var(--tile);color:var(--ink);border-color:var(--gold)}
+.nm-cms .side button.nav.on{background:linear-gradient(135deg,var(--b6),var(--b8));color:var(--gold);border-color:var(--gold)}
+.nm-cms .lo{background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:10px}
+
+/* Cards and stats */
+.nm-cms .view .panel,.nm-cms .card,.nm-cms .view .stat,.nm-cms .department{background:var(--paper)!important;border:1.5px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;backdrop-filter:none;color:var(--ink)}
+.nm-cms .view .stat:hover,.nm-cms .department:hover{border-color:var(--gold)!important}
+.nm-cms .stat b{font-family:var(--serif);font-size:32px;color:var(--ink)!important}
+
+/* Department cards */
+.nm-cms .department:before{background:var(--gold)!important}
+.nm-cms .department .dept-head{background:var(--ivory)!important;border-bottom:1.5px solid var(--line)}
+.nm-cms .department .dept-head p{color:var(--muted)}
+.nm-cms .department .dept-icon{background:linear-gradient(135deg,var(--b6),var(--b8))!important;color:var(--gold)!important;border:1.5px solid var(--gold)}
+.nm-cms .department .dept-count{background:var(--tile)!important;color:var(--b7)!important;border-color:var(--line)!important}
+.nm-cms .department .dept-link{background:#fff!important;border:1.5px solid var(--line)!important;color:var(--ink)!important}
+.nm-cms .department .dept-link:hover{background:var(--tile)!important;border-color:var(--gold)!important}
+.nm-cms .department .dept-link b{color:var(--gold2)!important}
+
+/* Tables */
+.nm-cms .view .tablewrap{background:var(--paper);border:1.5px solid var(--line)!important;border-radius:16px}
+.nm-cms th{background:var(--ivory)!important;color:var(--muted)!important;border-bottom:1.5px solid var(--line)!important}
+.nm-cms td{color:var(--ink);border-bottom:1px solid var(--line)!important}
+.nm-cms tr:hover td{background:var(--tile)}
+.nm-cms .pill{background:var(--tile);color:var(--b7)}
+.nm-cms .pill.good{background:#DDF3E8;color:#0E6B41}.nm-cms .pill.bad{background:#FBE3E6;color:#C21F30}.nm-cms .pill.warn{background:#FBF0C8;color:#8A6A00}
+.nm-cms .empty{color:var(--muted)}
+@media(max-width:767px){
+ .nm-cms .view .tablewrap{background:transparent;border:0!important}
+ .nm-cms tbody tr{background:var(--paper)!important;border:1.5px solid var(--line)!important}
+ .nm-cms tbody td::before{color:var(--muted)}}
+
+/* Chat bubbles, message rows */
+.nm-cms .bb,.nm-cms .pmb,.nm-cms .wbox{background:var(--paper)!important;color:var(--ink)!important;border:1.5px solid var(--line)}
+.nm-cms .bb.me,.nm-cms .pmb.me{background:linear-gradient(135deg,var(--b6),var(--b8))!important;color:var(--goldsoft)!important;border-color:var(--gold)}
+.nm-cms .bb.me small,.nm-cms .pmb.me small{color:var(--goldsoft)!important}
+
+/* Modals and toast */
+.nm-cms .modalshade{background:rgba(5,15,58,.62)}
+.nm-cms .modalbox{background:var(--ivory)!important;color:var(--ink);border:2px solid var(--gold)!important;border-radius:18px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.nm-cms .modalbox .panel,.nm-cms .modalbox .stat{background:var(--paper)!important;border:1.5px solid var(--line)!important}
+.nm-cms .toastmsg{background:var(--b8);color:var(--goldsoft);border:1.5px solid var(--gold);border-radius:12px;font-weight:600}
+.nm-cms ::-webkit-scrollbar{width:8px}.nm-cms ::-webkit-scrollbar-thumb{background:rgba(217,176,67,.55);border-radius:99px}
+</style>
+<style id="agent-layout">
+.nm-cms #app:not([hidden]){display:flex!important;flex-direction:column}
+.nm-cms #app .main{display:flex!important;flex:1 1 0!important;height:auto!important;min-height:0!important;overflow:hidden!important}
+.nm-cms #app .side{position:static!important;transform:none!important;visibility:visible!important;display:flex!important;flex-direction:column;flex:0 0 134px!important;width:134px!important;max-width:none;height:100%!important;padding:8px 6px 14px;overflow-y:auto}
+.nm-cms #app .view{flex:1 1 0!important;width:0!important;height:100%!important;margin:0;max-width:none}
+.nm-cms .department-grid{display:none!important}
+#topbar{flex:none;display:flex;gap:12px;overflow-x:auto;padding:14px 14px 10px;background:var(--ivory);border-bottom:1.5px solid var(--line)}
+#topbar button{position:relative;flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:9px;min-width:128px;padding:10px 14px;border-radius:12px;background:#fff;border:1.5px solid var(--b6);color:var(--b7);font-weight:700;font-size:13px;white-space:nowrap}
+#topbar i{font-size:18px;color:var(--gold2)}
+#topbar button:hover,#topbar button.on{background:linear-gradient(135deg,var(--b6),var(--b8));color:var(--goldsoft);border-color:var(--gold)}
+#topbar b{position:absolute;top:-8px;right:-6px;min-width:22px;padding:2px 6px;border-radius:11px;background:var(--red);color:#fff;font-size:12px}
+#topbar b:empty{display:none}
+#keys h6{margin:16px 0 8px;padding:9px 4px;text-align:center;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--b7);border:1px solid var(--gold);border-radius:12px;background:rgba(255,255,255,.7)}
+#keys button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;padding:8px 3px;color:var(--ink);font-size:11.5px;font-weight:600;line-height:1.2;text-align:center}
+#keys i{display:grid;place-items:center;width:54px;height:54px;border-radius:15px;background:var(--tile);color:var(--b6);font-size:23px;border:1.5px solid transparent}
+#keys button:hover i{border-color:var(--gold)}
+#keys button.on i{background:linear-gradient(135deg,var(--b6),var(--b8));color:var(--gold);border-color:var(--gold)}
+#sumbar{flex:none;padding:8px 14px max(12px,env(safe-area-inset-bottom));background:linear-gradient(90deg,var(--b9),var(--b7));border-top:3px solid var(--gold);color:#fff}
+#sumtoggle{background:none;border:0;padding:0;display:flex;justify-content:space-between;width:100%;color:var(--goldsoft);font-family:var(--serif);font-size:20px;font-weight:700}
+#sumcards{display:flex;gap:12px;overflow-x:auto;margin-top:8px}
+#sumbar.closed #sumcards{display:none}
+#sumcards button{flex:0 0 auto;min-width:168px;display:grid;gap:2px;text-align:left;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1.5px solid rgba(217,176,67,.55);color:#fff}
+#sumcards small{color:var(--goldsoft)!important;font-weight:600;font-size:12.5px}
+#sumcards strong{font-family:var(--serif);font-size:32px;line-height:1}
+@media(max-width:640px){.nm-cms #app .side{flex-basis:96px!important;width:96px!important}#keys i{width:48px;height:48px;font-size:21px}#keys button{font-size:10.5px}#topbar button{min-width:112px;font-size:12px}#sumcards button{min-width:140px;padding:8px 12px}#sumcards strong{font-size:28px}.nm-cms #app .view{padding:14px 12px}}
+@media(max-height:520px){#sumbar{display:none}}
+</style>
+<script id="agent-layout-js">
+/* Layout only: builds the menus. Every button uses the CMS's own data-page navigation. */
+(function(){
+const titles={};
+const top=[['members','Members','users'],['payment-requests','Payment requests','file-invoice-dollar'],['receipts','Payment receipts','receipt'],['conversations','Member messages','comments'],['appeals','Member appeals','scale-balanced'],['live-shows','Live shows','video'],['notifications','Send notification','bell']];
+const left=[
+['',[['dashboard','Overview','gauge-high']]],
+['Membership',[['cloud9-keys','Cloud9 keys','key'],['admins','Admin accounts','user-shield']]],
+['Content',[['content','Content posts','photo-film'],['pages','Website pages','file-lines'],['homepage','Homepage sections','house'],['banners','Banners & notices','flag'],['comments','Comment moderation','comment-slash'],['campaigns','Campaigns','bullhorn'],['advertisements','Advertisements','rectangle-ad'],['themes','Themes','palette'],['theme-moods','Theme moods','face-smile'],['theme-limits','Theme limits','sliders'],['instructions','CMS instructions','book'],['settings','Site settings','gear']]],
+['Finance',[['payments','Completed payments','circle-check'],['wallet-transactions','Wallet ledger','wallet'],['plans','Membership plans','crown'],['token-packages','Token packages','coins'],['feature-prices','Feature prices & token costs','tags'],['paygate','Online payments (Paygate)','credit-card'],['payment-methods','Payment methods','money-check-dollar'],['activity-logs','Audit log','clock-rotate-left']]]];
+const key=([id,label,icon],extra='')=>{titles[id]=label;return `<button type="button" data-page="${id}"><i class="fa-solid fa-${icon}" aria-hidden="true"></i><span>${label}</span>${extra}</button>`};
+const app=document.getElementById('app'),main=app.querySelector('.main'),side=document.getElementById('side'),view=document.getElementById('view'),head=document.getElementById('headerTitle');
+main.insertAdjacentHTML('beforebegin','<nav id="topbar">'+top.map(t=>key(t,`<b data-badge="${t[0]}"></b>`)).join('')+'</nav>');
+document.getElementById('nav').insertAdjacentHTML('afterend','<div id="keys">'+left.map(([g,items])=>(g?`<h6>${g}</h6>`:'')+items.map(i=>key(i)).join('')).join('')+'</div>');
+side.hidden=false;
+const sums=[['Members','Members','members','users'],['Active members','Active members','members','user-check'],['Published posts','Published posts','content','photo-film'],['Pending payments','Pending payments','payment-requests','hourglass-half'],['Active subscribers','Active subscribers','plans','crown'],['Receipts to review','Receipts to review','receipts','receipt']];
+main.insertAdjacentHTML('afterend','<footer id="sumbar"><button type="button" id="sumtoggle" aria-expanded="true"><span>Summary</span><span>▾</span></button><div id="sumcards">'+sums.map(([k,l,p,i])=>`<button type="button" data-page="${p}"><small><i class="fa-solid fa-${i}"></i> ${l}</small><strong data-sum="${k}">–</strong></button>`).join('')+'</div></footer>');
+document.getElementById('sumtoggle').onclick=e=>{const c=document.getElementById('sumbar').classList.toggle('closed');e.currentTarget.setAttribute('aria-expanded',!c)};
+function mark(){const t=head.textContent.trim();let cur='dashboard';for(const id in titles){if(t.endsWith('/ '+titles[id]))cur=id}
+ app.querySelectorAll('#topbar [data-page],#keys [data-page]').forEach(b=>b.classList.toggle('on',b.dataset.page===cur))}
+function mirror(){view.querySelectorAll('.stat').forEach(c=>{const l=c.querySelector('span'),v=c.querySelector('b');if(!l||!v)return;const k=l.textContent.trim();
+ const out=app.querySelector(`[data-sum="${k}"]`);if(out)out.textContent=v.textContent;
+ const page={'Pending payments':'payment-requests','Receipts to review':'receipts'}[k];if(page)app.querySelector(`[data-badge="${page}"]`).textContent=v.textContent==='0'?'':v.textContent});
+ view.querySelectorAll('p.mut').forEach(p=>{if(p.textContent.startsWith('Choose a department'))p.textContent='Open any module from the top bar or the left menu.'})}
+new MutationObserver(mark).observe(head,{childList:true,subtree:true,characterData:true});
+new MutationObserver(mirror).observe(view,{childList:true,subtree:true});
+mark();mirror();
+})();
+</script>
+<style id="agent-fixes">
+[hidden]{display:none!important}
+.nm-cms #app .hdr{flex:0 0 auto!important;height:auto!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px}
+.nm-cms #app .hdr div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+</style>
+<style id="btn-icons-css">.nm-cms i.bi{margin-right:7px;pointer-events:none}</style>
+<script id="btn-icons">
+/* Adds an icon to each text button. Does not change what any button does. */
+(function(){
+const map=[[/sign ?in|log ?in/i,'right-to-bracket'],[/log ?out|sign ?out/i,'right-from-bracket'],[/refresh|reload|retry/i,'rotate'],[/search|find/i,'magnifying-glass'],
+[/back/i,'arrow-left'],[/next/i,'arrow-right'],[/prev/i,'arrow-left'],[/delete|remove|trash/i,'trash'],[/declin|reject|deny/i,'xmark'],[/approve|accept|confirm|verify/i,'check'],
+[/cancel|close|dismiss/i,'xmark'],[/save|update/i,'floppy-disk'],[/add|new|create/i,'plus'],[/edit|change/i,'pen'],[/view|open|detail|preview/i,'eye'],[/upload|choose file/i,'upload'],
+[/download|export/i,'download'],[/send|reply|publish|post/i,'paper-plane'],[/unsuspend|activate|enable|restore/i,'circle-check'],[/suspend|block|ban|disable|deactivate/i,'ban'],
+[/password|reset|key/i,'key'],[/pending|hold/i,'clock'],[/message|chat/i,'comments'],[/copy/i,'copy'],[/live|stream|start/i,'video'],[/end|stop/i,'stop'],[/pay|credit|token|wallet/i,'coins'],[/hide/i,'eye-slash'],[/show/i,'eye']];
+function paint(){document.querySelectorAll('button').forEach(b=>{
+ if(b.closest('#topbar,#keys,#sumbar')||b.querySelector('i,svg,img'))return;
+ const t=b.textContent.trim();if(!t||!/^[A-Za-z]/.test(t))return;
+ const hit=map.find(m=>m[0].test(t));const i=document.createElement('i');i.className='bi fa-solid fa-'+(hit?hit[1]:'circle-dot');i.setAttribute('aria-hidden','true');b.prepend(i)})}
+new MutationObserver(paint).observe(document.body,{childList:true,subtree:true});paint();
 })();
 </script>
 </body>
