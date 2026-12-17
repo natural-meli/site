@@ -1092,8 +1092,19 @@ function adFrameDoc(a){
   const id=String(a.id).replace(/[^a-zA-Z0-9-]/g,'');
   return '<!doctype html><html><head><meta charset="utf-8"><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}body{display:flex;justify-content:center}</style></head><body>'+String(a.ad_code||'')+'<script>(function(){function s(){var h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);try{parent.postMessage({nmAd:"'+id+'",h:h},"*")}catch(e){}}addEventListener("load",s);setTimeout(s,700);setTimeout(s,2500);setTimeout(s,6000);})();<\/script></body></html>';
 }
+/* Finds ad-network code even if it was pasted in the wrong box or arrived as &lt;script&gt; text. */
+function adCodeOf(a){
+  for(const v of [a.ad_code,a.image_url,a.title]){
+    let s=String(v||'').trim();
+    if(/^&lt;/i.test(s)) s=s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#0?39;/g,"'").replace(/&amp;/g,'&');
+    if(/<\/?(script|iframe|ins|div|a|img)\b|<!--/i.test(s)) return s.replace(/[\u201C\u201D]/g,'"').replace(/[\u2018\u2019]/g,"'");
+  }
+  return String(a.ad_code||'').trim();
+}
 function adCard(a){
-  if(a.ad_code){
+  const code=adCodeOf(a);
+  if(code){
+    a=Object.assign({},a,{ad_code:code});
     const h=Math.min(900,Math.max(50,parseInt(a.ad_height,10)||250));
     return `<div class="adslot" data-ad-id="${esc(a.id)}"><small class="adlbl">ADVERTISEMENT</small><iframe class="adframe" data-adframe="${esc(String(a.id).replace(/[^a-zA-Z0-9-]/g,''))}" title="Advertisement" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms" style="height:${h}px" srcdoc="${esc(adFrameDoc(a))}"></iframe></div>`;
   }

@@ -730,7 +730,7 @@ async function action(act,id){
  if(act==='admin-edit'){const role=prompt('New role (super_admin, admin, moderator, finance, editor)');if(!role)return;await api('/api/admin/admins/'+id,'PATCH',{role});toast('Admin updated');await render();return}
 }
 function shrinkImage(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('That photo could not be read. Try a JPG or PNG.'))};im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.7))};im.src=url})}
-/* ---------- uploads to Cloudflare R2 ---------- */
+/* ---------- uploads to Backblaze B2 (through the API) ---------- */
 function upStatus(field,msg){const e=document.querySelector(`[data-upstatus="${field}"]`);if(e)e.textContent=msg||''}
 async function upRaw(path,method,bodyData,type){
  const h={Authorization:'Bearer '+token};if(type)h['Content-Type']=type;
@@ -768,8 +768,7 @@ document.addEventListener('change',async e=>{
  if(f){
   try{upStatus(f,'Uploading photo…');const r=await uploadPhoto(file);document.querySelector(`[data-field="${f}"]`).value=r.url;upStatus(f,'Photo uploaded. Tap Save to publish it.');toast('Photo uploaded. Tap Save to publish it.')}
   catch(x){
-   if(x.status===503){try{const data=await shrinkImage(file);document.querySelector(`[data-field="${f}"]`).value=data;upStatus(f,'Storage (R2) is not set up yet, so the photo was saved the old temporary way.');toast('R2 is not set up yet. Used the temporary photo method.')}catch(y){upStatus(f,'');toast(y.message)}}
-   else{upStatus(f,'');toast(x.message)}}
+   upStatus(f,'Upload failed: '+x.message);toast(x.message)}
   t.value='';return}
  if(vf){
   if(file.size>5*1024*1024*1024){toast('Videos can be up to 5 GB.');t.value='';return}
@@ -778,7 +777,7 @@ document.addEventListener('change',async e=>{
    const box=document.querySelector(`[data-field="${vf}"]`);box.value=(box.value.trim()?box.value.trim()+'\n':'')+r.url;
    const ct=document.querySelector('[data-field="content_type"]');if(ct)ct.value='video';
    upStatus(vf,'Video uploaded and added to the body. Tap Save to publish it.');toast('Video uploaded. Tap Save to publish it.')}
-  catch(x){upStatus(vf,'');toast(x.status===503?'Video storage (R2) is not set up yet. See the setup steps.':x.message)}
+  catch(x){upStatus(vf,'');toast(x.message)}
   finally{t.disabled=false;t.value=''}}
 });
 document.addEventListener('click',async e=>{const p=e.target.closest('[data-page]');if(p){page=p.dataset.page;$('#side').classList.remove('open');await render();return}const b=e.target.closest('[data-act]');if(!b)return;try{await action(b.dataset.act,b.dataset.id)}catch(x){toast(x.message||'Action failed')}});
