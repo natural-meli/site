@@ -744,6 +744,11 @@ const IMG_PUBLIC=[{"id":"img-01","title":"Road day","tn":"images/public/01-t.web
 const IMG_TEASE=[{"title":"Members gallery","tn":"images/blur/15.webp"},{"title":"Members gallery","tn":"images/blur/16.webp"},{"title":"Members gallery","tn":"images/blur/17.webp"}];
 const seedItems=()=>IMG_ITEMS.map(x=>({...x}));
 /* ---------- your photos (edit titles / sections here) ---------- */
+/* ---------- MEMBERSHIP IS NEVER READ FROM THIS BROWSER ----------
+   Plan (rank), unlocks and tokens exist only in memory and only after the CMS/server confirms them
+   (nmLoadEntitlements). Anything stored in localStorage about plans is ignored and overwritten. */
+let NM_ENT={fid:'',rank:'free',access:[],features:[],matrix:[],expires:0};
+function nmResetEnt(){ NM_ENT={fid:'',rank:'free',access:[],features:[],matrix:[],expires:0}; }
 let DB=null;
 function readRaw(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
 function ensure(d){
@@ -787,7 +792,6 @@ function ensure(d){
         d.site.cmsTiers=bridge.tiers;
       }
       if(Array.isArray(bridge.categories))d.site.cmsCategories=bridge.categories;
-      if(Array.isArray(bridge.access))d.site.cmsAccess=bridge.access;
       const ex=bridge.experience||{};
       if(Array.isArray(ex.shows))d.site.cmsShows=ex.shows;
       if(ex.live)d.site.cmsLive=ex.live;
@@ -809,11 +813,16 @@ function ensure(d){
       d.content.items=d.content.items.filter(x=>!String(x.id).startsWith('cms-media-')).concat(srv.map(n=>{const o=old[n.id]||{};return Object.assign({},n,{likedBy:o.likedBy||[],addViews:o.addViews||0,addLikes:o.addLikes||0});}));
     }
   }catch(e){}
+  /* Never trust plan data held in the browser: only the server-confirmed member keeps a plan, everyone else is Regular */
+  const entOn=NM_ENT.fid&&(!NM_ENT.expires||NM_ENT.expires>Date.now());
+  d.fans.forEach(f=>{ if(entOn&&String(f.id)===NM_ENT.fid){ f.rank=NM_ENT.rank; f.access=NM_ENT.access.slice(); } else { f.rank='free'; f.access=[]; } f.demo=false; });
+  d.site.serverFeatureAccess=entOn?NM_ENT.features.slice():[];
+  d.site.cmsAccess=NM_ENT.matrix.slice();   /* access matrix comes from the server, not from localStorage */
   return d;
 }
 function parse(){ try{ const r=readRaw(); return r?JSON.parse(r):null; }catch(e){ return null; } }
 function load(){ DB=ensure(parse()||{}); return DB; }
-function slimDB(d){ return Object.assign({},d,{content:Object.assign({},d.content,{items:d.content.items.map(i=>String(i.id).startsWith('cms-media-')?Object.assign({},i,{thumb:'',tn:'',video:''}):i)})}); }
+function slimDB(d){ return Object.assign({},d,{fans:(d.fans||[]).map(f=>Object.assign({},f,{rank:'free',access:[],demo:false})),site:Object.assign({},d.site,{serverFeatureAccess:[],cmsAccess:[]}),content:Object.assign({},d.content,{items:d.content.items.map(i=>String(i.id).startsWith('cms-media-')?Object.assign({},i,{thumb:'',tn:'',video:''}):i)})}); }
 function mutate(fn){
   const d=ensure(parse()||{}); const r=fn(d);
   try{ localStorage.setItem(KEY,JSON.stringify(slimDB(d))); }catch(e){ toast('Storage is full. Please try a smaller image.'); }
@@ -966,9 +975,10 @@ function acceptApiMember(member,apiToken){
     phone:member.phone||'',country:member.country||'',countryCode:'',state:member.state||'',dob:member.date_of_birth||'',age18:true,
     joined:new Date().toISOString().slice(0,10),rank:'free',flagged:false,suspended:false,restrictions:[],access:[],
     photo:member.profile_image||'',pw:'',demo:false};
-  mutate(d=>{const i=d.fans.findIndex(x=>x.id===id||String(x.email||'').toLowerCase()===email);if(i>=0){const old=d.fans[i];/* keep join date, rank, access and account flags already stored for this member */d.fans[i]={...old,...profile,joined:old.joined||profile.joined,rank:old.rank||profile.rank,flagged:!!old.flagged,suspended:!!old.suspended,restrictions:old.restrictions||[],access:old.access||[]};}else d.fans.push(profile);});
+  mutate(d=>{const i=d.fans.findIndex(x=>x.id===id||String(x.email||'').toLowerCase()===email);if(i>=0){const old=d.fans[i];/* keep join date, rank, access and account flags already stored for this member */d.fans[i]={...old,...profile,joined:old.joined||profile.joined,rank:'free',flagged:!!old.flagged,suspended:!!old.suspended,restrictions:old.restrictions||[],access:[]};}else d.fans.push(profile);});
   try{sessionStorage.setItem('nm_api_token',apiToken||sessionStorage.getItem('nm_api_token')||'');localStorage.setItem(SESSION,id);localStorage.setItem('nm_last_active',String(Date.now()));}catch(e){}
-  S.fanId=id; return me();
+  if(NM_ENT.fid&&NM_ENT.fid!==id) nmResetEnt();
+  S.fanId=id; setTimeout(()=>{ try{ nmLoadEntitlements(); }catch(e){} },0); return me();
 }
 const NM_GOOGLE_CLIENT_ID='235634259612-pdfqa2m3hv4r4m14856n5854aig4r2ok.apps.googleusercontent.com';
 const NM_RECAPTCHA_SITE_KEY='6LeX_EQuAAAAACZlSoZxU8fGJkoLwoNknGSFlRQK';
@@ -989,7 +999,7 @@ try{ history.scrollRestoration='manual'; }catch(e){}
 function toTop(){ const h=document.documentElement; h.style.scrollBehavior='auto'; h.style.overflowAnchor='none';
   const go=()=>{ if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); window.scrollTo(0,0); h.scrollTop=0; document.body.scrollTop=0; };
   go(); requestAnimationFrame(go); }
-function logout(msg){ S.fanId=null; S.page='login'; try{ localStorage.removeItem(SESSION); sessionStorage.removeItem('nm_api_token'); if(msg!=='idle') localStorage.removeItem('nm_view'); }catch(e){} try{ if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){} render(); window.scrollTo(0,0); }
+function logout(msg){ nmResetEnt(); S.fanId=null; S.page='login'; try{ localStorage.removeItem(SESSION); sessionStorage.removeItem('nm_api_token'); if(msg!=='idle') localStorage.removeItem('nm_view'); }catch(e){} try{ if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){} render(); window.scrollTo(0,0); }
 /* ---------- countries (anyone, anywhere can sign up) ---------- */
 const DIAL=Object.fromEntries("AF:93,AL:355,DZ:213,AD:376,AO:244,AG:1,AR:54,AM:374,AU:61,AT:43,AZ:994,BS:1,BH:973,BD:880,BB:1,BY:375,BE:32,BZ:501,BJ:229,BT:975,BO:591,BA:387,BW:267,BR:55,BN:673,BG:359,BF:226,BI:257,KH:855,CM:237,CA:1,CV:238,CF:236,TD:235,CL:56,CN:86,CO:57,KM:269,CG:242,CD:243,CR:506,CI:225,HR:385,CU:53,CY:357,CZ:420,DK:45,DJ:253,DM:1,DO:1,EC:593,EG:20,SV:503,GQ:240,ER:291,EE:372,SZ:268,ET:251,FJ:679,FI:358,FR:33,GA:241,GM:220,GE:995,DE:49,GH:233,GR:30,GD:1,GT:502,GN:224,GW:245,GY:592,HT:509,HN:504,HK:852,HU:36,IS:354,IN:91,ID:62,IR:98,IQ:964,IE:353,IL:972,IT:39,JM:1,JP:81,JO:962,KZ:7,KE:254,KI:686,KW:965,KG:996,LA:856,LV:371,LB:961,LS:266,LR:231,LY:218,LI:423,LT:370,LU:352,MO:853,MG:261,MW:265,MY:60,MV:960,ML:223,MT:356,MH:692,MR:222,MU:230,MX:52,FM:691,MD:373,MC:377,MN:976,ME:382,MA:212,MZ:258,MM:95,NA:264,NR:674,NP:977,NL:31,NZ:64,NI:505,NE:227,NG:234,KP:850,MK:389,NO:47,OM:968,PK:92,PW:680,PS:970,PA:507,PG:675,PY:595,PE:51,PH:63,PL:48,PT:351,PR:1,QA:974,RO:40,RU:7,RW:250,KN:1,LC:1,VC:1,WS:685,SM:378,ST:239,SA:966,SN:221,RS:381,SC:248,SL:232,SG:65,SK:421,SI:386,SB:677,SO:252,ZA:27,KR:82,SS:211,ES:34,LK:94,SD:249,SR:597,SE:46,CH:41,SY:963,TW:886,TJ:992,TZ:255,TH:66,TL:670,TG:228,TO:676,TT:1,TN:216,TR:90,TM:993,TV:688,UG:256,UA:380,AE:971,GB:44,US:1,UY:598,UZ:998,VU:678,VA:39,VE:58,VN:84,YE:967,ZM:260,ZW:263,XK:383".split(',').map(x=>x.split(':')));
 const COUNTRY_FIX={XK:'Kosovo',PS:'Palestine',HK:'Hong Kong',MO:'Macao',TW:'Taiwan'};
@@ -1264,6 +1274,40 @@ async function nmLoadContent(){
 }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now()-NM_CT_AT>120000){ nmLoadContent(); nmLoadAds(); } });
 setInterval(()=>{ if(!document.hidden){ nmLoadContent(); nmLoadAds(); } },300000);
+/* ---------- Plan access: asked from the CMS/server, kept in memory only ----------
+   GET <api>/api/member/entitlements  (Authorization: Bearer <member token>)
+   -> { rank:'free|premium|vip', access:['500 tokens','Pay-per-view: Title',...], features:[{feature_key,item_key}],
+        access_matrix:[{name,levels:[bool,bool,bool]}], expires_at:'ISO date' }
+   No real member token, a refusal (401/403) or a bad answer = Regular. Nothing here is saved in localStorage. */
+const NM_ENT_PATH=String(window.NM_ENTITLEMENTS_PATH||'/api/member/entitlements');
+let NM_ENT_AT=0;
+function nmEntDowngrade(){ const had=NM_ENT.fid&&(NM_ENT.rank!=='free'||NM_ENT.access.length); nmResetEnt(); if(had&&S.fanId){ load(); try{ render(true); }catch(e){} } }
+async function nmLoadEntitlements(){
+  const id=S.fanId; if(!id) return;
+  let tok=''; try{ tok=sessionStorage.getItem('nm_api_token')||''; }catch(e){}
+  if(!tok||tok==='local-session'){ nmEntDowngrade(); return; }          /* no real, server-issued session: Regular */
+  try{
+    const r=await fetch(NM_API_BASE+NM_ENT_PATH,{headers:{Accept:'application/json',Authorization:'Bearer '+tok},cache:'no-store'});
+    if(r.status===401||r.status===403){ nmEntDowngrade(); return; }
+    if(!r.ok) return;                                                    /* server busy: keep the last confirmed answer */
+    const j=await r.json(), e=(j&&j.entitlements)||j||{};
+    if(S.fanId!==id) return;                                             /* member changed while waiting */
+    let rank=String(e.rank||e.tier||'free').toLowerCase(); rank=rank==='vvip'?'vip':(rank==='plus'?'premium':rank);
+    if(!['free','premium','vip'].includes(rank)) rank='free';
+    const exp=e.expires_at?Date.parse(e.expires_at):0;
+    if(exp&&exp<Date.now()) rank='free';
+    const next={fid:String(id),rank,
+      access:Array.isArray(e.access)?e.access.filter(x=>typeof x==='string').slice(0,200):[],
+      features:Array.isArray(e.features)?e.features.filter(x=>x&&typeof x.feature_key==='string').slice(0,200):[],
+      matrix:Array.isArray(e.access_matrix)?e.access_matrix.filter(x=>x&&typeof x.name==='string'&&Array.isArray(x.levels)).slice(0,50):[],
+      expires:exp||0};
+    const changed=JSON.stringify(next)!==JSON.stringify(NM_ENT);
+    NM_ENT=next; NM_ENT_AT=Date.now();
+    if(changed){ load(); const ae=document.activeElement, busy=(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))||document.querySelector('.ovl')||S.page==='messages'; if(!busy){ try{ render(true); }catch(x){} } }
+  }catch(x){ /* offline: keep what was last confirmed */ }
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now()-NM_ENT_AT>30000) nmLoadEntitlements(); });
+setInterval(()=>{ if(!document.hidden&&S.fanId) nmLoadEntitlements(); },120000);
 let NM_NOTES=[], NM_NOTES_AT=0;
 async function nmLoadNotes(){
   try{
@@ -1962,13 +2006,13 @@ function viewStories(f){
   <p class="stb-q">“Every story is a secret meant to be savored.”</p></div></main>`;
 }
 function badgeShowcase(f){
-  const cur=RANK_KEY(f), demo=!!f.demo;
+  const cur=RANK_KEY(f), demo=false;
   return `<div class="h-sec"><h2>Membership badge</h2></div><div class="card tbs">${['free','premium','vip'].map(k=>{
     const R=RANKS[k], on=k===cur, lockd=RANK_IX[k]>RANK_IX[cur];
     return `<button type="button" class="tb t-${k}${on?' on':''}${lockd?' up':''}" style="--c:${R.color}" ${demo?`data-act="demotier" data-t="${k}"`:'data-go="regular"'}>${avatar(Object.assign({},f,{rank:k}),64)}<b>${R.name}</b><small>${on?'Your badge':(demo?'Tap to preview':(lockd?'Upgrade to unlock':'Included'))}</small></button>`;}).join('')}</div>`;
 }
 function demoBar(f){
-  if(!f.demo) return '';
+  return '';
   const cur=RANK_KEY(f);
   return `<div class="demobar"><div><b>Demo mode</b><small>Switch level to preview each tier’s badge and locked content.</small></div><div class="seg">${['free','premium','vip'].map(k=>`<button type="button" class="${k===cur?'on':''}" data-act="demotier" data-t="${k}">${RANKS[k].short}</button>`).join('')}</div></div>`;
 }
@@ -2109,7 +2153,7 @@ const THEME_FONTS={'hell.satan':'family=Pirata+One&family=Oswald:wght@500;600;70
 function loadThemeFonts(){}
 function applyTheme(){ const [t,m]=curTheme(), h=document.documentElement; h.dataset.theme=t; h.dataset.mood=m;
   const meta=$('meta[name=theme-color]'); if(meta) meta.content=swatchOf(t+'.'+m)[0]; }
-function saveFan(patch){ if(!S.fanId) return; mutate(d=>{const x=d.fans.find(a=>a.id===S.fanId); if(x) Object.assign(x,patch);}); }
+function saveFan(patch){ if(!S.fanId) return; patch=Object.assign({},patch); ['rank','access','demo','suspended','restrictions','flagged'].forEach(k=>delete patch[k]); mutate(d=>{const x=d.fans.find(a=>a.id===S.fanId); if(x) Object.assign(x,patch);}); }
 
 /* ---------- popover ---------- */
 let popFor=null;
@@ -2263,7 +2307,6 @@ document.addEventListener('change',async e=>{ if(e.target.id!=='photoFile') retu
   try{ saveFan({photo:await shrink(file,360)}); render(true); 0; }catch(x){ toast('Could not read that image'); } });
 
 Object.assign(ACTS,{
-  demotier(el){ const t=['free','premium','vip'].includes(el.t)?el.t:'free'; saveFan({rank:t}); render(true); toast('Now previewing the '+TIER_NAME[t]+' level'); },
   storytier(el){ S.storyTier=el.t||'all'; render(true); },
   storyread(el){
     const f=me(); if(!f) return; const s=storyList().find(x=>x.id===el.id); if(!s) return;
