@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#071655">
-<script>document.documentElement.setAttribute("data-theme","mon")</script>
+<script>(function(){var ids=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],dark={jan:1,oct:1,dec:1},s={};try{s=JSON.parse(localStorage.getItem('nm_theme')||'{}')||{}}catch(e){}
+var id=(s.auto===false&&ids.indexOf(s.id)>-1)?s.id:ids[new Date().getMonth()],h=document.documentElement;h.setAttribute('data-theme',id);if(dark[id])h.setAttribute('data-mode','dark')})()</script>
 <title>Natural Meli — Control Centre</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -516,15 +517,20 @@ tbody tr:hover{background:var(--tile)}
 .pvbtns{display:flex;gap:8px;flex-wrap:wrap}
 
 /* ======================================================================
-   THEMES: seven looks, one per day of the week (Monday is the original)
+   THEMES: twelve looks, one per month (auto-switches, or pick one with the round button)
    ====================================================================== */
-:root,html[data-theme="mon"]{--b9:#071655;--b8:#0B2073;--b7:#12308F;--b6:#1B43B8;--gold:#D9B043;--gold2:#8A6609;--goldsoft:#F6E9BC;--bg:#F3EFE0;--ivory:#FBF8EE;--ink:#0D1A47;--muted:#5B6490;--line:#E3DCC3;--tile:#EAEFFD;--surface:#FFFFFF;--bd:#E3DCC3;--head:var(--b7);--link:var(--b6);}
-html[data-theme="tue"]{--b9:#032a20;--b8:#054634;--b7:#075c43;--b6:#08604a;--gold:#E8C566;--gold2:#7C5A06;--goldsoft:#F7EBC4;--bg:#EDF2E8;--ivory:#F7FAF2;--ink:#0B2A20;--muted:#4F655A;--line:#D3DFCE;--tile:#DFF0E6;--surface:#FFFFFF;--bd:#D3DFCE;--head:var(--b7);--link:var(--b6);}
-html[data-theme="wed"]{--b9:#260a36;--b8:#42125f;--b7:#5a1a82;--b6:#6f2198;--gold:#F0B8A0;--gold2:#8A4330;--goldsoft:#FBE3D9;--bg:#F5EEF4;--ivory:#FCF7FB;--ink:#2A1038;--muted:#6A5578;--line:#E4D4E2;--tile:#F0E2F6;--surface:#FFFFFF;--bd:#E4D4E2;--head:var(--b7);--link:var(--b6);}
-html[data-theme="thu"]{--b9:#37050f;--b8:#5a0a1d;--b7:#771027;--b6:#8f1430;--gold:#EBC265;--gold2:#7E5605;--goldsoft:#F8E7BF;--bg:#F6EEEA;--ivory:#FDF8F4;--ink:#3A1018;--muted:#74565B;--line:#E6D4CE;--tile:#F8E3E5;--surface:#FFFFFF;--bd:#E6D4CE;--head:var(--b7);--link:var(--b6);}
-html[data-theme="fri"]{--b9:#341602;--b8:#5a2605;--b7:#783207;--b6:#8e3d08;--gold:#F5CE6B;--gold2:#7A4A00;--goldsoft:#FCEBC4;--bg:#F7EFE1;--ivory:#FFF9EE;--ink:#3A1D08;--muted:#745C44;--line:#E9D8BA;--tile:#FBE8CF;--surface:#FFFFFF;--bd:#E9D8BA;--head:var(--b7);--link:var(--b6);}
-html[data-theme="sat"]{--b9:#070b1c;--b8:#101a42;--b7:#1b2a6b;--b6:#2a40c0;--gold:#E8C566;--gold2:#E8C566;--goldsoft:#F6E9BC;--bg:#0A0F20;--ivory:#182041;--ink:#E9EDFB;--muted:#9AA6CC;--line:#2A3560;--tile:#1F2A55;--surface:#131A33;--bd:#2A3560;--head:#FFFFFF;--link:#9DB2FF;--track:#2A3560;--field-bd:#3A4A8C;}
-html[data-theme="sun"]{--b9:#04222e;--b8:#063a4d;--b7:#085069;--b6:#06506a;--gold:#F5A07A;--gold2:#9A3F16;--goldsoft:#FDE1D3;--bg:#E9F2F5;--ivory:#F5FAFB;--ink:#0A2A36;--muted:#4D6B76;--line:#CFE1E7;--tile:#DCEEF4;--surface:#FFFFFF;--bd:#CFE1E7;--head:var(--b7);--link:var(--b6);}
+:root,html[data-theme="jan"]{--b9:#05060f;--b8:#0d1230;--b7:#161d4d;--b6:#2a3a9c;--gold:#F2CF6B;--gold2:#F2CF6B;--goldsoft:#FFF1C6;--bg:#07091a;--ivory:#121733;--ink:#F4F1E4;--muted:#A8AFCB;--line:#2B3260;--tile:#1b2250;--surface:#0f1430;--bd:#2B3260;--head:#FFE9A8;--link:#F2CF6B;--track:#2B3260;--field-bd:#3d4784;--o1:#2a3a9c;--o2:#F2CF6B;--o3:#0d1230;--mesh:radial-gradient(900px 520px at 100% -5%,#F2CF6B38,transparent 62%),radial-gradient(800px 520px at -5% 105%,#5B6CFF30,transparent 62%);--strip:linear-gradient(90deg,#F2CF6B,#fff,#F2CF6B,#7C8CFF,#F2CF6B);}
+html[data-theme="feb"]{--b9:#3a0620;--b8:#5c0a33;--b7:#7c1045;--b6:#9a1655;--gold:#FFB8CB;--gold2:#A3174F;--goldsoft:#FFE3EA;--bg:#FBEFF2;--ivory:#FFF7F9;--ink:#3A0A22;--muted:#7A5565;--line:#EBCFD8;--tile:#FCE3EA;--surface:#FFFFFF;--bd:#EBCFD8;--head:var(--b7);--link:var(--b6);--o1:#9a1655;--o2:#FFB8CB;--o3:#5c0a33;--mesh:radial-gradient(900px 520px at 100% -5%,#FB718538,transparent 62%),radial-gradient(800px 520px at -5% 105%,#F59EBB30,transparent 62%);--strip:linear-gradient(90deg,#FF7A9C,#fff,#FF7A9C,#FFB8CB,#FF7A9C);}
+html[data-theme="mar"]{--b9:#06352a;--b8:#0a4d3c;--b7:#0f6650;--b6:#137a60;--gold:#FFC1D9;--gold2:#B02A63;--goldsoft:#FFE6F0;--bg:#F3F7F2;--ivory:#FAFCF8;--ink:#12332A;--muted:#58756A;--line:#D6E6DD;--tile:#E1F2EA;--surface:#FFFFFF;--bd:#D6E6DD;--head:var(--b7);--link:var(--b6);--o1:#137a60;--o2:#FFC1D9;--o3:#0a4d3c;--mesh:radial-gradient(900px 520px at 100% -5%,#FFB7D138,transparent 62%),radial-gradient(800px 520px at -5% 105%,#34D39930,transparent 62%);}
+html[data-theme="apr"]{--b9:#10243d;--b8:#1a3a5e;--b7:#25507f;--b6:#2f66a3;--gold:#A9E4D2;--gold2:#1E7F66;--goldsoft:#DDF6EE;--bg:#EDF2F7;--ivory:#F7FAFD;--ink:#12263F;--muted:#53677F;--line:#D3DDE8;--tile:#E1EAF5;--surface:#FFFFFF;--bd:#D3DDE8;--head:var(--b7);--link:var(--b6);--o1:#2f66a3;--o2:#A9E4D2;--o3:#1a3a5e;--mesh:radial-gradient(900px 520px at 100% -5%,#60A5FA38,transparent 62%),radial-gradient(800px 520px at -5% 105%,#6EE7B730,transparent 62%);}
+html[data-theme="may"]{--b9:#2d1b4e;--b8:#43296f;--b7:#5a3a90;--b6:#6e4aa8;--gold:#F7DE6B;--gold2:#7D5F00;--goldsoft:#FFF4BF;--bg:#F4F1FA;--ivory:#FAF8FE;--ink:#271845;--muted:#675A85;--line:#DDD5EE;--tile:#ECE5F8;--surface:#FFFFFF;--bd:#DDD5EE;--head:var(--b7);--link:var(--b6);--o1:#6e4aa8;--o2:#F7DE6B;--o3:#43296f;--mesh:radial-gradient(900px 520px at 100% -5%,#B79CED38,transparent 62%),radial-gradient(800px 520px at -5% 105%,#F7DE6B30,transparent 62%);}
+html[data-theme="jun"]{--b9:#5c2300;--b8:#7d3000;--b7:#9a3f00;--b6:#b84f00;--gold:#FFE08A;--gold2:#A24500;--goldsoft:#FFF0C7;--bg:#FFF6E3;--ivory:#FFFBF0;--ink:#4A2200;--muted:#85613A;--line:#F0DAB0;--tile:#FFEAC2;--surface:#FFFFFF;--bd:#F0DAB0;--head:var(--b7);--link:var(--b6);--o1:#b84f00;--o2:#FFE08A;--o3:#7d3000;--mesh:radial-gradient(900px 520px at 100% -5%,#FBBF2438,transparent 62%),radial-gradient(800px 520px at -5% 105%,#FB923C30,transparent 62%);}
+html[data-theme="jul"]{--b9:#00323a;--b8:#00505c;--b7:#007283;--b6:#008a9b;--gold:#FF9E80;--gold2:#B83D1E;--goldsoft:#FFE1D6;--bg:#E8F6F5;--ivory:#F4FCFB;--ink:#06303A;--muted:#4A6F73;--line:#C6E4E2;--tile:#D5F0EE;--surface:#FFFFFF;--bd:#C6E4E2;--head:var(--b7);--link:var(--b6);--o1:#008a9b;--o2:#FF9E80;--o3:#00505c;--mesh:radial-gradient(900px 520px at 100% -5%,#22D3EE38,transparent 62%),radial-gradient(800px 520px at -5% 105%,#FF8A7530,transparent 62%);}
+html[data-theme="aug"]{--b9:#2b0b2e;--b8:#4d1245;--b7:#7a1a5a;--b6:#a02266;--gold:#FFB35C;--gold2:#B5470C;--goldsoft:#FFE0BD;--bg:#FBEFE8;--ivory:#FFF8F3;--ink:#3A1031;--muted:#7C5568;--line:#EFD3C6;--tile:#FDE2D4;--surface:#FFFFFF;--bd:#EFD3C6;--head:var(--b7);--link:var(--b6);--o1:#a02266;--o2:#FFB35C;--o3:#4d1245;--mesh:radial-gradient(900px 520px at 100% -5%,#F43F8E38,transparent 62%),radial-gradient(800px 520px at -5% 105%,#FFB35C30,transparent 62%);}
+html[data-theme="sep"]{--b9:#27300f;--b8:#3d4a14;--b7:#55681b;--b6:#6b8222;--gold:#F0C24B;--gold2:#7B5A00;--goldsoft:#FBEBB8;--bg:#F5F2E1;--ivory:#FBFAEE;--ink:#252C0C;--muted:#677044;--line:#DFE2BE;--tile:#ECEFCB;--surface:#FFFFFF;--bd:#DFE2BE;--head:var(--b7);--link:var(--b6);--o1:#6b8222;--o2:#F0C24B;--o3:#3d4a14;--mesh:radial-gradient(900px 520px at 100% -5%,#E3B34138,transparent 62%),radial-gradient(800px 520px at -5% 105%,#9CB34A30,transparent 62%);}
+html[data-theme="oct"]{--b9:#08040d;--b8:#1a0d29;--b7:#2d1646;--b6:#4a2370;--gold:#FF8A1F;--gold2:#FF8A1F;--goldsoft:#FFD9B0;--bg:#0f0816;--ivory:#1b1026;--ink:#F6EBDD;--muted:#B9A5C6;--line:#3A2350;--tile:#26163A;--surface:#170d22;--bd:#3A2350;--head:#FFB066;--link:#FF9A3C;--track:#3A2350;--field-bd:#55337a;--o1:#4a2370;--o2:#FF8A1F;--o3:#1a0d29;--mesh:radial-gradient(900px 520px at 100% -5%,#FF8A1F38,transparent 62%),radial-gradient(800px 520px at -5% 105%,#8B5CF630,transparent 62%);--strip:linear-gradient(90deg,#FF8A1F,#A855F7,#FF8A1F,#FFD9B0,#FF8A1F);}
+html[data-theme="nov"]{--b9:#2a1409;--b8:#4a2412;--b7:#6d3a1d;--b6:#8a4b25;--gold:#E8A365;--gold2:#8A4B1E;--goldsoft:#F8DDBF;--bg:#F4ECE4;--ivory:#FBF6F0;--ink:#2E1709;--muted:#7A6150;--line:#E4D2C0;--tile:#F1E1D0;--surface:#FFFFFF;--bd:#E4D2C0;--head:var(--b7);--link:var(--b6);--o1:#8a4b25;--o2:#E8A365;--o3:#4a2412;--mesh:radial-gradient(900px 520px at 100% -5%,#E8A36538,transparent 62%),radial-gradient(800px 520px at -5% 105%,#F2C58E30,transparent 62%);}
+html[data-theme="dec"]{--b9:#04170f;--b8:#0a3a28;--b7:#0f5239;--b6:#117a4a;--gold:#F6D26B;--gold2:#F6D26B;--goldsoft:#FFF0C4;--bg:#06150f;--ivory:#0e2a20;--ink:#F3F7F2;--muted:#9FBFB0;--line:#1F4A39;--tile:#13362a;--surface:#0b2018;--bd:#1F4A39;--head:#FFF1C9;--link:#7FE0B0;--track:#1F4A39;--field-bd:#2c6b53;--o1:#117a4a;--o2:#F6D26B;--o3:#0a3a28;--mesh:radial-gradient(900px 520px at 100% -5%,#EF444438,transparent 62%),radial-gradient(800px 520px at -5% 105%,#F6D26B30,transparent 62%);--strip:linear-gradient(90deg,#EF4444,#F6D26B,#22C55E,#F6D26B,#EF4444);}
 
 :root{--surface:#fff;--head:var(--b7);--link:var(--b6);--track:#D9DDEA;--field-bd:color-mix(in srgb,var(--ink) 30%,var(--line))}
 h1,h2,h3{color:var(--head)}
@@ -541,28 +547,24 @@ select option{background:var(--surface);color:var(--ink)}
 .cm.x{background:var(--b6)}
 .side,.side.open{background:radial-gradient(120px 140px at 0 0,color-mix(in srgb,var(--gold) 28%,transparent),transparent 70%),radial-gradient(140px 180px at 100% 45%,color-mix(in srgb,var(--b6) 22%,transparent),transparent 70%),var(--surface)}
 @media (max-width:900px){.side,.side.open{background-color:var(--surface)}}
-html[data-theme="sat"]{color-scheme:dark}
-html[data-theme="sat"] .chip.t-regular{background:#1F2A55;color:#C5D0F2;border-color:#3A4A8C}
-html[data-theme="sat"] .chip.t-premium{background:#3A2E0A;color:#F6E9BC;border-color:var(--gold)}
-html[data-theme="sat"] .s-ok{background:#12372A;color:#6EE7B7}
-html[data-theme="sat"] .s-warn{background:#3A2E0A;color:#FCD34D}
-html[data-theme="sat"] .s-bad{background:#3D1520;color:#FDA4AF}
-html[data-theme="sat"] .s-mute{background:var(--tile);color:var(--ink)}
-html[data-theme="sat"] .btn.ghost:hover,html[data-theme="sat"] .nv:hover{color:var(--ink)}
-html[data-theme="sat"] .tier h4,html[data-theme="sat"] .plan h3{color:color-mix(in srgb,var(--c) 35%,#fff)}
-html[data-theme="sat"] .toast{background:var(--b8)}
+html[data-mode="dark"]{color-scheme:dark}
+html[data-mode="dark"] .chip.t-regular{background:#1F2A55;color:#C5D0F2;border-color:#3A4A8C}
+html[data-mode="dark"] .chip.t-premium{background:#3A2E0A;color:#F6E9BC;border-color:var(--gold)}
+html[data-mode="dark"] .s-ok{background:#12372A;color:#6EE7B7}
+html[data-mode="dark"] .s-warn{background:#3A2E0A;color:#FCD34D}
+html[data-mode="dark"] .s-bad{background:#3D1520;color:#FDA4AF}
+html[data-mode="dark"] .s-mute{background:var(--tile);color:var(--ink)}
+html[data-mode="dark"] .btn.ghost:hover,html[data-mode="dark"] .nv:hover{color:var(--ink)}
+html[data-mode="dark"] .tier h4,html[data-mode="dark"] .plan h3{color:color-mix(in srgb,var(--c) 35%,#fff)}
+html[data-mode="dark"] .toast{background:var(--b8)}
 @media (max-width:640px), (max-width:950px) and (max-height:500px) and (pointer:coarse){
-  html[data-theme="sat"] .nv:not(.on) .i{color:#9DB2FF}
+  html[data-mode="dark"] .nv:not(.on) .i{color:#9DB2FF}
   #themeBtn{grid-column:1;grid-row:1}
   .hdr .brand{grid-row:1}
   #refBtn{grid-row:1}
 }
 
 /* ---------- Theme button and drop-down ---------- */
-.ib.circ{border-radius:50%}
-#themeBtn{position:relative;flex:none}
-.thn{position:absolute;right:-4px;bottom:-4px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:var(--gold);color:var(--b9);
-  font:800 10px/13px Manrope,system-ui,sans-serif;text-align:center;border:1.5px solid var(--b9)}
 .thp{position:fixed;z-index:150;display:flex;flex-direction:column;background:var(--ivory);color:var(--ink);border:2px solid var(--gold);border-radius:18px;padding:8px;
   box-shadow:0 26px 60px -14px rgba(5,10,40,.6);max-height:calc(100dvh - 90px);
   opacity:0;transform:translateY(-6px) scale(.96);transform-origin:var(--ox,90%) 0;transition:opacity .14s,transform .14s}
@@ -591,6 +593,51 @@ html[data-theme="sat"] .toast{background:var(--b8)}
 .thp-i.on .thp-ck{visibility:visible}
 .thp-f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding:10px 10px 4px;border-top:1px solid var(--line);font-weight:600;font-size:13px}
 .thp-f small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
+
+/* ======================================================================
+   Theme atmosphere: glowing orbs, mesh, watermark, particles, header strip
+   ====================================================================== */
+:root{--strip:linear-gradient(90deg,var(--gold),var(--goldsoft),var(--gold),var(--goldsoft),var(--gold))}
+body{background:var(--mesh),var(--bg);background-attachment:fixed}
+body::before{background:var(--o1)}body::after{background:var(--o2)}#aur{background:var(--o3)}
+.card:not(.flat){box-shadow:0 18px 40px -26px color-mix(in srgb,var(--b7) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+.hdr{position:relative}
+.hdr::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--strip);background-size:200% 100%;animation:thstrip 9s linear infinite;pointer-events:none}
+@keyframes thstrip{to{background-position:200% 0}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+#themeMark{position:fixed;right:-1vw;bottom:-2vw;z-index:-1;pointer-events:none;user-select:none;white-space:nowrap;text-transform:uppercase;
+  font:800 clamp(90px,19vw,300px)/1 var(--display);letter-spacing:-.04em;color:var(--ink);opacity:.045}
+@media (max-width:640px){#themeMark{font-size:27vw;bottom:9vh;right:-3vw}}
+html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .55s ease,color .55s ease,border-color .55s ease,box-shadow .55s ease!important}
+@media (prefers-reduced-motion:reduce){.hdr::after,#themeBtn::before,#themeBtn .the{animation:none!important}}
+
+/* ---------- Round theme button ---------- */
+.ib.circ{border-radius:50%}
+#themeBtn{position:relative;flex:none;width:42px;height:42px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 22%,var(--goldsoft),var(--gold) 58%,var(--gold2));
+  box-shadow:0 8px 20px -6px color-mix(in srgb,var(--gold) 85%,#000),inset 0 -4px 7px rgba(0,0,0,.2),inset 0 2px 3px rgba(255,255,255,.65);
+  transition:transform .22s cubic-bezier(.3,1.6,.5,1),filter .2s}
+#themeBtn::before{content:'';position:absolute;inset:-5px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,var(--gold),transparent 22%,var(--goldsoft) 50%,transparent 74%,var(--gold));
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));
+  animation:thspin 7s linear infinite}
+@keyframes thspin{to{transform:rotate(360deg)}}
+#themeBtn:hover{transform:scale(1.1) rotate(-8deg);filter:brightness(1.06)}
+#themeBtn:active{transform:scale(.92)}
+#themeBtn .the{font-size:21px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));animation:thbob 3.6s ease-in-out infinite}
+@keyframes thbob{50%{transform:translateY(-1.5px) scale(1.06)}}
+#themeBtn.hint::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--gold);animation:thpulse 1.6s ease-out 5;pointer-events:none}
+@keyframes thpulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.thn{position:absolute;right:-5px;bottom:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--b9);color:var(--goldsoft);
+  font:800 8.5px/13px Manrope,system-ui,sans-serif;letter-spacing:.04em;text-align:center;border:1.5px solid var(--gold)}
+@media (max-width:640px),(max-width:950px) and (max-height:500px) and (pointer:coarse){#themeBtn{width:38px;height:38px;justify-self:center}#themeBtn .the{font-size:19px}}
+
+/* ---------- Theme picker panel ---------- */
+.thp{width:min(372px,calc(100vw - 20px))}
+.thp-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thp-i{animation:thin .32s both}
+@keyframes thin{from{opacity:0;transform:translateX(-8px)}}
+.thp-f .tg{border:0}
 
 /* ======================================================================
    SITE SETTINGS page
@@ -681,6 +728,7 @@ label.pick:active{transform:scale(.97)}
     <div class="brand"><b>Natural Meli</b> / Control Centre</div>
     <div class="sp"></div>
     <div class="clock"><b id="clk"></b><span id="clkd"></span></div>
+    <button class="ib circ" id="themeBtn" data-a="theme" aria-label="Choose theme"></button>
     <button class="ib" data-a="bell" aria-label="Pending payments" id="bellBtn"></button>
     <button class="ib" data-a="refresh" aria-label="Refresh" id="refBtn"></button>
     <button class="ib" data-a="logout" aria-label="Sign out" id="outBtn"></button>
@@ -703,11 +751,12 @@ label.pick:active{transform:scale(.97)}
    no cookies, no demo data. The sign-in token lives in memory only.
    ===================================================================== */
 const API = 'https://api.melinatural.com';
-const IDLE_MINUTES = 20;            // auto sign-out after this much inactivity
+const IDLE_MINUTES = 2;             // auto sign-out after this much inactivity
 const DECLINE_WORD = 'rejected';    // word the server expects when declining a payment
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => '$' + Number(n || 0).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
 const num = n => Number(n || 0).toLocaleString('en-US');
@@ -1166,8 +1215,9 @@ function render() {
   renderSide(); renderBell();
   $('#view').innerHTML = (views[route] ? views[route]() : moduleView(route)) + `<div class="foot">Natural Meli Control Centre · all changes are saved to the server</div>`;
   $('#side').classList.remove('open'); $('#scrim').classList.remove('on');
+  if (pendingScroll != null) { const y = pendingScroll; $('#view').scrollTop = y; requestAnimationFrame(() => { if (pendingScroll != null) $('#view').scrollTop = y; }); }
 }
-window.addEventListener('hashchange', render);
+window.addEventListener('hashchange', () => { if (authed) pendingScroll = null; render(); saveSession(); });
 
 /* ---------- actions ---------- */
 const A = {
@@ -1224,9 +1274,30 @@ document.addEventListener('submit', e => { const f = e.target.closest('form[data
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#modalRoot').innerHTML) closeModal(); });
 
 /* ---------- sign in / out ---------- */
-let admin = null, lastActive = 0, pollT = 0;
+let admin = null, lastActive = 0, pollT = 0, lastSaved = 0;
+/* Session is kept in sessionStorage so a page refresh does not sign the admin out.
+   It is cleared on sign-out, on idle timeout, and when the browser tab is closed. */
+const SESS_KEY = 'nm_cms_session';
+let pendingScroll = null;   // scroll position to re-apply after a refresh, until the user interacts
+function saveSession() {
+  if (!token) return;
+  const v = document.getElementById('view');
+  try { sessionStorage.setItem(SESS_KEY, JSON.stringify({token, admin, lastActive, hash: location.hash, scroll: pendingScroll != null ? pendingScroll : (v ? v.scrollTop : 0)})); } catch (e) {}
+}
+function clearSession() { try { sessionStorage.removeItem(SESS_KEY); } catch (e) {} }
+function loadSession() { try { return JSON.parse(sessionStorage.getItem(SESS_KEY) || 'null'); } catch (e) { return null; } }
+function startSession() {
+  authed = true; lastActive = Date.now(); saveSession();
+  $('#loginErr').textContent = ''; $('#pw').value = '';
+  $('#login').style.display = 'none'; $('#app').classList.add('on');
+  $('#menuBtn').innerHTML = I('menu'); $('#refBtn').innerHTML = I('refresh'); $('#outBtn').innerHTML = I('logout');
+  if (!location.hash) location.hash = '#dashboard';
+  load('payment-requests'); render();
+  clearInterval(pollT);
+  pollT = setInterval(() => { if (authed) { delete D['payment-requests']; load('payment-requests'); } }, 30000);
+}
 function signOut(msg) {
-  const t = token; token = ''; authed = false; admin = null;
+  const t = token; token = ''; authed = false; admin = null; clearSession();
   if (t) fetch(API + '/api/admin/logout', {method:'POST', headers:{Authorization:'Bearer ' + t, Accept:'application/json'}}).catch(() => {});
   Object.keys(D).forEach(k => delete D[k]); Object.keys(SET).forEach(k => delete SET[k]); DASH = PGSET = PGSTAT = null; HC = {};
   closeModal(); clearInterval(pollT);
@@ -1238,17 +1309,211 @@ $('#loginForm').addEventListener('submit', async e => {
     const r = await api('/api/admin/login', 'POST', {email:$('#em').value.trim(), password:$('#pw').value});
     token = r.token || (r.data && r.data.token) || ''; admin = r.admin || (r.data && r.data.admin) || {email:$('#em').value.trim()};
     if (!token) throw new Error('The server did not return a sign-in token.');
-    authed = true; lastActive = Date.now(); $('#loginErr').textContent = ''; $('#pw').value = '';
-    $('#login').style.display = 'none'; $('#app').classList.add('on');
-    $('#menuBtn').innerHTML = I('menu'); $('#refBtn').innerHTML = I('refresh'); $('#outBtn').innerHTML = I('logout');
-    if (!location.hash) location.hash = '#dashboard';
-    load('payment-requests'); render();
-    pollT = setInterval(() => { if (authed) { delete D['payment-requests']; load('payment-requests'); } }, 30000);
+    startSession();
   } catch (err) { $('#loginErr').textContent = err.message || 'Sign in failed.'; const c = $('.login-card'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
   finally { btn.disabled = false; }
 });
-['pointerdown','keydown','touchstart','scroll'].forEach(ev => window.addEventListener(ev, () => { if (authed) lastActive = Date.now(); }, {capture:true, passive:true}));
-setInterval(() => { if (authed && Date.now() - lastActive > IDLE_MINUTES * 60000) signOut('Signed out after ' + IDLE_MINUTES + ' minutes of inactivity.'); }, 15000);
+['pointerdown','keydown','touchstart','scroll','mousemove'].forEach(ev => window.addEventListener(ev, () => {
+  if (!authed) return;
+  const n = Date.now(); lastActive = n;
+  if (n - lastSaved > 1000) { lastSaved = n; saveSession(); }   // throttled so refresh keeps the idle clock
+}, {capture:true, passive:true}));
+document.getElementById('view').addEventListener('scroll', () => { if (!authed || pendingScroll != null) return; const n = Date.now(); if (n - lastSaved > 500) { lastSaved = n; saveSession(); } }, {passive:true});
+window.addEventListener('pagehide', () => { if (authed) saveSession(); });
+function checkIdle() { if (authed && Date.now() - lastActive > IDLE_MINUTES * 60000) signOut('Signed out after ' + IDLE_MINUTES + ' minutes of inactivity.'); }
+setInterval(checkIdle, 5000);
+document.addEventListener('visibilitychange', checkIdle);
+
+/* Restore the session after a refresh (if still within the idle limit and the server accepts the token) */
+(async function restoreSession() {
+  const s = loadSession(); if (!s || !s.token) return;
+  if (Date.now() - (s.lastActive || 0) > IDLE_MINUTES * 60000) { clearSession(); $('#loginErr').textContent = 'Signed out after ' + IDLE_MINUTES + ' minutes of inactivity.'; return; }
+  token = s.token; admin = s.admin || null;
+  if (s.hash && !location.hash) location.hash = s.hash;   // come back to the exact page
+  if (s.scroll > 0) { pendingScroll = s.scroll; const drop = () => { pendingScroll = null; }; ['pointerdown','keydown','touchstart','wheel'].forEach(ev => window.addEventListener(ev, drop, {once:true, capture:true, passive:true})); setTimeout(drop, 6000); }
+  try {
+    const r = await api('/api/admin/me');            // a 401 here signs out automatically
+    const me = r && (r.admin || r.data); if (me && typeof me === 'object' && !Array.isArray(me)) admin = me;
+    startSession();
+  } catch (e) { if (token) { token = ''; admin = null; $('#loginErr').textContent = 'Could not reach the server. Please sign in again.'; } }
+})();
+
+/* =====================================================================
+   THEMES — twelve monthly looks, a round picker button and magic effects
+   ===================================================================== */
+const TH = [
+  {id:'jan', name:'January',   theme:'New Year Gold',     mood:'Fireworks over midnight',   emoji:'🎆', dark:1, sw:['#161d4d','#F2CF6B','#07091a'], cols:['#F2CF6B','#FFF1C6','#9BB0FF','#FF9AC8'], fx:[['firework'],['spark',30]]},
+  {id:'feb', name:'February',  theme:'Velvet Rose',       mood:'Romance in full bloom',     emoji:'💖', sw:['#7c1045','#FFB8CB','#FBEFF2'], cols:['#E11D48','#FB7185','#FDA4AF','#BE185D'], fx:[['heart',26]]},
+  {id:'mar', name:'March',     theme:'Spring Blossom',    mood:'Fresh petals, new beginnings', emoji:'🌸', sw:['#0f6650','#FFC1D9','#F3F7F2'], cols:['#FFB7D1','#FF9CC0','#F7A8C8','#E985AE'], fx:[['petal',34]]},
+  {id:'apr', name:'April',     theme:'April Showers',     mood:'Cool rain, mint calm',      emoji:'🌦️', sw:['#25507f','#A9E4D2','#EDF2F7'], cols:['#3B82C4','#5AA0D8','#7BB8E0'], fx:[['rain',70]]},
+  {id:'may', name:'May',       theme:'Meadow Bloom',      mood:'Lavender fields',           emoji:'🦋', sw:['#5a3a90','#F7DE6B','#F4F1FA'], cols:['#F5C518','#B79CED','#8FD18A','#D6C4F5'], fx:[['pollen',32],['petal',12]]},
+  {id:'jun', name:'June',      theme:'Golden Summer',     mood:'Sun-kissed glow',           emoji:'☀️', sw:['#9a3f00','#FFE08A','#FFF6E3'], cols:['#F59E0B','#FBBF24','#FB923C'], fx:[['star',20],['spark',16]]},
+  {id:'jul', name:'July',      theme:'Ocean Breeze',      mood:'Turquoise waves, coral',    emoji:'🌊', sw:['#007283','#FF9E80','#E8F6F5'], cols:['#06B6D4','#22D3EE','#FF7F6B'], fx:[['bubble',30]]},
+  {id:'aug', name:'August',    theme:'Savanna Sunset',    mood:'Magenta skies, embers',     emoji:'🌅', sw:['#7a1a5a','#FFB35C','#FBEFE8'], cols:['#FF8A3D','#F43F8E','#FFC15E'], fx:[['ember',44]]},
+  {id:'sep', name:'September', theme:'Harvest Gold',      mood:'Golden leaves, warm fields',emoji:'🌾', sw:['#55681b','#F0C24B','#F5F2E1'], cols:['#C9902B','#A3641B','#7B8F2A','#D9A441'], fx:[['leaf',22]]},
+  {id:'oct', name:'October',   theme:'Midnight Pumpkin',  mood:'Spooky glow, flying bats',  emoji:'🎃', dark:1, sw:['#2d1646','#FF8A1F','#0f0816'], cols:['#FF8A1F','#FFB066','#9B5DE5'], fx:[['bat',6],['ember',34]]},
+  {id:'nov', name:'November',  theme:'Cozy Copper',       mood:'Candlelight and fireflies', emoji:'🕯️', sw:['#6d3a1d','#E8A365','#F4ECE4'], cols:['#F2B66D','#FFD9A0','#E8A365','#B5651D'], fx:[['firefly',34],['leaf',8]]},
+  {id:'dec', name:'December',  theme:'Winter Wonderland', mood:'Snowfall, emerald & gold',  emoji:'🎄', dark:1, sw:['#0f5239','#F6D26B','#06150f'], cols:['#F6D26B','#FFFFFF','#FF6B6B'], fx:[['snow',58],['star',12]]}
+];
+let TS = {}; try { TS = JSON.parse(localStorage.getItem('nm_theme') || '{}') || {}; } catch (e) {}
+if (TS.auto === undefined) TS.auto = true;
+if (TS.fx === undefined) TS.fx = true;
+const saveTS = () => { try { localStorage.setItem('nm_theme', JSON.stringify(TS)); } catch (e) {} };
+const curMonth = () => new Date().getMonth();
+const activeIdx = () => TS.auto ? curMonth() : Math.max(0, TH.findIndex(t => t.id === TS.id));
+
+/* ---------- magic effects (one light canvas, pauses when the tab is hidden) ---------- */
+const FX = (() => {
+  const cv = document.createElement('canvas'); cv.id = 'fx'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+  const ctx = cv.getContext('2d'), rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let W = 0, H = 0, ps = [], bs = [], cfg = {fx:[], cols:['#fff']}, raf = 0, last = 0, on = true, fwT = 1;
+  const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+  function size() { const d = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+  function make(k) {
+    const p = {k, x:rnd(0, W), y:rnd(0, H), vx:0, vy:0, s:3, r:rnd(0, 6.28), vr:0, a:.8, t:rnd(0, 9), sf:rnd(.8, 2), sw:0, c:pick(cfg.cols)};
+    switch (k) {
+      case 'snow': p.vy = rnd(22, 55); p.s = rnd(1.4, 3.6); p.sw = rnd(8, 24); p.a = rnd(.5, .95); p.c = '#ffffff'; break;
+      case 'heart': p.vy = -rnd(22, 52); p.s = rnd(5, 11); p.sw = rnd(10, 26); p.a = rnd(.3, .65); p.vr = rnd(-.5, .5); break;
+      case 'petal': p.vy = rnd(24, 56); p.s = rnd(4, 8); p.sw = rnd(18, 40); p.vr = rnd(-2, 2); p.a = rnd(.5, .85); break;
+      case 'rain': p.vy = rnd(520, 820); p.vx = -rnd(70, 130); p.s = rnd(9, 18); p.a = rnd(.18, .4); break;
+      case 'pollen': p.s = rnd(1.6, 3.6); p.vx = rnd(-12, 12); p.vy = rnd(-12, 12); p.a = rnd(.4, .9); break;
+      case 'bubble': p.vy = -rnd(18, 55); p.s = rnd(4, 13); p.sw = rnd(6, 18); p.a = rnd(.3, .6); break;
+      case 'leaf': p.vy = rnd(28, 62); p.s = rnd(6, 11); p.sw = rnd(20, 46); p.vr = rnd(-2.2, 2.2); p.a = rnd(.55, .9); break;
+      case 'ember': p.vy = -rnd(28, 85); p.s = rnd(1, 2.8); p.sw = rnd(10, 26); p.a = rnd(.5, .95); break;
+      case 'spark': p.vy = -rnd(10, 40); p.s = rnd(2, 5); p.sw = rnd(4, 12); break;
+      case 'star': p.s = rnd(3, 8); p.vx = rnd(-3, 3); p.vy = rnd(-3, 3); break;
+      case 'firefly': p.s = rnd(1.8, 3.4); p.vx = rnd(-14, 14); p.vy = rnd(-14, 14); break;
+      case 'bat': p.s = rnd(7, 12); p.vx = rnd(60, 120) * (Math.random() < .5 ? 1 : -1); p.base = rnd(.08, .6) * H; p.y = p.base; p.sf = rnd(8, 12); break;
+    }
+    return p;
+  }
+  function build() {
+    ps = []; const k = W < 640 ? .6 : 1;
+    cfg.fx.forEach(([kind, n]) => { if (kind !== 'firework') for (let i = 0; i < Math.round((n || 0) * k); i++) ps.push(make(kind)); });
+  }
+  const heart = (s) => { ctx.beginPath(); ctx.moveTo(0, s * .35); ctx.bezierCurveTo(-s, -s * .2, -s * .5, -s, 0, -s * .45); ctx.bezierCurveTo(s * .5, -s, s, -s * .2, 0, s * .35); ctx.fill(); };
+  const star4 = (s) => { ctx.beginPath(); ctx.moveTo(0, -s); ctx.quadraticCurveTo(0, 0, s, 0); ctx.quadraticCurveTo(0, 0, 0, s); ctx.quadraticCurveTo(0, 0, -s, 0); ctx.quadraticCurveTo(0, 0, 0, -s); ctx.fill(); };
+  const glow = (p, m) => { ctx.fillStyle = p.c; ctx.globalAlpha = p.a * .18; ctx.beginPath(); ctx.arc(0, 0, p.s * m, 0, 6.283); ctx.fill(); ctx.globalAlpha = p.a; ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.283); ctx.fill(); };
+  function step(p, dt) {
+    p.t += dt * p.sf;
+    switch (p.k) {
+      case 'pollen': case 'firefly': case 'star':
+        p.vx += rnd(-1, 1) * 18 * dt; p.vy += rnd(-1, 1) * 18 * dt; p.vx = Math.max(-16, Math.min(16, p.vx)); p.vy = Math.max(-16, Math.min(16, p.vy));
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10; if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10; return;
+      case 'bat':
+        p.x += p.vx * dt; p.y = p.base + Math.sin(p.t * .6) * 26;
+        if (p.vx > 0 && p.x > W + 40) { p.x = -40; p.base = rnd(.08, .6) * H; } if (p.vx < 0 && p.x < -40) { p.x = W + 40; p.base = rnd(.08, .6) * H; } return;
+    }
+    p.x += (p.vx + Math.sin(p.t) * p.sw) * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+    if (p.vy > 0 && p.y > H + 20) { p.y = -20; p.x = rnd(0, W); }
+    if (p.vy < 0 && p.y < -20) { p.y = H + 20; p.x = rnd(0, W); }
+    if (p.x < -30) p.x = W + 30; if (p.x > W + 30) p.x = -30;
+  }
+  function draw(p) {
+    ctx.save(); ctx.translate(p.x, p.y); ctx.fillStyle = p.c; ctx.strokeStyle = p.c; ctx.globalAlpha = p.a;
+    switch (p.k) {
+      case 'snow': ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.283); ctx.fill(); break;
+      case 'heart': ctx.rotate(Math.sin(p.t) * .3); heart(p.s); break;
+      case 'petal': ctx.rotate(p.r); ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .55, 0, 0, 6.283); ctx.fill(); break;
+      case 'rain': ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(p.vx * .02, -p.s); ctx.stroke(); break;
+      case 'pollen': case 'firefly': ctx.globalAlpha = p.a * (.4 + .6 * Math.abs(Math.sin(p.t))); glow(p, p.k === 'firefly' ? 4.5 : 3); break;
+      case 'ember': glow(p, 3.2); break;
+      case 'bubble': ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.283); ctx.stroke(); ctx.globalAlpha = p.a * .8; ctx.beginPath(); ctx.arc(-p.s * .35, -p.s * .35, p.s * .22, 0, 6.283); ctx.fill(); break;
+      case 'leaf': ctx.rotate(p.r); ctx.beginPath(); ctx.moveTo(0, -p.s); ctx.quadraticCurveTo(p.s * .8, -p.s * .2, 0, p.s); ctx.quadraticCurveTo(-p.s * .8, -p.s * .2, 0, -p.s); ctx.fill();
+        ctx.globalAlpha = p.a * .5; ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(0, -p.s); ctx.lineTo(0, p.s); ctx.stroke(); break;
+      case 'spark': case 'star': ctx.globalAlpha = p.a * (.25 + .75 * Math.abs(Math.sin(p.t * 1.4))); ctx.rotate(p.k === 'star' ? .2 : 0); star4(p.s * (p.k === 'star' ? 1 : 1.2)); break;
+      case 'bat': { const f = Math.sin(p.t * 1.6), s = p.s; ctx.scale(p.vx < 0 ? -1 : 1, 1); ctx.globalAlpha = .6;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(s * .6, -s * (.9 + f * .7), s * 1.7, -s * (.2 + f * .5)); ctx.quadraticCurveTo(s * 1.1, s * .1, s * .7, s * .15); ctx.quadraticCurveTo(s * .4, s * .5, 0, s * .2);
+        ctx.quadraticCurveTo(-s * .4, s * .5, -s * .7, s * .15); ctx.quadraticCurveTo(-s * 1.1, s * .1, -s * 1.7, -s * (.2 + f * .5)); ctx.quadraticCurveTo(-s * .6, -s * (.9 + f * .7), 0, 0); ctx.fill(); break; }
+    }
+    ctx.restore();
+  }
+  function fire() {
+    const x = rnd(.15, .85) * W, y = rnd(.12, .42) * H, n = 28, c = pick(cfg.cols);
+    for (let i = 0; i < n; i++) { const a = i / n * 6.283 + rnd(-.1, .1), v = rnd(60, 150); bs.push({x, y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, g:70, life:0, max:rnd(1.1, 1.7), c:Math.random() < .3 ? pick(cfg.cols) : c, s:rnd(1.3, 2.4), shape:'dot'}); }
+  }
+  function burst(x, y, cols) {
+    if (!on || rm.matches) return;
+    for (let i = 0; i < 44; i++) { const a = rnd(-3.14, 0), v = rnd(140, 420); bs.push({x, y, vx:Math.cos(a) * v * .8, vy:Math.sin(a) * v, g:620, life:0, max:rnd(.9, 1.5), c:pick(cols), s:rnd(3, 6), shape:'rect', r:rnd(0, 6), vr:rnd(-9, 9)}); }
+    kick();
+  }
+  function frame(ts) {
+    raf = 0; if (!on || document.hidden) return;
+    const dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts; ctx.clearRect(0, 0, W, H);
+    if (cfg.fx.some(f => f[0] === 'firework')) { fwT -= dt; if (fwT <= 0) { fire(); fwT = rnd(1.4, 3); } }
+    for (const p of ps) { step(p, dt); draw(p); }
+    for (let i = bs.length - 1; i >= 0; i--) { const b = bs[i]; b.life += dt; if (b.life > b.max) { bs.splice(i, 1); continue; }
+      b.vy += b.g * dt; b.vx *= .985; b.x += b.vx * dt; b.y += b.vy * dt; const al = 1 - b.life / b.max;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.globalAlpha = Math.max(0, al); ctx.fillStyle = b.c;
+      if (b.shape === 'rect') { b.r += b.vr * dt; ctx.rotate(b.r); ctx.fillRect(-b.s, -b.s * .5, b.s * 2, b.s); } else { ctx.beginPath(); ctx.arc(0, 0, b.s, 0, 6.283); ctx.fill(); }
+      ctx.restore(); }
+    if (ps.length || bs.length || cfg.fx.length) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && on && !rm.matches && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function enable(v) { on = !!v; if (!on) { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, W, H); } else kick(); }
+  function set(c) { cfg = c; bs = []; fwT = .6; build(); ctx.clearRect(0, 0, W, H); kick(); }
+  window.addEventListener('resize', () => { size(); build(); });
+  document.addEventListener('visibilitychange', kick);
+  size();
+  return {set, enable, burst};
+})();
+
+/* ---------- apply a theme ---------- */
+let appliedIdx = -1;
+function applyTheme(i, anim) {
+  const t = TH[i], h = document.documentElement;
+  if (anim) { h.classList.add('theme-anim'); setTimeout(() => h.classList.remove('theme-anim'), 800); }
+  h.setAttribute('data-theme', t.id); if (t.dark) h.setAttribute('data-mode', 'dark'); else h.removeAttribute('data-mode');
+  const mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = getComputedStyle(h).getPropertyValue('--b9').trim() || mc.content;
+  const b = $('#themeBtn'); if (b) { b.innerHTML = `<span class="the">${t.emoji}</span><span class="thn">${t.name.slice(0, 3).toUpperCase()}</span>`; b.setAttribute('aria-label', 'Theme: ' + t.name + ' — ' + t.theme); b.title = t.name + ' · ' + t.theme; }
+  let m = $('#themeMark'); if (!m) { m = document.createElement('div'); m.id = 'themeMark'; m.setAttribute('aria-hidden', 'true'); document.body.appendChild(m); }
+  m.textContent = t.name; appliedIdx = i;
+  FX.set({fx:t.fx, cols:t.cols}); FX.enable(TS.fx);
+}
+
+/* ---------- picker panel ---------- */
+let thPanel = null;
+function closeThemePanel() { if (!thPanel) return; const p = thPanel; thPanel = null; p.classList.remove('in'); setTimeout(() => p.remove(), 160); document.removeEventListener('pointerdown', thOutside, true); }
+function thOutside(e) { if (thPanel && !thPanel.contains(e.target) && !e.target.closest('#themeBtn')) closeThemePanel(); }
+function openThemePanel(btn) {
+  closeThemePanel(); const cur = activeIdx(), today = curMonth(), p = document.createElement('div');
+  p.className = 'thp'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Choose a theme');
+  p.innerHTML = `<div class="thp-h"><b>Choose your theme</b><span>12 months · 12 moods</span></div><div class="thp-l">${TH.map((t, i) =>
+    `<button class="thp-i${i === cur ? ' on' : ''}" data-i="${i}" style="animation-delay:${i * 22}ms"><span class="thp-n">${t.emoji}</span><span class="thp-t"><b>${t.name}${i === today ? '<em>This month</em>' : ''}</b><small>${t.theme} · ${t.mood}</small></span><span class="thp-sw">${t.sw.map(c => `<i style="background:${c}"></i>`).join('')}</span><span class="thp-ck">${I('check')}</span></button>`).join('')}</div>
+    <div class="thp-f"><div>Match the month automatically<small>Switches by itself every new month</small></div><button class="tg${TS.auto ? ' on' : ''}" data-t="auto" role="switch" aria-checked="${!!TS.auto}" aria-label="Match the month automatically"></button></div>
+    <div class="thp-f" style="border:0;margin-top:0"><div>Magic effects<small>Snow, petals, sparks and more</small></div><button class="tg${TS.fx ? ' on' : ''}" data-t="fx" role="switch" aria-checked="${!!TS.fx}" aria-label="Magic effects"></button></div>`;
+  document.body.appendChild(p);
+  const r = btn.getBoundingClientRect(), w = p.offsetWidth, left = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width / 2 - w / 2));
+  p.style.left = left + 'px'; p.style.top = (r.bottom + 14) + 'px'; p.style.setProperty('--ox', (r.left + r.width / 2 - left) + 'px');
+  requestAnimationFrame(() => p.classList.add('in'));
+  p.addEventListener('click', e => {
+    const tg = e.target.closest('[data-t]'), it = e.target.closest('[data-i]');
+    if (tg) {
+      const k = tg.dataset.t; TS[k] = !TS[k]; tg.classList.toggle('on', TS[k]); tg.setAttribute('aria-checked', !!TS[k]);
+      if (k === 'fx') FX.enable(TS.fx);
+      if (k === 'auto') { if (TS.auto) { applyTheme(curMonth(), true); } else { TS.id = TH[appliedIdx].id; } $$('.thp-i', p).forEach(x => x.classList.toggle('on', +x.dataset.i === activeIdx())); }
+      saveTS(); return;
+    }
+    if (it) {
+      const i = +it.dataset.i; TS.id = TH[i].id; TS.auto = false; saveTS(); applyTheme(i, true);
+      const r2 = btn.getBoundingClientRect(); FX.burst(r2.left + r2.width / 2, r2.top + r2.height / 2, TH[i].cols);
+      toast(TH[i].emoji + '  ' + TH[i].name + ' · ' + TH[i].theme);
+      setTimeout(closeThemePanel, 260);
+    }
+  });
+  thPanel = p; document.addEventListener('pointerdown', thOutside, true);
+}
+A.theme = el => { const b = $('#themeBtn'); b.classList.remove('hint'); TS.seen = 1; saveTS(); thPanel ? closeThemePanel() : openThemePanel(el); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeThemePanel(); });
+window.addEventListener('resize', closeThemePanel);
+$('#view').addEventListener('scroll', closeThemePanel, {passive:true});
+/* follow the calendar when "match the month" is on */
+const themeTick = () => { if (TS.auto && appliedIdx !== curMonth()) applyTheme(curMonth(), true); };
+setInterval(themeTick, 3600000); document.addEventListener('visibilitychange', () => { if (!document.hidden) themeTick(); });
+applyTheme(activeIdx(), false);
+if (!TS.seen) $('#themeBtn').classList.add('hint');
+
 const tick = () => { const d = new Date(); $('#clk').textContent = d.toLocaleTimeString('en-GB'); $('#clkd').textContent = d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}); };
 tick(); setInterval(tick, 1000);
 
