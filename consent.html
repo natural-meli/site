@@ -1,22 +1,23 @@
 <!DOCTYPE html>
-<html lang="en"><head><script>
+<html lang="en"><head><script>window.nmBlocked=function(){try{if(localStorage.getItem('nm_age_blocked')==='yes')return true}catch(e){}try{if(sessionStorage.getItem('nm_age_blocked')==='yes')return true}catch(e){}return /(?:^|;\s*)nm_age_blocked=yes/.test(document.cookie)};window.nmBlock=function(){try{localStorage.setItem('nm_age_blocked','yes');localStorage.removeItem('nm_age_confirmed')}catch(e){}try{sessionStorage.setItem('nm_age_blocked','yes');sessionStorage.removeItem('nm_age_confirmed')}catch(e){}try{document.cookie='nm_age_blocked=yes; max-age=31536000; path=/; SameSite=Lax';document.cookie='nm_age_confirmed=; max-age=0; path=/'}catch(e){}};if(window.nmBlocked()&&!/exit(\.html)?$/.test(location.pathname)){location.replace('exit.html')}addEventListener('pageshow',function(e){if(e.persisted&&window.nmBlocked())location.replace('exit.html')});window.nmAgeOk=function(){if(window.nmBlocked())return false;try{if(localStorage.getItem('nm_age_confirmed')==='yes')return true}catch(e){}try{if(sessionStorage.getItem('nm_age_confirmed')==='yes')return true}catch(e){}return /(?:^|;\s*)nm_age_confirmed=yes/.test(document.cookie)};window.nmAgeSet=function(){if(window.nmBlocked())return;try{localStorage.setItem('nm_age_confirmed','yes')}catch(e){}try{sessionStorage.setItem('nm_age_confirmed','yes')}catch(e){}try{document.cookie='nm_age_confirmed=yes; max-age=31536000; path=/; SameSite=Lax'}catch(e){}};window.nmNext=function(){var n=new URLSearchParams(location.search).get('next')||'';return /^[\w-]+\.html(\?[\w=&%.-]*)?$/.test(n)&&!/^consent/.test(n)?n:'index.html'};window.nmGate=function(){if(window.nmAgeOk())return;var c=location.pathname.split('/').pop()||'index.html';location.replace('consent.html'+(/^consent/.test(c)?'':'?next='+encodeURIComponent(c+location.search)))};
 (function(){
  var MAP={home:'index.html',consent:'consent.html',login:'app.html?start=login',register:'app.html?start=register',terms:'app.html?start=terms',privacy:'app.html?start=privacy'};
  var q=new URLSearchParams(location.search); if(q.get('start')) window.NM_START=q.get('start');
  window.addEventListener('message',function(e){
    var d=e.data||{};
    if(d.type==='natural-meli-navigate'&&MAP[d.page]) location.href=MAP[d.page];
-   if(d.type==='natural-meli-age-confirmed'){try{localStorage.setItem('nm_age_confirmed','yes')}catch(x){} if(!/index\.html$|\/$/.test(location.pathname)) location.href='index.html';}
-   if(d.type==='natural-meli-leave'){document.body.innerHTML='';document.body.style.background='#10030a';}
+   if(d.type==='natural-meli-age-confirmed'){window.nmAgeSet(); if(/consent(\.html)?$/.test(location.pathname)) location.href=window.nmNext();}
+   if(d.type==='natural-meli-leave'){window.nmBlock();location.replace('exit.html');}
  });
  // age gate guard for home/app
  var page=location.pathname.split('/').pop();
- if(page!=='consent.html'){
-   try{if(localStorage.getItem('nm_age_confirmed')!=='yes'){location.replace('consent.html');}}catch(x){}
+ if(!/consent(\.html)?$/.test(location.pathname)){
+   window.nmGate();
  }
 })();
 </script>
 
+<script>if(window.nmAgeOk()&&!/[?&]stay=1/.test(location.search))location.replace(window.nmNext());</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14030c">
@@ -75,6 +76,29 @@ button{font:inherit}
 @media(max-height:800px){.leaf{width:42px;height:48px}.brand{font-size:clamp(28px,8.4vw,36px);top:-8px}.badge{width:150px}.badge b{font-size:60px}.badge small{font-size:10px}.card{padding:14px 14px 10px}.l1{margin-top:6px;font-size:13px}.div{margin:8px 0}.l2,.l3{font-size:13px}.btns{margin-top:10px}.b{min-height:46px}.trust{margin-top:10px;padding-top:8px}.card h1{font-size:20px}}
 @media(max-height:680px){.leaf{display:none}.badge{width:124px}.badge b{font-size:50px}.badge small{font-size:9px}.foot{display:none}.trust{display:none}.l1{display:none}.div{margin:6px 0}}
 @media(max-height:560px){.sub{display:none}.badge{width:100px}.badge b{font-size:40px}.card{padding:10px 12px}.card h1{font-size:17px}.btns{margin-top:8px}.b{min-height:40px;font-size:10.5px}}
+
+/* bolder 18+ everywhere (backgrounds stay transparent, the photo still shows through) */
+.badge{border-width:2.5px;border-color:rgba(255,200,222,.95);box-shadow:0 0 0 6px rgba(255,120,170,.16),0 0 38px rgba(255,60,140,.6),inset 0 0 26px rgba(255,120,170,.3)}
+.badge:before{border-width:2px}
+.badge b{font-family:'Cinzel','Cormorant Garamond',serif;font-weight:700;color:#fff;text-shadow:0 0 2px #000,0 2px 4px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85),0 0 24px rgba(255,80,140,.85)}
+.badge small{font-weight:800;color:#fff;text-shadow:0 0 2px #000,0 1px 6px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.8)}
+.card h1,.l2{font-weight:700}.l1{font-weight:500}
+.b{font-weight:800}.b.no{text-shadow:0 1px 4px rgba(0,0,0,.9)}
+/* desktop: larger, bolder, centred layout */
+@media(min-width:900px) and (min-height:700px){
+ .badge{transform:none;width:270px}
+ .badge b{font-size:132px;letter-spacing:-3px}.badge small{font-size:15px;margin-top:6px}
+ .leaf{width:60px;height:70px;top:-10px}
+ .brand{font-size:60px;top:-8px;font-weight:600;letter-spacing:.12em}
+ .sub{font-size:14px;font-weight:700;top:-8px}.sub:before,.sub:after{width:60px}
+ .card{width:min(100%,560px);padding:28px 30px 22px;border-width:2px}
+ .card h1{font-size:32px}.card h1 svg{width:30px;height:30px}
+ .l1{font-size:18px;margin-top:14px}.l2{font-size:19px}.l3{font-size:17px;margin-top:8px}
+ .btns{gap:16px;margin-top:22px}.b{min-height:66px;font-size:14px;border-radius:36px}.b svg{width:26px;height:26px}
+ .trust{margin-top:20px;padding-top:16px;gap:10px}.trust span{font-size:11.5px;font-weight:600}.trust svg{width:19px;height:19px}
+ .foot{width:min(100%,560px);font-size:11.5px;font-weight:600;gap:6px}
+}
+@media(min-width:900px) and (max-height:820px){.badge{width:210px}.badge b{font-size:100px}.brand{font-size:48px}.card{padding:20px 26px 16px}.l1{font-size:16px;margin-top:8px}.b{min-height:56px}.foot{display:none}}
 </style></head>
 <body>
 <div class="photo" aria-hidden="true"></div><div class="aurora" aria-hidden="true"></div><div class="scrim" aria-hidden="true"></div>
@@ -102,8 +126,8 @@ button{font:inherit}
  <div class="foot"><span>Natural pleasure. Refined experience.</span><i></i><span>Consent &bull; Respect &bull; Discretion</span></div>
 </div>
 <script>
-function confirmAge(){try{localStorage.setItem("nm_age_confirmed","yes")}catch(e){}parent.postMessage({type:"natural-meli-age-confirmed"},"*")}
-function leaveSite(){parent.postMessage({type:"natural-meli-leave"},"*")}
-try{if(localStorage.getItem("nm_age_confirmed")==="yes")parent.postMessage({type:"natural-meli-age-confirmed"},"*")}catch(e){}
+function confirmAge(){nmAgeSet();if(parent!==window)parent.postMessage({type:"natural-meli-age-confirmed"},"*");else location.replace(nmNext())}
+function leaveSite(){nmBlock();location.replace("exit.html")}
+
 </script>
 </body></html>

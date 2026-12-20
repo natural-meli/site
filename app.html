@@ -1,19 +1,19 @@
 <!doctype html>
 <html lang="en">
-<head><script>
+<head><script>window.nmBlocked=function(){try{if(localStorage.getItem('nm_age_blocked')==='yes')return true}catch(e){}try{if(sessionStorage.getItem('nm_age_blocked')==='yes')return true}catch(e){}return /(?:^|;\s*)nm_age_blocked=yes/.test(document.cookie)};window.nmBlock=function(){try{localStorage.setItem('nm_age_blocked','yes');localStorage.removeItem('nm_age_confirmed')}catch(e){}try{sessionStorage.setItem('nm_age_blocked','yes');sessionStorage.removeItem('nm_age_confirmed')}catch(e){}try{document.cookie='nm_age_blocked=yes; max-age=31536000; path=/; SameSite=Lax';document.cookie='nm_age_confirmed=; max-age=0; path=/'}catch(e){}};if(window.nmBlocked()&&!/exit(\.html)?$/.test(location.pathname)){location.replace('exit.html')}addEventListener('pageshow',function(e){if(e.persisted&&window.nmBlocked())location.replace('exit.html')});window.nmAgeOk=function(){if(window.nmBlocked())return false;try{if(localStorage.getItem('nm_age_confirmed')==='yes')return true}catch(e){}try{if(sessionStorage.getItem('nm_age_confirmed')==='yes')return true}catch(e){}return /(?:^|;\s*)nm_age_confirmed=yes/.test(document.cookie)};window.nmAgeSet=function(){if(window.nmBlocked())return;try{localStorage.setItem('nm_age_confirmed','yes')}catch(e){}try{sessionStorage.setItem('nm_age_confirmed','yes')}catch(e){}try{document.cookie='nm_age_confirmed=yes; max-age=31536000; path=/; SameSite=Lax'}catch(e){}};window.nmNext=function(){var n=new URLSearchParams(location.search).get('next')||'';return /^[\w-]+\.html(\?[\w=&%.-]*)?$/.test(n)&&!/^consent/.test(n)?n:'index.html'};window.nmGate=function(){if(window.nmAgeOk())return;var c=location.pathname.split('/').pop()||'index.html';location.replace('consent.html'+(/^consent/.test(c)?'':'?next='+encodeURIComponent(c+location.search)))};
 (function(){
  var MAP={home:'index.html',consent:'consent.html',login:'app.html?start=login',register:'app.html?start=register',terms:'app.html?start=terms',privacy:'app.html?start=privacy'};
  var q=new URLSearchParams(location.search); if(q.get('start')) window.NM_START=q.get('start');
  window.addEventListener('message',function(e){
    var d=e.data||{};
    if(d.type==='natural-meli-navigate'&&MAP[d.page]) location.href=MAP[d.page];
-   if(d.type==='natural-meli-age-confirmed'){try{localStorage.setItem('nm_age_confirmed','yes')}catch(x){} if(!/index\.html$|\/$/.test(location.pathname)) location.href='index.html';}
-   if(d.type==='natural-meli-leave'){document.body.innerHTML='';document.body.style.background='#10030a';}
+   if(d.type==='natural-meli-age-confirmed'){window.nmAgeSet(); if(/consent(\.html)?$/.test(location.pathname)) location.href=window.nmNext();}
+   if(d.type==='natural-meli-leave'){window.nmBlock();location.replace('exit.html');}
  });
  // age gate guard for home/app
  var page=location.pathname.split('/').pop();
- if(page!=='consent.html'){
-   try{if(localStorage.getItem('nm_age_confirmed')!=='yes'){location.replace('consent.html');}}catch(x){}
+ if(!/consent(\.html)?$/.test(location.pathname)){
+   window.nmGate();
  }
 })();
 </script>
@@ -1094,15 +1094,13 @@ const G_LOGO='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"
 const googleBlock=()=>'';
 function viewGoogleJoin(){ const g=S.gPending; if(!g){ S.page='register'; return viewRegister(); }
   const base=(g.email.split('@')[0]||'').replace(/[^a-z0-9_]/gi,'').slice(0,16);
-  return `<main class="pub auth-solo gl-solo">${GL_BG}<div class="gl-card"><button type="button" class="gl-back" data-act="rback" aria-label="Back">${GL_BACK}</button>${glBrand('sm')}<h2 class="gl-h">Almost there</h2><p class="gl-p">Signing up with Google as <b class="notranslate">${esc(g.email)}</b>. Adults only, just a few details.</p>
-  <div class="gl-f"><div class="gl-fr"><label for="gn">Full name</label><input class="gl-in" id="gn" value="${esc(g.name)}" autocomplete="name"></div>
-  <div class="gl-two"><div class="gl-fr"><label for="gu">Username</label><input class="gl-in" id="gu" value="${esc(base)}" autocapitalize="none"></div><div class="gl-fr"><label for="gd">Date of birth</label><input class="gl-in" id="gd" type="date" max="${new Date().toISOString().slice(0,10)}"></div></div>
-  <div class="gl-fr"><label for="gc">Country</label><select class="gl-in" id="gc">${countryOpts(guessCountry())}</select></div>
-  <div class="gl-two"><div class="gl-fr"><label for="gs">State / region <small>(optional)</small></label><input class="gl-in" id="gs" autocomplete="address-level1"></div><div class="gl-fr"><label for="gp">Phone <small>(optional)</small></label><input class="gl-in" id="gp" type="tel" inputmode="tel" autocomplete="tel"></div></div>
+  return `<main class="pub auth-solo gl-solo">${GL_BG}<div class="gl-card is-open"><button type="button" class="gl-back" data-act="rback" aria-label="Back">${GL_BACK}</button>${glBrand()}<h2 class="gl-h">Almost there</h2><p class="gl-p">Signing up with Google as <b class="notranslate">${esc(g.email)}</b>. Adults only, just a few details.</p>
+  <div class="gl-f"><div class="gl-two"><div class="gl-fr"><label for="gn">Full name</label><input class="gl-in" id="gn" value="${esc(g.name)}" autocomplete="name"></div><div class="gl-fr"><label for="gu">Username</label><input class="gl-in" id="gu" value="${esc(base)}" autocapitalize="none"></div></div>
+  <div class="gl-two"><div class="gl-fr"><label for="gd">Date of birth</label><input class="gl-in" id="gd" type="date" max="${new Date().toISOString().slice(0,10)}"></div><div class="gl-fr"><label for="gc">Country</label><select class="gl-in" id="gc">${countryOpts(guessCountry())}</select></div></div>
+  <div class="gl-two"><div class="gl-fr"><label for="gs">State <small>(optional)</small></label><input class="gl-in" id="gs" autocomplete="address-level1"></div><div class="gl-fr"><label for="gp">Phone <small>(optional)</small></label><input class="gl-in" id="gp" type="tel" inputmode="tel" autocomplete="tel"></div></div>
   <label class="gl-chk"><input type="checkbox" id="ga"><span>I confirm that I am 18 years or older.</span></label>
   <label class="gl-chk"><input type="checkbox" id="gr"><span>I accept the <button type="button" class="gl-lnk" data-act="legal" data-k="rules">community rules</button> and <button type="button" class="gl-lnk" data-act="legal" data-k="terms">Terms &amp; Conditions</button>.</span></label>
-  <div class="gl-err err" id="gerr" role="alert"></div><button class="gl-btn" data-act="googlejoin">Create my account</button>
-  <button class="gl-btn ghost" data-go="login">Cancel</button></div></div></main>`; }
+  <div class="gl-err err" id="gerr" role="alert"></div><div class="gl-two gl-acts2"><button class="gl-btn ghost" data-go="login">Cancel</button><button class="gl-btn" data-act="googlejoin">Create my account</button></div></div></div></main>`; }
 
 /* ---------- site content you can edit ---------- */
 let SHOW_TZ='America/New_York', TZ_LABEL='Eastern Time (ET)';
@@ -1434,13 +1432,11 @@ function viewRegister(){
   ${glBrand()}
   <div class="gl-start">${GL_GOOGLE}<button type="button" class="gl-or" data-act="glemail">Or continue with email</button></div>
   <div class="gl-f gl-email">
-   <div class="gl-fr"><label for="rn">Full name</label><input class="gl-in" id="rn" autocomplete="name"></div>
+   <div class="gl-two"><div class="gl-fr"><label for="rn">Full name</label><input class="gl-in" id="rn" autocomplete="name"></div><div class="gl-fr"><label for="ru">Username</label><input class="gl-in" id="ru" autocapitalize="none" autocomplete="username"></div></div>
    <div class="gl-fr"><label for="re">Email</label><input class="gl-in" id="re" type="email" autocomplete="email"></div>
-   <div class="gl-two"><div class="gl-fr"><label for="ru">Username</label><input class="gl-in" id="ru" autocapitalize="none" autocomplete="username"></div><div class="gl-fr"><label for="rd">Date of birth</label><input class="gl-in" id="rd" type="date" max="${new Date().toISOString().slice(0,10)}"></div></div>
-   <div class="gl-fr"><label for="rc">Country</label><select class="gl-in" id="rc" autocomplete="country-name">${countryOpts(guessCountry())}</select></div>
-   <div class="gl-two"><div class="gl-fr"><label for="rs">State / region <small>(optional)</small></label><input class="gl-in" id="rs" autocomplete="address-level1"></div><div class="gl-fr"><label for="rp">Phone</label><input class="gl-in" id="rp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+${DIAL[guessCountry()]} …"></div></div>
-   <div class="gl-fr"><label for="rw">Password</label>${glPw('rw','new-password')}</div>
-   <div class="gl-fr"><label for="rw2">Confirm password</label>${glPw('rw2','new-password')}</div>
+   <div class="gl-two"><div class="gl-fr"><label for="rd">Date of birth</label><input class="gl-in" id="rd" type="date" max="${new Date().toISOString().slice(0,10)}"></div><div class="gl-fr"><label for="rc">Country</label><select class="gl-in" id="rc" autocomplete="country-name">${countryOpts(guessCountry())}</select></div></div>
+   <div class="gl-two"><div class="gl-fr"><label for="rs">State <small>(optional)</small></label><input class="gl-in" id="rs" autocomplete="address-level1"></div><div class="gl-fr"><label for="rp">Phone</label><input class="gl-in" id="rp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+${DIAL[guessCountry()]} …"></div></div>
+   <div class="gl-two"><div class="gl-fr"><label for="rw">Password</label>${glPw('rw','new-password')}</div><div class="gl-fr"><label for="rw2">Confirm</label>${glPw('rw2','new-password')}</div></div>
    <label class="gl-chk"><input type="checkbox" id="ra"><span>I confirm that I am 18 years or older.</span></label>
    <label class="gl-chk"><input type="checkbox" id="rr"><span>I accept the <button type="button" class="gl-lnk" data-act="legal" data-k="rules">community rules</button> and <button type="button" class="gl-lnk" data-act="legal" data-k="terms">Terms &amp; Conditions</button>. Breaking them can lead to a warning, restrictions, suspension or deletion of my account.</span></label>
    <div class="capw"><div id="nmCaptcha"></div></div>
@@ -1837,8 +1833,10 @@ function render(keep){
   if(DB.site.cmsSettings&&DB.site.cmsSettings.maintenance){root.innerHTML='<main class="pub"><div class="wrap"><div class="card" style="margin:15vh auto;text-align:center;max-width:520px"><h2>We will be back shortly</h2><p class="mut" style="margin-top:8px">The site is temporarily unavailable while the management team carries out maintenance.</p></div></div></main>';document.documentElement.classList.add('nm-pub');chatWidget(false);return;}
   if(fan){const refundables=DB.wallet.filter(w=>w.fanId===fan.id&&w.kind==='cloud9-key'&&w.status==='declined'&&!w.tokenRefunded&&Number(w.tokenDeducted)>0);if(refundables.length){mutate(d=>{const ff=d.fans.find(x=>x.id===fan.id);if(!ff)return;ff.access=ff.access||[];for(const w of refundables){ff.access.push(Number(w.tokenDeducted)+' tokens');w.tokenRefunded=true;w.refundDate=Date.now();}});}}
   if(!fan){ if(!['login','register','gjoin','verify'].includes(S.page)) S.page='login';
-    root.innerHTML=S.page==='login'?viewLogin():S.page==='register'?viewRegister():S.page==='gjoin'?viewGoogleJoin():S.page==='verify'?viewVerifyEmail():viewLogin(); initGoogle(); initCaptcha(); }
-  else { if(['landing','login','register','gjoin','verify'].includes(S.page)) S.page='home';
+    /* background refreshes (ads, CMS, storage) must never rebuild the card the person is typing in: only build it when the page changes */
+    if(!(root.dataset.authPage===S.page&&root.querySelector('main.gl-solo'))){
+      root.innerHTML=S.page==='login'?viewLogin():S.page==='register'?viewRegister():S.page==='gjoin'?viewGoogleJoin():S.page==='verify'?viewVerifyEmail():viewLogin(); root.dataset.authPage=S.page; initGoogle(); initCaptcha(); } }
+  else { root.dataset.authPage=''; if(['landing','login','register','gjoin','verify'].includes(S.page)) S.page='home';
     const V={home:viewDashboard,live:viewLive,explore:viewExplore,features:viewFeatures,feat:viewFeat,all:viewAll,wallet:viewWallet,messages:viewMessages,profile:viewProfile,regular:viewRegular,favorites:viewFavorites,rewards:viewRewards,token:viewToken,unlocks:viewUnlocks,room:viewRoom,rooms:viewRooms,cloud9:viewCloud9,cloud9inside:viewCloud9Inside}[S.page]||viewHome;
     /* Only the dashboard shows the pinned header, profile container and the 5 bottom buttons.
        Every other page opens standalone with a slim Back / Dashboard bar. */
@@ -1846,8 +1844,9 @@ function render(keep){
     root.innerHTML=standalone?standaloneBar(fan)+V(fan):topMember(fan)+V(fan)+navBar(fan);
     nmTierIcons(fan); if(!standalone) nmDashMount(fan);
     document.documentElement.classList.toggle('nm-standalone',standalone);
-    if(S.page==='messages'){ try{ localStorage.setItem('nm_seen_'+fan.id,String(Date.now())); }catch(e){} const c=$('#chat'); if(c) c.scrollTop=c.scrollHeight; } }
-  const solo=!fan&&(S.page==='login'||S.page==='register'||S.page==='gjoin'||S.page==='verify'); document.documentElement.classList.toggle('nm-solo',solo); document.documentElement.classList.toggle('nm-pub',!fan); if(!fan) document.documentElement.classList.remove('nm-standalone'); if(fan) loadThemeFonts(); closePop(); chatWidget(!fan&&!solo); window.scrollTo(0,keep?y:0); if(!NM_RESTORING_VIEW)nmWriteView({page:S.page,y:keep?y:0}); lpHead();
+    document.documentElement.classList.toggle('nm-chatpage',S.page==='messages');
+    if(S.page==='messages'){ try{ localStorage.setItem('nm_seen_'+fan.id,String(Date.now())); }catch(e){} const c=$('#chat'); if(c){ c.scrollTop=c.scrollHeight; requestAnimationFrame(()=>{c.scrollTop=c.scrollHeight;}); } } }
+  const solo=!fan&&(S.page==='login'||S.page==='register'||S.page==='gjoin'||S.page==='verify'); document.documentElement.classList.toggle('nm-solo',solo); document.documentElement.classList.toggle('nm-pub',!fan); if(!fan){ document.documentElement.classList.remove('nm-standalone'); document.documentElement.classList.remove('nm-chatpage'); } if(fan) loadThemeFonts(); closePop(); chatWidget(!fan&&!solo); window.scrollTo(0,keep?y:0); if(!NM_RESTORING_VIEW)nmWriteView({page:S.page,y:keep?y:0}); lpHead();
 }
 /* Chat (messages) toggle: opening remembers the page the member was on, closing puts them back exactly there. */
 const MSG_KEEP=['sec','feat','list','tab','room'];
@@ -2028,9 +2027,9 @@ const ACTS={
     const e=await doRegister(v); if(e){ $('#rerr').textContent=e; return; } render(); 0; },
   glgoogle(){ try{ if(nmGsiReady()){ google.accounts.id.prompt(); return; } }catch(e){} toast('Google sign-in could not load. Check your connection, or continue with email.'); ACTS.glemail(); },
   glemail(){ const c=$('.gl-card'); if(!c)return; S.glOpen=true; c.classList.add('is-open'); const i=c.querySelector('#rn')||c.querySelector('#lid'); if(i) setTimeout(()=>{try{i.focus({preventScroll:true});}catch(e){i.focus();}},80); },
-  rback(){ try{parent.postMessage({type:'natural-meli-navigate',page:'home'},'*');}catch(e){} },
+  rback(){ const c=$('.gl-card.gl-reg.is-open'); if(c){ S.glOpen=false; c.classList.remove('is-open'); return; } try{parent.postMessage({type:'natural-meli-navigate',page:'home'},'*');}catch(e){} },
   googlesetup(){ toast('Use the Continue with Google button above.'); },
-  pweye(el){ const i=el.closest('.pwf').querySelector('input'), show=i.type==='password'; i.type=show?'text':'password'; el.setAttribute('aria-pressed',String(show)); el.setAttribute('aria-label',show?'Hide password':'Show password'); },
+  pweye(d,el){ el=el||d; const w=el&&el.closest&&el.closest('.pwf'); if(!w)return; const i=w.querySelector('input'), show=i.type==='password'; i.type=show?'text':'password'; el.setAttribute('aria-pressed',String(show)); el.setAttribute('aria-label',show?'Hide password':'Show password'); },
   async googlejoin(){ const v={name:$('#gn').value.trim(),username:$('#gu').value.trim(),dob:$('#gd').value,country:$('#gc').value,state:$('#gs').value.trim(),phone:$('#gp').value.trim(),a18:$('#ga').checked,rules:$('#gr').checked};
     const e=await doGoogleJoin(v); if(e){ $('#gerr').textContent=e; return; } saveFan({lang:curLang(),theme:curTheme().join('.')}); S.page='home'; render(); toTop(); 0; },
   async verifyemail(){try{await nmApi('/local/auth/verify-email',{email:S.pendingEmail,code:$('#vcode').value.trim()});S.page='login';render();0;}catch(e){$('#verr').textContent=e.message;} },
@@ -2193,7 +2192,11 @@ const curLang=()=>{const v=getPref('nm_lang'); return /^[A-Za-z-]{2,10}$/.test(v
 function googCookie(c){ const h=location.hostname, doms=[''].concat(h&&h.includes('.')?[';domain=.'+h.split('.').slice(-2).join('.'),';domain='+h]:[]);
   doms.forEach(d=>{ document.cookie=c==='en'?`googtrans=;max-age=0;path=/${d}`:`googtrans=/en/${c};path=/${d}`; }); }
 window.nmTranslateAfter=()=>{ $$('.goog-te-combo option').forEach(o=>{ if(o.value) extraLangs[o.value]=o.textContent; }); if(popFor==='lang') drawLangs($('#lq').value); };
-function loadTranslator(){}
+function loadTranslator(){
+  if(window.__nmGT) return; window.__nmGT=1;
+  window.googleTranslateElementInit=function(){ try{ new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'gtbox'); }catch(e){} setTimeout(()=>{ try{window.nmTranslateAfter();}catch(e){} },900); };
+  const g=document.createElement('script'); g.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'; g.async=true; g.onerror=()=>{window.__nmGT=0;}; document.head.appendChild(g);
+}
 function nmTransReload(){ try{ if(sessionStorage.getItem('nm_tr_once')==='1'){ sessionStorage.removeItem('nm_tr_once'); return; } sessionStorage.setItem('nm_tr_once','1'); }catch(e){} location.reload(); }
 function whenCombo(cb,n=0){ const c=document.querySelector('.goog-te-combo'); if(c&&c.options.length>1) return cb(c); if(n>100) return cb(null); setTimeout(()=>whenCombo(cb,n+1),60); }
 function setLang(c){ setPref('nm_lang',c); googCookie(c); saveFan({lang:c}); closePop();
@@ -2212,12 +2215,16 @@ function setLang(c){ setPref('nm_lang',c); googCookie(c); saveFan({lang:c}); clo
     },60);
   });
 }
+const NM_BLOCK=new Set(["ha", "ig", "kr", "tiv", "yo"]);
 function drawLangs(q=''){ const box=$('#llist'); if(!box) return; q=q.toLowerCase(); const now=curLang();
-  box.innerHTML=[...new Set([...cmsLanguages(),...Object.keys(extraLangs).filter(c=>!Object.values(ALIAS).includes(c))])].sort((a,b)=>{const T=['en','es','fr','de','pt','ar','zh-CN','hi','ru','it','ja','ko'],ra=T.indexOf(a),rb=T.indexOf(b);return (ra<0?99:ra)-(rb<0?99:rb)||langName(a).localeCompare(langName(b));}).filter(c=>(langName(c)+' '+nativeName(c)+' '+c).toLowerCase().includes(q))
+  box.innerHTML=[...new Set([...cmsLanguages(),...Object.keys(extraLangs).filter(c=>!Object.values(ALIAS).includes(c))])].filter(c=>!NM_BLOCK.has(c)).sort((a,b)=>{const T=['en','es','fr','de','pt','ar','zh-CN','hi','ru','it','ja','ko'],ra=T.indexOf(a),rb=T.indexOf(b);return (ra<0?99:ra)-(rb<0?99:rb)||langName(a).localeCompare(langName(b));}).filter(c=>(langName(c)+' '+nativeName(c)+' '+c).toLowerCase().includes(q))
    .map(c=>`<button class="it" data-act="setlang" data-c="${esc(c)}" aria-pressed="${c===now}">${flag(c)}<span>${esc(langName(c))}<small>${unavailable(c)?'Not available on websites yet':esc(nativeName(c))}</small></span></button>`).join('')||'<p class="it">No language found</p>'; }
 /* apply the fan's own saved theme and language when they log in */
 function restorePrefs(f){ if(f.theme){ setPref('nm_theme',f.theme); applyTheme(); }
-  if(f.lang&&f.lang!==curLang()){ setPref('nm_lang',f.lang); googCookie(f.lang); setTimeout(()=>location.reload(),50); } }
+  /* the language this visitor picked on this device (home page or here) always wins over the older one saved on the account */
+  const chosen=getPref('nm_lang');
+  if(chosen&&/^[A-Za-z-]{2,10}$/.test(chosen)){ if(f.lang!==chosen) saveFan({lang:chosen}); return; }
+  if(f.lang&&f.lang!=='en'){ setPref('nm_lang',f.lang); googCookie(f.lang); setTimeout(()=>location.reload(),50); } }
 
 /* ---------- notifications ---------- */
 function notifsAll(f){ const l=[], add=(id,t,go,at=0,d='')=>l.push({id,t,go,at,d}); const rk=String(f.rank||'free').toLowerCase(); (NM_NOTES||[]).forEach(n=>{ const au=String(n.audience||'all').toLowerCase(); const ok=au==='all'||au===rk||((au==='free'||au==='regular')&&(rk==='free'||rk==='regular'))||(au==='subscribers'&&rk!=='free'&&rk!=='regular'); if(ok)add('n'+n.id,n.title,'home',Date.parse(String(n.created_at).replace(' ','T')+(/[zZ]|[+-]\d\d:?\d\d$/.test(n.created_at)?'':'Z'))||0,n.message||''); }); if(DB.site.cmsNotifications?.welcome)add('welcome-'+f.id,DB.site.cmsNotifications.welcome,'home',Date.parse(f.joined)||0);
@@ -4363,6 +4370,16 @@ html:not(#x):not(#y):not(#z):not(#w) main.cm-main{padding:10px 0 14px!important}
 .cmf{position:relative;display:flex;flex-direction:column;height:calc(100dvh - 118px);min-height:400px;max-height:860px;max-width:760px;margin:6px auto 0;border-radius:20px;overflow:hidden;background:var(--s1);border:1.5px solid color-mix(in srgb,var(--a1,var(--gold)) 40%,var(--line));box-shadow:0 16px 44px rgba(0,0,0,.35)}
 .cmf .cm-menu{position:absolute;z-index:6;right:10px;top:62px;width:min(330px,calc(100% - 20px));padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--s2);box-shadow:0 18px 40px rgba(0,0,0,.5)}
 @media(min-width:900px){.cmf{height:calc(100dvh - 140px)}}
+/* ---- Chat is its own full-screen page: no ads, no page scroll; only the messages scroll, the box stays at the bottom ---- */
+html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u).nm-chatpage,html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u).nm-chatpage body{height:100%;overflow:hidden!important;overscroll-behavior:none}
+html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u).nm-chatpage #app{display:flex!important;flex-direction:column;height:var(--nm-vh,100dvh);overflow:hidden}
+html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u).nm-chatpage .sbar{position:relative!important;flex:none}
+html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u).nm-chatpage main.cm-main{flex:1 1 auto;min-height:0;padding:0!important;display:flex;overflow:hidden}
+html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u).nm-chatpage main.cm-main>.wrap{flex:1 1 auto;min-height:0;width:100%;max-width:760px;margin:0 auto;padding:0!important;display:flex}
+html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u).nm-chatpage .cmf{flex:1 1 auto;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;width:100%;max-width:none;border-radius:0;border-width:0 0 0 0;box-shadow:none}
+html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u).nm-chatpage .cmf .cm-list.full{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u).nm-chatpage .cmf .cm-ft{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+@media(min-width:900px){html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u).nm-chatpage main.cm-main>.wrap{padding:12px 0!important}html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u).nm-chatpage .cmf{border-radius:20px;border-width:1.5px}}
 </style>
 <script id="nm-chat-v2">
 /* ===== Chat v2: mini dropdown + full page, media, voice notes, 24h disappearing, delete options =====
@@ -4442,7 +4459,7 @@ function miniHtml(){ const c=cfgR(S.fanId), b=blockedNow();
   +`<div class="cm-list notranslate" id="cmList">${listHtml(false)}</div>`
   +`<div class="cm-ft"><div class="cm-in"><button type="button" class="cm-ic lk" data-act="chatlock" aria-label="Add photo or video (Full view)">${I('plus',18)}</button><input id="cmIn" placeholder="${b?'Messaging is restricted':'Type a message…'}" maxlength="600" autocomplete="off" ${b?'disabled':''}><button type="button" class="cm-ic lk" data-act="chatlock" aria-label="Voice note (Full view)">${I('mic',18)}</button><button type="button" class="cm-send" data-act="chatmsend" aria-label="Send" ${b?'disabled':''}>${I('send',18)}</button></div></div>`; }
 function viewMessagesV2(f){ chatPrune(); const c=cfgR(f.id), b=isRestricted(f,'Send messages');
-  return `<main class="cm-main"><div class="wrap">${banners(f)}<section class="cmf" id="cmf" aria-label="Chat with MELI">${headHtml(true,c)}
+  return `<main class="cm-main"><div class="wrap"><section class="cmf" id="cmf" aria-label="Chat with MELI">${headHtml(true,c)}
   <div class="cm-menu" hidden><div class="cm-srow"><span class="cm-sl">${I('clock',16)}<span><b>Disappear after 24 hours</b><small>Applies to both of you. Either of you can switch it off.</small></span></span>${swHtml(c)}</div>
    <button type="button" class="cm-srow" data-act="chatclear"><span class="cm-sl">${I('trash',16)}<span><b>Clear chat</b><small>Removes the messages from your side only</small></span></span></button>
    <button type="button" class="cm-srow dg" data-act="chatdelboth"><span class="cm-sl">${I('trash',16)}<span><b>Delete chat for both</b><small>Removes everything from both of your chats</small></span></span></button></div>
@@ -4550,6 +4567,11 @@ window.NMChat={ live, refresh:()=>{ load(); chatPrune(); refresh(false); },
   creatorDelete(fid,id,forEveryone){ mutate(d=>{ const l=d.msgs[fid]||[], i=l.findIndex(m=>m.id===id); if(i<0) return; if(forEveryone) l.splice(i,1); else { l[i].hc=true; if(l[i].hf) l.splice(i,1); } }); },
   creatorClear(fid,forEveryone){ mutate(d=>{ if(forEveryone) d.msgs[fid]=[]; else (d.msgs[fid]||[]).forEach(m=>{ m.hc=true; }); d.msgs[fid]=(d.msgs[fid]||[]).filter(m=>!(m.hf&&m.hc)); }); } };
 
+/* chat page: follow the visible area so the typing box stays above the phone keyboard */
+(function(){ const vv=window.visualViewport; if(!vv) return;
+  const fit=()=>{ const on=document.documentElement.classList.contains('nm-chatpage'); document.documentElement.style.setProperty('--nm-vh',on?Math.round(vv.height)+'px':''); if(on){ window.scrollTo(0,0); const c=document.getElementById('chat'); if(c&&document.activeElement&&document.activeElement.id==='msgIn') c.scrollTop=c.scrollHeight; } };
+  vv.addEventListener('resize',fit); vv.addEventListener('scroll',fit); addEventListener('orientationchange',()=>setTimeout(fit,250));
+  new MutationObserver(fit).observe(document.documentElement,{attributes:true,attributeFilter:['class']}); fit(); })();
 if(S.page==='messages'&&S.fanId&&$('#app main')) try{ render(true); }catch(e){}
 })();
 </script>
@@ -5543,9 +5565,47 @@ html:not(#x):not(#y) .gl-chk input:focus-visible{outline:2px solid var(--gl-rose
 .gl-acts{display:grid;gap:12px;width:100%}
 .gl-copyr{font-size:12px;color:var(--gl-muted)}
 .gl-copyr b{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:600;color:var(--gl-blush);font-size:13.5px;margin-bottom:1px}
-@media(max-width:380px){.gl-card{padding:28px 20px 22px;border-radius:34px}.gl-word{font-size:38px}.gl-two{grid-template-columns:1fr}}
+@media(max-width:380px){.gl-card{padding:28px 20px 22px;border-radius:34px}.gl-word{font-size:38px}}
 @media(max-height:700px){.gl-card{gap:12px;padding-top:26px}.gl-emblem{width:84px;height:84px}.gl-word{font-size:36px}.gl-start{gap:16px}.gl-age{width:84px;height:84px}.gl-age span{font-size:30px}}
 @media(max-height:560px){.gl-emblem{width:56px;height:56px}.gl-word{font-size:30px}.gl-card{gap:9px;padding:18px 20px 16px}.gl-copy{font-size:13px;line-height:1.4}.gl-age{display:none}.gl-btn{min-height:44px}}
+
+/* ===== Login & sign-up: one stable screen, no scrolling =====
+   - inputs are 16px so iPhones never zoom the page when a field is tapped
+   - the card never rebuilds in the background (see render()), so nothing flashes or clears
+   - opening "continue with email" swaps the card to a compact form that fits the screen */
+main.auth-solo{height:100vh;height:100dvh;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html:not(#x):not(#y) main.gl-solo .gl-in{font-size:16px;touch-action:manipulation}
+html:not(#x):not(#y) main.gl-solo input[type=date].gl-in{appearance:none;-webkit-appearance:none;line-height:1.2}
+.gl-card{animation-duration:.45s}
+.gl-card.is-open .gl-email{animation-duration:.25s}
+.gl-gbtn:empty{pointer-events:none}  /* if Google's own button can't load, the styled button underneath must still receive the tap */
+@keyframes glIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.gl-card.is-open{width:min(100%,500px);padding:14px 18px 12px;gap:6px;border-radius:26px;justify-content:flex-start}
+.gl-card.is-open .gl-brand{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 44px;min-height:38px}
+.gl-card.is-open .gl-emblem{width:34px;height:34px}
+.gl-card.is-open .gl-word{font-size:25px}
+.gl-card.is-open .gl-tag,.gl-card.is-open .gl-gw{display:none}
+.gl-card.is-open .gl-start{margin:0;gap:0}
+.gl-card.is-open .gl-back{top:10px;left:12px;width:34px;height:34px}
+.gl-card.is-open .gl-email,.gl-card.is-open .gl-f{gap:7px;margin-top:2px}
+.gl-card.is-open .gl-h{font-size:20px;margin:2px 0 0}
+.gl-card.is-open .gl-p{font-size:12.5px;line-height:1.35;margin:0 0 2px;max-width:none}
+.gl-acts2{grid-template-columns:1fr 1.6fr}
+.gl-card.is-open .gl-fr{gap:3px}
+.gl-card.is-open .gl-fr label{font-size:11.5px;line-height:1.1}
+.gl-card.is-open .gl-two{gap:8px}
+html:not(#x):not(#y) main.gl-solo .gl-card.is-open .gl-in{min-height:42px;padding:8px 12px;border-radius:13px}
+html:not(#x):not(#y) main.gl-solo .gl-card.is-open select.gl-in{padding-right:32px;background-position:right 11px center!important;text-overflow:ellipsis}
+.gl-card.is-open .gl-pw .gl-in{padding-right:38px}
+.gl-card.is-open .gl-pw .pw-eye{width:34px;height:34px;right:2px}
+.gl-card.is-open .gl-chk{font-size:11.5px;line-height:1.32;gap:9px}
+html:not(#x):not(#y) .gl-card.is-open .gl-chk input{width:18px;height:18px;border-radius:6px}
+.gl-card.is-open .capw{height:62px}
+.gl-card.is-open .gl-btn{min-height:46px;border-radius:15px;font-size:15.5px}
+.gl-card.is-open .gl-foot{margin:0;font-size:13px}
+@media(max-width:380px){.gl-card.is-open{padding:12px 14px 10px}.gl-card.is-open .gl-two{gap:6px}.gl-card.is-open .gl-fr label{font-size:11px}}
+@media(max-height:700px){.gl-card.is-open{padding-top:10px;gap:4px}.gl-card.is-open .gl-email{gap:5px}.gl-card.is-open .gl-brand{min-height:32px}.gl-card.is-open .gl-emblem{width:28px;height:28px}.gl-card.is-open .gl-word{font-size:22px}html:not(#x):not(#y) main.gl-solo .gl-card.is-open .gl-in{min-height:38px;padding-top:6px;padding-bottom:6px}.gl-card.is-open .gl-btn{min-height:42px}.gl-card.is-open .capw{height:60px}}
+@media(max-height:600px){.gl-card.is-open .gl-emblem{display:none}.gl-card.is-open .gl-foot{display:none}}
 </style>
 </body>
 </html>
