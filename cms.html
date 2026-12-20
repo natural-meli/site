@@ -1204,7 +1204,7 @@ views.inbox = () => {
 /* Connection check */
 views.wirecheck = () => head('Connection Check', 'Tests every part of the server this control centre depends on. Red = missing on the server.', `<button class="btn pri" data-a="runwire">${I('pulse')} Run check</button>`) + `<div class="card" id="wireOut"><p class="mut">Press “Run check”.</p></div>`;
 const WIRE = [['Admin session','/api/admin/me'],['Overview','/api/admin/dashboard'],['Settings','/api/admin/settings'],['File upload (needed for pictures and videos)','/api/admin/uploads','OPTIONS'],['Paygate settings','/api/admin/paygate/settings'],['Paygate status','/api/admin/paygate/status'],
-  ...Object.values(MODS).map(m => [m.title, '/api/admin/' + m.path + '?limit=1']), ['Payment requests','/api/admin/payment-requests?limit=1'],['Messages','/api/admin/conversations?limit=1'],['Public advertisements (what the website shows)','/api/ads'],['Public site content (what visitors read)','/api/homepage'],['Public pages','/api/pages'],['Public settings','/api/settings']];
+  ...Object.values(MODS).map(m => [m.title, '/api/admin/' + m.path + '?limit=1']), ['Payment requests','/api/admin/payment-requests?limit=1'],['Messages','/api/admin/conversations?limit=1'],['Public advertisements (what the website shows)','/api/ads'],['Public gallery feed (what members see) — at least one of the next four must be green','/api/content'],['Public gallery feed · option 2','/api/public/content'],['Public gallery feed · option 3','/api/gallery'],['Public gallery feed · option 4','/api/public/gallery'],['Public site content (what visitors read)','/api/homepage'],['Public pages','/api/pages'],['Public settings','/api/settings']];
 
 /* ---------- render ---------- */
 function render() {
@@ -1219,6 +1219,12 @@ function render() {
 }
 window.addEventListener('hashchange', () => { if (authed) pendingScroll = null; render(); saveSession(); });
 
+/* Reads a member's current wallet balance from the server (null when the server does not say) */
+async function memberBalance(id) {
+  try { const j = await api('/api/admin/members/' + id), m = (j && (j.data || j.member)) || j || {};
+    const v = m.token_balance ?? m.tokens ?? m.wallet_balance ?? (m.wallet && m.wallet.balance);
+    return v == null || isNaN(Number(v)) ? null : Number(v); } catch (e) { return null; }
+}
 /* ---------- actions ---------- */
 const A = {
   go: el => go(el.dataset.r),
@@ -1237,12 +1243,28 @@ const A = {
     const cur = m.isOn ? m.isOn(r) : m.act === 'enabled' ? !(r.enabled === false || r.enabled === 0) : (r[m.act] === undefined ? true : truthy(r[m.act]));
     try { await api('/api/admin/' + m.path + '/' + r.id, 'PUT', m.setOn ? m.setOn(!cur) : {[m.act]: !cur}); delete D[k]; render(); } catch (e) { toast(e.message); } },
   payok: el => decide(el.dataset.id, true), payno: el => decide(el.dataset.id, false),
-  gifttokens: el => { const id = el.dataset.id; modal('Gift tokens', buildForm([{n:'tokens',l:'Tokens',t:'number',min:1,req:1},{n:'note',l:'Note (optional)'}], {}), 'Gift tokens', async fd => {
-    const tokens = Number(fd.get('tokens')); if (!(tokens > 0)) return false;
-    const body = {member_id:id, tokens, amount:tokens, type:'credit', source:'admin_gift', note:fd.get('note') || ''};
-    for (const [p, m] of [['/api/admin/members/' + id + '/credit-tokens','POST'],['/api/admin/wallet-transactions','POST']]) {
-      try { await api(p, m, body); toast(tokens + ' tokens added'); delete D.members; render(); return; } catch (e) { if (!/404|405/.test(e.message)) throw e; } }
-    throw new Error('The server has no token-credit route yet — see Connection Check.'); }); },
+  gifttokens: el => { const id = el.dataset.id, mem = rowOf('members', id) || {}, who = mem.name || mem.full_name || mem.username || mem.email || 'this member';
+    const shown = Number(mem.token_balance ?? mem.tokens ?? 0) || 0;
+    modal('Gift tokens', `<p class="mut sm" style="margin:0 0 12px">To <b>${esc(who)}</b> · current wallet: <b>${num(shown)}</b> tokens. Gifted tokens go straight into the member's wallet and can be used for upgrades and paid features.</p>` + buildForm([{n:'tokens',l:'Tokens',t:'number',min:1,req:1},{n:'note',l:'Note (optional)'}], {}), 'Gift tokens', async fd => {
+    const tokens = Math.floor(Number(fd.get('tokens'))); if (!(tokens > 0)) return false;
+    const note = fd.get('note') || '';
+    const before = await memberBalance(id), base = before == null ? shown : before;
+    const body = {member_id:id, tokens, amount:tokens, type:'credit', source:'admin_gift', note};
+    const tries = [['/api/admin/members/' + id + '/credit-tokens', 'POST', body], ['/api/admin/wallet-transactions', 'POST', body]];
+    let credited = false, reachable = false;
+    for (const [path, method, b] of tries) {
+      try { await api(path, method, b); reachable = true; } catch (e) { if (/404|405/.test(e.message)) continue; throw e; }
+      const after = await memberBalance(id);                       // confirm the wallet really went up
+      if (after == null || after >= base + tokens) { credited = true; var finalBal = after == null ? base + tokens : after; break; }
+    }
+    if (!credited && reachable) {                                   // server logged the gift but did not move the balance: set it directly
+      try { await api('/api/admin/members/' + id, 'PUT', {token_balance: base + tokens}); } catch (e) {}
+      const after = await memberBalance(id);
+      if (after != null && after >= base + tokens) { credited = true; finalBal = after; }
+    }
+    if (!credited) throw new Error(reachable ? 'The server accepted the gift but the wallet balance did not change. Check the server’s credit route — see Connection Check.' : 'The server has no token-credit route yet — see Connection Check.');
+    toast(num(tokens) + ' tokens added to ' + who + '’s wallet · balance ' + num(finalBal));
+    delete D.members; delete D['wallet-transactions']; render(); }); },
   pgtest: async () => { try { const j = await api('/api/admin/paygate/test', 'POST', {}); toast(j.message || 'Paygate responded OK'); } catch (e) { try { PGSTAT = await api('/api/admin/paygate/status'); toast('Status checked'); render(); } catch (e2) { toast(e.message); } } },
   thread: async el => { const id = el.dataset.id; let msgs = []; try { msgs = listOf(await api('/api/admin/conversations/' + id + '/messages')); } catch (e) { const c = rowOf('conversations', id); msgs = (c && c.messages) || []; }
     modal('Conversation', `<div style="max-height:46vh;overflow:auto;margin-bottom:12px">${msgs.length ? msgs.map(m => `<p style="margin:0 0 10px"><b>${esc(m.sender === 'admin' || m.from_admin ? 'You' : (m.sender_name || 'Member'))}</b> <span class="mut sm">${ftime(m.created_at)}</span><br>${esc(m.body || m.message || '')}</p>`).join('') : '<p class="mut">No messages loaded.</p>'}</div>${buildForm([{n:'body',l:'Reply',area:1,rows:3,req:1}], {})}`, 'Send reply',
