@@ -19,15 +19,10 @@
 })();
 </script>
 
-<script>
-/* Apply the saved look before the first paint (no flash). Only a real choice made on this page is ever saved. */
-(function(){var ok=/^(hell\.(lust|satan)|heaven\.glory|night\.romantic)$/,k='';try{k=localStorage.getItem('nm_theme')||'';}catch(e){}
- if(!ok.test(k))k='hell.lust';var p=k.split('.'),d=document.documentElement;d.dataset.theme=p[0];d.dataset.mood=p[1];})();
-</script>
 <base href="./">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="#10030a" name="theme-color"/>
+<meta content="#14030c" name="theme-color"/>
 <meta content="Natural Meli — an intimate members' sanctuary for stories, photography, videos and private experiences." name="description"/>
 <title>Natural Meli | Private Members' Sanctuary</title>
 <meta content="API-ready public homepage; configure window.NATURAL_MELI_CMS.endpoint to connect CMS content." name="natural-meli-cms"/>
@@ -228,11 +223,6 @@
 #nmLlist small:empty{display:none}
 #nmLlist .none{padding:10px;font-size:13px;color:#d9b8c8}
 #nmGtBox{position:fixed!important;left:-10000px!important;top:0!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
-html[data-theme="heaven"][data-mood="glory"] .nm-lang-pill{background:rgba(255,248,238,.95);color:#54351e;border-color:#e5bd76}
-html[data-theme="heaven"][data-mood="glory"] .nm-lang-pop{background:linear-gradient(#fffaf2,#fff3e0) padding-box,linear-gradient(150deg,#e5bd76,#f3dcae) border-box;color:#30201a}
-html[data-theme="heaven"][data-mood="glory"] .nm-lang-pop:before{background:#fffaf2;border-color:#e5bd76}
-html[data-theme="heaven"][data-mood="glory"] #nmLq{color:#30201a;background-color:rgba(0,0,0,.04)}
-html[data-theme="heaven"][data-mood="glory"] #nmLlist small{color:#7a5a3c}
 @media(max-width:520px){.nm-lang-pill{top:76px}.nm-lang-pop{top:112px}}
 </style>
 <style>
@@ -301,6 +291,21 @@ html[data-theme="heaven"][data-mood="glory"] #nmLlist small{color:#7a5a3c}
     -webkit-mask-image:linear-gradient(0deg,transparent 0,#000 38%);mask-image:linear-gradient(0deg,transparent 0,#000 38%)}
 }
 </style>
+<style id="nm-home-colors">
+/* Homepage colours: one fixed look, matching consent.html. Themes live in the member dashboard only. */
+:root{--bg:#14030c;--line:rgba(255,170,200,.3);--pink:#ff6f9c;--gold:#f3d9b3;--muted:#ffdbe7}
+body,.hero{background-color:#14030c}
+body{background-image:radial-gradient(520px 420px at 8% 4%,rgba(255,60,140,.45),transparent 65%),radial-gradient(560px 460px at 100% 30%,rgba(150,70,255,.35),transparent 65%),radial-gradient(640px 480px at 100% 100%,rgba(255,45,120,.45),transparent 65%);mix-blend-mode:screen;background-attachment:fixed}
+#home>section:not(.hero),#home>section:not(.hero)>div{background-color:transparent}
+.nm-public-header{background:rgba(20,3,12,.92);border-bottom-color:rgba(255,170,200,.4)}
+.hero:before{background:linear-gradient(90deg,#14030c 0%,rgba(20,3,12,.92) 24%,rgba(20,3,12,.55) 49%,rgba(20,3,12,.08) 82%),linear-gradient(0deg,#14030c 0%,transparent 32%)}
+@media(max-width:767px){.hero:before{background:linear-gradient(0deg,#14030c 3%,rgba(20,3,12,.9) 28%,rgba(20,3,12,.18) 78%,transparent)}}
+#home h1,#home h2,.nm-brand{color:#f3d9b3}
+.eyebrow{color:#ffb3cc}
+.btn-primary,.nm-login-btn,.nm-menu-actions button+button{background:linear-gradient(135deg,#ff6f9c,#e0306a 55%,#a81645);border-color:rgba(255,200,220,.7);color:#fff}
+.btn-outline{border-color:rgba(255,170,200,.55)}
+.nm-glass{border-color:rgba(255,170,200,.5)}
+</style>
 </head>
 <body>
 <header class="site-header nm-public-header">
@@ -318,13 +323,6 @@ html[data-theme="heaven"][data-mood="glory"] #nmLlist small{color:#7a5a3c}
     <a href="#" onclick="nav('login');return false;">Videos</a><a href="stories.html">Stories</a>
     <a href="#" onclick="nav('login');return false;">Lives</a><a href="#membership">Membership</a>
     <a href="#" onclick="nav('login');return false;">Account / Login</a>
-    <button type="button" id="nmThemeTrigger">✦ Theme <span>Choose your look</span></button>
-    <div class="nm-theme-list" id="nmThemeList" hidden>
-      <button data-theme-choice="hell.lust">Lust <small>Rose · Burgundy</small></button>
-      <button data-theme-choice="hell.satan">Satan <small>Crimson · Ember</small></button>
-      <button data-theme-choice="heaven.glory">Glory <small>Ivory · Gold</small></button>
-      <button data-theme-choice="night.romantic">Romantic <small>Blush · Plum</small></button>
-    </div>
     <div class="nm-menu-actions"><button onclick="nav('login')">Log in</button><button onclick="nav('register')">Join free</button></div>
   </div>
 </header>
@@ -631,6 +629,8 @@ window.NATURAL_MELI_CMS = window.NATURAL_MELI_CMS || {
           main.appendChild(el);
           if(el.dataset.sectionKey==="hero" && afterHero) main.appendChild(afterHero);
         });
+        /* plans always come before stories, and stories stay last, whatever order the CMS saved */
+        ["membership","stories"].forEach(k=>{const el=document.querySelector('[data-section-key="'+k+'"]');if(el)main.appendChild(el);});
       }
     }
     if(data.footer){
@@ -802,21 +802,7 @@ window.NATURAL_MELI_CMS = window.NATURAL_MELI_CMS || {
 .nm-menu-actions{display:flex;gap:8px;padding:10px 5px 4px;border-top:1px solid rgba(243,106,165,.2)}
 .nm-menu-actions button{flex:1;border:1px solid #c85b87;border-radius:9px;padding:10px;color:#fff;background:#651b3c;cursor:pointer}
 .nm-menu-actions button+button{background:linear-gradient(120deg,#f36aa5,#a82b59)}
-.nm-theme-list{padding:4px 8px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.nm-theme-list[hidden]{display:none}.nm-theme-list button{border:1px solid rgba(243,106,165,.25);border-radius:9px;background:#210713;color:#fff;padding:10px;text-align:left;cursor:pointer;font-size:12px}
-.nm-theme-list small{display:block;color:#d9b8c8;margin-top:4px;font-size:10px}
 
-html[data-theme="hell"][data-mood="lust"] body{background:#17030c;color:#fff0f5}
-html[data-theme="hell"][data-mood="lust"] .site-header{background:rgba(23,3,12,.94);border-color:rgba(255,46,126,.35)}
-html[data-theme="hell"][data-mood="lust"] .hero{background-color:#17030c}
-html[data-theme="hell"][data-mood="lust"] .hero:before{background-color:transparent}
-html[data-theme="hell"][data-mood="lust"] .membership-card,html[data-theme="hell"][data-mood="lust"] .story-card{border-color:rgba(255,46,126,.3)}
-html[data-theme="hell"][data-mood="satan"] body{background:#0c0303}
-html[data-theme="heaven"][data-mood="glory"] body{background:#fff8ee;color:#30201a}
-html[data-theme="heaven"][data-mood="glory"] .site-header{background:rgba(255,248,238,.96);color:#30201a;border-color:#e5bd76}
-html[data-theme="heaven"][data-mood="glory"] .nm-brand,html[data-theme="heaven"][data-mood="glory"] .nm-menu-trigger{color:#54351e}
-html[data-theme="night"][data-mood="romantic"] body{background:#1a0d18}
-html[data-theme="night"][data-mood="romantic"] .site-header{background:rgba(26,13,24,.95)}
 @media(max-width:520px){.nm-head-inner{height:68px}.nm-public-header{min-height:68px}.nm-dropdown{top:74px}}
 @media(min-width:900px){.nm-menu-dropdown{right:max(calc((100vw - 1280px)/2 + 38px),24px)}}
 </style>
@@ -825,12 +811,8 @@ html[data-theme="night"][data-mood="romantic"] .site-header{background:rgba(26,1
 (function(){
  function toggle(id,other){const el=document.getElementById(id),o=document.getElementById(other);el.hidden=!el.hidden;o.hidden=true;}
  document.getElementById('nmMenuTrigger').addEventListener('click',()=>toggle('nmMenuDropdown','nmLangPop'));
- document.getElementById('nmThemeTrigger').addEventListener('click',()=>{const x=document.getElementById('nmThemeList');x.hidden=!x.hidden;});
- function applyTheme(key,save){const [t,m]=key.split('.');document.documentElement.dataset.theme=t;document.documentElement.dataset.mood=m;if(save){try{localStorage.setItem('nm_theme',key);document.cookie='nm_theme='+encodeURIComponent(key)+';path=/;max-age=31536000;SameSite=Lax';}catch(e){}}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===key)));}
- document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{applyTheme(b.dataset.themeChoice,true);document.getElementById('nmThemeList').hidden=true;document.getElementById('nmMenuDropdown').hidden=true;}));
- let initial='hell.lust';try{initial=localStorage.getItem('nm_theme')||initial;}catch(e){}if(!/^(hell\.(lust|satan)|heaven\.glory|night\.romantic)$/.test(initial))initial='hell.lust';applyTheme(initial,false);
   document.addEventListener('click',e=>{const dd=document.getElementById('nmMenuDropdown');if(!e.target.closest('.nm-dropdown,.nm-menu-trigger,.nm-lang-pill')||e.target.closest('#nmMenuDropdown a')){dd.hidden=true;}});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('nmMenuDropdown').hidden=true;const t=document.getElementById('nmThemeList');if(t)t.hidden=true;}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('nmMenuDropdown').hidden=true;}});
 })();
 </script>
 <style>
