@@ -452,7 +452,7 @@ html{overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;overscroll-beha
 body{overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%;position:relative;overscroll-behavior-x:none}
 main,header,footer,section{max-width:100%;min-width:0}
 .wrap{min-width:0}
-img,video,svg,canvas,iframe,table,pre{max-width:100%}
+img,video,svg,canvas,iframe:not([src*="recaptcha"]),table,pre{max-width:100%}
 main.pub>.wrap::before{left:0!important}
 main.pub>.wrap::after{right:0!important}
 .sheet,.ovl>*{max-width:100%}
@@ -570,7 +570,7 @@ body{min-height:100vh;min-height:100dvh}
 .nav{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 #toast{max-width:min(90vw,420px)}
 /* never let media or long words break the layout */
-video,iframe,canvas{max-width:100%;height:auto}
+video,iframe:not([src*="recaptcha"]),canvas{max-width:100%;height:auto}
 
 @media(max-height:520px) and (orientation:landscape){.hero h1{font-size:34px!important;margin:6px 0 8px}.hero p{font-size:14.5px}.pub .hero{padding:22px 24px 18px}}
 
@@ -3530,7 +3530,7 @@ main.pub>.wrap::after{background:radial-gradient(circle,var(--rose) 0%,transpare
 
 /* ---- fit every screen; nothing gets cut off when actions open sheets, menus, toasts or the keyboard ---- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-img,video,canvas,iframe{max-width:100%}
+img,video,canvas,iframe:not([src*="recaptcha"]){max-width:100%}
 h1,h2,h3,h4{overflow-wrap:break-word}
 table{max-width:100%}
 pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -5592,6 +5592,8 @@ html:not(#x):not(#y) .gl-card.is-open .gl-chk input{width:18px;height:18px;borde
 <style id="nm-captcha-fix">
 /* reCAPTCHA at its real size: no scaling, no clipping (scaling broke its edges and its image-challenge popup) */
 .capw,.gl-card.is-open .capw{height:auto!important;min-height:78px;overflow:visible!important;display:flex;justify-content:center;align-items:flex-start;width:100%}
+#nmCaptcha iframe,iframe[src*="recaptcha/api2/anchor"]{width:304px!important;height:78px!important;max-width:none!important}
+iframe[src*="recaptcha/api2/bframe"]{max-width:none!important}
 .capw #nmCaptcha,.gl-card.is-open .capw #nmCaptcha{transform:none!important;width:304px;height:78px;flex:none;margin:0!important}
 @media(max-width:340px){.capw,.gl-card.is-open .capw{min-height:64px}.capw #nmCaptcha,.gl-card.is-open .capw #nmCaptcha{transform:scale(.82)!important;transform-origin:center top;margin-bottom:-14px!important}}
 .gl-code{letter-spacing:.35em;text-align:center;font-size:22px!important}
