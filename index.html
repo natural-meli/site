@@ -958,6 +958,13 @@ body{top:0!important}
  #stories .story-tagline{margin-top:16px}
 }
 </style>
+<script>
+/* pages published in the CMS appear in the menu */
+fetch("https://api.melinatural.com/api/pages",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+  var a=document.querySelector("#nmMenuDropdown .nm-menu-actions"); if(!a) return;
+  (j.pages||[]).forEach(function(p){var l=document.createElement("a");l.href="page.html?p="+encodeURIComponent(p.slug);l.textContent=p.title;a.parentNode.insertBefore(l,a);});
+}).catch(function(){});
+</script>
 <script src="idle.js"></script>
 </body>
 </html>

@@ -1080,6 +1080,7 @@ const LEGAL={
 const DAYN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const fmtT=s=>{const [h,m]=s.split(':').map(Number);return ((h%12)||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'AM':'PM');};
 function occ(s){
+  if(s.iso){ const ms=Date.parse(s.iso)-Date.now(); return {s,ms,live:!!s.on||(ms<=0&&ms>-(s.len||60)*6e4)}; }
   const now=new Date(new Date().toLocaleString('en-US',{timeZone:SHOW_TZ})), [h,m]=s.at.split(':').map(Number), t=new Date(now);
   t.setHours(h,m,0,0); t.setDate(t.getDate()+((s.day-now.getDay()+7)%7));
   let ms=t-now; if(ms<=0) ms+=7*864e5;
@@ -1215,6 +1216,20 @@ async function nmLoadContent(){
     }catch(e){ /* offline or server busy: keep what is on screen */ }
   }
 }
+/* ---------- live shows published in the CMS (the built-in weekly schedule stays until there is one) ---------- */
+const NM_SHOWS_BUILTIN=SHOWS;
+async function nmLoadShows(){
+  try{
+    const r=await fetch(NM_API_BASE+'/api/live-shows',{headers:Object.assign({Accept:'application/json'},nmToken()?{Authorization:'Bearer '+nmToken()}:{}),cache:'no-store'}); if(!r.ok) return;
+    const rows=((await r.json()).items||[]).filter(x=>x.scheduled_at&&(x.status==='live'||Date.parse(x.scheduled_at)+(x.duration_minutes||60)*6e4>Date.now()));
+    const list=rows.map(x=>{ const d=new Date(new Date(x.scheduled_at).toLocaleString('en-US',{timeZone:SHOW_TZ})), v=String(x.visibility||'').toLowerCase();
+      return {iso:x.scheduled_at,on:x.status==='live',day:d.getDay(),at:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),len:x.duration_minutes||60,title:x.title,desc:x.description||'',tier:v==='vip'?'vip':(v==='premium'||v==='subscribers'?'premium':'free')}; });
+    SHOWS=list.length?list:NM_SHOWS_BUILTIN;
+    const now=rows.find(x=>x.streaming_url&&/^https:/i.test(x.streaming_url)&&x.status==='live');
+    if(now){ LIVE.embed=now.streaming_url; LIVE.tier=list[rows.indexOf(now)].tier; }
+  }catch(e){}
+}
+nmLoadShows(); setInterval(()=>{ if(!document.hidden) nmLoadShows(); },300000);
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now()-NM_CT_AT>120000){ nmLoadContent(); nmLoadAds(); } });
 setInterval(()=>{ if(!document.hidden){ nmLoadContent(); nmLoadAds(); } },300000);
 /* ---------- Plan access: asked from the CMS/server, kept in memory only ----------

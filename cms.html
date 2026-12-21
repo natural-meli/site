@@ -470,8 +470,21 @@ function ctl(f, v) {
 const buildForm = (fields, v = {}) => { let out = '', row = []; 
   const flush = () => { if (row.length) { out += `<div class="row2">${row.join('')}</div>`; row = []; } };
   fields.forEach(f => { if (f.half) { row.push(ctl(f, v)); if (row.length === 2) flush(); } else { flush(); out += ctl(f, v); } }); flush(); return out; };
+async function uploadVideo(file) {
+  const s = await api('/api/admin/media/video/start', 'POST', {name: file.name, size: file.size});
+  const q = '?upload_id=' + encodeURIComponent(s.upload_id), SIZE = 50 * 1024 * 1024, parts = [];
+  try {
+    for (let i = 0, n = 1; i < file.size; i += SIZE, n++) {
+      toast('Uploading video ' + Math.round(i / file.size * 100) + '%');
+      const p = await api('/api/admin/media/' + s.id + '/part' + q + '&n=' + n, 'PUT', file.slice(i, i + SIZE), true);
+      parts.push({part_number: p.part_number, etag: p.etag});
+    }
+    return (await api('/api/admin/media/' + s.id + '/complete', 'POST', {upload_id: s.upload_id, parts})).url;
+  } catch (e) { try { await api('/api/admin/media/' + s.id + '/upload' + q, 'DELETE'); } catch (x) {} throw e; }
+}
 async function upload(file) {
   toast('Uploading ' + file.name + '…');
+  if (/^video\//.test(file.type)) return uploadVideo(file);
   const fd = new FormData(); fd.append('file', file);
   const j = await api('/api/admin/uploads', 'POST', fd, true);
   const u = j.url || j.file_url || (j.file && (j.file.url || j.file.file_url)) || (j.data && (j.data.url || j.data.file_url));
@@ -590,16 +603,16 @@ function adPreview(r) {
   return '<p class="mut">This ad has no code or banner image yet.</p>';
 }
 const MODS = {
-  content:{title:'Content Studio', sub:'Photos, videos and posts members see, by tier.', icon:'file', path:'content', act:'is_published', actLabel:'Published',
-    cols:[['Title', r => `<b>${esc(r.title)}</b>`], ['Type', r => esc(r.type || '')], ['Category', r => esc(r.category || r.category_name || '')], ['Access', r => tchip(r.visibility || r.tier)], ['Status', r => statusChip(r.status)], ['Price', r => Number(r.price) ? money(r.price) : '—'], ['Created', r => fdate(r.created_at)]],
+  content:{title:'Content Studio', sub:'Photos, videos and posts members see, by tier.', icon:'file', path:'content', act:'status', actLabel:'Published', isOn: r => r.status === 'published', setOn: on => ({status: on ? 'published' : 'draft'}),
+    cols:[['Title', r => `<b>${esc(r.title)}</b>`], ['Type', r => esc(r.content_type || '')], ['Category', r => esc(r.category || r.category_name || '')], ['Access', r => tchip(r.visibility || r.tier)], ['Status', r => statusChip(r.status)], ['Created', r => fdate(r.created_at)]],
     fields:[{n:'title',l:'Title',req:1},{n:'type',l:'Type',opts:[['photo','Photo'],['set','Photo set'],['video','Video']],half:1},{n:'category',l:'Category',half:1,hint:'Type any name — members filter by it'},
       {n:'visibility',l:'Who can see it',opts:TIER_OPTS,half:1},{n:'status',l:'Status',opts:[['published','Published'],['draft','Draft']],half:1},
       {n:'media_url',l:'Main photo or video',up:'image,video'},{n:'thumbnail_url',l:'Preview image',up:'image'},
-      {n:'body',l:'Caption / description',area:1},{n:'price',l:'Pay-per-view price in USD (0 = included)',t:'number',step:'0.01',min:0}]},
+      {n:'body',l:'Caption / description',area:1}]},
   plans:{title:'Membership Plans', sub:'Names, prices and benefits shown on the site.', icon:'layers', path:'plans', act:'is_active',
-    cols:[['Plan', r => `<b>${esc(r.name || r.plan_name)}</b>`], ['Price', r => money(r.price)], ['Months', r => esc(r.duration_months || r.months || '')], ['Active', r => statusChip(truthy(r.is_active) || r.is_active === undefined ? 'active' : 'off')]],
-    fields:[{n:'name',l:'Plan name',req:1,half:1},{n:'tier',l:'Tier',opts:TIER_OPTS,half:1},{n:'price',l:'Price (USD)',t:'number',step:'0.01',min:0,req:1,half:1},{n:'duration_months',l:'Months',t:'number',min:1,half:1},
-      {n:'badge',l:'Small badge text'},{n:'ribbon',l:'Ribbon (e.g. Most popular)'},{n:'features',l:'Benefits — one per line',area:1,rows:6},{n:'is_active',l:'Show on site',bool:1,yes:'Yes',no:'No'}]},
+    cols:[['Plan', r => `<b>${esc(r.name || r.plan_name)}</b>`], ['Price', r => money(r.price)], ['Days', r => esc(r.duration_days || '')], ['Active', r => statusChip(truthy(r.is_active) || r.is_active === undefined ? 'active' : 'off')]],
+    fields:[{n:'name',l:'Plan name',req:1,half:1},{n:'price',l:'Price (USD)',t:'number',step:'0.01',min:0,req:1,half:1},{n:'duration_months',l:'Months',t:'number',min:1,half:1},
+      {n:'description',l:'Small badge text'},{n:'features',l:'Benefits — one per line',area:1,rows:6},{n:'is_active',l:'Show on site',bool:1,yes:'Yes',no:'No'}]},
   'token-packages':{title:'Token Packages', sub:'Packages members buy with Paygate or other methods.', icon:'card', path:'token-packages', act:'is_active',
     cols:[['Package', r => `<b>${esc(r.name || r.title)}</b>`], ['Tokens', r => num(r.tokens || r.amount)], ['Price', r => money(r.price)], ['Active', r => statusChip(truthy(r.is_active) || r.is_active === undefined ? 'active' : 'off')]],
     fields:[{n:'name',l:'Package name',req:1},{n:'tokens',l:'Tokens',t:'number',min:1,req:1,half:1},{n:'price',l:'Price (USD)',t:'number',step:'0.01',min:0,req:1,half:1},{n:'bonus_tokens',l:'Bonus tokens',t:'number',min:0},{n:'is_active',l:'Show on site',bool:1,yes:'Yes',no:'No'}]},
@@ -621,13 +634,13 @@ const MODS = {
       {n:'status',l:'Status',opts:[['active','Live'],['inactive','Off (saved, not shown)'],['paused','Paused']],half:1},
       {n:'image_url',l:'Or: banner image (use this OR the ad code)',up:'image'},{n:'destination_url',l:'Link when the banner is clicked',t:'url',ph:'https://'},
       {n:'start_date',l:'Starts (empty = now)',t:'date',half:1},{n:'end_date',l:'Ends (empty = no end)',t:'date',half:1}]},
-  pages:{title:'Pages', sub:'Terms, Privacy, About and any other page of text.', icon:'scroll', path:'pages', act:'is_active',
-    cols:[['Page', r => `<b>${esc(r.title)}</b>`], ['Address', r => `<code>${esc(r.slug || '')}</code>`], ['Updated', r => fdate(r.updated_at || r.created_at)], ['Status', r => statusChip(r.is_active === false || r.is_active === 0 ? 'off' : 'active')]],
+  pages:{title:'Pages', sub:'Terms, Privacy, About and any other page of text.', icon:'scroll', path:'pages', act:'status', actLabel:'Published', isOn: r => r.status === 'published', setOn: on => ({status: on ? 'published' : 'draft'}),
+    cols:[['Page', r => `<b>${esc(r.title)}</b>`], ['Address', r => `<code>${esc(r.slug || '')}</code>`], ['Updated', r => fdate(r.updated_at || r.created_at)], ['Status', r => statusChip(r.status)]],
     fields:[{n:'title',l:'Page title',req:1,half:1},{n:'slug',l:'Address (e.g. terms)',req:1,half:1},{n:'content',l:'Page text (HTML allowed)',area:1,rows:12},{n:'is_active',l:'Published',bool:1,yes:'Yes',no:'No'}]},
-  'live-shows':{title:'Live Shows', sub:'Schedule shows members can join.', icon:'live', path:'live-shows', act:'is_active',
-    cols:[['Show', r => `<b>${esc(r.title)}</b>`], ['Room', r => esc(r.room || '')], ['Starts', r => ftime(r.starts_at || r.start_time)], ['Minutes', r => esc(r.duration_minutes || r.mins || '')], ['For', r => tchip(r.visibility || r.tier)], ['Status', r => statusChip(r.is_active === false || r.is_active === 0 ? 'off' : 'active')]],
-    fields:[{n:'title',l:'Title',req:1},{n:'room',l:'Room',opts:[['chat','Chat & Chill'],['lounge','Premium Lounge'],['diamond','Diamond Elite Hour']],half:1},{n:'visibility',l:'Who can join',opts:TIER_OPTS,half:1},
-      {n:'starts_at',l:'Starts',t:'datetime-local',req:1,half:1},{n:'duration_minutes',l:'Minutes',t:'number',min:1,half:1},{n:'description',l:'Description',area:1,rows:3},{n:'is_active',l:'Visible',bool:1,yes:'Yes',no:'No'}]},
+  'live-shows':{title:'Live Shows', sub:'Upcoming shows appear in the member dashboard.', icon:'live', path:'live-shows',
+    cols:[['Show', r => `<b>${esc(r.title)}</b>`], ['Starts', r => ftime(r.scheduled_at)], ['Minutes', r => esc(r.duration_minutes || '')], ['For', r => tchip(r.visibility)], ['Status', r => statusChip(r.status)]],
+    fields:[{n:'title',l:'Title',req:1},{n:'visibility',l:'Who can join',opts:TIER_OPTS,half:1},{n:'status',l:'Status',opts:[['scheduled','Scheduled'],['live','Live now'],['ended','Ended'],['cancelled','Cancelled']],half:1},
+      {n:'starts_at',l:'Starts',t:'datetime-local',req:1,half:1},{n:'duration_minutes',l:'Minutes',t:'number',min:1,half:1},{n:'streaming_url',l:'Stream link (https)',t:'url'},{n:'description',l:'Description',area:1,rows:3}]},
   'cloud9-keys':{title:'Cloud9 Room', sub:'Access keys and entries for the private one-on-one room.', icon:'cloud', path:'cloud9-keys', act:'is_active',
     cols:[['Name', r => `<b>${esc(r.title || r.name || r.label || '')}</b>`], ['Key', r => `<code>${esc(r.key || r.code || r.access_key || '')}</code>`], ['Member', r => esc(r.member_name || r.username || '')], ['Status', r => statusChip(r.status || (r.is_active === false ? 'off' : 'active'))]],
     fields:[{n:'title',l:'Name',req:1},{n:'access_key',l:'Access key'},{n:'member_id',l:'Member ID (optional)'},{n:'is_active',l:'Active',bool:1,yes:'Yes',no:'No'}]},
@@ -694,14 +707,24 @@ function moduleView(k) {
 const rowOf = (k, id) => (D[k] || []).find(x => String(x.id) === String(id));
 function prep(k, f, r) {   // turn server values into form values
   const v = {...r};
-  if (k === 'plans' && Array.isArray(r.features)) v.features = r.features.join('\n');
+  if (k === 'plans') { let f = []; try { f = JSON.parse(r.benefits || '[]'); } catch (e) { f = [r.benefits]; } v.features = [].concat(f).join('\n'); v.duration_months = Math.round((r.duration_days || 30) / 30); }
+  if (k === 'content') { v.type = r.content_type; v.media_url = r.media_url || r.cover_image_url || ''; }
+  if (k === 'live-shows') v.starts_at = r.scheduled_at;
+  if (k === 'instructions') v.body = r.instruction_text;
   ['starts_at'].forEach(n => { if (v[n]) { const d = new Date(v[n]); if (!isNaN(d)) v[n] = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); } });
   ['start_date','end_date','plan_expires_at'].forEach(n => { if (v[n]) v[n] = String(v[n]).slice(0, 10); });
   return v;
 }
 function shape(k, o) {     // turn form values into what the server saves
-  if (k === 'plans' && typeof o.features === 'string') o.features = o.features.split('\n').map(x => x.trim()).filter(Boolean);
-  if (o.starts_at) o.starts_at = new Date(o.starts_at).toISOString();
+  if (k === 'plans') { o.benefits = String(o.features || '').split('\n').map(x => x.trim()).filter(Boolean); o.duration_days = (Number(o.duration_months) || 1) * 30; o.currency = 'USD'; delete o.features; delete o.duration_months; }
+  if (k === 'content') {
+    o.content_type = o.type; delete o.type;
+    o.cover_image_url = o.thumbnail_url || (o.content_type === 'video' ? '' : o.media_url);
+    o.excerpt = String(o.body || '').slice(0, 300);
+    if (o.status === 'published' && !o.media_url) throw new Error('Add a photo or video before publishing.');
+  }
+  if (k === 'live-shows' && o.starts_at) { o.scheduled_at = new Date(o.starts_at).toISOString(); delete o.starts_at; }
+  if (k === 'instructions') { o.instruction_text = o.body; delete o.body; }
   if (k === 'advertisements') {
     if (!o.ad_code && !o.image_url) throw new Error('Add a banner image or paste the ad code.');
     if (o.ad_code && o.ad_code.length > 20000) throw new Error('That ad code is too long (limit 20,000 characters).');
@@ -714,6 +737,7 @@ function shape(k, o) {     // turn form values into what the server saves
 }
 async function mSave(k, id, fd) {
   const m = MODS[k]; let o = await readForm(m.fields, fd); o = shape(k, o);
+  if (k === 'instructions' && !id) o.instruction_key = String(o.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60) + '-' + Date.now().toString(36);
   await api('/api/admin/' + m.path + (id ? '/' + id : ''), id ? 'PUT' : 'POST', o);
   toast('Saved'); delete D[k]; render();
 }
@@ -876,7 +900,7 @@ const A = {
   mclose: (el, e) => { if (e.target === el) closeModal(); }, mclose2: () => closeModal(),
   adprev: el => { const r = rowOf('advertisements', el.dataset.id); if (!r) return; modal('Preview — ' + esc(r.title), adPreview(r) + '<p class="mut sm" style="margin-top:8px">This is how it is drawn on the website, in a sealed frame. Some networks show nothing until the site is on an approved web address.</p>', 'Close', () => {}); },
   mreload: el => { delete D[el.dataset.k]; render(); },
-  mnew: el => { const k = el.dataset.k, m = MODS[k]; modal('Add — ' + m.title, buildForm(m.fields, Object.assign({is_active:true, enabled:true, status:'published'}, m.defaults || {})), 'Save', fd => mSave(k, null, fd)); },
+  mnew: el => { const k = el.dataset.k, m = MODS[k]; modal('Add — ' + m.title, buildForm(m.fields, Object.assign({is_active:true, enabled:true, status: k === 'live-shows' ? 'scheduled' : 'published'}, m.defaults || {})), 'Save', fd => mSave(k, null, fd)); },
   medit: el => { const k = el.dataset.k, m = MODS[k], r = rowOf(k, el.dataset.id); if (!r) return; modal('Edit — ' + m.title, buildForm(m.fields, prep(k, m.fields, r)), 'Save changes', fd => mSave(k, r.id, fd)); },
   mdel: async el => { if (!confirm('Delete this? This cannot be undone.')) return; try { await api('/api/admin/' + MODS[el.dataset.k].path + '/' + el.dataset.id, 'DELETE'); toast('Deleted'); delete D[el.dataset.k]; render(); } catch (e) { toast(e.message); } },
   mtoggle: async el => { const k = el.dataset.k, m = MODS[k], r = rowOf(k, el.dataset.id); if (!r) return;
