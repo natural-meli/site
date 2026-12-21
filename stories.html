@@ -65,8 +65,8 @@ try{var c=JSON.parse(localStorage.getItem('natural_meli_public_content_v1')||'nu
   if(c&&c.data&&c.data.stories&&c.data.stories.items){NM_BOOKS.applyCms(c.data.stories.items);lib._nmRefresh();}}catch(e){}
 (function(){
   var ep=(window.NATURAL_MELI_CMS&&window.NATURAL_MELI_CMS.endpoint)||'https://api.melinatural.com/api/public/site-content';
-  fetch(ep,{headers:{Accept:'application/json'},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(p){
-    var d=p&&(p.content||p.data||p);if(d&&d.stories&&d.stories.items){NM_BOOKS.applyCms(d.stories.items);lib._nmRefresh();}
+  fetch(ep,{headers:(function(){var h={Accept:'application/json'};try{var t=sessionStorage.getItem('nm_api_token');if(t)h.Authorization='Bearer '+t;}catch(e){}return h;}()),cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(p){
+    var d=p&&(p.content||p.data||p);window.NM_MEMBER_TIER=(d&&d.viewer)||'';if(d&&d.stories&&d.stories.items){NM_BOOKS.applyCms(d.stories.items);lib._nmRefresh();}
   }).catch(function(){});
 })();
 
@@ -78,5 +78,6 @@ document.getElementById('chips').addEventListener('click',function(e){
 </script>
 <script src="translator.js"></script>
 <script src="idle.js"></script>
+<script src="brand.js"></script>
 </body>
 </html>

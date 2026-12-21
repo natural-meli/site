@@ -586,6 +586,7 @@ window.NATURAL_MELI_CMS = window.NATURAL_MELI_CMS || {
   }
   function applyContent(data){
     if(!data || typeof data!=="object") return;
+    window.NM_MEMBER_TIER=data.viewer||"";
     const site=data.site||{};
     if(site.pageTitle){document.title=site.pageTitle;}
     if(site.brandName){setText("#headerBrandText",site.brandName);document.querySelectorAll(".age-brand-name").forEach(el=>el.textContent=site.brandName);}
@@ -663,12 +664,12 @@ window.NATURAL_MELI_CMS = window.NATURAL_MELI_CMS || {
     }catch(e){}
     if(!settings.endpoint)return;
     try{
-      const response=await fetch(settings.endpoint,{method:"GET",headers:{"Accept":"application/json"},cache:"no-store"});
+      const response=await fetch(settings.endpoint,{method:"GET",headers:(function(){var h={Accept:'application/json'};try{var t=sessionStorage.getItem('nm_api_token');if(t)h.Authorization='Bearer '+t;}catch(e){}return h;}()),cache:"no-store"});
       if(!response.ok)throw new Error("CMS content endpoint returned "+response.status);
       const payload=await response.json();
       const data=payload.content||payload.data||payload;
       applyContent(data);
-      try{localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),data}));}catch(e){}
+      try{if(!data.viewer)localStorage.setItem(key,JSON.stringify({savedAt:Date.now(),data}));}catch(e){}   /* never store a member's private links */
       document.documentElement.dataset.cmsStatus="connected";
     }catch(error){
       document.documentElement.dataset.cmsStatus="fallback";
@@ -966,5 +967,6 @@ fetch("https://api.melinatural.com/api/pages",{cache:"no-store"}).then(function(
 }).catch(function(){});
 </script>
 <script src="idle.js"></script>
+<script src="brand.js"></script>
 </body>
 </html>

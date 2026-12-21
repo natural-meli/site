@@ -100,6 +100,7 @@ function draw(list){
   grid.innerHTML='';grid.appendChild(frag);
 }
 function applyData(d){
+  window.NM_MEMBER_TIER=(d&&d.viewer)||'';
   var g=d&&d.gallery;if(!g)return;
   if(g.title)document.getElementById('gTitle').textContent=g.title;
   if(g.description)document.getElementById('gDesc').textContent=g.description;
@@ -110,7 +111,7 @@ draw(null);
 try{var c=JSON.parse(localStorage.getItem('natural_meli_public_content_v1')||'null');if(c&&c.data)applyData(c.data);}catch(e){}
 (function(){
   var ep=(window.NATURAL_MELI_CMS&&window.NATURAL_MELI_CMS.endpoint)||'https://api.melinatural.com/api/public/site-content';
-  fetch(ep,{headers:{Accept:'application/json'},cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(p){
+  fetch(ep,{headers:(function(){var h={Accept:'application/json'};try{var t=sessionStorage.getItem('nm_api_token');if(t)h.Authorization='Bearer '+t;}catch(e){}return h;}()),cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(p){
     if(p)applyData(p.content||p.data||p);}).catch(function(){});
 })();
 
@@ -132,5 +133,6 @@ lb.addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTo
 </script>
 <script src="translator.js"></script>
 <script src="idle.js"></script>
+<script src="brand.js"></script>
 </body>
 </html>

@@ -1790,8 +1790,8 @@ function render(keep){
   else if(f&&f.suspended){ S.fanId=null; try{ sessionStorage.removeItem(SESSION); }catch(e){} S.page='login'; setTimeout(()=>toast(FAN_MSG.suspended),50); }
   let fan=S.fanId?me():null; if(fan){ track(fan); fan=me(); lastRaw=readRaw(); }
   nmSetTier(fan);
-  if(S.page==='register'&&DB.site.cmsSettings&&DB.site.cmsSettings.signups===false){root.innerHTML='<main class="pub"><div class="wrap"><div class="authbox card"><h2>Registration is closed</h2><p class="mut">New member registration is temporarily unavailable.</p><button class="btn line full" data-go="login">Back to sign in</button></div></div></main>';document.documentElement.classList.add('nm-pub');chatWidget(false);return;}
-  if(DB.site.cmsSettings&&DB.site.cmsSettings.maintenance){root.innerHTML='<main class="pub"><div class="wrap"><div class="card" style="margin:15vh auto;text-align:center;max-width:520px"><h2>We will be back shortly</h2><p class="mut" style="margin-top:8px">The site is temporarily unavailable while the management team carries out maintenance.</p></div></div></main>';document.documentElement.classList.add('nm-pub');chatWidget(false);return;}
+  if(S.page==='register'&&(window.NM_FLAGS||{}).signups===false){root.innerHTML='<main class="pub"><div class="wrap"><div class="authbox card"><h2>Registration is closed</h2><p class="mut">New member registration is temporarily unavailable.</p><button class="btn line full" data-go="login">Back to sign in</button></div></div></main>';document.documentElement.classList.add('nm-pub');chatWidget(false);return;}
+  if((window.NM_FLAGS||{}).maintenance){root.innerHTML='<main class="pub"><div class="wrap"><div class="card" style="margin:15vh auto;text-align:center;max-width:520px"><h2>We will be back shortly</h2><p class="mut" style="margin-top:8px">The site is temporarily unavailable while the management team carries out maintenance.</p></div></div></main>';document.documentElement.classList.add('nm-pub');chatWidget(false);return;}
   if(fan){const refundables=DB.wallet.filter(w=>w.fanId===fan.id&&w.kind==='cloud9-key'&&w.status==='declined'&&!w.tokenRefunded&&Number(w.tokenDeducted)>0);if(refundables.length){mutate(d=>{const ff=d.fans.find(x=>x.id===fan.id);if(!ff)return;ff.access=ff.access||[];for(const w of refundables){ff.access.push(Number(w.tokenDeducted)+' tokens');w.tokenRefunded=true;w.refundDate=Date.now();}});}}
   if(!fan){ if(!['login','register','gjoin','verify'].includes(S.page)) S.page='login';
     /* background refreshes (ads, CMS, storage) must never rebuild the card the person is typing in: only build it when the page changes */
@@ -5708,20 +5708,35 @@ window.nmApplyCatalogue=function(d){
 };
 
 /* ---------- requests: send to the CMS ---------- */
-function requestModal(opts){
-  const f=me(), methods=DB.site.payments||[];
+/* Crypto, gift card or card: which ones show is set in CMS > Payment Options. */
+async function requestModal(opts){
+  let pay; try{ pay=await nmApi('/api/member/checkout/options',null,'GET'); }catch(e){ toast(e.message||'Payments are unavailable right now.'); return; }
+  const list=[['crypto','Crypto'],['gift','Gift card'],['card','Card']].filter(m=>pay[m[0]]);
   const o=modal(`<button class="x" data-act="close" aria-label="Close">${I('x')}</button><h3>${esc(opts.title)}</h3><p class="mut">${esc(opts.sub)}</p>
     ${opts.note?`<div class="fr" style="margin-top:12px"><label for="rnote">${opts.note}</label><textarea id="rnote" maxlength="300"></textarea></div>`:''}
-    ${methods.length?`<div class="fr" style="margin-top:12px"><label for="rpm">Payment option</label><select id="rpm">${methods.map(m=>`<option value="${esc(m.id)}">${esc(m.type)}</option>`).join('')}</select></div>`:'<p class="mut" style="margin-top:12px">No payment options are available yet. Please try again later.</p>'}
-    <p class="mut" style="font-size:13px;margin-top:12px">We will send you the payment details to complete the payment.</p><div class="err" id="rerr2"></div>
-    <div class="acts"><button class="btn line" data-act="close">Cancel</button>${opts.tk?`<button class="btn line" id="okTk">Pay ${nf(opts.tk)} TK</button>`:''}<button class="btn gold" id="okAsk" ${methods.length?'':'disabled'}>Request payment details</button></div>`);
+    ${list.length?`<div class="fr" style="margin-top:12px"><label for="rpm">Pay with</label><select id="rpm">${list.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('')}</select></div>`:'<p class="mut" style="margin-top:12px">No payment options are available yet.</p>'}
+    <div id="giftBox" hidden><p class="mut" style="margin-top:12px">${esc(pay.gift_brands?'Accepted: '+pay.gift_brands+'. ':'')}${esc(pay.gift_note||'')}</p>
+      <div class="fr"><label for="gcode">Gift card code</label><input id="gcode" autocomplete="off" maxlength="190"></div>
+      <div class="fr"><label for="gfile">Photo of the card</label><input id="gfile" type="file" accept="image/*"></div></div>
+    <div class="err" id="rerr2"></div>
+    <div class="acts"><button class="btn line" data-act="close">Cancel</button>${opts.tk?`<button class="btn line" id="okTk">Pay ${nf(opts.tk)} TK</button>`:''}<button class="btn gold" id="okAsk" ${list.length?'':'disabled'}>Continue</button></div>`);
+  const sel=o.querySelector('#rpm'), gift=o.querySelector('#giftBox'), show=()=>{ gift.hidden=!sel||sel.value!=='gift'; }; if(sel) sel.onchange=show; show();
   const go=async mode=>{
-    const note=opts.note?($('#rnote').value||'').trim():''; if(opts.needNote&&!note){ $('#rerr2').textContent='Please fill this in.'; return; }
+    const err=o.querySelector('#rerr2'), note=opts.note?(o.querySelector('#rnote').value||'').trim():''; if(opts.needNote&&!note){ err.textContent='Please fill this in.'; return; }
+    const method=sel&&sel.value, code=o.querySelector('#gcode').value.trim(), file=o.querySelector('#gfile').files[0];
+    if(mode==='cash'&&method==='gift'&&(!code||!file)){ err.textContent='Add both the code and a photo of the card.'; return; }
     const btns=o.querySelectorAll('button'); btns.forEach(b=>b.disabled=true);
-    try{ await opts.submit(mode,mode==='cash'&&$('#rpm')?$('#rpm').value:undefined,note);
-      await nmLoadWallet(true); if(mode==='tokens') nmLoadEntitlements();
-      closeModal(); S.page='wallet'; render(); toast(mode==='tokens'?'Request sent. Your tokens are reserved.':'Payment details requested. The creator will reply soon.');
-    }catch(e){ btns.forEach(b=>b.disabled=false); const er=$('#rerr2'); if(er) er.textContent=e.message||'Could not send your request.'; } };
+    try{
+      let msg='Request sent. Your tokens are reserved.';
+      if(mode==='tokens') await opts.submit(mode,undefined,note);
+      else{
+        const img=method==='gift'?await shrink(file,1400):'';
+        const r=await nmApi('/api/member/checkout',{method,purchase_type:opts.type,purchase_reference:opts.ref,request_note:note});
+        if(method==='gift'){ await nmApi('/api/member/payment-requests/'+encodeURIComponent(r.id)+'/receipt',{receipt_file_url:img,transaction_reference:code}); msg='Gift card sent. Waiting for approval.'; }
+        else{ if(r.url){ location.href=r.url; return; } msg='Order saved. See your Wallet.'; }
+      }
+      await nmLoadWallet(true); if(mode==='tokens') nmLoadEntitlements(); closeModal(); S.page='wallet'; render(); toast(msg);
+    }catch(e){ btns.forEach(b=>b.disabled=false); err.textContent=e.message||'Could not send your request.'; } };
   o.querySelector('#okAsk').onclick=()=>go('cash'); const t=o.querySelector('#okTk'); if(t) t.onclick=()=>go('tokens');
 }
 Object.assign(ACTS,{
@@ -5729,13 +5744,13 @@ Object.assign(ACTS,{
     if(blockedFeat(f,k)){ toast('This feature is restricted on your account'); return; }
     if(DB.wallet.some(w=>w.fanId===f.id&&w.feature&&p.label.indexOf(w.feature)===0&&['requested','sent','proof'].includes(w.status))){ toast('You already have a pending request for this'); S.page='wallet'; render(); return; }
     const plan=(k==='sub'||k==='vip');
-    requestModal({title:F.name,sub:p.label+' · '+money(p.price),note:F.note,needNote:F.needNote,tk:(k==='token'?0:tkOf(p)),
+    requestModal({type:plan?'subscription':'feature',ref:p.id,title:F.name,sub:p.label+' · '+money(p.price),note:F.note,needNote:F.needNote,tk:(k==='token'?0:tkOf(p)),
       submit:(mode,pm,note)=>plan?nmApi('/api/member/payment-requests',{purchase_type:'subscription',purchase_reference:p.id,payment_mode:mode,payment_method_id:pm})
         :nmApi('/api/member/feature-requests',{purchase_reference:p.id,payment_mode:mode,payment_method_id:pm,request_note:note})}); },
   tokenpay(){ const n=+(S.tokenAmount||0); if(!Number.isInteger(n)||n<1){ toast('Choose a valid token amount.'); return; }
     const pack=((NM_CAT&&NM_CAT.packs)||[]).find(x=>Number(x.token_amount)+Number(x.bonus_tokens||0)===n);
     if(!pack){ toast('Choose one of the available token packages.'); return; }
-    requestModal({title:'Buy tokens',sub:nf(n)+' tokens · '+money(Number(pack.price)),submit:(mode,pm)=>nmApi('/api/member/payment-requests',{purchase_type:'tokens',purchase_reference:pack.id,payment_mode:'cash',payment_method_id:pm})}); },
+    requestModal({type:'tokens',ref:pack.id,title:'Buy tokens',sub:nf(n)+' tokens · '+money(Number(pack.price)),submit:(mode,pm)=>nmApi('/api/member/payment-requests',{purchase_type:'tokens',purchase_reference:pack.id,payment_mode:'cash',payment_method_id:pm})}); },
   proceedc9(){ const f=me(), item=(DB.prices.cloud9||[])[0];
     if(!['vip'].includes(String(f.rank||'').toLowerCase())){ toast('VIP membership is required.'); return; }
     if(!item){ toast('Cloud9 keys are issued by management. Send MELI a message to request yours.'); return; }
@@ -5747,6 +5762,9 @@ window.nmAfterLogin=function(){ if(!S.fanId||!nmToken()) return; nmChatPull(true
 setInterval(()=>{ if(S.fanId&&!document.hidden) nmLoadCatalogue(); },300000);
 if(S.fanId) nmAfterLogin();
 })();
+</script>
+<script>/* Sign-ups and maintenance switches from CMS > Site Settings */
+fetch('https://api.melinatural.com/api/public/site-content',{cache:'no-store'}).then(r=>r.json()).then(j=>{ window.NM_FLAGS=(j.content&&j.content.flags)||{}; if((NM_FLAGS.maintenance||NM_FLAGS.signups===false)&&typeof render==='function') render(); }).catch(()=>{});
 </script>
 </body>
 </html>

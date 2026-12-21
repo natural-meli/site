@@ -454,7 +454,7 @@ function ctl(f, v) {
     const isImg = cur && !/\.(mp4|webm|mov|m4v)(\?|$)/i.test(cur);
     const kinds = f.up.split(','), acc = kinds.map(x => x + '/*').join(',');
     const cam = kinds.includes('image') ? `<label class="pick">📷 Take photo<input type="file" data-up="${f.n}" accept="image/*" capture="environment"></label>` : '';
-    return `<div class="fl"><span>${f.l}</span>${isImg ? `<img class="up-prev" src="${esc(cur)}" alt="">` : ''}
+    return `<div class="fl"><span>${f.l}</span>${isImg ? `<img class="up-prev" src="${esc(PREVIEW[cur] || cur)}" alt="">` : ''}
       <div class="pickrow"><label class="pick">${kinds.includes('image') ? '🖼️ Choose from gallery' : '📁 Choose file'}<input type="file" name="__up_${f.n}" data-up="${f.n}" accept="${acc}"></label>${cam}</div>
       <small class="up-state mut"></small>
       <input name="${f.n}" value="${esc(cur)}" placeholder="…or paste a picture link">${hint}</div>`;
@@ -482,6 +482,7 @@ async function uploadVideo(file) {
     return (await api('/api/admin/media/' + s.id + '/complete', 'POST', {upload_id: s.upload_id, parts})).url;
   } catch (e) { try { await api('/api/admin/media/' + s.id + '/upload' + q, 'DELETE'); } catch (x) {} throw e; }
 }
+const PREVIEW = {};   // saved link -> temporary link that can be shown before saving
 async function upload(file) {
   toast('Uploading ' + file.name + '…');
   if (/^video\//.test(file.type)) return uploadVideo(file);
@@ -489,6 +490,7 @@ async function upload(file) {
   const j = await api('/api/admin/uploads', 'POST', fd, true);
   const u = j.url || j.file_url || (j.file && (j.file.url || j.file.file_url)) || (j.data && (j.data.url || j.data.file_url));
   if (!u) throw new Error('Upload finished but the server returned no file link.');
+  if (j.preview_url) PREVIEW[u] = j.preview_url;
   return u;
 }
 
@@ -513,7 +515,8 @@ document.addEventListener('change', async e => {
   try {
     const u = await upload(file);
     if (urlIn) urlIn.value = u;
-    if (/^image\//.test(file.type)) { let im = box.querySelector('img.up-prev'); if (!im) { im = document.createElement('img'); im.className = 'up-prev'; im.alt = ''; box.querySelector('.pickrow').before(im); } im.src = u; }
+    const shown = PREVIEW[u] || u;
+    if (/^image\//.test(file.type)) { let im = box.querySelector('img.up-prev'); if (!im) { im = document.createElement('img'); im.className = 'up-prev'; im.alt = ''; box.querySelector('.pickrow').before(im); } im.src = shown; }
     if (st) st.textContent = '✓ Uploaded — press Save to publish it.';
   } catch (err) { if (st) st.textContent = ''; toast(err.message || 'Upload failed'); }
   inp.value = '';
@@ -555,6 +558,7 @@ let DASH = null, PGSTAT = null, PGSET = null, HC = {};
 const jget = (k, d) => { const v = SET[k]; if (v == null || v === '') return d; if (typeof v !== 'string') return v; try { return JSON.parse(v); } catch (e) { return d; } };
 async function loadSettings() {
   const j = await api('/api/admin/settings');
+  Object.assign(PREVIEW, j.previews || {});
   let L = listOf(j);
   if (!Array.isArray(L)) L = Object.entries(L || {}).map(([key, value]) => ({key, value}));   // server may answer with a key/value map
   L.forEach(s => { const k = s.setting_key || s.key; if (k) SET[k] = s.setting_value ?? s.value; });
@@ -677,7 +681,7 @@ const NAV = [
   ['Content', [['content','Content Studio','file']]],
   ['Site', [['sitesettings','Site Settings','settings'],['homepage','Home Page','brush'],['advertisements','Advertisements','megaphone'],['pages','Pages','scroll'],['live-shows','Live Shows','live'],['cloud9-keys','Cloud9 Room','cloud'],['inbox','Messages','inbox']]],
   ['Members', [['members','Members','users'],['plans','Membership Plans','layers'],['comments','Comments','chat'],['appeals','Appeals','shield']]],
-  ['Payments', [['paygate','Paygate','wallet'],['payment-methods','Payment Methods','card'],['payment-requests','Payment Requests','receipt'],['token-packages','Token Packages','dollar'],['feature-prices','Feature Prices','tag'],['wallet-transactions','Wallet History','clock']]],
+  ['Payments', [['checkout','Payment Options','card'],['paygate','Paygate','wallet'],['payment-methods','Payment Methods','card'],['payment-requests','Payment Requests','receipt'],['token-packages','Token Packages','dollar'],['feature-prices','Feature Prices','tag'],['wallet-transactions','Wallet History','clock']]],
   ['Marketing', [['campaigns','Campaigns','megaphone'],['notifications','Notifications','bell'],['instructions','Instructions','scroll']]],
   ['System', [['admins','Admin Users','key'],['activity-logs','Activity Log','scroll'],['wirecheck','Connection Check','pulse']]]
 ];
@@ -758,11 +762,13 @@ views['payment-requests'] = () => {
   const k = 'payment-requests';
   if (!D[k]) { load(k); return head('Payment Requests', 'Approve or decline what members submit.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }
   const rows = D[k];
-  const proof = o => { const u = o.latest_receipt || o.receipt_url || o.gift_card_photo || o.receipt_file_url; return u ? `<a class="lnk" target="_blank" rel="noopener" href="${esc(typeof u === 'object' ? (u.url || '') : u)}">View</a>` : '—'; };
+  const proof = o => { const p = o.latest_receipt; if (!p) return '—'; const u = String(p.receipt_file_url || '');
+    const pic = /^data:image\/(jpeg|png|webp);base64,/.test(u) ? `<details><summary class="lnk">View photo</summary><img src="${esc(u)}" alt="Proof" style="max-width:240px"></details>` : /^https:\/\//.test(u) ? `<a class="lnk" target="_blank" rel="noopener" href="${esc(u)}">View</a>` : '';
+    return pic + (p.transaction_reference ? `<div class="sm">Code: <b>${esc(p.transaction_reference)}</b></div>` : ''); };
   return head('Payment Requests', 'Approve or decline what members submit. Approving unlocks their purchase.', `<button class="btn ghost" data-a="mreload" data-k="${k}">${I('refresh')} Refresh</button>`) +
     `<div class="card">${rows.length ? table(['Member','For','Method','Amount','Proof','Status','Date',''], rows.map(o => {
       const pend = /pending|review|awaiting/i.test(String(o.status));
-      return `<tr><td><b>${esc(o.member_name || o.username || o.member_id || '')}</b></td><td>${esc(o.item_title || o.purchase_type || '')}</td><td>${esc(o.method_name || o.payment_mode || '')}</td><td>${money(o.amount)}</td><td>${proof(o)}</td><td>${statusChip(o.status)}</td><td>${fdate(o.created_at)}</td>
+      return `<tr><td><b>${esc(o.member_name || o.username || o.member_id || '')}</b></td><td>${esc(o.item_title || o.purchase_type || '')}</td><td>${esc(o.method_name || ({giftcard:'Gift card',crypto:'Crypto','card-link':'Card'})[o.payment_method_id] || o.payment_mode || '')}</td><td>${money(o.amount)}</td><td>${proof(o)}</td><td>${statusChip(o.status)}</td><td>${fdate(o.created_at)}</td>
       <td style="text-align:right;white-space:nowrap">${pend ? `<button class="btn pri sm" data-a="payok" data-id="${esc(o.id)}">Approve</button> <button class="btn ghost sm" data-a="payno" data-id="${esc(o.id)}">Decline</button>` : ''}</td></tr>`; }).join('')) : empty('receipt', 'No payment requests yet.')}</div>`;
 };
 async function decide(id, ok) {
@@ -770,6 +776,19 @@ async function decide(id, ok) {
   try { await api('/api/admin/payment-requests/' + id + '/decision', 'POST', {decision: ok ? 'approved' : DECLINE_WORD, credit_tokens: ok, tokens: o ? Number(o.tokens || 0) : 0}); toast(ok ? 'Approved' : 'Declined'); delete D['payment-requests']; render(); }
   catch (e) { toast(e.message); }
 }
+
+/* Payment options: what members can choose at checkout */
+let CO = null;
+const ONOFF = [['0','Off'],['1','On']];
+const CO_FIELDS = [{n:'crypto_on',l:'1. Crypto (NOWPayments)',opts:ONOFF},{n:'api_key',l:'NOWPayments API key (leave empty to keep)'},{n:'ipn_secret',l:'NOWPayments IPN secret (leave empty to keep)'},
+  {n:'gift_on',l:'2. Gift card (you approve by hand)',opts:ONOFF},{n:'gift_brands',l:'Accepted gift cards'},{n:'gift_note',l:'Instructions to the member',area:1,rows:2},
+  {n:'card_on',l:'3. Card payment',opts:ONOFF},{n:'card_provider',l:'Card checkout',opts:[['link','Checkout link from my processor (you approve by hand)'],['paygate','PayGate.to (not allowed for adult or nude content)']]},{n:'card_link',l:'Processor checkout link',t:'url'},{n:'card_note',l:'Instructions to the member',area:1,rows:2}];
+views.checkout = () => {
+  if (!CO) { api('/api/admin/checkout').then(j => { CO = j; render(); }).catch(e => toast(e.message)); return head('Payment Options', 'Crypto, gift card and card.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }
+  const state = Object.entries(CO.ready).map(([k, v]) => `${k}: <b>${v ? 'showing to members' : 'hidden'}</b>`).join(' · ');
+  return head('Payment Options', 'What members can choose at checkout.') + `<div class="card" style="margin-bottom:16px"><p class="mut">${state}</p><p class="mut sm">NOWPayments keys: API ${CO.api_key_set ? 'saved' : 'missing'}, IPN ${CO.ipn_secret_set ? 'saved' : 'missing'}</p></div>
+    <form class="card" data-f="checkout">${buildForm(CO_FIELDS, CO.config)}<div class="acts" style="margin-top:14px"><button class="btn pri">${I('check')} Save payment options</button></div></form>`;
+};
 
 /* Paygate: everything set from here, secrets stay on the server */
 const PG_FIELDS = () => [
@@ -826,8 +845,8 @@ const HOME_FORMS = [
   ['footer','Footer', [{n:'footer.notice',l:'Footer notice'},{n:'footer.copyright',l:'Copyright line ({year} = current year)'}]]
 ];
 const HOME_LISTS = [
-  ['gallery.images','Gallery pictures',[{n:'image',l:'Picture',up:'image'},{n:'caption',l:'Caption'},{n:'link',l:'Link (optional)',t:'url'},{n:'visible',l:'Show',bool:1,yes:'Yes',no:'No'}], i => i.caption || 'Picture'],
-  ['stories.items','Stories',[{n:'title',l:'Title',req:1},{n:'text',l:'Text',area:1,rows:4},{n:'image',l:'Picture',up:'image'},{n:'link',l:'Link (optional)',t:'url'},{n:'visible',l:'Show',bool:1,yes:'Yes',no:'No'}], i => i.title],
+  ['gallery.images','Gallery pictures',[{n:'image',l:'Picture',up:'image'},{n:'caption',l:'Caption'},{n:'tier',l:'Who can see it',opts:[['Regular','Everyone'],['Premium','Premium and VIP'],['VIP','VIP only']]},{n:'link',l:'Link (optional)',t:'url'},{n:'visible',l:'Show',bool:1,yes:'Yes',no:'No'}], i => i.caption || 'Picture'],
+  ['stories.items','Stories',[{n:'title',l:'Title',req:1},{n:'text',l:'Text',area:1,rows:4},{n:'tier',l:'Who can see it',opts:[['Regular','Everyone'],['Premium','Premium and VIP'],['VIP','VIP only']]},{n:'image',l:'Picture',up:'image'},{n:'link',l:'Link (optional)',t:'url'},{n:'visible',l:'Show',bool:1,yes:'Yes',no:'No'}], i => i.title],
   ['navigation','Menu links',[{n:'label',l:'Label',req:1,half:1},{n:'href',l:'Link or #section',req:1,half:1},{n:'visible',l:'Show',bool:1,yes:'Yes',no:'No'}], i => i.label]
 ];
 views.homepage = () => {
@@ -836,7 +855,7 @@ views.homepage = () => {
     return `<form class="card" style="margin-bottom:16px" data-f="homeform" data-id="${id}"><div class="sec-h"><h3>${t}</h3></div>${buildForm(fs, v)}<button class="btn pri sm" style="margin-top:10px">${I('check')} Save</button></form>`; }).join('');
   const lists = HOME_LISTS.map(([p, t, fs, lab]) => { const arr = hcGet(p, []);
     return `<div class="card" style="margin-bottom:16px"><div class="sec-h"><h3>${t}</h3><button class="btn pri sm" data-a="hlnew" data-p="${p}">${I('plus')} Add</button></div>
-      ${arr.length ? table(['', 'Item', ''], arr.map((it, i) => `<tr><td style="width:64px">${it.image ? `<img class="up-prev" style="margin:0;max-width:56px;max-height:40px" src="${esc(it.image)}" alt="">` : ''}</td><td><b>${esc(lab(it))}</b> ${it.visible === false ? chip('hidden', 's-mute') : ''}</td>
+      ${arr.length ? table(['', 'Item', ''], arr.map((it, i) => `<tr><td style="width:64px">${it.image ? `<img class="up-prev" style="margin:0;max-width:56px;max-height:40px" src="${esc(PREVIEW[it.image] || it.image)}" alt="">` : ''}</td><td><b>${esc(lab(it))}</b> ${it.visible === false ? chip('hidden', 's-mute') : ''}</td>
         <td style="text-align:right;white-space:nowrap"><button class="ib sm" data-a="hlup" data-p="${p}" data-i="${i}" aria-label="Move up">${I('up')}</button><button class="ib sm" data-a="hldown" data-p="${p}" data-i="${i}" aria-label="Move down">${I('down')}</button><button class="ib sm" data-a="hledit" data-p="${p}" data-i="${i}" aria-label="Edit">${I('edit')}</button><button class="ib sm" data-a="hldel" data-p="${p}" data-i="${i}" aria-label="Delete">${I('trash')}</button></td></tr>`).join('')) : empty('image', 'Nothing added yet.')}</div>`; }).join('');
   const order = (() => { const saved = hcGet('sections.order', null); const keys = SECTION_KEYS.map(s => s[0]); const o = saved ? [...saved.filter(k => keys.includes(k)), ...keys.filter(k => !saved.includes(k))] : keys; return o; })();
   const sections = `<div class="card" style="margin-bottom:16px"><div class="sec-h"><h3>Sections: show / hide and order</h3></div>${table(['Section', 'Visible', ''], order.map((k, i) => `<tr><td><b>${esc((SECTION_KEYS.find(s => s[0] === k) || [0, k])[1])}</b></td><td>${toggle('hsvis', k, hcGet('sections.' + k + '.visible', true) !== false, 'Visible')}</td>
@@ -844,13 +863,17 @@ views.homepage = () => {
   const heroNow = hcGet('site.hero.image', '');
   const quick = `<div class="card" style="margin-bottom:16px"><div class="sec-h"><h3>Quick photos</h3></div>
     <p class="mut sm">Tap a button, pick or take a picture, and it goes live on the home page straight away.</p>
-    <div class="fl"><span>Main picture (top of the home page)</span>${heroNow ? `<img class="up-prev" src="${esc(heroNow)}" alt="">` : ''}
+    <div class="fl"><span>Main picture (top of the home page)</span>${heroNow ? `<img class="up-prev" src="${esc(PREVIEW[heroNow] || heroNow)}" alt="">` : ''}
       <div class="pickrow"><label class="pick">🖼️ Choose from gallery<input type="file" data-quick="hero" accept="image/*"></label><label class="pick">📷 Take photo<input type="file" data-quick="hero" accept="image/*" capture="environment"></label></div></div>
     <div class="fl"><span>Gallery pictures (you can pick several)</span>
       <div class="pickrow"><label class="pick">🖼️ Add from gallery<input type="file" data-quick="gallery" accept="image/*" multiple></label><label class="pick">📷 Take photo<input type="file" data-quick="gallery" accept="image/*" capture="environment"></label></div></div></div>`;
   return head('Home Page', 'Change anything visitors see on the public home page. Membership cards come from Membership Plans; ads from Advertisements.') + quick + forms + lists + sections;
 };
-async function hcSave() { await saveSettings({home_content: HC}); toast('Saved'); render(); }
+async function hcSave() {
+  try { await saveSettings({home_content: HC}); }
+  catch (e) { HC = jget('home_content', {}) || {}; render(); throw e; }   // failed: show what the server really has
+  toast('Saved'); render();
+}
 
 /* Messages */
 let THREAD = null;
@@ -867,7 +890,7 @@ let WIRE_RES = null;
 const wireHtml = () => !WIRE_RES ? '<p class="mut">Press “Run check”.</p>' :
   `<div class="tw"><table><thead><tr><th>Part</th><th>Route</th><th>Result</th></tr></thead><tbody>${WIRE_RES.map(r => `<tr><td><b>${esc(r[0])}</b></td><td><code>${esc(r[1])}</code></td><td>${chip(r[2], r[3] ? 's-ok' : 's-bad')}</td></tr>`).join('')}</tbody></table></div>`;
 views.wirecheck = () => head('Connection Check', 'Tests every part of the server this control centre depends on. Red = missing on the server.', `<button class="btn pri" data-a="runwire">${I('pulse')} Run check</button>`) + `<div class="card" id="wireOut">${wireHtml()}</div>`;
-const WIRE = [['Admin session','/api/admin/me'],['Overview','/api/admin/dashboard'],['Settings','/api/admin/settings'],['File upload (needed for pictures and videos)','/api/admin/uploads','OPTIONS'],['Paygate settings','/api/admin/paygate/settings'],['Paygate status','/api/admin/paygate/status'],
+const WIRE = [['Admin session','/api/admin/me'],['Overview','/api/admin/dashboard'],['Settings','/api/admin/settings'],['File upload (needed for pictures and videos)','/api/admin/uploads','OPTIONS'],['Photo storage (Backblaze)','/api/admin/storage-check'],['Paygate settings','/api/admin/paygate/settings'],['Paygate status','/api/admin/paygate/status'],
   ...Object.values(MODS).map(m => [m.title, '/api/admin/' + m.path + '?limit=1']), ['Payment requests','/api/admin/payment-requests?limit=1'],['Messages','/api/admin/conversations?limit=1'],['Public advertisements (what the website shows)','/api/ads'],['Public gallery feed (what members see) — at least one of the next four must be green','/api/content'],['Public gallery feed · option 2','/api/public/content'],['Public gallery feed · option 3','/api/gallery'],['Public gallery feed · option 4','/api/public/gallery'],['Public site content (what visitors read)','/api/homepage'],['Public pages','/api/pages'],['Public settings','/api/settings']];
 
 /* ---------- render ---------- */
@@ -953,13 +976,13 @@ const A = {
         const h = {Accept:'application/json'}; if (token) h.Authorization = 'Bearer ' + token;
         const r = await fetch(API + p, {method: method || 'GET', headers: h});
         if (method === 'OPTIONS') { ok = r.status !== 404; msg = ok ? 'Route exists' : 'Missing (404)'; }
-        else { ok = r.ok; msg = ok ? 'Connected' : (r.status === 404 ? 'Missing (404)' : r.status === 401 ? 'Not allowed (401)' : 'Error (' + r.status + ')'); }
+        else { ok = r.ok; const why = ok ? '' : await r.json().then(x => x.message).catch(() => ''); msg = ok ? 'Connected' : (r.status === 404 ? 'Missing (404)' : r.status === 401 ? 'Not allowed (401)' : why || 'Error (' + r.status + ')'); }
       } catch (e) { msg = 'Cannot reach server'; }
       WIRE_RES.push([name, p, msg, ok]);
       const o = $('#wireOut'); if (o && route === 'wirecheck') o.innerHTML = wireHtml();
     }
   },
-  hlnew: el => { const p = el.dataset.p, [, t, fs] = HOME_LISTS.find(x => x[0] === p); modal('Add — ' + t, buildForm(fs, {visible:true}), 'Add', async fd => { const o = await readForm(fs, fd); const arr = hcGet(p, []).slice(); arr.push(o); hcSet(p, arr); await hcSave(); }); },
+  hlnew: el => { const p = el.dataset.p, [, t, fs] = HOME_LISTS.find(x => x[0] === p); modal('Add — ' + t, buildForm(fs, {visible:true}), 'Add', async fd => { const o = await readForm(fs, fd); if (p === 'gallery.images' && !o.image) throw new Error('Choose a picture first.'); const arr = hcGet(p, []).slice(); arr.push(o); hcSet(p, arr); await hcSave(); }); },
   hledit: el => { const p = el.dataset.p, i = +el.dataset.i, [, t, fs] = HOME_LISTS.find(x => x[0] === p); modal('Edit — ' + t, buildForm(fs, hcGet(p, [])[i]), 'Save', async fd => { const o = await readForm(fs, fd); const arr = hcGet(p, []).slice(); arr[i] = {...arr[i], ...o}; hcSet(p, arr); await hcSave(); }); },
   hldel: async el => { if (!confirm('Remove this?')) return; const arr = hcGet(el.dataset.p, []).slice(); arr.splice(+el.dataset.i, 1); hcSet(el.dataset.p, arr); try { await hcSave(); } catch (e) { toast(e.message); } },
   hlup: async el => { const i = +el.dataset.i; if (!i) return; const arr = hcGet(el.dataset.p, []).slice(); [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; hcSet(el.dataset.p, arr); try { await hcSave(); } catch (e) { toast(e.message); } },
@@ -971,6 +994,7 @@ const A = {
 function sectionOrder() { const saved = hcGet('sections.order', null), keys = SECTION_KEYS.map(s => s[0]); return saved ? [...saved.filter(k => keys.includes(k)), ...keys.filter(k => !saved.includes(k))] : keys; }
 const F = {
   modal: async (f, fd) => { if (!modalCb) return; const b = $('.mf .pri', f); if (b) b.disabled = true; try { const r = await modalCb(fd); if (r !== false) closeModal(); } catch (e) { toast(e.message); } finally { if (b) b.disabled = false; } },
+  checkout: async (f, fd) => { const b = $('.pri', f); b.disabled = true; try { const o = await readForm(CO_FIELDS, fd); await api('/api/admin/checkout', 'PUT', o); toast('Saved'); CO = null; render(); } catch (e) { toast(e.message); b.disabled = false; } },
   paygate: async (f, fd) => { const b = $('.pri', f); b.disabled = true; try { const o = await readForm(PG_FIELDS(), fd); await api('/api/admin/paygate/settings', 'PUT', {...o, settings:o}); toast('Paygate settings saved'); PGSET = null; PGSTAT = null; render(); } catch (e) { toast(e.message); } finally { b.disabled = false; } },
   sitesettings: async (f, fd) => { const b = $('.pri', f.parentNode); try { const all = SITE_FIELDS.flatMap(x => x[1]); const o = await readForm(all, fd); await saveSettings(o); toast('Site settings saved'); render(); } catch (e) { toast(e.message); } },
   homeform: async (f, fd) => { try { const def = HOME_FORMS.find(x => x[0] === f.dataset.id); const o = await readForm(def[2], fd); Object.entries(o).forEach(([p, v]) => hcSet(p, v)); await hcSave(); } catch (e) { toast(e.message); } }
