@@ -1238,7 +1238,7 @@ setInterval(()=>{ if(!document.hidden){ nmLoadContent(); nmLoadAds(); } },300000
         access_matrix:[{name,levels:[bool,bool,bool]}], expires_at:'ISO date' }
    No real member token, a refusal (401/403) or a bad answer = Regular. Nothing here is saved in localStorage. */
 const NM_ENT_PATH=String(window.NM_ENTITLEMENTS_PATH||'/api/member/entitlements');
-let NM_ENT_AT=0;
+let NM_ENT_AT=0, NM_ENT_DIRTY=false;
 function nmEntDowngrade(){ const had=NM_ENT.fid&&(NM_ENT.rank!=='free'||NM_ENT.access.length); nmResetEnt(); if(had&&S.fanId){ load(); try{ render(true); }catch(e){} } }
 async function nmLoadEntitlements(){
   const id=S.fanId; if(!id) return;
@@ -1259,13 +1259,17 @@ async function nmLoadEntitlements(){
       features:Array.isArray(e.features)?e.features.filter(x=>x&&typeof x.feature_key==='string').slice(0,200):[],
       matrix:Array.isArray(e.access_matrix)?e.access_matrix.filter(x=>x&&typeof x.name==='string'&&Array.isArray(x.levels)).slice(0,50):[],
       expires:exp||0};
-    const changed=JSON.stringify(next)!==JSON.stringify(NM_ENT);
+    const tkOf=a=>(a||[]).reduce((n,x)=>{const m=/^(\d[\d,]*)\s*tokens?$/i.exec(x);return n+(m?parseInt(m[1].replace(/,/g,'')):0);},0);
+    const tkBefore=NM_ENT.fid===String(id)?tkOf(NM_ENT.access):null, tkAfter=tkOf(next.access);
+    const changed=JSON.stringify(next)!==JSON.stringify(NM_ENT)||NM_ENT_DIRTY;
     NM_ENT=next; NM_ENT_AT=Date.now();
-    if(changed){ load(); const ae=document.activeElement, busy=(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))||document.querySelector('.ovl')||S.page==='messages'; if(!busy){ try{ render(true); }catch(x){} } }
+    if(changed){ load(); const ae=document.activeElement, busy=(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))||document.querySelector('.ovl')||S.page==='messages'; if(!busy){ NM_ENT_DIRTY=false; try{ render(true); }catch(x){} } else NM_ENT_DIRTY=true; }
+    if(tkBefore!==null&&tkAfter>tkBefore){ try{ toast('🎁 '+(tkAfter-tkBefore).toLocaleString('en-US')+' tokens were added to your wallet'); }catch(x){} }
   }catch(x){ /* offline: keep what was last confirmed */ }
 }
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now()-NM_ENT_AT>30000) nmLoadEntitlements(); });
-setInterval(()=>{ if(!document.hidden&&S.fanId) nmLoadEntitlements(); },120000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now()-NM_ENT_AT>2000) nmLoadEntitlements(); });
+window.addEventListener('focus',()=>{ if(S.fanId&&Date.now()-NM_ENT_AT>2000) nmLoadEntitlements(); });
+setInterval(()=>{ if(!document.hidden&&S.fanId) nmLoadEntitlements(); },5000);   /* wallet balance, plan and unlocks come from the database: a CMS gift shows within seconds */
 let NM_NOTES=[], NM_NOTES_AT=0;
 async function nmLoadNotes(){
   try{

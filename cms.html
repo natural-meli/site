@@ -667,7 +667,7 @@ const MODS = {
   'activity-logs':{title:'Activity Log', sub:'Everything done in the control centre.', icon:'scroll', path:'activity-logs', ro:true,
     cols:[['When', r => ftime(r.created_at)], ['Who', r => esc(r.admin_name || r.admin_email || r.admin_id || '')], ['Action', r => esc(r.action || '')], ['On', r => esc((r.target_type || '') + ' ' + (r.target_id || ''))]]},
   'wallet-transactions':{title:'Token Wallet History', sub:'Every token credit and spend.', icon:'receipt', path:'wallet-transactions', ro:true,
-    cols:[['When', r => ftime(r.created_at)], ['Member', r => esc(r.member_name || r.username || r.member_id || '')], ['Type', r => esc(r.type || '')], ['Tokens', r => num(r.tokens ?? r.amount)], ['Note', r => esc(r.note || r.source || '')]]},
+    cols:[['When', r => ftime(r.created_at)], ['Member', r => esc(r.member_name || r.username || r.member_id || '')], ['Type', r => esc(pretty(r.transaction_type || r.type || ''))], ['Tokens', r => { const n = Number(r.token_amount ?? r.tokens ?? r.amount ?? 0); return `<b style="color:${n < 0 ? 'var(--bad,#e5484d)' : 'var(--ok,#2eb67d)'}">${n > 0 ? '+' : ''}${num(n)}</b>`; }], ['Balance after', r => r.balance_after == null ? '—' : num(r.balance_after)], ['Note', r => esc(r.description || r.note || r.source || '')]]},
   comments:{title:'Comments', sub:'Member comments. Delete anything that should not be public.', icon:'chat', path:'comments',
     cols:[['Member', r => esc(r.member_name || r.username || '')], ['Comment', r => esc(String(r.body || r.comment || '').slice(0, 120))], ['On', r => esc(r.content_title || r.content_id || '')], ['Posted', r => ftime(r.created_at)]], noAdd:true, noEdit:true},
   appeals:{title:'Appeals', sub:'Requests from members who were restricted.', icon:'shield', path:'appeals',
@@ -680,7 +680,7 @@ const NAV = [
   ['', [['dashboard','Overview','home']]],
   ['Content', [['content','Content Studio','file']]],
   ['Site', [['sitesettings','Site Settings','settings'],['homepage','Home Page','brush'],['advertisements','Advertisements','megaphone'],['pages','Pages','scroll'],['live-shows','Live Shows','live'],['cloud9-keys','Cloud9 Room','cloud'],['inbox','Messages','inbox']]],
-  ['Members', [['members','Members','users'],['plans','Membership Plans','layers'],['comments','Comments','chat'],['appeals','Appeals','shield']]],
+  ['Members', [['members','Members','users'],['gift','Gift Tokens','gift'],['plans','Membership Plans','layers'],['comments','Comments','chat'],['appeals','Appeals','shield']]],
   ['Payments', [['checkout','Payment Options','card'],['paygate','Paygate','wallet'],['payment-methods','Payment Methods','card'],['payment-requests','Payment Requests','receipt'],['token-packages','Token Packages','dollar'],['feature-prices','Feature Prices','tag'],['wallet-transactions','Wallet History','clock']]],
   ['Marketing', [['campaigns','Campaigns','megaphone'],['notifications','Notifications','bell'],['instructions','Instructions','scroll']]],
   ['System', [['admins','Admin Users','key'],['activity-logs','Activity Log','scroll'],['wirecheck','Connection Check','pulse']]]
@@ -748,6 +748,16 @@ async function mSave(k, id, fd) {
 
 /* ---------- special screens ---------- */
 const views = {};
+/* ---------- Gift tokens: credits go to the member's server wallet (database), never the browser ---------- */
+views.gift = () => {
+  if (!D.members) { load('members'); return head('Gift Tokens', 'Give any member any amount of tokens.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }
+  if (!D['wallet-transactions']) { load('wallet-transactions'); }
+  const gifts = (D['wallet-transactions'] || []).filter(t => String(t.transaction_type || t.type) === 'admin_credit');
+  const rows = gifts.length ? table(['When', 'Member', 'Tokens', 'Balance after', 'Note'], gifts.map(t => `<tr><td>${ftime(t.created_at)}</td><td><b>${esc(t.member_name || t.member_id || '')}</b></td><td><b style="color:var(--ok,#2eb67d)">+${num(t.token_amount)}</b></td><td>${t.balance_after == null ? '—' : num(t.balance_after)}</td><td>${esc(t.description || '')}</td></tr>`).join('')) : empty('gift', 'No gifts sent yet.');
+  return head('Gift Tokens', 'Give any member any amount of tokens. They appear on the member’s dashboard within seconds and can be spent on plans, content and paid features.',
+    `<button class="btn ghost" data-a="giftreload">${I('refresh')} Refresh</button><button class="btn pri" data-a="giftopen">${I('gift')} Gift</button>`) +
+    `<div class="card"><div class="sec-h"><h3>Recent gifts</h3></div>${rows}</div>`;
+};
 views.dashboard = () => {
   if (!DASH) { api('/api/admin/dashboard').then(j => { DASH = j.stats || j.data || j || {}; render(); }).catch(e => { DASH = {}; toast('Overview: ' + e.message); render(); }); return head('Overview', 'Live figures from the server.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }
   load('payment-requests');
@@ -912,6 +922,30 @@ async function memberBalance(id) {
     const v = m.token_balance ?? m.tokens ?? m.wallet_balance ?? (m.wallet && m.wallet.balance);
     return v == null || isNaN(Number(v)) ? null : Number(v); } catch (e) { return null; }
 }
+/* Gift tokens: one call to the server's wallet route. The server writes the wallet, the history, the audit log and a notification to the member. */
+function giftModal(presetId) {
+  const members = D.members || [];
+  const nameOf = m => m.name || m.full_name || m.username || m.email || 'Member';
+  const fields = [];
+  if (presetId) {
+    const m = rowOf('members', presetId) || {};
+    fields.push({n:'member_id', l:'Member', opts:[[presetId, nameOf(m) + (m.email ? ' · ' + m.email : '')]]});
+  } else {
+    if (!members.length) { toast('No members to gift yet.'); return; }
+    fields.push({n:'member_id', l:'Member', opts:members.map(m => [m.id, nameOf(m) + (m.email ? ' · ' + m.email : '') + ' · ' + num(m.token_balance ?? 0) + ' tk'])});
+  }
+  fields.push({n:'tokens', l:'Tokens to gift', t:'number', min:1, req:1}, {n:'note', l:'Message to the member (optional)', ph:'Thank you for being with me'});
+  modal('Gift tokens', `<p class="mut sm" style="margin:0 0 12px">Tokens go straight into the member’s wallet in the database and show on their dashboard within seconds. They can use them for plans, content and paid features.</p>` + buildForm(fields, {}), 'Gift tokens', async fd => {
+    const id = String(fd.get('member_id') || ''), tokens = Math.floor(Number(fd.get('tokens')));
+    if (!id) { toast('Choose a member.'); return false; }
+    if (!(tokens > 0)) { toast('Enter a token amount above zero.'); return false; }
+    const note = String(fd.get('note') || '').trim();
+    const m = rowOf('members', id) || {};
+    const j = await api('/api/admin/members/' + encodeURIComponent(id) + '/wallet', 'POST', {action_type:'credit', token_amount:tokens, reason: note ? 'Gift: ' + note : 'Gift from management'});
+    toast(num(tokens) + ' tokens gifted to ' + nameOf(m) + ' · new balance ' + num(j.after));
+    delete D.members; delete D['wallet-transactions']; render();
+  });
+}
 /* ---------- actions ---------- */
 const A = {
   go: el => go(el.dataset.r),
@@ -930,28 +964,9 @@ const A = {
     const cur = m.isOn ? m.isOn(r) : m.act === 'enabled' ? !(r.enabled === false || r.enabled === 0) : (r[m.act] === undefined ? true : truthy(r[m.act]));
     try { await api('/api/admin/' + m.path + '/' + r.id, 'PUT', m.setOn ? m.setOn(!cur) : {[m.act]: !cur}); delete D[k]; render(); } catch (e) { toast(e.message); } },
   payok: el => decide(el.dataset.id, true), payno: el => decide(el.dataset.id, false),
-  gifttokens: el => { const id = el.dataset.id, mem = rowOf('members', id) || {}, who = mem.name || mem.full_name || mem.username || mem.email || 'this member';
-    const shown = Number(mem.token_balance ?? mem.tokens ?? 0) || 0;
-    modal('Gift tokens', `<p class="mut sm" style="margin:0 0 12px">To <b>${esc(who)}</b> · current wallet: <b>${num(shown)}</b> tokens. Gifted tokens go straight into the member's wallet and can be used for upgrades and paid features.</p>` + buildForm([{n:'tokens',l:'Tokens',t:'number',min:1,req:1},{n:'note',l:'Note (optional)'}], {}), 'Gift tokens', async fd => {
-    const tokens = Math.floor(Number(fd.get('tokens'))); if (!(tokens > 0)) return false;
-    const note = fd.get('note') || '';
-    const before = await memberBalance(id), base = before == null ? shown : before;
-    const body = {member_id:id, tokens, amount:tokens, type:'credit', source:'admin_gift', note};
-    const tries = [['/api/admin/members/' + id + '/credit-tokens', 'POST', body], ['/api/admin/wallet-transactions', 'POST', body]];
-    let credited = false, reachable = false;
-    for (const [path, method, b] of tries) {
-      try { await api(path, method, b); reachable = true; } catch (e) { if (/404|405/.test(e.message)) continue; throw e; }
-      const after = await memberBalance(id);                       // confirm the wallet really went up
-      if (after == null || after >= base + tokens) { credited = true; var finalBal = after == null ? base + tokens : after; break; }
-    }
-    if (!credited && reachable) {                                   // server logged the gift but did not move the balance: set it directly
-      try { await api('/api/admin/members/' + id, 'PUT', {token_balance: base + tokens}); } catch (e) {}
-      const after = await memberBalance(id);
-      if (after != null && after >= base + tokens) { credited = true; finalBal = after; }
-    }
-    if (!credited) throw new Error(reachable ? 'The server accepted the gift but the wallet balance did not change. Check the server’s credit route — see Connection Check.' : 'The server has no token-credit route yet — see Connection Check.');
-    toast(num(tokens) + ' tokens added to ' + who + '’s wallet · balance ' + num(finalBal));
-    delete D.members; delete D['wallet-transactions']; render(); }); },
+  gifttokens: el => giftModal(el.dataset.id),
+  giftopen: () => giftModal(null),
+  giftreload: () => { delete D.members; delete D['wallet-transactions']; render(); },
   pgtest: async () => { try { const j = await api('/api/admin/paygate/test', 'POST', {}); toast(j.message || 'Paygate responded OK'); } catch (e) { try { PGSTAT = await api('/api/admin/paygate/status'); toast('Status checked'); render(); } catch (e2) { toast(e.message); } } },
   thread: async el => { const id = el.dataset.id; let msgs = []; try { const j = await api('/api/admin/conversations/' + id + '/messages'); msgs = Array.isArray(j && j.messages) ? j.messages : listOf(j); } catch (e) { toast(e.message || 'Could not load the conversation'); return; }
     const bubble = m => { const mine = (m.sender_type || m.sender) === 'admin';
