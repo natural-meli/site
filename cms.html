@@ -646,7 +646,7 @@ const MODS = {
   members:{title:'Members', sub:'Everyone who has signed up.', icon:'users', path:'members', act:null, noAdd:true,
     cols:[['Member', r => `<b>${esc(r.name || r.full_name || r.username || '')}</b><div class="mut sm">${esc(r.email || '')}</div>`], ['Plan', r => tchip(r.plan_name || r.tier || r.membership_tier)], ['Status', r => statusChip(r.status || 'active')], ['Tokens', r => num(r.token_balance ?? r.tokens)], ['Joined', r => fdate(r.created_at)]],
     fields:[{n:'name',l:'Name',half:1},{n:'email',l:'Email',t:'email',half:1},{n:'plan_name',l:'Plan',opts:TIER_OPTS,half:1},{n:'status',l:'Status',opts:[['active','Active'],['suspended','Suspended']],half:1},{n:'plan_expires_at',l:'Plan ends',t:'date'}],
-    extra:r => `<button class="ib sm" data-a="gifttokens" data-id="${esc(r.id)}" title="Gift tokens" aria-label="Gift tokens">${I('gift')}</button>`},
+    extra:r => `<button class="ib sm" data-a="msgmember" data-id="${esc(r.id)}" title="Send a message" aria-label="Send a message">${I('chat')}</button><button class="ib sm" data-a="gifttokens" data-id="${esc(r.id)}" title="Gift tokens" aria-label="Gift tokens">${I('gift')}</button>`},
   'activity-logs':{title:'Activity Log', sub:'Everything done in the control centre.', icon:'scroll', path:'activity-logs', ro:true,
     cols:[['When', r => ftime(r.created_at)], ['Who', r => esc(r.admin_name || r.admin_email || r.admin_id || '')], ['Action', r => esc(r.action || '')], ['On', r => esc((r.target_type || '') + ' ' + (r.target_id || ''))]]},
   'wallet-transactions':{title:'Token Wallet History', sub:'Every token credit and spend.', icon:'receipt', path:'wallet-transactions', ro:true,
@@ -834,8 +834,8 @@ views.inbox = () => {
   const k = 'conversations';
   if (!D[k]) { load(k); return head('Messages', 'Conversations with members.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }
   const rows = D[k];
-  return head('Messages', 'Conversations with members.', `<button class="btn ghost" data-a="mreload" data-k="${k}">${I('refresh')} Refresh</button>`) +
-    `<div class="card">${rows.length ? table(['Member','Last message','Updated',''], rows.map(c => `<tr><td><b>${esc(c.member_name || c.username || c.member_id || '')}</b></td><td>${esc(String(c.last_message || c.body || '').slice(0, 90))}</td><td>${ftime(c.updated_at || c.created_at)}</td><td style="text-align:right"><button class="btn ghost sm" data-a="thread" data-id="${esc(c.id)}">Open</button></td></tr>`).join('')) : empty('inbox', 'No messages yet.')}</div>`;
+  return head('Messages', 'Conversations with members.', `<button class="btn" data-a="newmsg">${I('plus')} New message</button> <button class="btn ghost" data-a="mreload" data-k="${k}">${I('refresh')} Refresh</button>`) +
+    `<div class="card">${rows.length ? table(['Member','Last message','Updated',''], rows.map(c => `<tr><td><b>${esc(c.member_name || c.username || c.member_id || '')}</b>${c.unread ? ` <span class="chip y">${c.unread} new</span>` : ''}</td><td>${esc(String(c.last_message || c.body || '').slice(0, 90))}</td><td>${ftime(c.updated_at || c.created_at)}</td><td style="text-align:right"><button class="btn ghost sm" data-a="thread" data-id="${esc(c.id)}">Open</button></td></tr>`).join('')) : empty('inbox', 'No messages yet.')}</div>`;
 };
 
 /* Connection check — results are kept in memory so the page never loses them when it redraws */
@@ -906,9 +906,20 @@ const A = {
     toast(num(tokens) + ' tokens added to ' + who + '’s wallet · balance ' + num(finalBal));
     delete D.members; delete D['wallet-transactions']; render(); }); },
   pgtest: async () => { try { const j = await api('/api/admin/paygate/test', 'POST', {}); toast(j.message || 'Paygate responded OK'); } catch (e) { try { PGSTAT = await api('/api/admin/paygate/status'); toast('Status checked'); render(); } catch (e2) { toast(e.message); } } },
-  thread: async el => { const id = el.dataset.id; let msgs = []; try { msgs = listOf(await api('/api/admin/conversations/' + id + '/messages')); } catch (e) { const c = rowOf('conversations', id); msgs = (c && c.messages) || []; }
-    modal('Conversation', `<div style="max-height:46vh;overflow:auto;margin-bottom:12px">${msgs.length ? msgs.map(m => `<p style="margin:0 0 10px"><b>${esc(m.sender === 'admin' || m.from_admin ? 'You' : (m.sender_name || 'Member'))}</b> <span class="mut sm">${ftime(m.created_at)}</span><br>${esc(m.body || m.message || '')}</p>`).join('') : '<p class="mut">No messages loaded.</p>'}</div>${buildForm([{n:'body',l:'Reply',area:1,rows:3,req:1}], {})}`, 'Send reply',
-      async fd => { await api('/api/admin/conversations/' + id + '/messages', 'POST', {body: fd.get('body').trim()}); toast('Sent'); delete D.conversations; render(); }); },
+  thread: async el => { const id = el.dataset.id; let msgs = []; try { const j = await api('/api/admin/conversations/' + id + '/messages'); msgs = Array.isArray(j && j.messages) ? j.messages : listOf(j); } catch (e) { toast(e.message || 'Could not load the conversation'); return; }
+    const bubble = m => { const mine = (m.sender_type || m.sender) === 'admin';
+      const media = m.kind === 'image' && m.attachment_url && /^data:image\//.test(m.attachment_url) ? `<br><img src="${esc(m.attachment_url)}" alt="Photo" style="max-width:220px;max-height:220px;border-radius:10px;margin-top:6px">`
+        : m.kind === 'audio' && m.attachment_url && /^data:audio\//.test(m.attachment_url) ? `<br><audio controls src="${esc(m.attachment_url)}" style="margin-top:6px;max-width:100%"></audio>` : '';
+      return `<p style="margin:0 0 10px"><b>${mine ? 'You' : esc((rowOf('conversations', id) || {}).member_name || 'Member')}</b> <span class="mut sm">${ftime(m.created_at)}</span><br>${esc(m.message_body || m.body || '')}${media}</p>`; };
+    modal('Conversation', `<div style="max-height:46vh;overflow:auto;margin-bottom:12px">${msgs.length ? msgs.map(bubble).join('') : '<p class="mut">No messages yet.</p>'}</div>${buildForm([{n:'message_body',l:'Reply',area:1,rows:3,req:1}], {})}`, 'Send reply',
+      async fd => { await api('/api/admin/conversations/' + id + '/messages', 'POST', {message_body: fd.get('message_body').trim()}); toast('Sent'); delete D.conversations; render(); }); },
+  newmsg: async el => { if (!D.members) { try { D.members = listOf(await api('/api/admin/members?limit=200')); } catch (e) { toast(e.message || 'Could not load members'); return; } }
+    const opts = D.members.map(m => [m.id, (m.name || m.full_name || m.username || m.email || m.id) + (m.email ? ' — ' + m.email : '')]);
+    modal('New message', buildForm([{n:'member_id',l:'Member',opts,req:1},{n:'message_body',l:'Message',area:1,rows:4,req:1}], {}), 'Send',
+      async fd => { await api('/api/admin/conversations', 'POST', {member_id: fd.get('member_id'), message_body: fd.get('message_body').trim()}); toast('Message sent'); delete D.conversations; render(); }); },
+  msgmember: async el => { const id = el.dataset.id, m = rowOf('members', id) || {};
+    modal('Message ' + (m.name || m.full_name || m.username || 'member'), buildForm([{n:'message_body',l:'Message',area:1,rows:4,req:1}], {}), 'Send',
+      async fd => { await api('/api/admin/conversations', 'POST', {member_id: id, message_body: fd.get('message_body').trim()}); toast('Message sent'); delete D.conversations; render(); }); },
   /* Connection check: uses plain fetch so a 401 on one route can never sign you out, and keeps results in memory */
   runwire: async () => {
     WIRE_RES = []; const out0 = $('#wireOut'); if (out0) out0.innerHTML = '<p class="mut">Checking…</p>';

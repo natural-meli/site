@@ -750,7 +750,11 @@ const seedItems=()=>IMG_ITEMS.map(x=>({...x}));
 let NM_ENT={fid:'',rank:'free',access:[],features:[],matrix:[],expires:0};
 function nmResetEnt(){ NM_ENT={fid:'',rank:'free',access:[],features:[],matrix:[],expires:0}; }
 let DB=null;
-function readRaw(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+let NM_MEM=null;   /* in-memory only: nothing is written to the browser's storage */
+/* server data held in memory for the signed-in member (filled by the nm-server-v1 block at the end of this file) */
+window.NM_CHAT={msgs:[],settings:{disappearing:false,by:null},unread:0,cid:null,sig:''};
+window.NM_WALLET=[]; window.NM_CAT=null;
+function readRaw(){ return NM_MEM; }
 function ensure(d){
   d.notifications=d.notifications||{sub:0,token:0,ppv:0,custom:0,visit:0,vip:0}; d.fans=d.fans||[]; d.msgs=d.msgs||{}; d.wallet=d.wallet||[]; d.requests=d.requests||[];
   d.site=d.site&&d.site.contact?d.site:defaultSite(); d.site.payments=d.site.payments||[]; d.site.posts=d.site.posts||[]; d.site.schedules=d.site.schedules||[];
@@ -765,49 +769,10 @@ function ensure(d){
   if(!d.usV1){ migrateUS(d); d.usV1=true; }
   if(!d.planPriceV2){ const N=defaultPrices(); d.prices.sub=N.sub; d.prices.vip=N.vip; d.planPriceV2=true; }
   { const h=d.site.sections.find(x=>x.id==='home'); if(h&&h.context==='My private corner of the internet: exclusive photos and videos, behind-the-scenes moments, weekly live shows and a community of fans who get the real me. Join free and take a look around.') h.context='Exclusive photos, videos, weekly live shows, and the real me. Join free and take a look around.'; }
-  // Apply the local Control Centre publish snapshot. This is a same-browser test bridge;
-  // no API keys or backend credentials are used in this build.
-  try{
-    const bridge=JSON.parse(localStorage.getItem('nm_cms_bridge_v1')||'null');
-    if(bridge&&bridge.version===1){
-      d.site.name=bridge.siteName||d.site.name;
-      if(bridge.contact)d.site.contact=Object.assign(d.site.contact||{},bridge.contact);else if(bridge.settings&&bridge.settings.email)d.site.contact.email=bridge.settings.email;
-      if(Array.isArray(bridge.pages)){
-        const incoming=bridge.pages.map(p=>({id:p.id,name:p.name,subhead:p.subhead||p.name,context:p.context||'',visible:p.visible!==false}));
-        d.site.sections=incoming;
-      }
-      if(Array.isArray(bridge.items)){
-        const seeded=d.content.items.filter(x=>!String(x.id).startsWith('cms-media-'));
-        d.content.items=seeded.concat(bridge.items);
-      }
-      if(Array.isArray(bridge.posts)) d.site.posts=bridge.posts;
-      if(Array.isArray(bridge.paymentMethods))d.site.payments=bridge.paymentMethods.map(p=>({id:p.id,type:p.name,provider:'',accName:'',accNo:p.details,note:p.instructions,on:true}));
-      if(Array.isArray(bridge.ads)) d.site.remoteAds=bridge.ads;
-      d.site.cmsSettings=bridge.settings||{};
-      if(Array.isArray(bridge.tiers)){
-        const price=bridge.tiers.find(x=>x.key==='premium');
-        if(price&&Number(price.price)>0)d.prices.sub=[1,3,6,12].map((m,i)=>({id:'cms-premium-'+m,label:'Premium · '+m+' month'+(m>1?'s':''),price:Number(price.price)*m,token_price:Math.round(Number(price.price)*m/TOKEN_USD)}));
-        const vip=bridge.tiers.find(x=>x.key==='vip');
-        if(vip&&Number(vip.price)>0)d.prices.vip=[1,3,6,12].map((m,i)=>({id:'cms-vip-'+m,label:'VIP · '+m+' month'+(m>1?'s':''),price:Number(vip.price)*m,token_price:Math.round(Number(vip.price)*m/TOKEN_USD)}));
-        d.site.cmsTiers=bridge.tiers;
-      }
-      if(Array.isArray(bridge.categories))d.site.cmsCategories=bridge.categories;
-      const ex=bridge.experience||{};
-      if(Array.isArray(ex.shows))d.site.cmsShows=ex.shows;
-      if(ex.live)d.site.cmsLive=ex.live;
-      if(Array.isArray(ex.rooms))d.site.cmsRooms=ex.rooms;
-      if(ex.features&&typeof ex.features==='object')d.site.cmsFeatures=ex.features;
-      if(ex.themes&&typeof ex.themes==='object')d.site.cmsThemes=ex.themes;
-      if(ex.translator)d.site.cmsTranslator=ex.translator;
-      if(ex.notifications)d.site.cmsNotifications=ex.notifications;
-      if(ex.siteText){d.site.cmsText=ex.siteText;const home=d.site.sections.find(x=>x.id==='home');if(home&&ex.siteText.tagline)home.subhead=ex.siteText.tagline;}
-
-    }
-  }catch(e){console.warn('CMS local bridge could not be read',e);}
   if(Array.isArray(d.fans)) d.fans=d.fans.filter(x=>!(x&&(x.demo===true||['mike-local','fred-demo'].includes(String(x.id)))));
   /* Content published in the Control Centre (fetched from the server by nmLoadContent) */
   try{
-    let srv=window.NM_SRV; if(!Array.isArray(srv)){ srv=JSON.parse(localStorage.getItem('nm_srv_items')||'null'); }
+    let srv=window.NM_SRV;
     if(Array.isArray(srv)){
       const old={}; d.content.items.forEach(x=>{old[x.id]=x;});
       d.content.items=d.content.items.filter(x=>!String(x.id).startsWith('cms-media-')).concat(srv.map(n=>{const o=old[n.id]||{};return Object.assign({},n,{likedBy:o.likedBy||[],addViews:o.addViews||0,addLikes:o.addLikes||0});}));
@@ -816,16 +781,21 @@ function ensure(d){
   /* Never trust plan data held in the browser: only the server-confirmed member keeps a plan, everyone else is Regular */
   const entOn=NM_ENT.fid&&(!NM_ENT.expires||NM_ENT.expires>Date.now());
   d.fans.forEach(f=>{ if(entOn&&String(f.id)===NM_ENT.fid){ f.rank=NM_ENT.rank; f.access=NM_ENT.access.slice(); } else { f.rank='free'; f.access=[]; } f.demo=false; });
+  /* Messages, wallet requests, prices and payment options come from the server (held in memory, never in browser storage) */
+  d.msgs={}; d.chatCfg={}; d.wallet=[];
+  if(S.fanId&&window.NM_CHAT){ d.msgs[S.fanId]=NM_CHAT.msgs.slice(); d.chatCfg[S.fanId]={dis:!!NM_CHAT.settings.disappearing,by:NM_CHAT.settings.by==='member'?'fan':'creator',since:0}; }
+  if(S.fanId&&window.NM_WALLET) d.wallet=NM_WALLET.map(w=>Object.assign({},w,{fanId:S.fanId}));
+  if(typeof nmApplyCatalogue==='function') nmApplyCatalogue(d);
   d.site.serverFeatureAccess=entOn?NM_ENT.features.slice():[];
   d.site.cmsAccess=NM_ENT.matrix.slice();   /* access matrix comes from the server, not from localStorage */
   return d;
 }
-function parse(){ try{ const r=readRaw(); return r?JSON.parse(r):null; }catch(e){ return null; } }
+function parse(){ try{ return NM_MEM?JSON.parse(NM_MEM):null; }catch(e){ return null; } }
 function load(){ DB=ensure(parse()||{}); return DB; }
 function slimDB(d){ return Object.assign({},d,{fans:(d.fans||[]).map(f=>Object.assign({},f,{rank:'free',access:[],demo:false})),site:Object.assign({},d.site,{serverFeatureAccess:[],cmsAccess:[]}),content:Object.assign({},d.content,{items:d.content.items.map(i=>String(i.id).startsWith('cms-media-')?Object.assign({},i,{thumb:'',tn:'',video:''}):i)})}); }
 function mutate(fn){
   const d=ensure(parse()||{}); const r=fn(d);
-  try{ localStorage.setItem(KEY,JSON.stringify(slimDB(d))); }catch(e){ toast('Storage is full. Please try a smaller image.'); }
+  try{ NM_MEM=JSON.stringify(slimDB(d)); }catch(e){}
   DB=d; return r;
 }
 const FAN_MSG={suspended:'Your account is suspended for violations. Kindly appeal to the management.',invalid:'Invalid ID'};
@@ -834,10 +804,10 @@ const RANK_ORDER=['free','premium','vip'];
 
 /* ---------- state ---------- */
 const S={fanId:null,page:'login',sec:'home',feat:null,list:null,tab:'pub',openItem:null,room:null,cloud9Step:0,cloud9DoorOpen:false};
-try{ S.fanId=localStorage.getItem(SESSION)||null;
-  if(S.fanId&&['mike-local','fred-demo'].includes(S.fanId)){ S.fanId=null; localStorage.removeItem(SESSION); }
-  const la=Number(localStorage.getItem('nm_last_active')||0);
-  if(S.fanId&&la&&Date.now()-la>180000){ S.fanId=null; localStorage.removeItem(SESSION); sessionStorage.removeItem('nm_api_token'); window.NM_IDLE_NOTICE=1; }   /* idle for 3+ minutes while the site was closed */
+try{ S.fanId=sessionStorage.getItem(SESSION)||null;
+  if(S.fanId&&['mike-local','fred-demo'].includes(S.fanId)){ S.fanId=null; sessionStorage.removeItem(SESSION); }
+  const la=Number(sessionStorage.getItem('nm_last_active')||0);
+  if(S.fanId&&la&&Date.now()-la>180000){ S.fanId=null; sessionStorage.removeItem(SESSION); sessionStorage.removeItem('nm_api_token'); window.NM_IDLE_NOTICE=1; }   /* idle for 3+ minutes while the site was closed */
 }catch(e){}
 const me=()=>DB.fans.find(f=>f.id===S.fanId)||null;
 const cur=()=>({'USD':'$','NGN':'₦','GBP':'£','EUR':'€','CAD':'C$','AUD':'A$'})[String(DB.prices.currency||'USD').toUpperCase()]||String(DB.prices.currency||'$')+' ';
@@ -879,76 +849,50 @@ const tokens=f=>acc(f).reduce((n,x)=>{const m=/^(\d[\d,]*)\s*tokens?$/i.exec(x);
 const LOCK={gallery:'sub',ppv:'ppv',vip:'vip'};
 const sectionOpen=(sid,f)=>{ if(!f)return false; const tier=String(f.rank||'free').toLowerCase(), ix=tier==='vip'?2:(tier==='premium'?1:0); const rowName=sid==='gallery'?'Premium exclusives':(sid==='vip'?'VIP bespoke content':''); const matrix=(DB.site.cmsAccess||[]).find(x=>x.name===rowName); if(matrix&&Array.isArray(matrix.levels))return !!matrix.levels[ix]; const k=LOCK[sid]; if(!k)return true; if(k==='vip'&&isRestricted(f,'VIP access'))return false; return has(f,k)||(k==='sub'&&tier!=='free'&&tier!=='regular'); };
 const shown=(i,k)=>k==='views'?i.views+(i.addViews||0):i.likes+(i.addLikes||0);
-const pubComments=cid=>DB.content.comments.filter(c=>c.cid===cid&&!c.pm&&DB.fans.some(f=>f.id===c.fanId)).sort((a,b)=>a.date-b.date);
+const pubComments=cid=>DB.content.comments.filter(c=>c.cid===cid&&!c.pm).sort((a,b)=>a.date-b.date);
 const postsOf=sid=>DB.site.posts.filter(p=>p.sid===sid&&(p.status==='live'||p.at<=Date.now())).sort((a,b)=>b.at-a.at);
 const itemsOf=sid=>DB.content.items.filter(i=>i.sid===sid);
 const rb=f=>{const r=RANKS[f.rank]||RANKS.free;return `<span class="rb" style="--c:${r.color}">${I(r.icon,14)}${r.short}</span>`;};
 const RANK_KEY=f=>({regular:'free'})[f&&f.rank]||(RANKS[f&&f.rank]?f.rank:'free');
 const avatar=(f,s=40)=>{const k=RANK_KEY(f),r=RANKS[k],big=s>=44,rib=s>=52,ei=Math.max(9,Math.round(s*.2));return `<span class="av-wrap tier-${k}" style="--c:${r.color};--sz:${s}px"><i class="tw-ring"></i><span class="av" style="--c:${r.color};width:${s}px;height:${s}px;font-size:${Math.round(s*.5)}px">${f.photo?`<img decoding="async" src="${esc(f.photo)}" alt="">`:I('user')}</span>${big?`<span class="tw-emb" title="${esc(r.name)}">${I(r.icon,ei)}</span>`:`<span class="profile-rank" style="--c:${r.color}" title="${esc(r.name)}">${I(r.icon,11)}</span>`}${rib?`<span class="tw-rib">${r.short}</span>`:''}</span>`;};
 
-/* ---------- local-only account (no backend / CMS / admin / API) ---------- */
-const NM_LOCAL_ACCOUNTS='nm_local_accounts_v1';
-function nmLocalAccounts(){
-  let a=[]; try{a=JSON.parse(localStorage.getItem(NM_LOCAL_ACCOUNTS)||'[]')}catch(e){}
-  if(!Array.isArray(a)) a=[];
-  /* built-in demo accounts from older versions are deleted from this device */
-  const clean=a.filter(x=>!(['mike-local','fred-demo'].includes(String(x.id))||x.demo===true||(String(x.email||'').toLowerCase()==='mike@gmail.com'&&String(x.password)==='123')));
-  if(clean.length!==a.length){ a=clean; try{localStorage.setItem(NM_LOCAL_ACCOUNTS,JSON.stringify(a))}catch(e){} }
-  return a;
-}
-function nmSaveLocalAccounts(a){try{localStorage.setItem(NM_LOCAL_ACCOUNTS,JSON.stringify(a))}catch(e){}}
-function nmPublicMember(a){const {password,...m}=a; return m;}
+/* ---------- server connection: every account, message and request lives in the database ----------
+   The browser keeps NO account data. Only a short-lived session token is held in sessionStorage
+   (it disappears when the tab closes) so a page refresh does not sign the member out. */
+const NM_API_BASE=String(window.NM_API_BASE||'https://api.melinatural.com').replace(/\/+$/,'');
+function nmToken(){ try{ return sessionStorage.getItem('nm_api_token')||''; }catch(e){ return ''; } }
 async function nmApi(path,payload,method='POST'){
-  const accounts=nmLocalAccounts(); payload=payload||{};
-  if(path==='/local/auth/login'){
-    const idv=String(payload.email||'').trim().toLowerCase(); const a=accounts.find(x=>(String(x.email).toLowerCase()===idv||String(x.username||'').toLowerCase()===idv) && String(x.password)===String(payload.password||''));
-    if(!a) throw new Error('Invalid email or password.');
-    return {success:true,member:nmPublicMember(a),token:'local-session'};
+  const url=NM_API_BASE+String(path).replace(/^\/local\//,'/api/');
+  const h={Accept:'application/json'}, t=nmToken(); if(t) h.Authorization='Bearer '+t;
+  const o={method,headers:h,cache:'no-store'};
+  if(method!=='GET'&&method!=='HEAD'&&method!=='DELETE'){ h['Content-Type']='application/json'; o.body=JSON.stringify(payload||{}); }
+  let r; try{ r=await fetch(url,o); }catch(e){ const er=new Error('Could not reach the server. Check your connection and try again.'); er.offline=true; throw er; }
+  let j=null; try{ j=await r.json(); }catch(e){}
+  if(!r.ok||(j&&j.success===false)){
+    const er=new Error((j&&j.message)||('Request failed ('+r.status+').')); er.status=r.status;
+    if(r.status===401&&t&&!/\/auth\/(login|google|register|verify-email)/.test(String(path))&&typeof window.nmOnUnauthorized==='function') window.nmOnUnauthorized();
+    throw er;
   }
-  if(path==='/local/auth/register'){
-    if(accounts.some(x=>String(x.email).toLowerCase()===String(payload.email||'').toLowerCase())) throw new Error('That email is already registered on this device.');
-    accounts.push({id:'local-'+Date.now(),full_name:payload.full_name||'Member',username:payload.username||'',email:String(payload.email||'').toLowerCase(),password:String(payload.password||''),phone:payload.phone||'',country:payload.country||'',state:payload.state||'',date_of_birth:payload.date_of_birth||'',profile_image:''});
-    nmSaveLocalAccounts(accounts); return {success:true};
-  }
-  if(path==='/local/auth/verify-email') return {success:true};
-  if(path==='/local/auth/me'||path==='/local/member/me'){
-    let id=''; try{id=localStorage.getItem(SESSION)||''}catch(e){}
-    const a=accounts.find(x=>String(x.id)===String(id));
-    if(!a) throw new Error('Not logged in.');
-    return {success:true,member:nmPublicMember(a)};
-  }
-  if(path==='/local/auth/google'){
-    const jp=jwtPayload(payload.credential||'');
-    if(!jp||!jp.email||(jp.aud&&jp.aud!==NM_GOOGLE_CLIENT_ID)||(jp.exp&&jp.exp*1000<Date.now()-60000)) throw new Error('Google sign-in could not be verified. Please try again.');
-    const em=String(jp.email).toLowerCase(); let ga=accounts.find(x=>String(x.email).toLowerCase()===em);
-    if(ga){ if(!ga.profile_image&&jp.picture){ga.profile_image=jp.picture;nmSaveLocalAccounts(accounts);} return {success:true,member:nmPublicMember(ga),token:'local-session'}; }
-    const pf=payload.profile;
-    if(!pf) return {success:true,needs_profile:true,google:{email:jp.email,name:jp.name||'',picture:jp.picture||'',email_verified:jp.email_verified}};
-    if(accounts.some(x=>String(x.username||'').toLowerCase()===String(pf.username||'').toLowerCase())) throw new Error('That username is already taken.');
-    ga={id:'local-'+Date.now(),full_name:pf.full_name||jp.name||'Member',username:pf.username||'',email:em,password:'g-'+Math.random().toString(36).slice(2)+Date.now().toString(36),phone:'',country:pf.country||'',state:'',date_of_birth:'',profile_image:pf.profile_image||jp.picture||'',signup_method:'google'};
-    accounts.push(ga); nmSaveLocalAccounts(accounts); return {success:true,member:nmPublicMember(ga),token:'local-session'};
-  }
-  /* every other former server action is now a local no-op */
-  return {success:true,items:[],posts:[],plans:[],packages:[],banners:[],pages:[],sections:[],shows:[],ads:[],notifications:[],conversations:[],requests:[],payment_requests:[],payment_methods:[],wallet:{balance:0,tokens:0},subscription:null,settings:{},instructions:[]};
+  return j||{success:true};
 }
 
 /* ---------- inactivity sign-out (3 minutes) ---------- */
 const NM_IDLE_MS=180000, NM_LASTKEY='nm_last_active'; let nmLastSave=0;
-function nmTouch(force){ if(!S.fanId) return; const n=Date.now(); if(!force){ let l=0; try{l=Number(localStorage.getItem(NM_LASTKEY)||0);}catch(e){} if(l&&n-l>NM_IDLE_MS){ nmIdleCheck(); return; } } if(force||n-nmLastSave>1000){ nmLastSave=n; try{localStorage.setItem(NM_LASTKEY,String(n));}catch(e){} } }
+function nmTouch(force){ if(!S.fanId) return; const n=Date.now(); if(!force){ let l=0; try{l=Number(sessionStorage.getItem(NM_LASTKEY)||0);}catch(e){} if(l&&n-l>NM_IDLE_MS){ nmIdleCheck(); return; } } if(force||n-nmLastSave>1000){ nmLastSave=n; try{sessionStorage.setItem(NM_LASTKEY,String(n));}catch(e){} } }
 ['pointerdown','keydown','touchstart','touchmove','wheel','scroll','mousemove'].forEach(ev=>window.addEventListener(ev,()=>nmTouch(false),{capture:true,passive:true}));
 function nmIdleCheck(){
   if(!S.fanId) return;
   /* watching a video or recording counts as being active */
   try{ if([...document.querySelectorAll('video,audio')].some(v=>!v.paused&&!v.ended&&v.readyState>2)||(window.REC&&REC.mr&&REC.mr.state==='recording')){ nmTouch(true); return; } }catch(e){}
-  let last=0; try{ last=Number(localStorage.getItem(NM_LASTKEY)||0); }catch(e){}
+  let last=0; try{ last=Number(sessionStorage.getItem(NM_LASTKEY)||0); }catch(e){}
   if(last&&Date.now()-last>NM_IDLE_MS){ logout('idle'); toast('You were signed out after 3 minutes of inactivity. Please log in again.'); }
 }
 setInterval(nmIdleCheck,5000); document.addEventListener('visibilitychange',nmIdleCheck);
 
 /* ---------- remember where the member was (page, section, scroll spot) ---------- */
 const NM_VIEW='nm_view', NM_VIEW_OK=['home','live','explore','features','feat','all','wallet','messages','profile','regular','favorites','rewards','token','unlocks','rooms'];
-function nmSaveView(patch){ if(!S.fanId) return; let v={}; try{ v=JSON.parse(localStorage.getItem(NM_VIEW)||'{}')||{}; }catch(e){} if(v.fan!==S.fanId) v={fan:S.fanId}; Object.assign(v,patch||{}); try{ localStorage.setItem(NM_VIEW,JSON.stringify(v)); }catch(e){} }
-function nmApplyView(){ let v={}; try{ v=JSON.parse(localStorage.getItem(NM_VIEW)||'{}')||{}; }catch(e){}
+function nmSaveView(patch){ if(!S.fanId) return; let v={}; try{ v=JSON.parse(sessionStorage.getItem(NM_VIEW)||'{}')||{}; }catch(e){} if(v.fan!==S.fanId) v={fan:S.fanId}; Object.assign(v,patch||{}); try{ sessionStorage.setItem(NM_VIEW,JSON.stringify(v)); }catch(e){} }
+function nmApplyView(){ let v={}; try{ v=JSON.parse(sessionStorage.getItem(NM_VIEW)||'{}')||{}; }catch(e){}
   if(!v||v.fan!==S.fanId||!NM_VIEW_OK.includes(v.page)||(v.page==='feat'&&!v.feat)) return;
   ['page','sec','feat','list','tab','room'].forEach(k=>{ if(v[k]!==undefined&&v[k]!==null) S[k]=v[k]; }); window.NM_SCROLL_Y=Number(v.y)||0; }
 function nmRestoreScroll(){ const y=window.NM_SCROLL_Y||0; if(!y) return; let stop=false; const off=()=>{stop=true;};
@@ -956,29 +900,31 @@ function nmRestoreScroll(){ const y=window.NM_SCROLL_Y||0; if(!y) return; let st
   [60,350,900,1800].forEach(t=>setTimeout(()=>{ if(!stop) window.scrollTo(0,y); },t)); }
 let nmVT=0; window.addEventListener('scroll',()=>{ if(!S.fanId) return; const n=Date.now(); if(n-nmVT>500){ nmVT=n; nmSaveView({y:Math.round(window.scrollY)}); } },{passive:true});
 async function nmRestoreSession(){
-  let t='',sid='';try{t=sessionStorage.getItem('nm_api_token')||'';sid=localStorage.getItem(SESSION)||''}catch(e){}
+  let t='',sid='';try{t=sessionStorage.getItem('nm_api_token')||'';sid=sessionStorage.getItem(SESSION)||''}catch(e){}
   if(!sid){S.fanId=null;return;}
-  if(!t) t='local-session';   /* a refresh or a reopened tab keeps the member signed in (until the 3-minute idle limit) */
+  if(!t){ S.fanId=null; return; }   /* no server session: signed out */
   try{const r=await nmApi('/local/auth/me',null,'GET');acceptApiMember(r.member,t);if(!me()){S.fanId=null;render();return;}render(true);}
   catch(e){
     /* only a real "not logged in" answer ends the session; a slow/offline server must not kick the member out on refresh */
-    if(e&&(e.status===401||e.status===403)){try{sessionStorage.removeItem('nm_api_token');localStorage.removeItem(SESSION)}catch(x){}S.fanId=null;S.page='login';render();}
+    if(e&&(e.status===401||e.status===403)){try{sessionStorage.removeItem('nm_api_token');sessionStorage.removeItem(SESSION)}catch(x){}S.fanId=null;S.page='login';render();}
     else if(S.fanId&&me()){render(true);}
+    else { S.fanId=null; S.page='login'; render(); toast('Could not reach the server. Please try again.'); }
   }
 }
 function acceptApiMember(member,apiToken){
   load();
-  const id=String(member.id), email=String(member.email||'').toLowerCase();
-  let fan=DB.fans.find(x=>x.id===id||String(x.email||'').toLowerCase()===email);
+  const id=String(member.id), email=String(member.email||'').toLowerCase(), pf=(member.prefs&&typeof member.prefs==='object')?member.prefs:{};
   const username=member.username||email.split('@')[0].replace(/[^a-z0-9_]/gi,'').slice(0,20)||('member'+id.slice(0,6));
-  const profile={id,fid:'NM-'+id.slice(0,8).toUpperCase(),name:member.full_name||'Natural MELI Member',username,email,
+  const joined=String(member.joined||'').slice(0,10)||new Date().toISOString().slice(0,10);
+  /* The profile always comes from the server. Plan, access and restrictions are NEVER read from the browser (see nmLoadEntitlements). */
+  const profile=Object.assign({},pf,{id,fid:'NM-'+id.slice(0,8).toUpperCase(),name:member.full_name||'Natural MELI Member',username,email,
     phone:member.phone||'',country:member.country||'',countryCode:'',state:member.state||'',dob:member.date_of_birth||'',age18:true,
-    joined:new Date().toISOString().slice(0,10),rank:'free',flagged:false,suspended:false,restrictions:[],access:[],
-    photo:member.profile_image||'',pw:'',demo:false};
-  mutate(d=>{const i=d.fans.findIndex(x=>x.id===id||String(x.email||'').toLowerCase()===email);if(i>=0){const old=d.fans[i];/* keep join date, rank, access and account flags already stored for this member */d.fans[i]={...old,...profile,joined:old.joined||profile.joined,rank:'free',flagged:!!old.flagged,suspended:!!old.suspended,restrictions:old.restrictions||[],access:[]};}else d.fans.push(profile);});
-  try{sessionStorage.setItem('nm_api_token',apiToken||sessionStorage.getItem('nm_api_token')||'');localStorage.setItem(SESSION,id);localStorage.setItem('nm_last_active',String(Date.now()));}catch(e){}
+    joined,rank:'free',flagged:false,suspended:false,restrictions:[],access:[],photo:member.profile_image||'',pw:'',demo:false});
+  mutate(d=>{ d.fans=d.fans.filter(x=>x.id===id); const i=d.fans.findIndex(x=>x.id===id); if(i>=0) d.fans[i]=Object.assign({},d.fans[i],profile,{rank:'free',access:[]}); else d.fans.push(profile); });
+  try{ sessionStorage.setItem('nm_api_token',apiToken||nmToken()); sessionStorage.setItem(SESSION,id); sessionStorage.setItem('nm_last_active',String(Date.now())); }catch(e){}
   if(NM_ENT.fid&&NM_ENT.fid!==id) nmResetEnt();
-  S.fanId=id; setTimeout(()=>{ try{ nmLoadEntitlements(); }catch(e){} },0); return me();
+  if(typeof nmResetServerState==='function'&&String(S.fanId||'')!==id) nmResetServerState();
+  S.fanId=id; setTimeout(()=>{ try{ nmLoadEntitlements(); }catch(e){} try{ nmAfterLogin(); }catch(e){} },0); return me();
 }
 const NM_GOOGLE_CLIENT_ID='235634259612-pdfqa2m3hv4r4m14856n5854aig4r2ok.apps.googleusercontent.com';
 const NM_RECAPTCHA_SITE_KEY='6LeX_EQuAAAAACZlSoZxU8fGJkoLwoNknGSFlRQK';
@@ -999,7 +945,7 @@ try{ history.scrollRestoration='manual'; }catch(e){}
 function toTop(){ const h=document.documentElement; h.style.scrollBehavior='auto'; h.style.overflowAnchor='none';
   const go=()=>{ if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); window.scrollTo(0,0); h.scrollTop=0; document.body.scrollTop=0; };
   go(); requestAnimationFrame(go); }
-function logout(msg){ if($('#nmAsk')){ nmAsking=false; closeModal(); } nmResetEnt(); S.fanId=null; S.page='login'; if(msg==='idle') closePop(); try{ localStorage.removeItem(SESSION); sessionStorage.removeItem('nm_api_token'); if(msg!=='idle') localStorage.removeItem('nm_view'); }catch(e){} try{ if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){} render(); window.scrollTo(0,0); }
+function logout(msg){ if($('#nmAsk')){ nmAsking=false; closeModal(); } try{ const t=nmToken(); if(t) fetch(NM_API_BASE+'/api/auth/logout',{method:'POST',headers:{Authorization:'Bearer '+t},keepalive:true}).catch(()=>{}); }catch(e){} nmResetEnt(); try{ nmResetServerState(); }catch(e){} NM_MEM=null; S.fanId=null; S.page='login'; if(msg==='idle') closePop(); try{ sessionStorage.removeItem(SESSION); sessionStorage.removeItem('nm_api_token'); if(msg!=='idle') sessionStorage.removeItem('nm_view'); }catch(e){} try{ if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){} render(); window.scrollTo(0,0); }
 /* ---------- countries (anyone, anywhere can sign up) ---------- */
 const DIAL=Object.fromEntries("AF:93,AL:355,DZ:213,AD:376,AO:244,AG:1,AR:54,AM:374,AU:61,AT:43,AZ:994,BS:1,BH:973,BD:880,BB:1,BY:375,BE:32,BZ:501,BJ:229,BT:975,BO:591,BA:387,BW:267,BR:55,BN:673,BG:359,BF:226,BI:257,KH:855,CM:237,CA:1,CV:238,CF:236,TD:235,CL:56,CN:86,CO:57,KM:269,CG:242,CD:243,CR:506,CI:225,HR:385,CU:53,CY:357,CZ:420,DK:45,DJ:253,DM:1,DO:1,EC:593,EG:20,SV:503,GQ:240,ER:291,EE:372,SZ:268,ET:251,FJ:679,FI:358,FR:33,GA:241,GM:220,GE:995,DE:49,GH:233,GR:30,GD:1,GT:502,GN:224,GW:245,GY:592,HT:509,HN:504,HK:852,HU:36,IS:354,IN:91,ID:62,IR:98,IQ:964,IE:353,IL:972,IT:39,JM:1,JP:81,JO:962,KZ:7,KE:254,KI:686,KW:965,KG:996,LA:856,LV:371,LB:961,LS:266,LR:231,LY:218,LI:423,LT:370,LU:352,MO:853,MG:261,MW:265,MY:60,MV:960,ML:223,MT:356,MH:692,MR:222,MU:230,MX:52,FM:691,MD:373,MC:377,MN:976,ME:382,MA:212,MZ:258,MM:95,NA:264,NR:674,NP:977,NL:31,NZ:64,NI:505,NE:227,NG:234,KP:850,MK:389,NO:47,OM:968,PK:92,PW:680,PS:970,PA:507,PG:675,PY:595,PE:51,PH:63,PL:48,PT:351,PR:1,QA:974,RO:40,RU:7,RW:250,KN:1,LC:1,VC:1,WS:685,SM:378,ST:239,SA:966,SN:221,RS:381,SC:248,SL:232,SG:65,SK:421,SI:386,SB:677,SO:252,ZA:27,KR:82,SS:211,ES:34,LK:94,SD:249,SR:597,SE:46,CH:41,SY:963,TW:886,TJ:992,TZ:255,TH:66,TL:670,TG:228,TO:676,TT:1,TN:216,TR:90,TM:993,TV:688,UG:256,UA:380,AE:971,GB:44,US:1,UY:598,UZ:998,VU:678,VA:39,VE:58,VN:84,YE:967,ZM:260,ZW:263,XK:383".split(',').map(x=>x.split(':')));
 const COUNTRY_FIX={XK:'Kosovo',PS:'Palestine',HK:'Hong Kong',MO:'Macao',TW:'Taiwan'};
@@ -1199,7 +1145,6 @@ setInterval(tick,1000);
 /* Live connection: GET /api/ads on the server returns whatever the CMS has switched on right now.
    NM_ADS === null  -> the server has not answered (offline): fall back to the same-browser preview bridge.
    NM_ADS = [...]   -> the server's answer is the truth, even when it is empty (a deleted/switched-off ad disappears). */
-const NM_API_BASE=String(window.NM_API_BASE||'https://api.melinatural.com').replace(/\/+$/,'');
 let NM_ADS=null, NM_ADS_AT=0;
 function nmVisitorId(){ try{ let v=sessionStorage.getItem('nm_vid'); if(!v){ v='nm-'+Math.random().toString(36).slice(2)+Date.now().toString(36); sessionStorage.setItem('nm_vid',v); } return v; }catch(e){ return 'nm-'+Date.now().toString(36); } }
 function nmAdEvent(id,type){
@@ -1222,12 +1167,12 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&Date.now
 
 /* ---------- hero picture from the CMS (Home Page > Main picture) ---------- */
 function nmSetHero(u){ try{ if(u&&/^https?:\/\//i.test(u)) document.documentElement.style.setProperty('--heroimg','url("'+u.replace(/["\\]/g,'')+'")'); }catch(e){} }
-try{ nmSetHero(localStorage.getItem('nm_hero_img')||''); }catch(e){}
+try{ nmSetHero(sessionStorage.getItem('nm_hero_img')||''); }catch(e){}
 async function nmLoadSite(){
   try{
     const r=await fetch(NM_API_BASE+'/api/public/site-content',{headers:{Accept:'application/json'},cache:'no-store'}); if(!r.ok) return;
     const j=await r.json(), c=j.content||j, u=c&&c.site&&c.site.hero&&c.site.hero.image;
-    if(u){ nmSetHero(u); try{ localStorage.setItem('nm_hero_img',u); }catch(e){} }
+    if(u){ nmSetHero(u); try{ sessionStorage.setItem('nm_hero_img',u); }catch(e){} }
   }catch(e){}
 }
 
@@ -1248,11 +1193,11 @@ function nmMapContent(r){
     created:Date.parse(r.published_at||r.created_at)||Date.now(),price:Number(r.price||0),duration:r.duration};
 }
 async function nmLoadContent(){
-  let route=''; try{ route=localStorage.getItem('nm_srv_route')||''; }catch(e){}
+  let route=window.NM_SRV_ROUTE||'';
   const tryList=route?[route].concat(NM_CONTENT_ROUTES.filter(x=>x!==route)):NM_CONTENT_ROUTES;
   for(const p of tryList){
     try{
-      const r=await fetch(NM_API_BASE+p+(p.indexOf('?')<0?'?limit=200':''),{headers:{Accept:'application/json'},cache:'no-store'});
+      const r=await fetch(NM_API_BASE+p+(p.indexOf('?')<0?'?limit=200':''),{headers:Object.assign({Accept:'application/json'},nmToken()?{Authorization:'Bearer '+nmToken()}:{}),cache:'no-store'});
       if(!r.ok) continue;
       const j=await r.json(), pick=v=>Array.isArray(v)?v:null;
       const list=pick(j)||pick(j.items)||pick(j.data)||pick(j.content)||pick(j.rows)||(j.data&&(pick(j.data.items)||pick(j.data.rows)))||null;
@@ -1260,7 +1205,7 @@ async function nmLoadContent(){
       const items=list.filter(x=>x&&x.id!=null&&!/^(draft|archived|inactive|hidden)$/i.test(String(x.status||''))&&!(x.is_published===false||x.is_published===0||x.is_published==='0')&&(x.media_url||x.thumbnail_url||x.cover_image_url||x.image_url||x.video_url)).map(nmMapContent);
       const prev=window.NM_SRV_SIG||'', next=JSON.stringify(items); window.NM_SRV_SIG=next;
       window.NM_SRV=items;
-      try{ localStorage.setItem('nm_srv_route',p); if(next.length<900000) localStorage.setItem('nm_srv_items',next); else localStorage.removeItem('nm_srv_items'); }catch(e){}
+      window.NM_SRV_ROUTE=p;
       NM_CT_AT=Date.now();
       if(next!==prev){
         const ae=document.activeElement, busy=(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))||document.querySelector('.ovl')||S.page==='messages';
@@ -1448,7 +1393,7 @@ function viewRegister(){
 
 /* ---------- MEMBER views ---------- */
 const NAV=[['rooms','Room','key'],['favorites','Favorites','heart'],['rewards','Rewards','gift'],['explore','Explore','compass'],['profile','Profile','user']];
-function unreadMsgs(f){ const l=DB.msgs[f.id]||[]; const seen=+(localStorage.getItem('nm_seen_'+f.id)||0); return l.filter(m=>m.from==='creator'&&m.t>seen).length; }
+function unreadMsgs(f){ return (typeof NM_CHAT!=='undefined'&&NM_CHAT.unread)||0; }
 function navBar(f){ const pend=DB.wallet.filter(w=>w.fanId===f.id&&w.status==='sent').length, un=unreadMsgs(f);
   return `<nav class="nav" aria-label="Main"><div class="wrap">${NAV.map(n=>`<button class="${S.page===n[0]||(n[0]==='features'&&S.page==='feat')||(n[0]==='rooms'&&S.page==='room')?'on':''}" data-go="${n[0]}">${document.documentElement.dataset.tier==='vip'?`<span class="ph-orb">${I(n[2])}</span>`:document.documentElement.dataset.tier==='premium'?`<span class="pm-tile">${I(n[2])}</span>`:I(n[2])}${n[1]}${n[0]==='rewards'&&pend?`<span class="dot">${pend}</span>`:''}${n[0]==='messages'&&un?`<span class="dot">${un}</span>`:''}</button>`).join('')}</div></nav>`; }
 
@@ -1706,7 +1651,8 @@ function viewWallet(f){
     return `<div class="card stack"><div style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between"><div><b>${esc(w.activity)}</b><div class="mut" style="font-size:12.5px">${ago(w.date)}</div></div><span class="chip ${chipx[0]}">${chipx[1]}</span></div>
     <div class="steps">${[1,2,3,4].map(n=>`<span class="${w.status==='declined'&&n===4?'':n<=st?'on':''}"></span>`).join('')}</div>
     ${w.status==='requested'?`<p class="mut" style="font-size:13.5px">${w.paymentMode==='tokens'?'Your token payment request is with management for approval. The tokens are reserved and will be returned if declined.':'Your request has been received. Management will send your payment details here.'}</p>${w.requestNote?`<p class="mut">Your note: ${esc(w.requestNote)}</p>`:''}`:''}
-    ${w.status==='sent'||w.status==='declined'?`${w.status==='declined'?'<p style="color:var(--bad);font-size:13.5px;font-weight:600">Your last proof was declined. Please check the details and upload a clear proof again.</p>':''}<div><div class="mut" style="font-size:12.5px;margin-bottom:4px">Amount to pay: <b style="color:var(--acct);font-size:16px">${esc(w.amount||'')}</b></div><div class="pbox">${esc(w.wallet||'')}</div></div><button class="btn gold" data-act="proofpick" data-id="${w.id}">${I('upload',16)} Upload payment proof</button>`:''}
+    ${w.status==='declined'?`<p style="color:var(--bad);font-size:13.5px;font-weight:600">This request was declined.${w.adminResponse?' '+esc(w.adminResponse):''} You can make a new request any time.</p>`:''}
+    ${w.status==='sent'?`<div><div class="mut" style="font-size:12.5px;margin-bottom:4px">Amount to pay: <b style="color:var(--acct);font-size:16px">${esc(w.amount||'')}</b></div><div class="pbox">${esc(w.wallet||'')}</div></div><button class="btn gold" data-act="proofpick" data-id="${w.id}">${I('upload',16)} Upload payment proof</button>`:''}
     ${w.status==='proof'?`<p class="mut" style="font-size:13.5px">Thanks! The creator is checking your payment proof.</p>${w.proof?`<img decoding="async" src="${w.proof}" alt="Your payment proof" style="border-radius:12px;max-height:200px;object-fit:cover">`:''}`:''}
     ${w.status==='approved'?`<p style="color:var(--ok);font-size:13.5px;font-weight:600">${I('check',14)} Approved. <b>${esc(w.feature||'')}</b> is now open on your account.</p>`:''}${w.kind==='cloud9-key'&&w.cloud9Key?`<div class="c9-key">${esc(w.cloud9Key)}</div><p class="mut" style="font-size:12px">${esc(w.cloud9Instructions||'Copy your key and enter it at the Cloud9 entrance.')}</p><button class="btn gold sm" data-go="cloud9">Open Cloud9 entrance</button>`:''}</div>`; };
   return `<main><div class="wrap">${banners(f)}<h2 style="font-size:26px;margin-bottom:4px">Wallet</h2><p class="mut" style="margin-bottom:14px">Your payment requests and proofs.</p>
@@ -1722,7 +1668,7 @@ function viewMessages(f){
 }
 
 const TOKEN_PACKS=[50,100,200,500,800,1200,2000,3500,5000],TOKEN_RATE=TOKEN_USD;
-const tokenPrice=n=>n*TOKEN_RATE;
+const tokenPrice=n=>{ const p=((window.NM_CAT&&NM_CAT.packs)||[]).find(x=>(Number(x.token_amount)+Number(x.bonus_tokens||0))===Number(n)); return p?Number(p.price):n*TOKEN_RATE; };
 const unlockedItems=f=>DB.content.items.filter(i=>sectionOpen(i.sid,f)||(f.access||[]).some(a=>a===`Pay-per-view: ${i.title}`)||(DB.site.serverFeatureAccess||[]).some(a=>a.feature_key==='ppv'&&(a.item_key===i.id||a.item_title===i.title)));
 const unlockedCount=f=>unlockedItems(f).length;
 function viewRegular(f){
@@ -1752,14 +1698,14 @@ const NM_VIEW_KEY='nm_view_state_v1';
 let NM_RESTORING_VIEW=true;
 let NM_RESTORE_VIEW=null;
 function nmReadView(){
-  try{const x=JSON.parse(localStorage.getItem(NM_VIEW_KEY)||'null');return x&&typeof x==='object'?x:null;}catch(e){return null;}
+  try{const x=JSON.parse(sessionStorage.getItem(NM_VIEW_KEY)||'null');return x&&typeof x==='object'?x:null;}catch(e){return null;}
 }
 function nmWriteView(extra){
   if(NM_RESTORING_VIEW)return;
   try{
     const old=nmReadView()||{};
     const next=Object.assign(old,{page:S.page,sec:S.sec||'home',feat:S.feat||null,list:S.list||null,tab:S.tab||'pub',y:Math.max(0,window.scrollY||document.documentElement.scrollTop||0),savedAt:Date.now()},extra||{});
-    localStorage.setItem(NM_VIEW_KEY,JSON.stringify(next));
+    sessionStorage.setItem(NM_VIEW_KEY,JSON.stringify(next));
   }catch(e){}
 }
 function nmRestoreView(){
@@ -1825,8 +1771,8 @@ function nmTrack(y){
 }
 function render(keep){
   const y=window.scrollY; nmTrack(y); load(); applyTheme(); applyCmsExperience(); const root=$('#app'); const f=S.fanId?me():null;
-  if(S.fanId&&!f){ S.fanId=null; try{ localStorage.removeItem(SESSION); }catch(e){} S.page='login'; setTimeout(()=>toast(FAN_MSG.invalid),50); }
-  else if(f&&f.suspended){ S.fanId=null; try{ localStorage.removeItem(SESSION); }catch(e){} S.page='login'; setTimeout(()=>toast(FAN_MSG.suspended),50); }
+  if(S.fanId&&!f){ S.fanId=null; try{ sessionStorage.removeItem(SESSION); }catch(e){} S.page='login'; setTimeout(()=>toast(FAN_MSG.invalid),50); }
+  else if(f&&f.suspended){ S.fanId=null; try{ sessionStorage.removeItem(SESSION); }catch(e){} S.page='login'; setTimeout(()=>toast(FAN_MSG.suspended),50); }
   let fan=S.fanId?me():null; if(fan){ track(fan); fan=me(); lastRaw=readRaw(); }
   nmSetTier(fan);
   if(S.page==='register'&&DB.site.cmsSettings&&DB.site.cmsSettings.signups===false){root.innerHTML='<main class="pub"><div class="wrap"><div class="authbox card"><h2>Registration is closed</h2><p class="mut">New member registration is temporarily unavailable.</p><button class="btn line full" data-go="login">Back to sign in</button></div></div></main>';document.documentElement.classList.add('nm-pub');chatWidget(false);return;}
@@ -1845,7 +1791,7 @@ function render(keep){
     nmTierIcons(fan); if(!standalone) nmDashMount(fan);
     document.documentElement.classList.toggle('nm-standalone',standalone);
     document.documentElement.classList.toggle('nm-chatpage',S.page==='messages');
-    if(S.page==='messages'){ try{ localStorage.setItem('nm_seen_'+fan.id,String(Date.now())); }catch(e){} const c=$('#chat'); if(c){ c.scrollTop=c.scrollHeight; requestAnimationFrame(()=>{c.scrollTop=c.scrollHeight;}); } } }
+    if(S.page==='messages'){ try{ nmChatMarkRead(); }catch(e){} const c=$('#chat'); if(c){ c.scrollTop=c.scrollHeight; requestAnimationFrame(()=>{c.scrollTop=c.scrollHeight;}); } } }
   const solo=!fan&&(S.page==='login'||S.page==='register'||S.page==='gjoin'||S.page==='verify'); document.documentElement.classList.toggle('nm-solo',solo); document.documentElement.classList.toggle('nm-pub',!fan); if(!fan){ document.documentElement.classList.remove('nm-standalone'); document.documentElement.classList.remove('nm-chatpage'); } if(fan) loadThemeFonts(); closePop(); chatWidget(!fan&&!solo); window.scrollTo(0,keep?y:0); if(!NM_RESTORING_VIEW)nmWriteView({page:S.page,y:keep?y:0}); lpHead();
 }
 /* Chat (messages) toggle: opening remembers the page the member was on, closing puts them back exactly there. */
@@ -1907,15 +1853,16 @@ async function openItem(id){
   load(); const f=me(); if(!f) return;
   if(String(id).indexOf('img-')===0){ S.openItem=id; S.tab='pub'; drawItem(); return; }
   try{
-    const r=await nmApi('/local/content/'+encodeURIComponent(id),null,'GET');
+    const sid=String(id).replace(/^cms-media-/,'');
+    const r=await nmApi('/api/content/'+encodeURIComponent(sid),null,'GET');
     const p=r.item||{}, old=DB.content.items.find(x=>x.id===id)||{};
-    const item={...old,id:p.id,title:p.title,caption:p.excerpt||'',body:p.body||'',thumb:p.cover_image_url||old.thumb||'',type:p.content_type==='video'?'video':'photo',category:p.category||'',views:Number(p.views||0),likes:Number(p.likes||0),locked:!!p.locked,visibility:p.visibility||'public'};
+    const item={...old,id:id,title:p.title,caption:p.excerpt||'',body:p.body||'',thumb:p.cover_image_url||old.thumb||'',type:p.content_type==='video'?'video':'photo',category:p.category||'',views:Number(p.views||0),likes:Number(p.likes||0),locked:!!p.locked,visibility:p.visibility||'public'};
     mutate(d=>{const ix=d.content.items.findIndex(x=>x.id===id);if(ix>=0)d.content.items[ix]={...d.content.items[ix],...item};else d.content.items.push(item);});
-    const c=await nmApi('/local/content/'+encodeURIComponent(id)+'/comments?limit=50',null,'GET');
-    mutate(d=>{d.content.comments=d.content.comments.filter(x=>x.cid!==id);(c.items||[]).forEach(x=>{d.content.comments.push({id:x.id,cid:id,fanId:x.member_id||('api-'+(x.username||x.full_name)),text:x.comment_text,date:Date.parse(x.created_at)||Date.now(),pm:false,author:x.full_name||x.username||'Member'});});});
+    const c=await nmApi('/api/content/'+encodeURIComponent(sid)+'/comments?limit=50',null,'GET');
+    mutate(d=>{d.content.comments=d.content.comments.filter(x=>x.cid!==id);(c.items||[]).forEach(x=>{d.content.comments.push({id:x.id,cid:id,fanId:('api-'+(x.username||x.full_name)),text:x.comment_text,date:Date.parse(x.created_at)||Date.now(),pm:false,author:x.full_name||x.username||'Member'});});});
     S.openItem=id; S.tab='pub';
     const seen=JSON.parse(sessionStorage.getItem('nm_seen')||'[]');
-    if(!seen.includes(id)){seen.push(id);sessionStorage.setItem('nm_seen',JSON.stringify(seen));nmApi('/local/content/'+encodeURIComponent(id)+'/engagement',{event_type:'view',visitor_id:'nm-'+(S.fanId||'guest')}).catch(()=>{});}
+    if(!seen.includes(id)){seen.push(id);sessionStorage.setItem('nm_seen',JSON.stringify(seen));nmApi('/api/content/'+encodeURIComponent(sid)+'/engagement',{event_type:'view',visitor_id:'nm-'+(S.fanId||'guest')}).catch(()=>{});}
     drawItem();
   }catch(e){toast(e.message||'Content could not be loaded.');}
 }
@@ -2065,12 +2012,17 @@ const ACTS={
   close(){ closeModal(); render(true); },
   play(){ const i=DB.content.items.find(x=>x.id===S.openItem), u=(i&&i.video&&/^https?:\/\//i.test(i.video))?[i.video]:String(i?.body||'').match(/https:\/\/[^\s"'<>]+\.(?:mp4|webm|m4v|mov)(?:\?[^\s"'<>]*)?/i), box=$('.sheet .big'); if(!u||!box){ toast('This video is not available yet.'); return; } const v=document.createElement('video'); v.src=u[0]; v.controls=true; v.autoplay=true; v.playsInline=true; v.setAttribute('controlslist','nodownload'); v.style.width='100%'; v.preload='auto';v.onerror=()=>toast('The video could not be loaded. Close it and open it again to refresh your access.'); box.replaceChildren(v); },
   ctab(el){ S.tab=el.t; drawItem(); },
-  like(){ const f=me(); mutate(d=>{ const x=d.content.items.find(y=>y.id===S.openItem); if(!x) return; x.likedBy=x.likedBy||[]; const n=x.likedBy.indexOf(f.id); if(n>=0){ x.likedBy.splice(n,1); x.likes=Math.max(0,x.likes-1); } else { x.likedBy.push(f.id); x.likes++; } }); drawItem(); },
+  like(){ const f=me(), id=S.openItem, sid=String(id).replace(/^cms-media-/,''); let on=false;
+    mutate(d=>{ const x=d.content.items.find(y=>y.id===id); if(!x) return; x.likedBy=x.likedBy||[]; const n=x.likedBy.indexOf(f.id); if(n>=0){ x.likedBy.splice(n,1); x.likes=Math.max(0,x.likes-1); } else { x.likedBy.push(f.id); x.likes++; on=true; } }); drawItem();
+    if(String(id).indexOf('img-')===0) return;
+    (on?nmApi('/api/content/'+encodeURIComponent(sid)+'/engagement',{event_type:'like'}):nmApi('/api/content/'+encodeURIComponent(sid)+'/like',null,'DELETE')).catch(e=>toast(e.message)); },
   comment(){ const f=me(), t=$('#cin').value.trim(); if(!t) return; if(isRestricted(f,'Post comments')){ toast('Commenting is restricted on your account'); return; }
     const x=DB.content.items.find(y=>y.id===S.openItem); if(x&&x.locked){ toast('Comments are turned off'); return; }
-    mutate(d=>d.content.comments.push({id:'m'+Date.now(),cid:S.openItem,fanId:f.id,text:t,date:Date.now(),pm:false})); drawItem(); },
+    const id=S.openItem, sid=String(id).replace(/^cms-media-/,''); $('#cin').value='';
+    nmApi('/api/content/'+encodeURIComponent(sid)+'/comments',{comment_text:t}).then(()=>{ mutate(d=>d.content.comments.push({id:'m'+Date.now(),cid:id,fanId:'api-'+(f.username||f.name),text:t,date:Date.now(),pm:false,author:f.name})); if(S.openItem===id) drawItem(); }).catch(e=>{ toast(e.message||'Comment could not be posted'); }); },
   pm(){ const f=me(), t=$('#pin').value.trim(); if(!t) return; if(isRestricted(f,'Post comments')||isRestricted(f,'Send messages')){ toast('Messaging is restricted on your account'); return; }
-    mutate(d=>{ const mine=d.content.comments.filter(c=>c.pm&&c.cid===S.openItem&&c.fanId===f.id); if(mine.length){ const c=mine[mine.length-1]; c.replies=c.replies||[]; c.replies.push({from:'fan',text:t,date:Date.now()}); } else d.content.comments.push({id:'p'+Date.now(),cid:S.openItem,fanId:f.id,text:t,date:Date.now(),pm:true,replies:[]}); }); S.tab='pm'; drawItem(); 0; },
+    const it=DB.content.items.find(y=>y.id===S.openItem), id=S.openItem; $('#pin').value='';
+    nmApi('/api/member/chat/messages',{kind:'text',message_body:('Private comment on "'+((it&&it.title)||'a post')+'": '+t).slice(0,600)}).then(()=>{ mutate(d=>{ const mine=d.content.comments.filter(c=>c.pm&&c.cid===id&&c.fanId===f.id); if(mine.length){ const c=mine[mine.length-1]; c.replies=c.replies||[]; c.replies.push({from:'fan',text:t,date:Date.now()}); } else d.content.comments.push({id:'p'+Date.now(),cid:id,fanId:f.id,text:t,date:Date.now(),pm:true,replies:[]}); }); S.tab='pm'; if(S.openItem===id) drawItem(); nmChatPull(true); }).catch(e=>toast(e.message||'Message not sent')); },
   ask(el){ const f=me(), k=el.k, F=FEATS[k], p=(DB.prices[k]||[]).find(x=>x.id===el.id); if(!p) return;
     if(blockedFeat(f,k)){ toast('This feature is restricted on your account'); return; }
     const feature=F.feature(p.label);
@@ -2117,7 +2069,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',async e=>{
   if(e.target.id!=='proofFile') return; const file=e.target.files[0]; e.target.value=''; if(!file||!pendingProof) return;
-  try{ const img=await shrink(file); const id=pendingProof; pendingProof=null; mutate(d=>{ const w=d.wallet.find(x=>x.id===id); if(w){ w.proof=img; w.status='proof'; w.proofDate=Date.now(); } }); render(true); toast('Proof sent. Waiting for approval.'); }catch(x){ toast('Could not read that image'); }
+  try{ const img=await shrink(file); const id=pendingProof; pendingProof=null; await nmApi('/api/member/payment-requests/'+encodeURIComponent(id)+'/receipt',{receipt_file_url:img}); await nmLoadWallet(true); render(true); toast('Proof sent. Waiting for approval.'); }catch(x){ toast(x&&x.message?x.message:'Could not send that image'); }
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'){ const id=e.target.id;
@@ -2135,7 +2087,6 @@ function sync(){
   if($('.ovl')||popFor) { load(); return; }
   render(true);
 }
-window.addEventListener('storage',e=>{ if(e.key===KEY) sync(); if(e.key==='nm_cms_bridge_v1'){load();render(true);} });
 window.addEventListener('nm-cms-updated',()=>{load();render(true);});
 
 
@@ -2171,7 +2122,13 @@ const THEME_FONTS={'hell.satan':'family=Pirata+One&family=Oswald:wght@500;600;70
 function loadThemeFonts(){}
 function applyTheme(){ const [t,m]=curTheme(), h=document.documentElement; h.dataset.theme=t; h.dataset.mood=m;
   const meta=$('meta[name=theme-color]'); if(meta) meta.content=swatchOf(t+'.'+m)[0]; }
-function saveFan(patch){ if(!S.fanId) return; patch=Object.assign({},patch); ['rank','access','demo','suspended','restrictions','flagged'].forEach(k=>delete patch[k]); mutate(d=>{const x=d.fans.find(a=>a.id===S.fanId); if(x) Object.assign(x,patch);}); }
+const NM_PROFILE_MAP={name:'full_name',phone:'phone',country:'country',state:'state',photo:'profile_image'};
+let nmSaveT=0, nmSaveQ={prof:{},prefs:{}};
+function saveFan(patch){ if(!S.fanId) return; patch=Object.assign({},patch); ['rank','access','demo','suspended','restrictions','flagged'].forEach(k=>delete patch[k]); mutate(d=>{const x=d.fans.find(a=>a.id===S.fanId); if(x) Object.assign(x,patch);});
+  /* only these fields are real account columns; everything else (language, theme, level progress...) is stored as member preferences */
+  const SKIP=['id','fid','email','username','dob','age18','joined','pw','countryCode'];
+  Object.keys(patch).forEach(k=>{ if(SKIP.includes(k)) return; if(NM_PROFILE_MAP[k]) nmSaveQ.prof[NM_PROFILE_MAP[k]]=patch[k]; else nmSaveQ.prefs[k]=patch[k]; });
+  clearTimeout(nmSaveT); nmSaveT=setTimeout(()=>{ const b=Object.assign({},nmSaveQ.prof); if(Object.keys(nmSaveQ.prefs).length) b.prefs=nmSaveQ.prefs; nmSaveQ={prof:{},prefs:{}}; if(!Object.keys(b).length||!nmToken()) return; nmApi('/api/member/me',b,'PATCH').catch(()=>{}); },600); }
 
 /* ---------- popover ---------- */
 let popFor=null;
@@ -2260,14 +2217,16 @@ function notifsAll(f){ const l=[], add=(id,t,go,at=0,d='')=>l.push({id,t,go,at,d
   if(f.flagged) add('flag','Warning from management on your account','home');
   (f.restrictions||[]).forEach(x=>add('x'+x,'Restricted: '+x,'home'));
   return l.sort((a,b)=>(b.at||0)-(a.at||0)); }
-const seenKey=f=>'nm_notif_'+f.id;
-function seenSet(f){ try{return new Set(JSON.parse(localStorage.getItem(seenKey(f))||'[]'));}catch(e){return new Set();} }
+/* read / deleted notifications are stored in the database (member_notification_state), not in the browser */
+window.NM_NS={seen:new Set(),del:new Set()};
+function seenSet(f){ return NM_NS.seen; }
+function nmSeenSave(ids){ const add=ids.filter(k=>!NM_NS.seen.has(k)); add.forEach(k=>NM_NS.seen.add(k)); if(add.length&&nmToken()) nmApi('/api/member/notification-state',{seen:add.slice(0,200)}).catch(()=>{}); }
 const badge=n=>n?`<em class="notranslate">${n>99?'99+':n}</em>`:'';
 
 Object.assign(P,{trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',xmark:'<path d="M6 6l12 12M18 6L6 18"/>'});
-const delKey=f=>'nm_notif_del_'+f.id;
-function delSet(f){ try{return new Set(JSON.parse(localStorage.getItem(delKey(f))||'[]'));}catch(e){return new Set();} }
-function delSave(f,d){ try{localStorage.setItem(delKey(f),JSON.stringify([...d]));}catch(e){} }
+function delSet(f){ return new Set(NM_NS.del); }
+function delSave(f,d){ const add=[...d].filter(k=>!NM_NS.del.has(k)), reset=NM_NS.del.size>0&&d.size===0; NM_NS.del=new Set(d); if(!nmToken()) return;
+  if(reset) nmApi('/api/member/notification-state',{reset_deleted:true}).catch(()=>{}); else if(add.length) nmApi('/api/member/notification-state',{deleted:add.slice(0,200)}).catch(()=>{}); }
 function notifs(f){ const d=delSet(f); return notifsAll(f).filter(n=>!d.has(n.id)); }
 const nfIcon=n=>n.go==='wallet'?'wallet':n.go==='live'?'video':/^r/.test(n.id)?'msg':(n.id==='flag'||/^x/.test(n.id))?'shield':/^i/.test(n.id)?'img':/^p/.test(n.id)?'book':'star';
 let nfT=0;
@@ -2292,7 +2251,8 @@ function level(f){ const step=LV_STEP[f.rank]||20, p=Math.max(0,points(f)-((f.lv
   return {n,step,pct:n===10?100:Math.round(p%step/step*100),left:n===10?0:step-p%step}; }
 function track(f){ const today=new Date().toISOString().slice(0,10), newDay=!(f.visits||[]).includes(today), newRank=!f.lvl||f.lvl.rank!==f.rank;
   if(!newDay&&!newRank) return;
-  mutate(d=>{const x=d.fans.find(a=>a.id===f.id); if(!x) return; if(newRank) x.lvl={rank:x.rank,base:x.lvl?points(x):0}; if(newDay) x.visits=[...(x.visits||[]),today].slice(-365);}); }
+  let patch={}; mutate(d=>{const x=d.fans.find(a=>a.id===f.id); if(!x) return; if(newRank){ x.lvl={rank:x.rank,base:x.lvl?points(x):0}; patch.lvl=x.lvl; } if(newDay){ x.visits=[...(x.visits||[]),today].slice(-120); patch.visits=x.visits; }});
+  if(Object.keys(patch).length&&nmToken()&&NM_ENT.fid===f.id) saveFan(patch); }
 
 /* ---------- header ---------- */
 const themeBtn=()=>`<button class="hbtn tw-w-[38px] !tw-p-0" data-act="thememenu" data-pop aria-label="Theme: Satan, Glory, Lust or Romantic">${I({night:'moon',heaven:'cloud',hell:'flame'}[curTheme()[0]]||'flame')}</button>`;
@@ -2361,7 +2321,7 @@ Object.assign(ACTS,{
   setlang(d){ if(unavailable(d.c)){ toast(langName(d.c)+' is not available on websites yet'); return; } setLang(d.c); },
   notifs(d,el){ const f=me(); if(!f) return; const seen=seenSet(f); S.notifNew=new Set(notifs(f).filter(n=>!seen.has(n.id)).map(n=>n.id)); S.notifOpen=null; S.notifClr=0;
     if(!openPop('notifs',el,nfHtml(f))) return;
-    try{ localStorage.setItem(seenKey(f),JSON.stringify(notifsAll(f).map(n=>n.id))); }catch(e){} const b=el.querySelector('em'); if(b) b.remove(); },
+    try{ nmSeenSave(notifsAll(f).map(n=>n.id)); }catch(e){} const b=el.querySelector('em'); if(b) b.remove(); },
   pageback(){
     const prev=NAVST.pop();
     if(!prev){ go('home'); return; }
@@ -2457,7 +2417,8 @@ function start(){
   if((location.hash==='#register'||window.NM_START==='register')&&!S.fanId)S.page='register'; else if(!S.fanId)S.page='login'; else if(['login','register','gjoin','verify'].includes(S.page))S.page='home';
   if(S.fanId) nmApplyView();
   try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){}
-  render(); nmRestoreScroll(); if(window.NM_IDLE_NOTICE) setTimeout(()=>toast('You were signed out after 3 minutes of inactivity. Please log in again.'),400);
+  if(S.fanId){ const a=$('#app'); if(a) a.innerHTML='<main class="pub"><div class="wrap"><p class="mut" style="text-align:center;margin-top:30vh">Loading…</p></div></main>'; } else render();   /* a returning member is shown after the server confirms the session */
+  nmRestoreScroll(); if(window.NM_IDLE_NOTICE) setTimeout(()=>toast('You were signed out after 3 minutes of inactivity. Please log in again.'),400);
   const sess=nmRestoreSession();
   nmLoadAds(); nmLoadNotes(); nmLoadSite(); nmLoadContent();
   lpFromUrl(); if(window.NM_START==='terms'||window.NM_START==='privacy'){ try{ openLegalPage(window.NM_START,true); }catch(e){} }
@@ -2514,7 +2475,6 @@ window.MELI_TIERS = {
 // Fans Dashboard: filter by category + check fan tier >= post tier to unlock
 (function(){
   var CATS=window.MELI_CATEGORIES;
-  try{var raw=JSON.parse(localStorage.getItem('nm_cms_bridge_v1')||'null');if(raw&&Array.isArray(raw.categories)&&raw.categories.length){CATS.photo=raw.categories.map(function(n){var id=String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return {id:id,name:String(n),desc:String(n)};});}}catch(e){}
   /* what drops down under each button (taken from the old small text, gallery list from the sketch) */
   var OPTS={
     photo:{lifestyle:['Outfit','Selfies','Gym','Pool','Travel'],photoshoot:['Professional themed sets'],bts:['Getting ready','Raw','Unedited'],exclusive:['Not on Instagram','Not on Twitter'],archive:['Old sets fans missed']},
@@ -4409,7 +4369,8 @@ html:not(#x):not(#y):not(#z):not(#w):not(#v):not(#u).nm-chatpage .cmf .cm-ft{pad
    Shared store: DB.msgs[fanId] = [{id,from:'fan'|'creator',t,text,k:'text'|'image'|'video'|'audio',mid,mime,dur,exp,hf,hc,read}]
      hf / hc = hidden ("deleted for me") on the member side / creator side; a message is removed when both are set.
    Settings:   DB.chatCfg[fanId] = {dis:bool, by:'fan'|'creator', since:ts}  -> one shared switch, applies to both sides.
-   Media blobs live in IndexedDB "nm_chat_media" (same origin as the admin page). */
+   Everything is stored in the database. DB.msgs / DB.chatCfg are filled from the server (NM_CHAT, see nm-server-v1).
+   Photos and voice notes are fetched on demand from /api/member/chat/messages/:id/attachment. */
 (function(){
 'use strict';
 Object.assign(P,{
@@ -4421,34 +4382,28 @@ Object.assign(P,{
 });
 const DAY=864e5, MAX_VID=40*1024*1024, MAX_PEND=6;
 const mut=fn=>{ const r=mutate(fn); try{ lastRaw=readRaw(); }catch(e){} return r; };
-const cfgR=f=>(DB.chatCfg&&DB.chatCfg[f])||{dis:false};
+const cfgR=f=>(DB.chatCfg&&DB.chatCfg[f])||{dis:false};   /* filled from the server */
 const uid=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const hhmm=t=>new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 const fmtDur=s=>{ s=Math.max(0,Math.round(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); };
 const left=x=>{ const h=Math.ceil((x-Date.now())/36e5); return h>1?h+'h':'<1h'; };
 function dayLbl(t){ const d=new Date(t), n=new Date(), k=x=>x.toDateString(); if(k(d)===k(n)) return 'Today'; if(k(d)===k(new Date(n-DAY))) return 'Yesterday'; return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'}); }
 const blockedNow=()=>{ const f=me(); return !!(f&&isRestricted(f,'Send messages')); };
-const markSeen=()=>{ const f=me(); if(f){ try{ localStorage.setItem('nm_seen_'+f.id,String(Date.now())); }catch(e){} } };
+const markSeen=()=>{ try{ nmChatMarkRead(); }catch(e){} };
 
-/* ---------- media store (IndexedDB) ---------- */
-let _db=null;
-const idb=()=>_db||(_db=new Promise((res,rej)=>{ if(!window.indexedDB) return rej(new Error('no idb')); const r=indexedDB.open('nm_chat_media',1); r.onupgradeneeded=()=>r.result.createObjectStore('m'); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }));
-const mput=(k,b)=>idb().then(db=>new Promise((res,rej)=>{ const t=db.transaction('m','readwrite'); t.objectStore('m').put(b,k); t.oncomplete=res; t.onerror=()=>rej(t.error); }));
-const mget=k=>idb().then(db=>new Promise((res,rej)=>{ const q=db.transaction('m').objectStore('m').get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }));
-const mdel=k=>idb().then(db=>{ try{ db.transaction('m','readwrite').objectStore('m').delete(k); }catch(e){} }).catch(()=>{});
+/* ---------- media: photos / voice notes are loaded from the server and cached in memory only ---------- */
 const URLS=new Map();
-function mediaUrl(mid){ if(!mid) return Promise.resolve(null); if(URLS.has(mid)) return Promise.resolve(URLS.get(mid)); return mget(mid).then(b=>{ if(!b) return null; const u=URL.createObjectURL(b); URLS.set(mid,u); return u; }).catch(()=>null); }
-function release(ms){ ms.forEach(m=>{ if(m.mid){ mdel(m.mid); const u=URLS.get(m.mid); if(u){ try{URL.revokeObjectURL(u);}catch(e){} URLS.delete(m.mid); } } }); }
+function dataUrlBlob(u){ const i=u.indexOf(','), head=u.slice(5,u.indexOf(';')), bin=atob(u.slice(i+1)), a=new Uint8Array(bin.length); for(let k=0;k<bin.length;k++) a[k]=bin.charCodeAt(k); return new Blob([a],{type:head}); }
+function blobDataUrl(b){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(new Error('read')); r.readAsDataURL(b); }); }
+function mediaUrl(mid){ if(!mid) return Promise.resolve(null); if(URLS.has(mid)) return Promise.resolve(URLS.get(mid));
+  return nmApi('/api/member/chat/messages/'+encodeURIComponent(mid)+'/attachment',null,'GET').then(r=>{ const u=URL.createObjectURL(dataUrlBlob(r.attachment_url)); URLS.set(mid,u); return u; }).catch(()=>null); }
+function release(ms){ ms.forEach(m=>{ if(m.mid){ const u=URLS.get(m.mid); if(u){ try{URL.revokeObjectURL(u);}catch(e){} URLS.delete(m.mid); } } }); }
 function hydrate(root){ if(!root) return; $$('[data-mid]',root).forEach(el=>{ if(el.dataset.ok||!el.dataset.mid) return; el.dataset.ok='1';
-  mediaUrl(el.dataset.mid).then(u=>{ if(u){ el.src=u; } else { const s=document.createElement('span'); s.className='cm-chip'; s.textContent='Media not available on this device'; const w=el.closest('.cm-img')||el; w.replaceWith(s); } }); }); }
+  mediaUrl(el.dataset.mid).then(u=>{ if(u){ el.src=u; } else { const s=document.createElement('span'); s.className='cm-chip'; s.textContent='Media not available'; const w=el.closest('.cm-img')||el; w.replaceWith(s); } }); }); }
 
-/* ---------- pruning: ids, 24h expiry, fully-hidden messages ---------- */
-function pruneNeeded(f){ const l=DB.msgs&&DB.msgs[f]; if(!l||!l.length) return false; const c=cfgR(f), now=Date.now();
-  return l.some(m=>!m.id||(m.exp&&(m.exp<=now||!c.dis))||(c.dis&&!m.exp&&m.t>=(c.since||0))||(m.hf&&m.hc)); }
-function prune(d,f,dead){ const l=d.msgs[f]||[], c=(d.chatCfg&&d.chatCfg[f])||{}, now=Date.now();
-  l.forEach((m,i)=>{ if(!m.id) m.id='m'+m.t+'_'+i; if(!c.dis&&m.exp) delete m.exp; else if(c.dis&&!m.exp&&m.t>=(c.since||0)) m.exp=m.t+DAY; });
-  d.msgs[f]=l.filter(m=>{ const gone=(m.exp&&m.exp<=now)||(m.hf&&m.hc); if(gone) dead.push(m); return !gone; }); }
-function chatPrune(){ const f=S.fanId; if(!f||!pruneNeeded(f)) return false; const dead=[]; mut(d=>prune(d,f,dead)); release(dead); return true; }
+/* ---------- pruning: the server hides expired messages; here we drop them between polls ---------- */
+function pruneNeeded(f){ const now=Date.now(); return NM_CHAT.msgs.some(m=>m.exp&&m.exp<=now); }
+function chatPrune(){ if(!S.fanId||!pruneNeeded(S.fanId)) return false; const now=Date.now(); const dead=NM_CHAT.msgs.filter(m=>m.exp&&m.exp<=now); NM_CHAT.msgs=NM_CHAT.msgs.filter(m=>!(m.exp&&m.exp<=now)); release(dead); load(); return true; }
 const vis=f=>(DB.msgs[f]||[]).filter(m=>!m.hf).slice().sort((a,b)=>a.t-b.t);
 
 /* ---------- rendering ---------- */
@@ -4490,10 +4445,10 @@ function viewMessagesV2(f){ chatPrune(); const c=cfgR(f.id), b=isRestricted(f,'S
   <div class="cm-tray" id="cmTray" hidden></div>
   <div class="cm-ft" id="cmFt"><div class="cm-in"><button type="button" class="cm-ic" data-act="chatpick" aria-label="Add photos or videos from your gallery" ${b?'disabled':''}>${I('plus',20)}</button><input id="msgIn" placeholder="${b?'Messaging is restricted':'Type a message…'}" maxlength="600" autocomplete="off" ${b?'disabled':''}><button type="button" class="cm-ic" id="cmMic" data-act="chatrec" aria-label="Record a voice note" ${b?'disabled':''}>${I('mic',20)}</button><button type="button" class="cm-send" data-act="sendmsg" aria-label="Send" ${b?'disabled':''}>${I('send',18)}</button></div>
    <div class="cm-rec" hidden><button type="button" class="cm-ic dg" data-act="chatreccancel" aria-label="Cancel recording">${I('trash',18)}</button><span class="cm-dot"></span><b id="cmTime">0:00</b><span class="cm-hint">Recording…</span><button type="button" class="cm-send" data-act="chatrecsend" aria-label="Send voice note">${I('send',18)}</button></div>
-   <input type="file" id="cmFile" accept="image/*,video/*" multiple hidden></div></section></div></main>`; }
+   <input type="file" id="cmFile" accept="image/*" multiple hidden></div></section></div></main>`; }
 viewMessages=viewMessagesV2;
 
-unreadMsgs=function(f){ const seen=+(localStorage.getItem('nm_seen_'+f.id)||0); return (DB.msgs[f.id]||[]).filter(m=>m.from==='creator'&&!m.hf&&m.t>seen).length; };
+unreadMsgs=function(f){ return NM_CHAT.unread||0; };
 
 function refresh(stick){ if(!S.fanId||!me()) return;
   $$('.cm-list').forEach(l=>{ const near=l.scrollHeight-l.scrollTop-l.clientHeight<80, st=l.scrollTop; l.innerHTML=listHtml(l.classList.contains('full')); hydrate(l); l.scrollTop=(stick||near)?l.scrollHeight:st; });
@@ -4502,10 +4457,14 @@ function refresh(stick){ if(!S.fanId||!me()) return;
   const p=$('#pop'); if(popFor==='chat'&&p&&p._place) p._place(); }
 const live=()=>popFor==='chat'||!!$('.cmf');
 
-/* ---------- writing ---------- */
-function pushMsg(o){ const f=S.fanId; mut(d=>{ d.chatCfg=d.chatCfg||{}; const c=d.chatCfg[f]||{}; const m=Object.assign({id:uid(),from:'fan',k:'text',t:Date.now(),read:false},o); if(c.dis) m.exp=m.t+DAY; (d.msgs[f]=d.msgs[f]||[]).push(m); }); }
-function toggleDis(on){ const f=S.fanId; mut(d=>{ d.chatCfg=d.chatCfg||{}; const c=d.chatCfg[f]=d.chatCfg[f]||{}; c.dis=!!on; c.by='fan'; c.at=Date.now(); c.since=on?Date.now():0; if(!on) (d.msgs[f]||[]).forEach(m=>{ delete m.exp; }); });
-  chatPrune(); refresh(false); toast(on?'Disappearing messages are ON for both of you':'Disappearing messages are OFF for both of you'); }
+/* ---------- writing (every message is saved on the server) ---------- */
+async function pushMsg(o){
+  const body={kind:o.k||'text',message_body:o.text||''};
+  if(o.blob){ body.attachment_url=await blobDataUrl(o.blob); if(o.dur) body.duration_seconds=Math.round(o.dur); }
+  const r=await nmApi('/api/member/chat/messages',body);
+  if(o.blob&&r.id){ try{ URLS.set(r.id,URL.createObjectURL(o.blob)); }catch(e){} }
+  await nmChatPull(true); return r; }
+async function toggleDis(on){ try{ await nmApi('/api/member/chat/settings',{disappearing:!!on}); await nmChatPull(true); chatPrune(); refresh(false); toast(on?'Disappearing messages are ON for both of you':'Disappearing messages are OFF for both of you'); }catch(e){ toast(e.message||'Could not change the setting'); refresh(false); } }
 function confirmBox(title,text,act,label){ modal(`<h3>${esc(title)}</h3><p class="mut" style="margin:8px 0 14px">${esc(text)}</p><div class="cm-conf"><button type="button" class="btn line sm" data-act="chatlbclose">Cancel</button><button type="button" class="btn rose sm" data-act="${act}">${esc(label)}</button></div>`); }
 
 /* ---------- gallery picks ---------- */
@@ -4520,9 +4479,13 @@ function syncBtns(){ const w=$('.cmf .cm-in'), i=$('#msgIn'); if(w) w.classList.
 function clearPend(){ PEND.forEach(p=>{ try{URL.revokeObjectURL(p.url);}catch(e){} }); PEND=[]; }
 async function sendFull(){ const f=me(); if(!f) return; if(isRestricted(f,'Send messages')){ toast('Messaging is restricted'); return; }
   const inp=$('#msgIn'), text=(inp?inp.value:'').trim(); if(!PEND.length&&!text) return;
-  if(PEND.length){ const items=PEND.slice(); try{ for(let i=0;i<items.length;i++){ const p=items[i], id=uid(); await mput(id,p.blob); pushMsg({k:p.kind,mid:id,mime:p.blob.type,text:i===0?text:''}); } }catch(e){ toast('Could not save that file on this device'); return; } clearPend(); drawTray(); }
-  else pushMsg({text});
-  if(inp){ inp.value=''; inp.focus(); } syncBtns(); refresh(true); }
+  const items=PEND.slice(), wrap=$('.cmf .cm-in'); if(wrap) wrap.classList.add('busy');
+  try{
+    if(items.length){ for(let i=0;i<items.length;i++){ const p=items[i]; await pushMsg({k:p.kind,blob:p.blob,text:i===0?text:''}); } clearPend(); drawTray(); }
+    else await pushMsg({text});
+    if(inp){ inp.value=''; inp.focus(); } syncBtns(); refresh(true);
+  }catch(e){ toast(e.message||'Message not sent. Try again.'); }
+  finally{ if(wrap) wrap.classList.remove('busy'); } }
 
 /* ---------- voice notes ---------- */
 const REC={mr:null,ch:[],t0:0,iv:0,stream:null,keep:false};
@@ -4533,13 +4496,13 @@ async function recStart(){ if(blockedNow()){ toast('Messaging is restricted'); r
     const mt=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
     const mr=new MediaRecorder(st,mt?{mimeType:mt}:undefined); REC.mr=mr; mr.ondataavailable=e=>{ if(e.data&&e.data.size) REC.ch.push(e.data); }; mr.onstop=recFinish;
     mr.start(); REC.t0=Date.now(); showRec(true);
-    REC.iv=setInterval(()=>{ const s=(Date.now()-REC.t0)/1000, t=$('#cmTime'); if(t) t.textContent=fmtDur(s); if(s>=300) recStop(true); },250);
+    REC.iv=setInterval(()=>{ const s=(Date.now()-REC.t0)/1000, t=$('#cmTime'); if(t) t.textContent=fmtDur(s); if(s>=60) recStop(true); },250);
   }catch(e){ toast(/NotAllowed|denied|Permission/i.test(String((e&&e.name)||e))?'Microphone permission was denied':'Could not start recording'); } }
 function recStop(keep){ REC.keep=keep; clearInterval(REC.iv); try{ if(REC.mr&&REC.mr.state!=='inactive') REC.mr.stop(); else recFinish(); }catch(e){} }
 async function recFinish(){ const dur=(Date.now()-REC.t0)/1000; if(REC.stream) REC.stream.getTracks().forEach(t=>t.stop()); REC.stream=null; showRec(false);
   const keep=REC.keep, ch=REC.ch; REC.ch=[]; REC.mr=null; if(!keep||!ch.length) return; if(dur<1){ toast('Voice note too short'); return; }
-  const blob=new Blob(ch,{type:(ch[0]&&ch[0].type)||'audio/webm'}), id=uid();
-  try{ await mput(id,blob); pushMsg({k:'audio',mid:id,mime:blob.type,dur}); refresh(true); }catch(e){ toast('Could not save the voice note'); } }
+  const blob=new Blob(ch,{type:(ch[0]&&ch[0].type)||'audio/webm'});
+  try{ await pushMsg({k:'audio',blob,dur}); refresh(true); }catch(e){ toast(e.message||'Could not send the voice note'); } }
 
 /* ---------- actions ---------- */
 Object.assign(ACTS,{
@@ -4549,16 +4512,16 @@ Object.assign(ACTS,{
   chatmset(d,el){ const s=$('#pop .cm-set'); if(!s) return; s.hidden=!s.hidden; el.setAttribute('aria-expanded',String(!s.hidden)); const p=$('#pop'); if(p&&p._place) p._place(); },
   chatset(){ const m=$('.cmf .cm-menu'); if(m) m.hidden=!m.hidden; },
   chatdis(){ toggleDis(!cfgR(S.fanId).dis); },
-  chatmsend(){ const i=$('#cmIn'); if(!i) return; const t=i.value.trim(); if(!t) return; if(blockedNow()){ toast('Messaging is restricted'); return; } pushMsg({text:t}); i.value=''; refresh(true); i.focus(); },
+  async chatmsend(){ const i=$('#cmIn'); if(!i) return; const t=i.value.trim(); if(!t) return; if(blockedNow()){ toast('Messaging is restricted'); return; } i.value=''; try{ await pushMsg({text:t}); refresh(true); }catch(e){ i.value=t; toast(e.message||'Message not sent. Try again.'); } i.focus(); },
   sendmsg(){ sendFull(); },
   chatlock(){ toast('Photos, videos & voice notes are in Full view — opening it'); setTimeout(()=>ACTS.chatfull(),500); },
   chatsel(d){ S.cmSel=S.cmSel===d.id?null:d.id; refresh(false); },
-  chatdelme(d){ const f=S.fanId; mut(x=>{ const m=(x.msgs[f]||[]).find(a=>a.id===d.id); if(m) m.hf=true; }); S.cmSel=null; chatPrune(); refresh(false); toast('Deleted for you'); },
-  chatdelall(d){ const f=S.fanId; let gone=null; mut(x=>{ const l=x.msgs[f]||[], i=l.findIndex(a=>a.id===d.id&&a.from==='fan'); if(i>-1) gone=l.splice(i,1)[0]; }); if(gone) release([gone]); S.cmSel=null; refresh(false); toast(gone?'Deleted for everyone':'You can only delete your own messages for everyone'); },
+  chatdelme(d){ NM_CHAT.msgs=NM_CHAT.msgs.filter(a=>a.id!==d.id); load(); S.cmSel=null; refresh(false); toast('Deleted for you'); nmApi('/api/member/chat/messages/'+encodeURIComponent(d.id)+'/hide',{}).catch(()=>nmChatPull(true)); },
+  chatdelall(d){ const gone=NM_CHAT.msgs.find(a=>a.id===d.id&&a.from==='fan'); S.cmSel=null; if(!gone){ refresh(false); toast('You can only delete your own messages for everyone'); return; } NM_CHAT.msgs=NM_CHAT.msgs.filter(a=>a.id!==d.id); release([gone]); load(); refresh(false); toast('Deleted for everyone'); nmApi('/api/member/chat/messages/'+encodeURIComponent(d.id),null,'DELETE').catch(()=>nmChatPull(true)); },
   chatclear(){ const m=$('.cmf .cm-menu'); if(m) m.hidden=true; confirmBox('Clear this chat?','All messages will be removed from your side only. MELI will still see them.','chatclearme','Clear chat'); },
-  chatclearme(){ const f=S.fanId; mut(x=>{ (x.msgs[f]||[]).forEach(m=>{ m.hf=true; }); }); chatPrune(); closeModal(); S.cmSel=null; refresh(false); toast('Chat cleared on your side'); },
+  chatclearme(){ NM_CHAT.msgs=[]; load(); closeModal(); S.cmSel=null; refresh(false); toast('Chat cleared on your side'); nmApi('/api/member/chat/clear',{scope:'me'}).catch(()=>nmChatPull(true)); },
   chatdelboth(){ const m=$('.cmf .cm-menu'); if(m) m.hidden=true; confirmBox('Delete chat for both?','Every message, photo, video and voice note will be permanently removed from both your chat and MELI’s chat.','chatdelbothgo','Delete for both'); },
-  chatdelbothgo(){ const f=S.fanId; let old=[]; mut(x=>{ old=x.msgs[f]||[]; x.msgs[f]=[]; }); release(old); closeModal(); S.cmSel=null; refresh(false); toast('Chat deleted for both of you'); },
+  chatdelbothgo(){ release(NM_CHAT.msgs); NM_CHAT.msgs=[]; load(); closeModal(); S.cmSel=null; refresh(false); toast('Chat deleted for both of you'); nmApi('/api/member/chat/clear',{scope:'both'}).catch(()=>nmChatPull(true)); },
   chatlbclose(){ closeModal(); },
   chatpick(){ if(blockedNow()){ toast('Messaging is restricted'); return; } const i=$('#cmFile'); if(i) i.click(); },
   chatpvx(d){ const p=PEND.splice(+d.i,1)[0]; if(p){ try{URL.revokeObjectURL(p.url);}catch(e){} } drawTray(); },
@@ -4571,8 +4534,8 @@ Object.assign(ACTS,{
 document.addEventListener('change',async e=>{ if(e.target.id!=='cmFile') return; const files=[...e.target.files]; e.target.value=''; if(!files.length) return;
   for(const file of files){ if(PEND.length>=MAX_PEND){ toast('You can add up to '+MAX_PEND+' files at once'); break; }
     const isImg=/^image\//.test(file.type), isVid=/^video\//.test(file.type)||/\.(mp4|mov|webm|3gp|m4v)$/i.test(file.name);
-    try{ if(isImg){ const b=await imgBlob(file,1280); PEND.push({kind:'image',blob:b,url:URL.createObjectURL(b)}); }
-      else if(isVid){ if(file.size>MAX_VID){ toast('That video is larger than 40 MB'); continue; } PEND.push({kind:'video',blob:file,url:URL.createObjectURL(file)}); }
+    try{ if(isImg){ let b=await imgBlob(file,1280); if(b.size>950000) b=await imgBlob(file,800); PEND.push({kind:'image',blob:b,url:URL.createObjectURL(b)}); }
+      else if(isVid){ toast('Videos cannot be sent in chat yet. Send a photo or a voice note.'); continue; }
     }catch(x){ toast('Could not read that file'); } }
   drawTray(); const i=$('#msgIn'); if(i) i.focus(); });
 document.addEventListener('input',e=>{ if(e.target.id==='msgIn') syncBtns(); });
@@ -4584,11 +4547,7 @@ const app=$('#app'); if(app&&window.MutationObserver) new MutationObserver(()=>{
 setInterval(()=>{ if(!S.fanId) return; if(chatPrune()) refresh(false); },20000);
 
 /* small API so the admin / model side can use the same rules */
-window.NMChat={ live, refresh:()=>{ load(); chatPrune(); refresh(false); },
-  creatorSend(fid,text,extra){ mutate(d=>{ d.chatCfg=d.chatCfg||{}; const c=d.chatCfg[fid]||{}; const m=Object.assign({id:uid(),from:'creator',k:'text',t:Date.now(),text:String(text||''),read:false},extra||{}); if(c.dis) m.exp=m.t+DAY; (d.msgs[fid]=d.msgs[fid]||[]).push(m); }); },
-  creatorSetDisappear(fid,on){ mutate(d=>{ d.chatCfg=d.chatCfg||{}; const c=d.chatCfg[fid]=d.chatCfg[fid]||{}; c.dis=!!on; c.by='creator'; c.at=Date.now(); c.since=on?Date.now():0; if(!on) (d.msgs[fid]||[]).forEach(m=>{ delete m.exp; }); }); },
-  creatorDelete(fid,id,forEveryone){ mutate(d=>{ const l=d.msgs[fid]||[], i=l.findIndex(m=>m.id===id); if(i<0) return; if(forEveryone) l.splice(i,1); else { l[i].hc=true; if(l[i].hf) l.splice(i,1); } }); },
-  creatorClear(fid,forEveryone){ mutate(d=>{ if(forEveryone) d.msgs[fid]=[]; else (d.msgs[fid]||[]).forEach(m=>{ m.hc=true; }); d.msgs[fid]=(d.msgs[fid]||[]).filter(m=>!(m.hf&&m.hc)); }); } };
+window.NMChat={ live, refresh:()=>{ load(); chatPrune(); refresh(false); } };
 
 /* chat page: follow the visible area so the typing box stays above the phone keyboard */
 (function(){ const vv=window.visualViewport; if(!vv) return;
@@ -5639,6 +5598,138 @@ html:not(#x):not(#y) .gl-card.is-open .gl-chk input{width:18px;height:18px;borde
 </style>
 <script>
 document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='vcode')return;var v=t.value.replace(/\D/g,'').slice(0,6);if(v!==t.value)t.value=v;if(v.length===6&&window.ACTS&&ACTS.verifyemail&&!t.dataset.sent){t.dataset.sent='1';setTimeout(function(){ACTS.verifyemail();setTimeout(function(){delete t.dataset.sent;},1500);},120);}});
+</script>
+<script id="nm-server-v1">
+/* ===== Server layer =====================================================================================
+   Everything a member does is saved in the database and controlled from the CMS:
+   sign-up / login (hashed passwords), profile + preferences, messages (text, photos, voice notes),
+   notifications read-state, prices + payment options, payment requests and proofs, content likes / comments.
+   The browser holds only a session token (sessionStorage) and in-memory copies of what the server returned. */
+(function(){
+'use strict';
+const busy=()=>{ const ae=document.activeElement; return (ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))||document.querySelector('.ovl')||!!popFor; };
+const isoMs=v=>{ if(!v) return 0; const t=String(v); return Date.parse(t.includes('T')?t:t.replace(' ','T')+'Z')||0; };
+const safeRender=()=>{ if(!S.fanId||busy()) return; try{ render(true); }catch(e){} };
+
+window.nmResetServerState=function(){
+  NM_CHAT={msgs:[],settings:{disappearing:false,by:null},unread:0,cid:null,sig:''}; NM_WALLET=[]; NM_CAT=null; NM_NS={seen:new Set(),del:new Set()};
+  walletSig=''; catSig='';
+};
+window.nmOnUnauthorized=function(){
+  if(!S.fanId) return;
+  try{ sessionStorage.removeItem('nm_api_token'); sessionStorage.removeItem(SESSION); }catch(e){}
+  nmResetEnt(); nmResetServerState(); NM_MEM=null; S.fanId=null; S.page='login';
+  try{ render(); toast('Your session ended. Please sign in again.'); }catch(e){}
+};
+
+/* ---------- chat ---------- */
+let pulling=false, lastMark=0, lastPull=0;
+window.nmChatMarkRead=function(){ NM_CHAT.unread=0; const n=Date.now(); if(n-lastMark<3000||!nmToken()) return; lastMark=n; nmApi('/api/member/chat/read',{}).catch(()=>{}); };
+window.nmChatPull=async function(force){
+  if(!S.fanId||pulling||!nmToken()) return; pulling=true; lastPull=Date.now();
+  try{
+    const r=await nmApi('/api/member/chat',null,'GET'); if(!S.fanId) return;
+    const msgs=(r.messages||[]).map(m=>({id:m.id,from:m.from,k:m.kind||'text',text:m.text||'',t:m.t,read:!!m.read,exp:m.exp||0,mid:m.has_media?m.id:'',mime:m.mime||'',dur:m.dur||0}));
+    const chatOpen=S.page==='messages'||popFor==='chat'||!!document.querySelector('.cmf');
+    const unread=chatOpen?0:(r.unread||0), sig=JSON.stringify([msgs.map(m=>m.id+':'+m.exp),r.settings,unread]);
+    const changed=force||sig!==NM_CHAT.sig, badgeChanged=unread!==NM_CHAT.unread;
+    NM_CHAT.msgs=msgs; NM_CHAT.settings=r.settings||{}; NM_CHAT.cid=r.conversation_id; NM_CHAT.unread=unread; NM_CHAT.sig=sig;
+    if(chatOpen&&(r.unread||0)>0) nmChatMarkRead();
+    if(changed){ load(); if(chatOpen&&window.NMChat) NMChat.refresh(); else if(badgeChanged) safeRender(); }
+  }catch(e){ /* offline: keep what is on screen */ }
+  finally{ pulling=false; }
+};
+setInterval(()=>{ if(!S.fanId||document.hidden) return; const live=S.page==='messages'||popFor==='chat'||!!document.querySelector('.cmf'); if(live||Date.now()-lastPull>20000) nmChatPull(false); },4000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&S.fanId) nmChatPull(false); });
+
+/* ---------- notification read-state ---------- */
+window.nmLoadNotifState=async function(){
+  try{ const r=await nmApi('/api/member/notification-state',null,'GET'); NM_NS={seen:new Set(r.seen||[]),del:new Set(r.deleted||[])}; safeRender(); }catch(e){}
+};
+
+/* ---------- wallet: payment requests ---------- */
+const WST={pending:'requested',awaiting_payment:'sent',under_review:'proof',approved:'approved',rejected:'declined',completed:'approved'};
+let walletSig='';
+window.nmLoadWallet=async function(force){
+  if(!S.fanId||!nmToken()) return;
+  try{
+    const r=await nmApi('/api/member/payment-requests',null,'GET'); if(!S.fanId) return;
+    const prev=new Map(NM_WALLET.map(w=>[w.id,w.status]));
+    const list=(r.items||[]).filter(x=>x.status!=='cancelled').map(x=>{ const tk=x.payment_mode==='tokens';
+      return {id:x.id,fanId:S.fanId,activity:(x.item_title||'Request')+(tk?' · '+nf(x.token_cost)+' tokens':(x.amount?' · '+x.currency+' '+nf(x.amount):'')),feature:x.item_title||'',
+        status:WST[x.status]||x.status,date:isoMs(x.created_at),amount:tk?nf(x.token_cost)+' tokens':(x.amount?x.currency+' '+nf(x.amount):''),wallet:x.admin_instructions||'',
+        paymentMode:x.payment_mode,requestNote:x.request_note||'',adminResponse:x.admin_response||'',kind:x.feature_key==='cloud9'?'cloud9-key':undefined}; });
+    const sig=JSON.stringify(list); const changed=force||sig!==walletSig; walletSig=sig; NM_WALLET=list;
+    if(list.some(w=>w.status==='approved'&&prev.has(w.id)&&prev.get(w.id)!=='approved')) nmLoadEntitlements();   /* a payment was just approved: open the access now */
+    if(changed){ load(); if(S.page==='wallet'||S.page==='home') safeRender(); }
+  }catch(e){}
+};
+let lastWal=0; const _nlw=window.nmLoadWallet; window.nmLoadWallet=async function(f){ lastWal=Date.now(); return _nlw(f); };
+setInterval(()=>{ if(S.fanId&&!document.hidden&&(S.page==='wallet'||Date.now()-lastWal>30000)) nmLoadWallet(false); },8000);   /* quick while the Wallet is open, slower otherwise */
+
+/* ---------- catalogue: prices and payment options set in the CMS ---------- */
+let catSig='';
+window.nmLoadCatalogue=async function(){
+  if(!S.fanId||!nmToken()) return;
+  const g=p=>nmApi(p,null,'GET').catch(()=>null);
+  const [pl,tp,fp,pm]=await Promise.all([g('/api/plans'),g('/api/token-packages'),g('/api/member/feature-prices'),g('/api/member/payment-methods')]);
+  if(!S.fanId) return;
+  const cat={plans:(pl&&pl.plans)||[],packs:(tp&&tp.packages)||[],feats:(fp&&fp.items)||[],methods:(pm&&pm.items)||[]};
+  const sig=JSON.stringify(cat); NM_CAT=cat; if(sig!==catSig){ catSig=sig; load(); safeRender(); }
+};
+window.nmApplyCatalogue=function(d){
+  const c=window.NM_CAT; if(!c) return;
+  const months=p=>Math.max(1,Math.round((Number(p.duration_days)||30)/30));
+  const mk=p=>({id:p.id,label:p.name+' · '+months(p)+' month'+(months(p)>1?'s':''),price:Number(p.price)||0,token_price:Number(p.token_price)||0});
+  if(c.plans.length){ d.prices.currency=c.plans[0].currency||d.prices.currency; d.prices.sub=c.plans.filter(p=>!/vip/i.test(p.name)).map(mk); d.prices.vip=c.plans.filter(p=>/vip/i.test(p.name)).map(mk); }
+  else { d.prices.sub=[]; d.prices.vip=[]; }
+  d.prices.token=c.packs.map(x=>({id:x.id,label:nf(Number(x.token_amount)+Number(x.bonus_tokens||0))+' tokens',price:Number(x.price)||0}));
+  TOKEN_PACKS.length=0; c.packs.forEach(x=>TOKEN_PACKS.push(Number(x.token_amount)+Number(x.bonus_tokens||0)));
+  ['tip','shout','ppv','custom','visit','cloud9'].forEach(k=>{ d.prices[k]=c.feats.filter(x=>x.feature_key===k).map(x=>({id:x.id,label:x.title,price:Number(x.cash_price)||0,token_price:Number(x.token_price)||0,item_key:x.item_key})); });
+  d.site.payments=c.methods.map(m=>({id:m.id,type:m.method_name,provider:m.method_type||'',accName:m.account_name||'',accNo:m.account_number||m.payment_details||'',note:m.instructions||'',on:true}));
+  if(c.feats.find(x=>x.feature_key==='cloud9')) d.site.cloud9KeyTokenPrice=Number(c.feats.find(x=>x.feature_key==='cloud9').token_price)||undefined;
+};
+
+/* ---------- requests: send to the CMS ---------- */
+function requestModal(opts){
+  const f=me(), methods=DB.site.payments||[];
+  const o=modal(`<button class="x" data-act="close" aria-label="Close">${I('x')}</button><h3>${esc(opts.title)}</h3><p class="mut">${esc(opts.sub)}</p>
+    ${opts.note?`<div class="fr" style="margin-top:12px"><label for="rnote">${opts.note}</label><textarea id="rnote" maxlength="300"></textarea></div>`:''}
+    ${methods.length?`<div class="fr" style="margin-top:12px"><label for="rpm">Payment option</label><select id="rpm">${methods.map(m=>`<option value="${esc(m.id)}">${esc(m.type)}</option>`).join('')}</select></div>`:'<p class="mut" style="margin-top:12px">No payment options are available yet. Please try again later.</p>'}
+    <p class="mut" style="font-size:13px;margin-top:12px">We will send you the payment details to complete the payment.</p><div class="err" id="rerr2"></div>
+    <div class="acts"><button class="btn line" data-act="close">Cancel</button>${opts.tk?`<button class="btn line" id="okTk">Pay ${nf(opts.tk)} TK</button>`:''}<button class="btn gold" id="okAsk" ${methods.length?'':'disabled'}>Request payment details</button></div>`);
+  const go=async mode=>{
+    const note=opts.note?($('#rnote').value||'').trim():''; if(opts.needNote&&!note){ $('#rerr2').textContent='Please fill this in.'; return; }
+    const btns=o.querySelectorAll('button'); btns.forEach(b=>b.disabled=true);
+    try{ await opts.submit(mode,mode==='cash'&&$('#rpm')?$('#rpm').value:undefined,note);
+      await nmLoadWallet(true); if(mode==='tokens') nmLoadEntitlements();
+      closeModal(); S.page='wallet'; render(); toast(mode==='tokens'?'Request sent. Your tokens are reserved.':'Payment details requested. The creator will reply soon.');
+    }catch(e){ btns.forEach(b=>b.disabled=false); const er=$('#rerr2'); if(er) er.textContent=e.message||'Could not send your request.'; } };
+  o.querySelector('#okAsk').onclick=()=>go('cash'); const t=o.querySelector('#okTk'); if(t) t.onclick=()=>go('tokens');
+}
+Object.assign(ACTS,{
+  ask(el){ const f=me(), k=el.k, F=FEATS[k], p=(DB.prices[k]||[]).find(x=>x.id===el.id); if(!p||!f) return;
+    if(blockedFeat(f,k)){ toast('This feature is restricted on your account'); return; }
+    if(DB.wallet.some(w=>w.fanId===f.id&&w.feature&&p.label.indexOf(w.feature)===0&&['requested','sent','proof'].includes(w.status))){ toast('You already have a pending request for this'); S.page='wallet'; render(); return; }
+    const plan=(k==='sub'||k==='vip');
+    requestModal({title:F.name,sub:p.label+' · '+money(p.price),note:F.note,needNote:F.needNote,tk:(k==='token'?0:tkOf(p)),
+      submit:(mode,pm,note)=>plan?nmApi('/api/member/payment-requests',{purchase_type:'subscription',purchase_reference:p.id,payment_mode:mode,payment_method_id:pm})
+        :nmApi('/api/member/feature-requests',{purchase_reference:p.id,payment_mode:mode,payment_method_id:pm,request_note:note})}); },
+  tokenpay(){ const n=+(S.tokenAmount||0); if(!Number.isInteger(n)||n<1){ toast('Choose a valid token amount.'); return; }
+    const pack=((NM_CAT&&NM_CAT.packs)||[]).find(x=>Number(x.token_amount)+Number(x.bonus_tokens||0)===n);
+    if(!pack){ toast('Choose one of the available token packages.'); return; }
+    requestModal({title:'Buy tokens',sub:nf(n)+' tokens · '+money(Number(pack.price)),submit:(mode,pm)=>nmApi('/api/member/payment-requests',{purchase_type:'tokens',purchase_reference:pack.id,payment_mode:'cash',payment_method_id:pm})}); },
+  proceedc9(){ const f=me(), item=(DB.prices.cloud9||[])[0];
+    if(!['vip'].includes(String(f.rank||'').toLowerCase())){ toast('VIP membership is required.'); return; }
+    if(!item){ toast('Cloud9 keys are issued by management. Send MELI a message to request yours.'); return; }
+    nmApi('/api/member/feature-requests',{purchase_reference:item.id,payment_mode:'tokens',request_note:'Cloud9 key request'}).then(async()=>{ await nmLoadWallet(true); nmLoadEntitlements(); S.cloud9Step=0; render(); toast('Your request was sent. Tokens are reserved until it is approved.'); }).catch(e=>toast(e.message||'Request failed')); }
+});
+
+/* ---------- start / refresh everything after sign-in ---------- */
+window.nmAfterLogin=function(){ if(!S.fanId||!nmToken()) return; nmChatPull(true); nmLoadNotifState(); nmLoadWallet(true); nmLoadCatalogue(); };
+setInterval(()=>{ if(S.fanId&&!document.hidden) nmLoadCatalogue(); },300000);
+if(S.fanId) nmAfterLogin();
+})();
 </script>
 </body>
 </html>
