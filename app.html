@@ -934,7 +934,7 @@ async function nmApi(path,payload,method='POST'){
 
 /* ---------- inactivity sign-out (3 minutes) ---------- */
 const NM_IDLE_MS=180000, NM_LASTKEY='nm_last_active'; let nmLastSave=0;
-function nmTouch(force){ if(!S.fanId) return; const n=Date.now(); if(force||n-nmLastSave>1000){ nmLastSave=n; try{localStorage.setItem(NM_LASTKEY,String(n));}catch(e){} } }
+function nmTouch(force){ if(!S.fanId) return; const n=Date.now(); if(!force){ let l=0; try{l=Number(localStorage.getItem(NM_LASTKEY)||0);}catch(e){} if(l&&n-l>NM_IDLE_MS){ nmIdleCheck(); return; } } if(force||n-nmLastSave>1000){ nmLastSave=n; try{localStorage.setItem(NM_LASTKEY,String(n));}catch(e){} } }
 ['pointerdown','keydown','touchstart','touchmove','wheel','scroll','mousemove'].forEach(ev=>window.addEventListener(ev,()=>nmTouch(false),{capture:true,passive:true}));
 function nmIdleCheck(){
   if(!S.fanId) return;
@@ -988,7 +988,7 @@ function captchaToken(){ if(NM_CAP_FAIL) return 'local'; try{ if(NM_CAP_ID!==nul
 function initCaptcha(){
   const e=$('#nmCaptcha'); if(!e||e.dataset.done) return; e.dataset.done='1'; NM_CAP_ID=null;
   const draw=()=>{ const el=$('#nmCaptcha'); if(!el||el.hasChildNodes()) return;
-    try{ NM_CAP_ID=grecaptcha.render(el,{sitekey:NM_RECAPTCHA_SITE_KEY,theme:'dark','error-callback':()=>{NM_CAP_FAIL=true;}}); }catch(x){ NM_CAP_FAIL=true; } };
+    try{ NM_CAP_ID=grecaptcha.render(el,{sitekey:NM_RECAPTCHA_SITE_KEY,theme:'dark',callback:()=>{const r=$('#rerr'); if(r&&/robot|expired|reCAPTCHA/i.test(r.textContent)) r.textContent='';},'expired-callback':()=>{try{grecaptcha.reset(NM_CAP_ID);}catch(x){} const r=$('#rerr'); if(r) r.textContent='Verification expired. Please tick “I’m not a robot” again.';},'error-callback':()=>{try{grecaptcha.reset(NM_CAP_ID);}catch(x){} const r=$('#rerr'); if(r) r.textContent='Could not reach reCAPTCHA. Check your connection and tick the box again.';}}); }catch(x){ NM_CAP_FAIL=true; } };
   if(window.grecaptcha&&grecaptcha.render) return draw();
   if(!window.NM_CAP_LOADING){ window.NM_CAP_LOADING=1; const s=document.createElement('script'); s.src='https://www.google.com/recaptcha/api.js?render=explicit'; s.async=true; s.defer=true; s.onerror=()=>{NM_CAP_FAIL=true;}; document.head.appendChild(s); }
   let n=0; const t=setInterval(()=>{ n++; if(window.grecaptcha&&grecaptcha.render){ clearInterval(t); draw(); } else if(n>75){ clearInterval(t); NM_CAP_FAIL=true; } },200);
@@ -999,7 +999,7 @@ try{ history.scrollRestoration='manual'; }catch(e){}
 function toTop(){ const h=document.documentElement; h.style.scrollBehavior='auto'; h.style.overflowAnchor='none';
   const go=()=>{ if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); window.scrollTo(0,0); h.scrollTop=0; document.body.scrollTop=0; };
   go(); requestAnimationFrame(go); }
-function logout(msg){ nmResetEnt(); S.fanId=null; S.page='login'; try{ localStorage.removeItem(SESSION); sessionStorage.removeItem('nm_api_token'); if(msg!=='idle') localStorage.removeItem('nm_view'); }catch(e){} try{ if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){} render(); window.scrollTo(0,0); }
+function logout(msg){ nmResetEnt(); S.fanId=null; S.page='login'; if(msg==='idle') closePop(); try{ localStorage.removeItem(SESSION); sessionStorage.removeItem('nm_api_token'); if(msg!=='idle') localStorage.removeItem('nm_view'); }catch(e){} try{ if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){} render(); window.scrollTo(0,0); }
 /* ---------- countries (anyone, anywhere can sign up) ---------- */
 const DIAL=Object.fromEntries("AF:93,AL:355,DZ:213,AD:376,AO:244,AG:1,AR:54,AM:374,AU:61,AT:43,AZ:994,BS:1,BH:973,BD:880,BB:1,BY:375,BE:32,BZ:501,BJ:229,BT:975,BO:591,BA:387,BW:267,BR:55,BN:673,BG:359,BF:226,BI:257,KH:855,CM:237,CA:1,CV:238,CF:236,TD:235,CL:56,CN:86,CO:57,KM:269,CG:242,CD:243,CR:506,CI:225,HR:385,CU:53,CY:357,CZ:420,DK:45,DJ:253,DM:1,DO:1,EC:593,EG:20,SV:503,GQ:240,ER:291,EE:372,SZ:268,ET:251,FJ:679,FI:358,FR:33,GA:241,GM:220,GE:995,DE:49,GH:233,GR:30,GD:1,GT:502,GN:224,GW:245,GY:592,HT:509,HN:504,HK:852,HU:36,IS:354,IN:91,ID:62,IR:98,IQ:964,IE:353,IL:972,IT:39,JM:1,JP:81,JO:962,KZ:7,KE:254,KI:686,KW:965,KG:996,LA:856,LV:371,LB:961,LS:266,LR:231,LY:218,LI:423,LT:370,LU:352,MO:853,MG:261,MW:265,MY:60,MV:960,ML:223,MT:356,MH:692,MR:222,MU:230,MX:52,FM:691,MD:373,MC:377,MN:976,ME:382,MA:212,MZ:258,MM:95,NA:264,NR:674,NP:977,NL:31,NZ:64,NI:505,NE:227,NG:234,KP:850,MK:389,NO:47,OM:968,PK:92,PW:680,PS:970,PA:507,PG:675,PY:595,PE:51,PH:63,PL:48,PT:351,PR:1,QA:974,RO:40,RU:7,RW:250,KN:1,LC:1,VC:1,WS:685,SM:378,ST:239,SA:966,SN:221,RS:381,SC:248,SL:232,SG:65,SK:421,SI:386,SB:677,SO:252,ZA:27,KR:82,SS:211,ES:34,LK:94,SD:249,SR:597,SE:46,CH:41,SY:963,TW:886,TJ:992,TZ:255,TH:66,TL:670,TG:228,TO:676,TT:1,TN:216,TR:90,TM:993,TV:688,UG:256,UA:380,AE:971,GB:44,US:1,UY:598,UZ:998,VU:678,VA:39,VE:58,VN:84,YE:967,ZM:260,ZW:263,XK:383".split(',').map(x=>x.split(':')));
 const COUNTRY_FIX={XK:'Kosovo',PS:'Palestine',HK:'Hong Kong',MO:'Macao',TW:'Taiwan'};
@@ -2032,8 +2032,8 @@ const ACTS={
   pweye(d,el){ el=el||d; const w=el&&el.closest&&el.closest('.pwf'); if(!w)return; const i=w.querySelector('input'), show=i.type==='password'; i.type=show?'text':'password'; el.setAttribute('aria-pressed',String(show)); el.setAttribute('aria-label',show?'Hide password':'Show password'); },
   async googlejoin(){ const v={name:$('#gn').value.trim(),username:$('#gu').value.trim(),dob:$('#gd').value,country:$('#gc').value,state:$('#gs').value.trim(),phone:$('#gp').value.trim(),a18:$('#ga').checked,rules:$('#gr').checked};
     const e=await doGoogleJoin(v); if(e){ $('#gerr').textContent=e; return; } saveFan({lang:curLang(),theme:curTheme().join('.')}); S.page='home'; render(); toTop(); 0; },
-  async verifyemail(){try{await nmApi('/local/auth/verify-email',{email:S.pendingEmail,code:$('#vcode').value.trim()});S.page='login';render();0;}catch(e){$('#verr').textContent=e.message;} },
-  logout(){ logout(); },
+  async verifyemail(){ const inp=$('#vcode'),b=$('[data-act=verifyemail]'),er=$('#verr'); const code=String(inp&&inp.value||'').replace(/\D/g,'');if(code.length!==6){ if(er) er.textContent='Enter the 6-digit code from your email.'; return; } if(b){b.disabled=true;} if(er) er.textContent='';try{await nmApi('/local/auth/verify-email',{email:S.pendingEmail,code});S.page='login';render();0;}catch(e){ if(er) er.textContent=e.message||'That code did not work. Check it and try again.'; }finally{ if(b) b.disabled=false; } },
+  logout(){ logout(); location.replace('index.html'); },   /* the member chose to leave: back to the home page */
   legal(el){ openLegal(el.k); },
   ics(el){ const s=SHOWS[+el.i]; if(!s) return; const o=occ(s), st=new Date(Date.now()+o.ms), en=new Date(+st+(s.len||60)*6e4), z=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
     const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Natural MELI//Live//EN','BEGIN:VEVENT','UID:nm-show-'+el.i+'@naturalmeli','DTSTAMP:'+z(new Date()),'DTSTART:'+z(st),'DTEND:'+z(en),'RRULE:FREQ=WEEKLY','SUMMARY:Natural MELI: '+s.title,'DESCRIPTION:'+s.desc,'END:VEVENT','END:VCALENDAR'].join('\r\n');
@@ -2200,6 +2200,8 @@ function loadTranslator(){
 function nmTransReload(){ try{ if(sessionStorage.getItem('nm_tr_once')==='1'){ sessionStorage.removeItem('nm_tr_once'); return; } sessionStorage.setItem('nm_tr_once','1'); }catch(e){} location.reload(); }
 function whenCombo(cb,n=0){ const c=document.querySelector('.goog-te-combo'); if(c&&c.options.length>1) return cb(c); if(n>100) return cb(null); setTimeout(()=>whenCombo(cb,n+1),60); }
 function setLang(c){ setPref('nm_lang',c); googCookie(c); saveFan({lang:c}); closePop();
+  /* the translator button shows the new flag and abbreviation straight away */
+  $$('.lang-pill').forEach(b=>{ b.querySelector('.lp-c').textContent=abbr(c); b.querySelector('.lp-f').innerHTML=flag(c); b.setAttribute('aria-label','Translate, current language '+langName(c)); });
   const html=document.documentElement;
   if(c==='en'){ 0; setTimeout(()=>location.reload(),200); return; }
   0; loadTranslator();
@@ -2209,9 +2211,11 @@ function setLang(c){ setPref('nm_lang',c); googCookie(c); saveFan({lang:c}); clo
     const opt=[...combo.options].find(o=>o.value&&(o.value===c||o.value===wanted));
     if(!opt){ nmTransReload(); return; }
     html.classList.add('nm-translating'); combo.value=opt.value; combo.dispatchEvent(new Event('change',{bubbles:true}));
+    /* the widget can miss the very first change right after loading: send it once more */
+    setTimeout(()=>{ if(curLang()===c&&!/translated-(ltr|rtl)/.test(html.className)) combo.dispatchEvent(new Event('change',{bubbles:true})); },900);
     const t0=Date.now(), chk=setInterval(()=>{
       if(/translated-(ltr|rtl)/.test(html.className)){ clearInterval(chk); html.classList.remove('nm-translating'); try{sessionStorage.removeItem('nm_tr_once')}catch(e){} }
-      else if(Date.now()-t0>9000){ clearInterval(chk); html.classList.remove('nm-translating'); if(!/translated-(ltr|rtl)/.test(html.className)) nmTransReload(); }
+      else if(Date.now()-t0>4000){ clearInterval(chk); html.classList.remove('nm-translating'); if(!/translated-(ltr|rtl)/.test(html.className)) nmTransReload(); }
     },60);
   });
 }
@@ -5607,5 +5611,15 @@ html:not(#x):not(#y) .gl-card.is-open .gl-chk input{width:18px;height:18px;borde
 @media(max-height:700px){.gl-card.is-open{padding-top:10px;gap:4px}.gl-card.is-open .gl-email{gap:5px}.gl-card.is-open .gl-brand{min-height:32px}.gl-card.is-open .gl-emblem{width:28px;height:28px}.gl-card.is-open .gl-word{font-size:22px}html:not(#x):not(#y) main.gl-solo .gl-card.is-open .gl-in{min-height:38px;padding-top:6px;padding-bottom:6px}.gl-card.is-open .gl-btn{min-height:42px}.gl-card.is-open .capw{height:60px}}
 @media(max-height:600px){.gl-card.is-open .gl-emblem{display:none}.gl-card.is-open .gl-foot{display:none}}
 </style>
+<style id="nm-captcha-fix">
+/* reCAPTCHA at its real size: no scaling, no clipping (scaling broke its edges and its image-challenge popup) */
+.capw,.gl-card.is-open .capw{height:auto!important;min-height:78px;overflow:visible!important;display:flex;justify-content:center;align-items:flex-start;width:100%}
+.capw #nmCaptcha,.gl-card.is-open .capw #nmCaptcha{transform:none!important;width:304px;height:78px;flex:none;margin:0!important}
+@media(max-width:340px){.capw,.gl-card.is-open .capw{min-height:64px}.capw #nmCaptcha,.gl-card.is-open .capw #nmCaptcha{transform:scale(.82)!important;transform-origin:center top;margin-bottom:-14px!important}}
+.gl-code{letter-spacing:.35em;text-align:center;font-size:22px!important}
+</style>
+<script>
+document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='vcode')return;var v=t.value.replace(/\D/g,'').slice(0,6);if(v!==t.value)t.value=v;if(v.length===6&&window.ACTS&&ACTS.verifyemail&&!t.dataset.sent){t.dataset.sent='1';setTimeout(function(){ACTS.verifyemail();setTimeout(function(){delete t.dataset.sent;},1500);},120);}});
+</script>
 </body>
 </html>

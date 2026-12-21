@@ -1,4 +1,4 @@
-/* Natural MELI — books: default shelf, card builder, drag-to-scroll and the droplet press effect.
+/* Natural MELI — books: default shelf, card builder, drag-to-scroll and a subtle press effect.
    Photo books (the woman's pictures) can be replaced from the CMS (stories.items); artwork books always stay in between. */
 (function(){
 "use strict";
@@ -33,7 +33,7 @@ function build(b){
   return el;
 }
 
-/* press = shrink to a droplet, release = spring back; tap (not drag) opens the book */
+/* press = settle slightly, release = ease back; tap (not drag) opens the book */
 function wire(track,opts){
   opts=opts||{};
   var down=false,sx=0,sl=0,moved=false,cur=null,drag=!!opts.drag;
@@ -54,12 +54,12 @@ function wire(track,opts){
   });
   function up(){down=false;track.classList.remove("dragging");release();}
   window.addEventListener("pointerup",up);
-  window.addEventListener("pointercancel",up);   /* touch swipe starts a native scroll → pointercancel → springs back */
+  window.addEventListener("pointercancel",up);   /* touch swipe starts a native scroll → pointercancel → eases back */
   track.addEventListener("scroll",function(){if(down&&Math.abs(track.scrollLeft-sl)>8){moved=true;}},{passive:true});
   track.addEventListener("click",function(e){
     var card=e.target.closest(".nm-book");if(!card)return;
     if(moved){moved=false;e.preventDefault();return;}
-    setTimeout(go,230);                         /* let the droplet spring play first */
+    setTimeout(go,160);                         /* let the press ease back first */
   });
   track.addEventListener("keydown",function(e){
     if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("nm-book")){e.preventDefault();go();}

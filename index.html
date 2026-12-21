@@ -335,6 +335,7 @@ html[data-theme="heaven"][data-mood="glory"] #nmLlist small{color:#7a5a3c}
 </div>
 <main id="home">
 <section class="hero pt-28 md:pt-24" data-section-key="hero" id="hero">
+<div class="hero-ghost" aria-hidden="true"></div>
 <img alt="Natural Meli featured portrait" class="hero-photo" id="heroImage" src="pics/hero-home.webp" fetchpriority="high"/>
 <div class="max-w-7xl mx-auto w-full px-6 lg:px-10 relative">
 <div class="hero-copy py-12 md:py-20">
@@ -357,10 +358,16 @@ html[data-theme="heaven"][data-mood="glory"] #nmLlist small{color:#7a5a3c}
 <h2 class="serif text-3xl sm:text-4xl text-[#ffe3ec] mt-2">The Gallery</h2>
 <p class="text-[#c8a8b9] mt-2 text-sm sm:text-base">A glimpse into the photo collections.</p>
 </div>
+<div class="nm-glass nm-gal-box">
 <div class="mt-6 grid nm-gal-grid" id="galleryPreview">
-<a class="nm-gal-tile" href="gallery.html" aria-label="Open gallery" data-img="pics/story-1-thumb.webp" data-tier="Regular"></a>
-<a class="nm-gal-tile" href="gallery.html" aria-label="Open gallery" data-img="pics/story-2-thumb.webp" data-tier="Premium"></a>
-<a class="nm-gal-tile" href="gallery.html" aria-label="Open gallery" data-img="pics/story-3-thumb.webp" data-tier="VIP"></a>
+<a class="nm-gal-tile" href="gallery.html" aria-label="Open gallery" data-img="pics/gal-1.webp" data-tier="Regular"></a>
+<a class="nm-gal-tile" href="gallery.html" aria-label="Open gallery" data-img="pics/gal-2.webp" data-tier="Regular"></a>
+<a class="nm-gal-tile" href="gallery.html" aria-label="Open gallery" data-img="pics/gal-3.webp" data-tier="Premium"></a>
+<a class="nm-gal-tile" href="gallery.html" aria-label="Open gallery" data-img="pics/gal-4.webp" data-tier="VIP"></a>
+<a class="nm-gal-tile" href="gallery.html" aria-label="Open gallery" data-img="pics/gal-5.webp" data-tier="Premium"></a>
+<a class="nm-gal-tile" href="gallery.html" aria-label="Open gallery" data-img="pics/gal-6.webp" data-tier="VIP"></a>
+<a class="nm-gal-tile" href="gallery.html" aria-label="Open gallery" data-img="pics/gal-7.webp" data-tier="Premium"></a>
+</div>
 </div>
 <div class="text-center mt-7">
 <a class="btn-outline inline-flex items-center gap-3 rounded-lg px-7 py-3 text-[#e8c9b2] font-semibold hover:bg-white/5 transition" href="gallery.html">View Full Gallery <span aria-hidden="true">→</span></a>
@@ -377,6 +384,7 @@ html[data-theme="heaven"][data-mood="glory"] #nmLlist small{color:#7a5a3c}
 <p class="eyebrow uppercase">Choose your membership</p>
 <p class="text-[#c9bdc6] mt-2 text-sm sm:text-base">Unlock deeper access. Create stronger connections.</p>
 </div>
+<div class="nm-glass nm-plan-box">
 <div class="grid md:grid-cols-3 gap-5 max-w-6xl mx-auto" id="membershipGrid">
 <article class="membership-card tier-regular rounded-2xl p-5 sm:p-6 relative">
 <div class="text-center">
@@ -415,6 +423,8 @@ html[data-theme="heaven"][data-mood="glory"] #nmLlist small{color:#7a5a3c}
 </ul>
 <button class="btn-outline w-full rounded-lg py-3" onclick="nav('register')">Join VIP</button>
 </article>
+</div>
+<p class="nm-plan-hint">Swipe to compare plans &rarr;</p>
 </div>
 </div>
 </section>
@@ -559,7 +569,7 @@ window.NATURAL_MELI_CMS = window.NATURAL_MELI_CMS || {
       const grid=$(".mt-6.grid",section); if(grid){
         grid.innerHTML="";
         const frag=document.createDocumentFragment();
-        gallery.images.filter(x=>x && x.visible!==false).forEach(item=>{
+        gallery.images.filter(x=>x && x.visible!==false).map((x,i)=>[x,i]).sort((p,q)=>((NM_GATE.tierOf(p[0])==="regular")?0:1)-((NM_GATE.tierOf(q[0])==="regular")?0:1)||p[1]-q[1]).map(p=>p[0]).slice(0,8).forEach(item=>{
           const src=safeUrl(item.thumb||item.preview||item.image||item); if(!src) return;
           const box=makeGalTile(src,safeUrl(item.link)||"gallery.html",safeText(item.caption||"Open gallery"),NM_GATE.tierOf(item));
           frag.appendChild(box);
@@ -895,5 +905,77 @@ body{top:0!important}
     g.replaceChild(NM_makeGalTile(a.getAttribute("data-img"),a.getAttribute("href"),a.getAttribute("aria-label"),NM_GATE.tierOf({tier:a.getAttribute("data-tier")})),a);});
 })();</script>
 <script src="translator.js"></script>
+<style>
+/* ===== Hero watermark: faint title-card imprint between the headline and the portrait (desktop) ===== */
+.hero-ghost{display:none}
+@media(min-width:768px){
+ .hero-ghost{display:block;position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:21%;width:48%;
+  background:url("pics/hero-ghost.webp") 46% 20%/cover no-repeat;opacity:.12;mix-blend-mode:screen;filter:grayscale(1) sepia(.45) hue-rotate(-30deg) brightness(1.5) contrast(1.1);
+  -webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);mask-image:radial-gradient(closest-side,#000 40%,transparent 100%)}
+}
+/* ===== Glass containers ===== */
+.nm-glass{max-width:1100px;margin:18px auto 0;padding:12px;border-radius:26px;border:1px solid rgba(243,106,165,.42);
+ background:linear-gradient(155deg,rgba(255,190,215,.09),rgba(61,12,35,.34) 45%,rgba(16,3,10,.4));
+ box-shadow:0 22px 50px -22px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.1)}
+.nm-gal-box .nm-gal-grid.grid{margin:0!important;max-width:none;gap:12px;padding:0;border-radius:15px;scroll-padding:0}
+.nm-gal-box .nm-gal-grid>*{flex:0 0 66%}
+@media(min-width:641px){.nm-gal-box .nm-gal-grid>*{flex:0 0 232px}}
+.nm-gal-box .nm-gal-dots{margin-top:12px}
+.nm-gal-box .nm-gal-hint{margin:9px 0 0}
+.nm-gal-tile{border-radius:15px;border:1px solid rgba(255,190,215,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.nm-gal-tile:hover{transform:none}
+/* ===== Membership: glass cards ===== */
+.nm-plan-box{margin-top:0}
+.nm-plan-hint{text-align:center;margin:10px 0 0;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#c88cba}
+#membershipGrid{gap:12px}
+.membership-card{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 40px -22px var(--acc)!important;border-radius:18px!important;padding:16px 16px 14px!important}
+.membership-card.tier-regular{background:linear-gradient(150deg,rgba(227,161,186,.13),rgba(40,8,24,.62) 60%)!important}
+.membership-card.tier-premium{background:linear-gradient(150deg,rgba(243,106,165,.28),rgba(70,10,44,.66) 65%)!important}
+.membership-card.tier-vip{background:linear-gradient(150deg,rgba(220,184,120,.17),rgba(20,4,12,.7) 62%)!important}
+.membership-card>.text-center>div:first-child{width:44px;height:44px;font-size:20px!important}
+.membership-card h2{font-size:24px!important;line-height:1.15;margin-top:6px!important}
+.membership-card .tag{margin-top:5px;padding:3px 9px;font-size:8.5px}
+.membership-card .serif.text-4xl{font-size:29px;line-height:1.1;margin-top:9px}
+.membership-card ul{margin:11px 0 12px!important;display:flex;flex-direction:column;justify-content:space-between}
+.membership-card ul>li{margin:0!important;padding:5px 0!important;font-size:12.5px;line-height:1.3}
+.membership-card button{padding-top:9px;padding-bottom:9px;font-size:14px}
+.membership-card.featured{padding-top:24px!important}
+@media(max-width:767px){
+ #membershipGrid{display:flex!important;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:18px;-webkit-overflow-scrolling:touch}
+ #membershipGrid::-webkit-scrollbar{display:none}
+ /* one whole card plus half of the next */
+ #membershipGrid>.membership-card{flex:0 0 calc((100% - 12px)/1.5);min-width:0;scroll-snap-align:start}
+}
+@media(min-width:768px){
+ .nm-plan-box{max-width:980px;padding:18px}
+ .nm-plan-hint{display:none}
+ #membershipGrid{padding-top:8px;gap:14px}
+ .membership-card.tier-premium{transform:translateY(-6px)}
+}
+@media(min-width:768px){
+ #gallery,#membership{padding-top:40px;padding-bottom:40px}
+ .nm-gal-box{padding:16px}
+ .nm-gal-box .nm-gal-grid>*{flex-basis:220px}
+}
+/* ===== Shorter page on phones ===== */
+@media(max-width:767px){
+ .hero{min-height:600px}
+ .hero-copy{padding-top:0;padding-bottom:22px}
+ .hero .eyebrow{margin-bottom:10px}
+ .hero h1{font-size:2.65rem}
+ .hero h1+div{margin-top:10px;margin-bottom:6px}
+ .hero-description-glass{font-size:14px;line-height:1.55;margin-top:0;padding:11px 14px}
+ .hero-copy button{margin-top:14px;padding-top:10px;padding-bottom:10px}
+ #gallery,#membership,#stories{padding-top:26px;padding-bottom:26px}
+ #gallery>div,#membership>div{padding-left:12px;padding-right:12px}
+ #gallery .text-3xl[aria-hidden],#membership .mb-8>.text-3xl{display:none}
+ #gallery .mt-7{margin-top:16px}
+ #membership .mb-8{margin-bottom:14px}
+ #stories .mb-7{margin-bottom:4px;gap:6px}
+ #stories .nm-books{padding-top:14px;padding-bottom:20px}
+ #stories .story-tagline{margin-top:16px}
+}
+</style>
+<script src="idle.js"></script>
 </body>
 </html>

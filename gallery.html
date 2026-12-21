@@ -77,7 +77,7 @@
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 /* Photos: from the CMS (gallery.images) when available; otherwise the built-in set. Add your own photos to pics/ and list them here, or upload them in the CMS. */
-var FALLBACK=[{image:'pics/story-1.webp',thumb:'pics/story-1-thumb.webp',tier:'Regular'},{image:'pics/story-2.webp',thumb:'pics/story-2-thumb.webp',tier:'Premium'},{image:'pics/story-3.webp',thumb:'pics/story-3-thumb.webp',tier:'VIP'}];  /* used only until the CMS answers; the CMS decides every photo's tier */
+var FALLBACK=[{image:'pics/consent-bg-v1.webp',thumb:'pics/gal-1.webp',tier:'Regular'},{image:'pics/hero-home.webp',thumb:'pics/gal-2.webp',tier:'Regular'},{image:'pics/gal-3.webp',thumb:'pics/gal-3.webp',tier:'Premium'},{image:'pics/gal-4.webp',thumb:'pics/gal-4.webp',tier:'VIP'},{image:'pics/gal-5.webp',thumb:'pics/gal-5.webp',tier:'Premium'},{image:'pics/gal-6.webp',thumb:'pics/gal-6.webp',tier:'VIP'},{image:'pics/gal-7.webp',thumb:'pics/gal-7.webp',tier:'Premium'}];  /* used only until the CMS answers; the CMS decides every photo's tier */
 var items=[],cur=0,grid=document.getElementById('gGrid');
 function safe(u){u=String(u||'').trim();if(!u||/^(javascript|vbscript):/i.test(u))return'';if(/^data:/i.test(u)&&!/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(u))return'';return u;}
 function draw(list){
@@ -131,5 +131,6 @@ var tx=null;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX
 lb.addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)step(dx<0?1:-1);},{passive:true});
 </script>
 <script src="translator.js"></script>
+<script src="idle.js"></script>
 </body>
 </html>
