@@ -624,6 +624,8 @@ html.translated-rtl #legalPage{direction:rtl}
 #app :is(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--acct,#b18a4b);outline-offset:3px}
 </style>
 
+<style>/* larger tap targets */
+button.gl-lnk,button.gl-or{padding-top:7px!important;padding-bottom:7px!important;margin-top:-7px!important;margin-bottom:-7px!important}</style>
 </head>
 <body>
 <a class="skip-to-content" href="#app">Skip to main content</a>
@@ -807,7 +809,7 @@ const S={fanId:null,page:'login',sec:'home',feat:null,list:null,tab:'pub',openIt
 try{ S.fanId=sessionStorage.getItem(SESSION)||null;
   if(S.fanId&&['mike-local','fred-demo'].includes(S.fanId)){ S.fanId=null; sessionStorage.removeItem(SESSION); }
   const la=Number(sessionStorage.getItem('nm_last_active')||0);
-  if(S.fanId&&la&&Date.now()-la>180000){ S.fanId=null; sessionStorage.removeItem(SESSION); sessionStorage.removeItem('nm_api_token'); window.NM_IDLE_NOTICE=1; }   /* idle for 3+ minutes while the site was closed */
+  if(S.fanId&&la&&Date.now()-la>900000){ S.fanId=null; sessionStorage.removeItem(SESSION); sessionStorage.removeItem('nm_api_token'); window.NM_IDLE_NOTICE=1; }   /* idle for 15+ minutes while the site was closed */
 }catch(e){}
 const me=()=>DB.fans.find(f=>f.id===S.fanId)||null;
 const cur=()=>({'USD':'$','NGN':'₦','GBP':'£','EUR':'€','CAD':'C$','AUD':'A$'})[String(DB.prices.currency||'USD').toUpperCase()]||String(DB.prices.currency||'$')+' ';
@@ -876,8 +878,8 @@ async function nmApi(path,payload,method='POST'){
   return j||{success:true};
 }
 
-/* ---------- inactivity sign-out (3 minutes) ---------- */
-const NM_IDLE_MS=180000, NM_LASTKEY='nm_last_active'; let nmLastSave=0;
+/* ---------- inactivity sign-out (15 minutes) ---------- */
+const NM_IDLE_MS=900000, NM_LASTKEY='nm_last_active'; let nmLastSave=0;
 function nmTouch(force){ if(!S.fanId) return; const n=Date.now(); if(!force){ let l=0; try{l=Number(sessionStorage.getItem(NM_LASTKEY)||0);}catch(e){} if(l&&n-l>NM_IDLE_MS){ nmIdleCheck(); return; } } if(force||n-nmLastSave>1000){ nmLastSave=n; try{sessionStorage.setItem(NM_LASTKEY,String(n));}catch(e){} } }
 ['pointerdown','keydown','touchstart','touchmove','wheel','scroll','mousemove'].forEach(ev=>window.addEventListener(ev,()=>nmTouch(false),{capture:true,passive:true}));
 function nmIdleCheck(){
@@ -885,7 +887,7 @@ function nmIdleCheck(){
   /* watching a video or recording counts as being active */
   try{ if([...document.querySelectorAll('video,audio')].some(v=>!v.paused&&!v.ended&&v.readyState>2)||(window.REC&&REC.mr&&REC.mr.state==='recording')){ nmTouch(true); return; } }catch(e){}
   let last=0; try{ last=Number(sessionStorage.getItem(NM_LASTKEY)||0); }catch(e){}
-  if(last&&Date.now()-last>NM_IDLE_MS){ logout('idle'); toast('You were signed out after 3 minutes of inactivity. Please log in again.'); }
+  if(last&&Date.now()-last>NM_IDLE_MS){ logout('idle'); toast('You were signed out after 15 minutes of inactivity. Please log in again.'); }
 }
 setInterval(nmIdleCheck,5000); document.addEventListener('visibilitychange',nmIdleCheck);
 
@@ -978,37 +980,9 @@ async function doRegister(v){
 function jwtPayload(t){try{const b=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))));}catch(e){return null;}}
 async function handleGoogle(resp){
   if(!resp||!resp.credential){toast('Google sign-in failed. Try again.');return;}
-  try{const r=await nmApi('/local/auth/google',{credential:resp.credential});
-    if(r.needs_profile){const jp=jwtPayload(resp.credential)||{},gg=r.google||{};
-      const g={credential:resp.credential,email:gg.email||jp.email||'',name:gg.name||jp.name||[jp.given_name,jp.family_name].filter(Boolean).join(' ')||'',picture:gg.picture||jp.picture||'',verified:(gg.email_verified!==undefined?gg.email_verified:jp.email_verified),locale:jp.locale||''};
-      const made=await googleAutoJoin(g);
-      if(made&&made.member){const fan=acceptApiMember(made.member,made.token);
-        if(fan&&!fan.photo&&g.picture){mutate(d=>{const x=d.fans.find(q=>q.id===fan.id);if(x)x.photo=g.picture;});}
-        saveFan({lang:curLang(),theme:curTheme().join('.')});S.page='home';render();toTop();restorePrefs(fan);0;return;}
-      /* no extra form: if the account could not be created, say so and stay on the page */
-      toast((made&&made.error)||'Google sign-in could not finish. Please try again.');return;}
-    const fan=acceptApiMember(r.member,r.token);S.page='home';render();restorePrefs(fan);0;
+  try{const r=await nmApi('/local/auth/google',{credential:resp.credential,age_confirmed:true,rules_accepted:true});
+    const fan=acceptApiMember(r.member,r.token);S.page='home';render();toTop();restorePrefs(fan);
   }catch(e){toast(e.message);}
-}
-/* New Google visitors are signed up right away from their Google details (continuing with Google is their 18+ and rules confirmation). */
-async function googleAutoJoin(g){
-  const local=((String(g.email||'').split('@')[0]||'').replace(/[^a-z0-9_]/gi,'').slice(0,14)||'member');
-  const region=(()=>{try{const r=(g.locale||navigator.language||'').split(/[-_]/)[1];return r&&DIAL[r.toUpperCase()]?r.toUpperCase():'';}catch(e){return '';}})();
-  const names=[local.length<3?local+'123':local];
-  for(let k=0;k<5;k++) names.push(local+Math.floor(100+Math.random()*9000));
-  let last=null;
-  for(const username of names){
-    try{
-      const r=await nmApi('/local/auth/google',{credential:g.credential,profile:Object.assign({full_name:g.name||local,username,email:g.email,profile_image:g.picture||'',email_verified:g.verified!==false,age_confirmed:true,rules_accepted:true,signup_method:'google'},region?{country:cname(region)}:{})});
-      if(r&&r.member) return r;
-      last=r;
-    }catch(e){
-      last=e;
-      /* only a taken username is worth retrying with another one */
-      if(!/user ?name|taken|exist|already|duplicate/i.test(String(e&&e.message||''))) break;
-    }
-  }
-  return {error:(last&&last.message)||''};
 }
 function nmGsiReady(){
   if(!(window.google&&google.accounts&&google.accounts.id)) return false;
@@ -1030,7 +1004,7 @@ function initGoogle(){
 }
 const GL_BG=`<div class="gl-bg" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" preserveAspectRatio="xMidYMax slice" focusable="false"><defs><path id="glLf" d="M0 0C16-28 62-38 98-24C76 6 34 16 0 0Z"/><linearGradient id="glLg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a83a6c" stop-opacity=".8"/><stop offset="1" stop-color="#3a0f2a" stop-opacity=".6"/></linearGradient><radialGradient id="glGl"><stop offset="0" stop-color="#f36aa5" stop-opacity=".55"/><stop offset="1" stop-color="#f36aa5" stop-opacity="0"/></radialGradient><g id="glFl"><g fill="#f7a8c9" fill-opacity=".8"><ellipse cx="0" cy="-15" rx="7.5" ry="16"/><ellipse cx="0" cy="-15" rx="7.5" ry="16" transform="rotate(72)"/><ellipse cx="0" cy="-15" rx="7.5" ry="16" transform="rotate(144)"/><ellipse cx="0" cy="-15" rx="7.5" ry="16" transform="rotate(216)"/><ellipse cx="0" cy="-15" rx="7.5" ry="16" transform="rotate(288)"/></g><circle r="4.5" fill="#fff0f5" fill-opacity=".9"/></g><filter id="glB1" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1320" height="1880"><feGaussianBlur stdDeviation="2.4"/></filter><filter id="glB2" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1320" height="1880"><feGaussianBlur stdDeviation="8"/></filter><filter id="glB3" filterUnits="userSpaceOnUse" x="-300" y="-300" width="1320" height="1880"><feGaussianBlur stdDeviation="22"/></filter></defs><circle cx="640" cy="1150" r="300" fill="url(#glGl)"/><g filter="url(#glB2)" opacity=".5"><path d="M-30 640C40 520 30 380 100 200" stroke="#7a2450" stroke-width="5.7" stroke-linecap="round" fill="none" opacity=".7"/><use href="#glLf" transform="translate(-14.7 610.8) rotate(-28.7) scale(2.10 2.10)" fill="url(#glLg)"/><use href="#glLf" transform="translate(3.0 567.4) rotate(-106.8) scale(1.98 -1.98)" fill="url(#glLg)"/><use href="#glLf" transform="translate(16.8 522.0) rotate(-39.1) scale(1.86 1.86)" fill="url(#glLg)"/><use href="#glLf" transform="translate(28.2 474.6) rotate(-113.6) scale(1.74 -1.74)" fill="url(#glLg)"/><use href="#glLf" transform="translate(38.6 425.0) rotate(-42.4) scale(1.62 1.62)" fill="url(#glLg)"/><use href="#glLf" transform="translate(49.5 372.8) rotate(-113.7) scale(1.50 -1.50)" fill="url(#glLg)"/><use href="#glLf" transform="translate(62.4 318.1) rotate(-39.6) scale(1.38 1.38)" fill="url(#glLg)"/><use href="#glLf" transform="translate(78.8 260.5) rotate(-108.6) scale(1.26 -1.26)" fill="url(#glLg)"/><use href="#glLf" transform="translate(100.0 200.0) rotate(-32.7) scale(1.14 1.14)" fill="url(#glLg)"/><path d="M770 -10C690 120 720 260 600 420" stroke="#7a2450" stroke-width="4.8" stroke-linecap="round" fill="none" opacity=".7"/><use href="#glLf" transform="translate(752.8 21.4) rotate(151.9) scale(1.77 1.77)" fill="url(#glLg)"/><use href="#glLf" transform="translate(731.6 73.9) rotate(72.5) scale(1.65 -1.65)" fill="url(#glLg)"/><use href="#glLf" transform="translate(716.0 127.6) rotate(140.3) scale(1.54 1.54)" fill="url(#glLg)"/><use href="#glLf" transform="translate(702.7 182.8) rotate(67.5) scale(1.42 -1.42)" fill="url(#glLg)"/><use href="#glLf" transform="translate(687.9 239.5) rotate(142.1) scale(1.31 1.31)" fill="url(#glLg)"/><use href="#glLf" transform="translate(668.3 297.8) rotate(75.5) scale(1.19 -1.19)" fill="url(#glLg)"/><use href="#glLf" transform="translate(640.1 357.9) rotate(154.8) scale(1.08 1.08)" fill="url(#glLg)"/><use href="#glLf" transform="translate(600.0 420.0) rotate(90.9) scale(0.96 -0.96)" fill="url(#glLg)"/></g><g filter="url(#glB1)" opacity=".85"><path d="M26 1060C70 820 10 560 120 300" stroke="#7a2450" stroke-width="4.1" stroke-linecap="round" fill="none" opacity=".7"/><use href="#glLf" transform="translate(34.7 1002.0) rotate(-47.2) scale(1.49 1.49)" fill="url(#glLg)"/><use href="#glLf" transform="translate(40.4 940.7) rotate(-122.0) scale(1.43 -1.43)" fill="url(#glLg)"/><use href="#glLf" transform="translate(43.7 878.6) rotate(-51.9) scale(1.37 1.37)" fill="url(#glLg)"/><use href="#glLf" transform="translate(45.4 815.9) rotate(-124.8) scale(1.31 -1.31)" fill="url(#glLg)"/><use href="#glLf" transform="translate(46.6 752.6) rotate(-52.9) scale(1.24 1.24)" fill="url(#glLg)"/><use href="#glLf" transform="translate(48.2 688.9) rotate(-124.1) scale(1.18 -1.18)" fill="url(#glLg)"/><use href="#glLf" transform="translate(51.1 624.7) rotate(-50.5) scale(1.12 1.12)" fill="url(#glLg)"/><use href="#glLf" transform="translate(56.4 560.2) rotate(-120.0) scale(1.06 -1.06)" fill="url(#glLg)"/><use href="#glLf" transform="translate(65.0 495.4) rotate(-44.8) scale(1.00 1.00)" fill="url(#glLg)"/><use href="#glLf" transform="translate(77.8 430.4) rotate(-112.8) scale(0.93 -0.93)" fill="url(#glLg)"/><use href="#glLf" transform="translate(95.8 365.2) rotate(-36.2) scale(0.87 0.87)" fill="url(#glLg)"/><use href="#glLf" transform="translate(120.0 300.0) rotate(-103.1) scale(0.81 -0.81)" fill="url(#glLg)"/><path d="M120 300C150 240 130 170 176 80" stroke="#7a2450" stroke-width="2.7" stroke-linecap="round" fill="none" opacity=".7"/><use href="#glLf" transform="translate(120.0 300.0) rotate(-27.4) scale(1.03 1.03)" fill="url(#glLg)"/><use href="#glLf" transform="translate(132.9 262.7) rotate(-113.2) scale(0.94 -0.94)" fill="url(#glLg)"/><use href="#glLf" transform="translate(139.4 222.6) rotate(-47.0) scale(0.84 0.84)" fill="url(#glLg)"/><use href="#glLf" transform="translate(145.1 179.0) rotate(-117.2) scale(0.74 -0.74)" fill="url(#glLg)"/><use href="#glLf" transform="translate(155.4 131.7) rotate(-37.6) scale(0.64 0.64)" fill="url(#glLg)"/><use href="#glLf" transform="translate(176.0 80.0) rotate(-98.9) scale(0.54 -0.54)" fill="url(#glLg)"/></g><g filter="url(#glB1)" opacity=".7"><path d="M-30 1310C60 1220 40 1170 170 1090" stroke="#7a2450" stroke-width="4.5" stroke-linecap="round" fill="none" opacity=".7"/><use href="#glLf" transform="translate(-10.4 1289.1) rotate(-12.6) scale(1.66 1.66)" fill="url(#glLg)"/><use href="#glLf" transform="translate(14.8 1257.6) rotate(-90.1) scale(1.55 -1.55)" fill="url(#glLg)"/><use href="#glLf" transform="translate(34.3 1228.7) rotate(-21.5) scale(1.44 1.44)" fill="url(#glLg)"/><use href="#glLf" transform="translate(51.6 1201.5) rotate(-92.9) scale(1.33 -1.33)" fill="url(#glLg)"/><use href="#glLf" transform="translate(70.2 1174.9) rotate(-16.2) scale(1.23 1.23)" fill="url(#glLg)"/><use href="#glLf" transform="translate(93.9 1148.1) rotate(-81.0) scale(1.12 -1.12)" fill="url(#glLg)"/><use href="#glLf" transform="translate(125.9 1120.1) rotate(-1.6) scale(1.01 1.01)" fill="url(#glLg)"/><use href="#glLf" transform="translate(170.0 1090.0) rotate(-67.6) scale(0.90 -0.90)" fill="url(#glLg)"/><path d="M760 1330C700 1220 640 1190 560 1120" stroke="#7a2450" stroke-width="3.6" stroke-linecap="round" fill="none" opacity=".7"/><use href="#glLf" transform="translate(745.6 1305.1) rotate(-85.5) scale(1.33 1.33)" fill="url(#glLg)"/><use href="#glLf" transform="translate(717.7 1264.5) rotate(-163.6) scale(1.23 -1.23)" fill="url(#glLg)"/><use href="#glLf" transform="translate(689.2 1231.3) rotate(-97.6) scale(1.12 1.12)" fill="url(#glLg)"/><use href="#glLf" transform="translate(659.7 1202.9) rotate(-174.3) scale(1.02 -1.02)" fill="url(#glLg)"/><use href="#glLf" transform="translate(628.5 1176.6) rotate(-104.8) scale(0.92 0.92)" fill="url(#glLg)"/><use href="#glLf" transform="translate(595.5 1149.8) rotate(-176.8) scale(0.82 -0.82)" fill="url(#glLg)"/><use href="#glLf" transform="translate(560.0 1120.0) rotate(-102.8) scale(0.72 0.72)" fill="url(#glLg)"/></g><use href="#glFl" transform="translate(590 1100) scale(1.70)" opacity="0.85" filter="url(#glB1)"/><use href="#glFl" transform="translate(520 1190) scale(2.50)" opacity="0.50" filter="url(#glB2)"/><use href="#glFl" transform="translate(668 1020) scale(1.20)" opacity="0.80" filter="url(#glB1)"/><use href="#glFl" transform="translate(700 1190) scale(2.10)" opacity="0.50" filter="url(#glB2)"/><use href="#glFl" transform="translate(450 1250) scale(1.10)" opacity="0.60" filter="url(#glB1)"/><use href="#glFl" transform="translate(630 1210) scale(0.80)" opacity="0.95"/><use href="#glFl" transform="translate(560 1010) scale(0.70)" opacity="0.70" filter="url(#glB1)"/><g><circle class="gl-tw" style="animation-delay:-0s" cx="86" cy="470" r="5.0" fill="#f7c8dc" fill-opacity="0.55" filter="url(#glB1)"/><circle class="gl-tw" style="animation-delay:-7s" cx="150" cy="640" r="3.5" fill="#f7c8dc" fill-opacity="0.50"/><circle class="gl-tw" style="animation-delay:-5s" cx="60" cy="860" r="7.0" fill="#f7c8dc" fill-opacity="0.35" filter="url(#glB2)"/><circle class="gl-tw" style="animation-delay:-3s" cx="330" cy="150" r="4.0" fill="#f7c8dc" fill-opacity="0.45" filter="url(#glB1)"/><circle class="gl-tw" style="animation-delay:-1s" cx="610" cy="260" r="6.0" fill="#f7c8dc" fill-opacity="0.40" filter="url(#glB2)"/><circle class="gl-tw" style="animation-delay:-8s" cx="668" cy="520" r="4.0" fill="#f7c8dc" fill-opacity="0.50"/><circle class="gl-tw" style="animation-delay:-6s" cx="640" cy="760" r="9.0" fill="#f7c8dc" fill-opacity="0.30" filter="url(#glB2)"/><circle class="gl-tw" style="animation-delay:-4s" cx="420" cy="1120" r="5.0" fill="#f7c8dc" fill-opacity="0.40" filter="url(#glB1)"/><circle class="gl-tw" style="animation-delay:-2s" cx="250" cy="1180" r="8.0" fill="#f7c8dc" fill-opacity="0.30" filter="url(#glB2)"/><circle class="gl-tw" style="animation-delay:-0s" cx="500" cy="90" r="3.0" fill="#f7c8dc" fill-opacity="0.50"/><circle class="gl-tw" style="animation-delay:-7s" cx="700" cy="880" r="3.0" fill="#f7c8dc" fill-opacity="0.55"/><circle class="gl-tw" style="animation-delay:-5s" cx="40" cy="300" r="4.0" fill="#f7c8dc" fill-opacity="0.50" filter="url(#glB1)"/><circle class="gl-tw" style="animation-delay:-3s" cx="560" cy="640" r="3.0" fill="#f7c8dc" fill-opacity="0.35"/><circle class="gl-tw" style="animation-delay:-1s" cx="200" cy="980" r="4.0" fill="#f7c8dc" fill-opacity="0.40" filter="url(#glB1)"/></g></svg></div>`;
 const GL_EMBLEM=`<svg class="gl-emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true"><defs><linearGradient id="glg" x1="10" y1="8" x2="110" y2="112" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd3e6"/><stop offset=".55" stop-color="#f36aa5"/><stop offset="1" stop-color="#e7c9b3"/></linearGradient></defs><circle cx="60" cy="60" r="56" stroke="url(#glg)" stroke-width="1.6"/><g stroke="url(#glg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 98C59 85 60 72 63 58"/><path d="M63 58C52 55 48 42 55 31C58 36 61 38 64 35C67 38 71 37 73 33C77 44 74 54 63 58Z" fill="rgba(247,200,220,.12)"/><path d="M64 36C63 43 63 50 63 58M56 40C58 47 60 53 63 58M72 38C70 46 67 53 63 58" opacity=".55"/><path d="M60 89C47 88 38 80 35 67C48 68 57 76 60 89Z" fill="rgba(247,200,220,.08)"/><path d="M60 78C50 74 43 66 42 55C52 58 58 66 60 78Z" fill="rgba(247,200,220,.08)"/><path d="M61 84C72 82 81 76 85 65C73 65 64 72 61 84Z" fill="rgba(247,200,220,.08)"/><path d="M60 89C52 81 46 75 40 70M61 84C68 78 75 72 80 68" opacity=".5"/></g></svg>`;
-const GL_GOOGLE=`<div class="gl-gw"><button type="button" class="gl-google" data-act="glgoogle"><svg class="gl-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>Continue with Google</span></button><div class="gl-gbtn"></div></div>`;
+const GL_GOOGLE=`<div class="gl-gw"><button type="button" class="gl-google" data-act="glgoogle"><svg class="gl-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>Continue with Google</span></button><div class="gl-gbtn"></div></div><p class="gl-foot gl-agree">By continuing with Google you confirm you are 18 or older and accept the <button type="button" class="gl-lnk" data-act="legal" data-k="rules">community rules</button> and <button type="button" class="gl-lnk" data-act="legal" data-k="terms">Terms</button>.</p>`;
 const GL_BACK=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>`;
 const glBrand=cls=>`<div class="gl-brand notranslate${cls?' '+cls:''}">${GL_EMBLEM}<div class="gl-word"><span class="n">Natural</span> <span class="m">MELI</span></div><div class="gl-tag"><span>Live naturally. Feel fully.</span></div></div>`;
 const GL_EYE='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -1038,16 +1012,6 @@ const glPw=(id,ac)=>`<div class="pwf gl-pw"><input class="gl-in" id="${id}" type
 function viewVerifyEmail(){return `<main class="pub auth-solo gl-solo">${GL_BG}<div class="gl-card gl-sm">${glBrand('sm')}<h2 class="gl-h">Verify your email</h2><p class="gl-p">Enter the six-digit code sent to <b>${esc(S.pendingEmail||'your email')}</b>.</p><div class="gl-f"><div class="gl-fr"><label for="vcode">Verification code</label><input class="gl-in gl-code" id="vcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div><div class="gl-err err" id="verr" role="alert"></div><button class="gl-btn" data-act="verifyemail">Verify email</button><button class="gl-btn ghost" data-go="login">Back to login</button></div></div></main>`;}
 const G_LOGO='<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 const googleBlock=()=>'';
-function viewGoogleJoin(){ const g=S.gPending; if(!g){ S.page='register'; return viewRegister(); }
-  const base=(g.email.split('@')[0]||'').replace(/[^a-z0-9_]/gi,'').slice(0,16);
-  return `<main class="pub auth-solo gl-solo">${GL_BG}<div class="gl-card is-open"><button type="button" class="gl-back" data-act="rback" aria-label="Back">${GL_BACK}</button>${glBrand()}<h2 class="gl-h">Almost there</h2><p class="gl-p">Signing up with Google as <b class="notranslate">${esc(g.email)}</b>. Adults only, just a few details.</p>
-  <div class="gl-f"><div class="gl-two"><div class="gl-fr"><label for="gn">Full name</label><input class="gl-in" id="gn" value="${esc(g.name)}" autocomplete="name"></div><div class="gl-fr"><label for="gu">Username</label><input class="gl-in" id="gu" value="${esc(base)}" autocapitalize="none"></div></div>
-  <div class="gl-two"><div class="gl-fr"><label for="gd">Date of birth</label><input class="gl-in" id="gd" type="date" max="${new Date().toISOString().slice(0,10)}"></div><div class="gl-fr"><label for="gc">Country</label><select class="gl-in" id="gc">${countryOpts(guessCountry())}</select></div></div>
-  <div class="gl-two"><div class="gl-fr"><label for="gs">State <small>(optional)</small></label><input class="gl-in" id="gs" autocomplete="address-level1"></div><div class="gl-fr"><label for="gp">Phone <small>(optional)</small></label><input class="gl-in" id="gp" type="tel" inputmode="tel" autocomplete="tel"></div></div>
-  <label class="gl-chk"><input type="checkbox" id="ga"><span>I confirm that I am 18 years or older.</span></label>
-  <label class="gl-chk"><input type="checkbox" id="gr"><span>I accept the <button type="button" class="gl-lnk" data-act="legal" data-k="rules">community rules</button> and <button type="button" class="gl-lnk" data-act="legal" data-k="terms">Terms &amp; Conditions</button>.</span></label>
-  <div class="gl-err err" id="gerr" role="alert"></div><div class="gl-two gl-acts2"><button class="gl-btn ghost" data-go="login">Cancel</button><button class="gl-btn" data-act="googlejoin">Create my account</button></div></div></div></main>`; }
-
 /* ---------- site content you can edit ---------- */
 let SHOW_TZ='America/New_York', TZ_LABEL='Eastern Time (ET)';
 let LIVE={embed:'',tier:'free'}; /* paste an https:// stream or embed URL into embed to show a live player on the Live page */
@@ -1797,11 +1761,11 @@ function render(keep){
   if(S.page==='register'&&(window.NM_FLAGS||{}).signups===false){root.innerHTML='<main class="pub"><div class="wrap"><div class="authbox card"><h2>Registration is closed</h2><p class="mut">New member registration is temporarily unavailable.</p><button class="btn line full" data-go="login">Back to sign in</button></div></div></main>';document.documentElement.classList.add('nm-pub');chatWidget(false);return;}
   if((window.NM_FLAGS||{}).maintenance){root.innerHTML='<main class="pub"><div class="wrap"><div class="card" style="margin:15vh auto;text-align:center;max-width:520px"><h2>We will be back shortly</h2><p class="mut" style="margin-top:8px">The site is temporarily unavailable while the management team carries out maintenance.</p></div></div></main>';document.documentElement.classList.add('nm-pub');chatWidget(false);return;}
   if(fan){const refundables=DB.wallet.filter(w=>w.fanId===fan.id&&w.kind==='cloud9-key'&&w.status==='declined'&&!w.tokenRefunded&&Number(w.tokenDeducted)>0);if(refundables.length){mutate(d=>{const ff=d.fans.find(x=>x.id===fan.id);if(!ff)return;ff.access=ff.access||[];for(const w of refundables){ff.access.push(Number(w.tokenDeducted)+' tokens');w.tokenRefunded=true;w.refundDate=Date.now();}});}}
-  if(!fan){ if(!['login','register','gjoin','verify'].includes(S.page)) S.page='login';
+  if(!fan){ if(!['login','register','verify'].includes(S.page)) S.page='login';
     /* background refreshes (ads, CMS, storage) must never rebuild the card the person is typing in: only build it when the page changes */
     if(!(root.dataset.authPage===S.page&&root.querySelector('main.gl-solo'))){
-      root.innerHTML=S.page==='login'?viewLogin():S.page==='register'?viewRegister():S.page==='gjoin'?viewGoogleJoin():S.page==='verify'?viewVerifyEmail():viewLogin(); root.dataset.authPage=S.page; initGoogle(); initCaptcha(); } }
-  else { root.dataset.authPage=''; if(['landing','login','register','gjoin','verify'].includes(S.page)) S.page='home';
+      root.innerHTML=S.page==='login'?viewLogin():S.page==='register'?viewRegister():S.page==='verify'?viewVerifyEmail():viewLogin(); root.dataset.authPage=S.page; initGoogle(); initCaptcha(); } }
+  else { root.dataset.authPage=''; if(['landing','login','register','verify'].includes(S.page)) S.page='home';
     const V={home:viewDashboard,live:viewLive,explore:viewExplore,features:viewFeatures,feat:viewFeat,all:viewAll,wallet:viewWallet,messages:viewMessages,profile:viewProfile,regular:viewRegular,favorites:viewFavorites,rewards:viewRewards,token:viewToken,unlocks:viewUnlocks,room:viewRoom,rooms:viewRooms,cloud9:viewCloud9,cloud9inside:viewCloud9Inside}[S.page]||viewHome;
     /* Only the dashboard shows the pinned header, profile container and the 5 bottom buttons.
        Every other page opens standalone with a slim Back / Dashboard bar. */
@@ -2015,8 +1979,6 @@ const ACTS={
   rback(){ const c=$('.gl-card.gl-reg.is-open'); if(c){ S.glOpen=false; c.classList.remove('is-open'); return; } try{parent.postMessage({type:'natural-meli-navigate',page:'home'},'*');}catch(e){} },
   googlesetup(){ toast('Use the Continue with Google button above.'); },
   pweye(d,el){ el=el||d; const w=el&&el.closest&&el.closest('.pwf'); if(!w)return; const i=w.querySelector('input'), show=i.type==='password'; i.type=show?'text':'password'; el.setAttribute('aria-pressed',String(show)); el.setAttribute('aria-label',show?'Hide password':'Show password'); },
-  async googlejoin(){ const v={name:$('#gn').value.trim(),username:$('#gu').value.trim(),dob:$('#gd').value,country:$('#gc').value,state:$('#gs').value.trim(),phone:$('#gp').value.trim(),a18:$('#ga').checked,rules:$('#gr').checked};
-    const e=await doGoogleJoin(v); if(e){ $('#gerr').textContent=e; return; } saveFan({lang:curLang(),theme:curTheme().join('.')}); S.page='home'; render(); toTop(); 0; },
   async verifyemail(){ const inp=$('#vcode'),b=$('[data-act=verifyemail]'),er=$('#verr'); const code=String(inp&&inp.value||'').replace(/\D/g,'');if(code.length!==6){ if(er) er.textContent='Enter the 6-digit code from your email.'; return; } if(b){b.disabled=true;} if(er) er.textContent='';try{await nmApi('/local/auth/verify-email',{email:S.pendingEmail,code});S.page='login';render();0;}catch(e){ if(er) er.textContent=e.message||'That code did not work. Check it and try again.'; }finally{ if(b) b.disabled=false; } },
   logout(){ logout(); location.replace('index.html'); },   /* the member chose to leave: back to the home page */
   legal(el){ openLegal(el.k); },
@@ -2437,7 +2399,7 @@ function start(){
   if(S.fanId) nmApplyView();
   try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){}
   if(S.fanId){ const a=$('#app'); if(a) a.innerHTML='<main class="pub"><div class="wrap"><p class="mut" style="text-align:center;margin-top:30vh">Loading…</p></div></main>'; } else render();   /* a returning member is shown after the server confirms the session */
-  nmRestoreScroll(); if(window.NM_IDLE_NOTICE) setTimeout(()=>toast('You were signed out after 3 minutes of inactivity. Please log in again.'),400);
+  nmRestoreScroll(); if(window.NM_IDLE_NOTICE) setTimeout(()=>toast('You were signed out after 15 minutes of inactivity. Please log in again.'),400);
   const sess=nmRestoreSession();
   nmLoadAds(); nmLoadNotes(); nmLoadSite(); nmLoadContent();
   lpFromUrl(); if(window.NM_START==='terms'||window.NM_START==='privacy'){ try{ openLegalPage(window.NM_START,true); }catch(e){} }
@@ -5579,6 +5541,7 @@ html:not(#x):not(#y) main.gl-solo .gl-in{font-size:16px;touch-action:manipulatio
 html:not(#x):not(#y) main.gl-solo input[type=date].gl-in{appearance:none;-webkit-appearance:none;line-height:1.2}
 .gl-card{animation-duration:.45s}
 .gl-card.is-open .gl-email{animation-duration:.25s}
+.gl-agree{margin:8px 4px 0;font-size:12px;line-height:1.45;opacity:.85}
 .gl-gbtn:empty{pointer-events:none}  /* if Google's own button can't load, the styled button underneath must still receive the tap */
 @keyframes glIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .gl-card.is-open{width:min(100%,500px);padding:14px 18px 12px;gap:6px;border-radius:26px;justify-content:flex-start}
@@ -5732,7 +5695,7 @@ async function requestModal(opts){
     const btns=o.querySelectorAll('button'); btns.forEach(b=>b.disabled=true);
     try{
       let msg='Request sent. Your tokens are reserved.';
-      if(mode==='tokens') await opts.submit(mode,undefined,note);
+      if(mode==='tokens'){ const r=await opts.submit(mode,undefined,note); if(opts.type==='subscription') msg=(r&&r.message)||msg; }
       else{
         const img=method==='gift'?await shrink(file,1400):'';
         const r=await nmApi('/api/member/checkout',{method,purchase_type:opts.type,purchase_reference:opts.ref,request_note:note});

@@ -1,6 +1,6 @@
 /* Natural MELI — locked photos + "subscribe to view" popup (shared by gallery.html and the home slider) */
 .nm-locked{cursor:pointer!important}
-.nm-locked img,.nm-locked .nm-bg{filter:blur(14px) saturate(.8) brightness(.7);transform:scale(1.1)}
+.nm-locked.nm-locked img,.nm-locked.nm-locked .nm-bg{filter:blur(14px) saturate(.8) brightness(.7);transform:scale(1.1)}
 .nm-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}
 .nm-lock-chip{position:absolute;z-index:3;top:10px;left:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;font:700 10px Arial,sans-serif;letter-spacing:.16em;color:#fff;background:rgba(16,3,10,.72);border:1px solid rgba(255,154,194,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .nm-lock-chip[data-tier=vip]{color:#f4dcae;border-color:rgba(220,184,120,.8)}

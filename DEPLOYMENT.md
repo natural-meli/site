@@ -1,16 +1,10 @@
 # Natural MELI final deployment — PWA + CMS + dual payments
 
-## Root layout (keep these together)
+## Root layout
 
-Upload the following files and folders to the **same Cloudflare Pages site root**:
+Deploy **everything in this folder** to the Cloudflare Pages site root, keeping the folder structure (all HTML, JS and CSS files, the manifest, and `icons/`, `images/`, `pics/`).
 
-- `index.html` — public/member marketplace
-- `cms.html` — CMS dashboard (open at `/cms.html`)
-- `manifest.webmanifest` — installable app metadata
-- `sw.js` — service worker for the app shell
-- `icons/` — app icons for Android, iPhone/iPad and desktop
-
-Do not put the CMS in a separate subfolder. The two HTML files belong side-by-side in the root.
+Paid photos must be uploaded through the CMS, never added to `images/` or `pics/`: files there are public. The copies shipped here are blurred previews.
 
 ## What changed in this release
 
@@ -23,10 +17,9 @@ Do not put the CMS in a separate subfolder. The two HTML files belong side-by-si
 ## Publish the frontend
 
 1. Back up the current Pages repository.
-2. Put `index.html`, `cms.html`, `manifest.webmanifest`, `sw.js`, and `icons/` in the repository root.
-3. Commit and push / deploy to Cloudflare Pages.
-4. Use HTTPS (Cloudflare Pages provides this). PWA installation and service workers require a secure context.
-5. Visit the site, accept the 18+ prompt, then use the install suggestion. For iOS, open the site in Safari and use Share → Add to Home Screen.
+2. Replace the site root with the contents of this folder.
+3. Commit and push / deploy to Cloudflare Pages (HTTPS is needed for the PWA).
+4. Visit the site and check the home, gallery, stories and sign-in pages.
 
 The CMS remains at `https://YOUR-DOMAIN/cms.html` and the marketplace remains at the root URL.
 

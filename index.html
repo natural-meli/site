@@ -306,6 +306,10 @@ body{background-image:radial-gradient(520px 420px at 8% 4%,rgba(255,60,140,.45),
 .btn-outline{border-color:rgba(255,170,200,.55)}
 .nm-glass{border-color:rgba(255,170,200,.5)}
 </style>
+<style>.nm-head-actions{display:flex;align-items:center;gap:6px;justify-self:end;margin-left:auto}header .nm-head-actions .nm-lang-pill{position:static}.nm-head-actions button{white-space:nowrap}.nm-lang-pop{top:68px!important}@media(max-width:420px){header .nm-lang-pill .lp-f,header .nm-lang-pill svg{display:none}}</style>
+<style>/* larger tap targets */
+a[class*="hover:text-[#e9b6dc]"]{display:inline-block}
+.nm-brand,a[class*="hover:text-[#e9b6dc]"],a[class*="hover:text-[#f0c5e6]"]{padding-top:7px!important;padding-bottom:7px!important;margin-top:-7px!important;margin-bottom:-7px!important}</style>
 </head>
 <body>
 <header class="site-header nm-public-header">
@@ -315,7 +319,7 @@ body{background-image:radial-gradient(520px 420px at 8% 4%,rgba(255,60,140,.45),
     </div>
     <a class="nm-brand" href="#home" aria-label="Natural MELI home"><span class="nm-brand-mark"><svg viewBox="0 0 64 72" fill="none" aria-hidden="true"><path d="M32 3 59 19v34L32 69 5 53V19L32 3Z" stroke="currentColor" stroke-width="3.5"/><path d="M32 13 50 24v24L32 59 14 48V24l18-11Z" stroke="currentColor" stroke-width="2.4" opacity=".75"/><path d="M32 25c-7 8-10 13-10 18a10 10 0 0 0 20 0c0-5-3-10-10-18Z" fill="currentColor"/></svg></span><span>Natural <b>MELI</b></span></a>
     <div class="nm-head-right">
-      <button class="nm-login-btn" type="button" onclick="nav('login')">Log in</button>
+      <div class="nm-head-actions"><button class="nm-lang-pill notranslate" id="nmLangPill" type="button" translate="no" aria-haspopup="true" aria-expanded="false" aria-label="Translate, current language English"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="lp-c">ENG</span><span class="lp-f">🇺🇸</span></button><button class="nm-login-btn" type="button" onclick="nav('login')">Log in</button></div>
     </div>
   </div>
   <div class="nm-dropdown nm-menu-dropdown" id="nmMenuDropdown" hidden>
@@ -326,14 +330,12 @@ body{background-image:radial-gradient(520px 420px at 8% 4%,rgba(255,60,140,.45),
     <div class="nm-menu-actions"><button onclick="nav('login')">Log in</button><button onclick="nav('register')">Join free</button></div>
   </div>
 </header>
-<button class="nm-lang-pill notranslate" id="nmLangPill" type="button" translate="no" aria-haspopup="true" aria-expanded="false" aria-label="Translate, current language English"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="lp-c">ENG</span><span class="lp-f">🇺🇸</span></button>
 <div class="nm-lang-pop notranslate" id="nmLangPop" translate="no" hidden><input id="nmLq" type="text" placeholder="Search language" aria-label="Search language" autocomplete="off"><div id="nmLlist"></div></div>
 <div aria-label="Advertisement" class="ad-slot-wrap cms-hidden" data-ad-slot="top" id="adTop">
 <div class="ad-slot-inner"><span class="ad-label">ADVERTISEMENT</span><div class="ad-placeholder">Banner advertisement space</div></div>
 </div>
 <main id="home">
 <section class="hero pt-28 md:pt-24" data-section-key="hero" id="hero">
-<div class="hero-ghost" aria-hidden="true"></div>
 <img alt="Natural Meli featured portrait" class="hero-photo" id="heroImage" src="pics/hero-home.webp" fetchpriority="high"/>
 <div class="max-w-7xl mx-auto w-full px-6 lg:px-10 relative">
 <div class="hero-copy py-12 md:py-20">
@@ -890,11 +892,8 @@ body{top:0!important}
 <script src="translator.js"></script>
 <style>
 /* ===== Hero watermark: faint title-card imprint between the headline and the portrait (desktop) ===== */
-.hero-ghost{display:none}
 @media(min-width:768px){
- .hero-ghost{display:block;position:absolute;z-index:-1;pointer-events:none;top:0;bottom:0;left:21%;width:48%;
-  background:url("pics/hero-ghost.webp") 46% 20%/cover no-repeat;opacity:.12;mix-blend-mode:screen;filter:grayscale(1) sepia(.45) hue-rotate(-30deg) brightness(1.5) contrast(1.1);
-  -webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 100%);mask-image:radial-gradient(closest-side,#000 40%,transparent 100%)}
+
 }
 /* ===== Glass containers ===== */
 .nm-glass{max-width:1100px;margin:18px auto 0;padding:12px;border-radius:26px;border:1px solid rgba(243,106,165,.42);

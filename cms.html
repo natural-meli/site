@@ -232,6 +232,12 @@ td select{width:auto;padding:6px 10px;font-size:13px}
 .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .mh h3{font-size:28px}
 .mf{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+#popRoot{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:320;display:grid;gap:10px;width:min(340px,calc(100vw - 24px));pointer-events:none}
+.pop{pointer-events:auto;background:#fff;color:#1a1020;border-radius:14px;border-left:5px solid #D92D4A;box-shadow:0 12px 36px rgba(0,0,0,.35);padding:12px 14px}
+.pop b{display:block}.pop p{margin:2px 0 8px;font-size:13px;overflow-wrap:anywhere}
+.pop button{border:0;border-radius:8px;padding:6px 12px;font:700 12px inherit;cursor:pointer;margin-right:6px;background:#eee;color:#1a1020}.pop button.go{background:#D92D4A;color:#fff}
+.alrow{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(128,128,128,.25);color:inherit;padding:10px 4px;cursor:pointer;font:inherit}
+.alrow.un{font-weight:800}.alrow small{display:block;font-weight:500;opacity:.7;overflow-wrap:anywhere}
 #toastRoot{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;display:grid;gap:8px;justify-items:center;pointer-events:none;width:max-content;max-width:calc(100vw - 24px)}
 .toast{background:var(--b9);color:var(--goldsoft);border:1.5px solid var(--gold);padding:11px 20px;border-radius:14px;font-weight:700;box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
 
@@ -358,7 +364,7 @@ td select{width:auto;padding:6px 10px;font-size:13px}
     <div class="sp"></div>
     <div class="clock"><b id="clk"></b><span id="clkd"></span></div>
     <button class="ib circ" id="themeBtn" data-a="theme" aria-label="Choose theme"></button>
-    <button class="ib" data-a="bell" aria-label="Pending payments" id="bellBtn"></button>
+    <button class="ib" data-a="bell" aria-label="Notifications" id="bellBtn"></button>
     <button class="ib" data-a="refresh" aria-label="Refresh" id="refBtn"></button>
     <button class="ib" data-a="logout" aria-label="Sign out" id="outBtn"></button>
   </header>
@@ -616,17 +622,18 @@ const MODS = {
   plans:{title:'Membership Plans', sub:'Names, prices and benefits shown on the site.', icon:'layers', path:'plans', act:'is_active',
     cols:[['Plan', r => `<b>${esc(r.name || r.plan_name)}</b>`], ['Price', r => money(r.price)], ['Days', r => esc(r.duration_days || '')], ['Active', r => statusChip(truthy(r.is_active) || r.is_active === undefined ? 'active' : 'off')]],
     fields:[{n:'name',l:'Plan name',req:1,half:1},{n:'price',l:'Price (USD)',t:'number',step:'0.01',min:0,req:1,half:1},{n:'duration_months',l:'Months',t:'number',min:1,half:1},
+      {n:'token_price',l:'Price in tokens (0 = cannot be bought with tokens)',t:'number',min:0},
       {n:'description',l:'Small badge text'},{n:'features',l:'Benefits — one per line',area:1,rows:6},{n:'is_active',l:'Show on site',bool:1,yes:'Yes',no:'No'}]},
-  'token-packages':{title:'Token Packages', sub:'Packages members buy with Paygate or other methods.', icon:'card', path:'token-packages', act:'is_active',
-    cols:[['Package', r => `<b>${esc(r.name || r.title)}</b>`], ['Tokens', r => num(r.tokens || r.amount)], ['Price', r => money(r.price)], ['Active', r => statusChip(truthy(r.is_active) || r.is_active === undefined ? 'active' : 'off')]],
-    fields:[{n:'name',l:'Package name',req:1},{n:'tokens',l:'Tokens',t:'number',min:1,req:1,half:1},{n:'price',l:'Price (USD)',t:'number',step:'0.01',min:0,req:1,half:1},{n:'bonus_tokens',l:'Bonus tokens',t:'number',min:0},{n:'is_active',l:'Show on site',bool:1,yes:'Yes',no:'No'}]},
+  'token-packages':{title:'Token Packages', sub:'Packages members buy to get tokens.', icon:'card', path:'token-packages', act:'is_active',
+    cols:[['Package', r => `<b>${esc(r.name)}</b>`], ['Tokens', r => num(r.token_amount)], ['Bonus', r => num(r.bonus_tokens || 0)], ['Price', r => money(r.price)], ['Active', r => statusChip(truthy(r.is_active) ? 'active' : 'off')]],
+    fields:[{n:'name',l:'Package name',req:1},{n:'token_amount',l:'Tokens',t:'number',min:1,req:1,half:1},{n:'price',l:'Price (USD, whole dollars)',t:'number',step:'1',min:1,req:1,half:1},{n:'bonus_tokens',l:'Bonus tokens',t:'number',min:0},{n:'is_active',l:'Show on site',bool:1,yes:'Yes',no:'No'}]},
   'feature-prices':{title:'Feature Prices', sub:'Token or dollar prices for paid features.', icon:'dollar', path:'feature-prices', act:'is_active',
-    cols:[['Feature', r => `<b>${esc(r.label || r.name || r.feature_key)}</b>`], ['Key', r => `<code>${esc(r.feature_key || r.key || '')}</code>`], ['Tokens', r => num(r.tokens)], ['Price', r => r.price != null ? money(r.price) : '—']],
-    fields:[{n:'label',l:'Name',req:1},{n:'feature_key',l:'Key (no spaces)',req:1,half:1},{n:'tokens',l:'Tokens',t:'number',min:0,half:1},{n:'price',l:'Price (USD)',t:'number',step:'0.01',min:0},{n:'is_active',l:'Active',bool:1,yes:'Yes',no:'No'}]},
-  'payment-methods':{title:'Payment Methods', sub:'Every way a member can pay. Add, edit, switch on/off.', icon:'wallet', path:'payment-methods', act:'enabled', actLabel:'Enabled',
-    cols:[['Method', r => `<b>${esc(r.name || r.title)}</b>`], ['Type', r => esc(r.type || r.payment_type || '')], ['Instructions', r => esc(String(r.instructions || '').slice(0, 70))], ['Status', r => statusChip(r.enabled === false || r.enabled === 0 ? 'off' : 'on')]],
-    fields:[{n:'name',l:'Name shown to members',req:1},{n:'type',l:'Type',opts:[['paygate','Paygate (card / bank)'],['giftcard','Gift card'],['manual','Manual transfer (Cash App, Zelle, bank…)'],['custom','Other']],half:1},{n:'sort_order',l:'Order',t:'number',min:0,half:1},
-      {n:'logo_url',l:'Logo',up:'image'},{n:'details',l:'Account / wallet details shown to member',area:1,rows:3},{n:'instructions',l:'Instructions for the member',area:1,rows:4},{n:'enabled',l:'Available to members',bool:1,yes:'Yes',no:'No'}]},
+    cols:[['Feature', r => `<b>${esc(r.title)}</b>`], ['Kind', r => `<code>${esc(r.feature_key)}</code>`], ['Tokens', r => num(r.token_price)], ['Price', r => money(r.cash_price)], ['Active', r => statusChip(truthy(r.is_active) ? 'active' : 'off')]],
+    fields:[{n:'title',l:'Name',req:1},{n:'feature_key',l:'Kind',opts:[['tip','Tip'],['shout','Shout-out'],['ppv','Pay-per-view'],['custom','Custom request'],['visit','Visit'],['cloud9','Cloud9 key']],half:1},{n:'item_key',l:'Item key (empty = automatic; for pay-per-view use the content ID)',half:1},{n:'token_price',l:'Price in tokens (0 = off)',t:'number',min:0,half:1},{n:'cash_price',l:'Price (USD, whole dollars)',t:'number',min:0,half:1},{n:'is_active',l:'Active',bool:1,yes:'Yes',no:'No'}]},
+  'payment-methods':{title:'Payment Methods', sub:'Every way a member can pay. Add, edit, switch on/off.', icon:'wallet', path:'payment-methods', act:'is_active', actLabel:'Enabled',
+    cols:[['Method', r => `<b>${esc(r.method_name)}</b>`], ['Type', r => esc(r.method_type || '')], ['Instructions', r => esc(String(r.instructions || '').slice(0, 70))], ['Status', r => statusChip(truthy(r.is_active) ? 'on' : 'off')]],
+    fields:[{n:'method_name',l:'Name shown to members',req:1},{n:'method_type',l:'Type',opts:[['paygate','Paygate (card / bank)'],['giftcard','Gift card'],['manual','Manual transfer (Cash App, Zelle, bank…)'],['custom','Other']],half:1},{n:'display_order',l:'Order',t:'number',min:0,half:1},
+      {n:'logo_url',l:'Logo',up:'image'},{n:'payment_details',l:'Account / wallet details shown to member',area:1,rows:3},{n:'instructions',l:'Instructions for the member',area:1,rows:4},{n:'is_active',l:'Available to members',bool:1,yes:'Yes',no:'No'}]},
   advertisements:{title:'Advertisements', sub:'Paste the ad-network code (or upload a banner) for each endorsement. Saved ads appear on the website automatically — no extra publishing step.', icon:'megaphone', path:'advertisements',
     act:'status', actLabel:'Live', isOn: r => r.status === 'active', setOn: on => ({status: on ? 'active' : 'inactive'}), defaults:{status:'active'}, after: loadAdStats,
     extra: r => `<button class="ib sm" data-a="adprev" data-id="${esc(r.id)}" aria-label="Preview" title="Preview">${I('eye')}</button>`,
@@ -640,28 +647,29 @@ const MODS = {
       {n:'start_date',l:'Starts (empty = now)',t:'date',half:1},{n:'end_date',l:'Ends (empty = no end)',t:'date',half:1}]},
   pages:{title:'Pages', sub:'Terms, Privacy, About and any other page of text.', icon:'scroll', path:'pages', act:'status', actLabel:'Published', isOn: r => r.status === 'published', setOn: on => ({status: on ? 'published' : 'draft'}),
     cols:[['Page', r => `<b>${esc(r.title)}</b>`], ['Address', r => `<code>${esc(r.slug || '')}</code>`], ['Updated', r => fdate(r.updated_at || r.created_at)], ['Status', r => statusChip(r.status)]],
-    fields:[{n:'title',l:'Page title',req:1,half:1},{n:'slug',l:'Address (e.g. terms)',req:1,half:1},{n:'content',l:'Page text (HTML allowed)',area:1,rows:12},{n:'is_active',l:'Published',bool:1,yes:'Yes',no:'No'}]},
+    fields:[{n:'title',l:'Page title',req:1,half:1},{n:'slug',l:'Address (e.g. terms)',req:1,half:1},{n:'content',l:'Page text (HTML allowed)',area:1,rows:12},{n:'status',l:'Status',opts:[['published','Published'],['draft','Draft']]}]},
   'live-shows':{title:'Live Shows', sub:'Upcoming shows appear in the member dashboard.', icon:'live', path:'live-shows',
     cols:[['Show', r => `<b>${esc(r.title)}</b>`], ['Starts', r => ftime(r.scheduled_at)], ['Minutes', r => esc(r.duration_minutes || '')], ['For', r => tchip(r.visibility)], ['Status', r => statusChip(r.status)]],
     fields:[{n:'title',l:'Title',req:1},{n:'visibility',l:'Who can join',opts:TIER_OPTS,half:1},{n:'status',l:'Status',opts:[['scheduled','Scheduled'],['live','Live now'],['ended','Ended'],['cancelled','Cancelled']],half:1},
       {n:'starts_at',l:'Starts',t:'datetime-local',req:1,half:1},{n:'duration_minutes',l:'Minutes',t:'number',min:1,half:1},{n:'streaming_url',l:'Stream link (https)',t:'url'},{n:'description',l:'Description',area:1,rows:3}]},
-  'cloud9-keys':{title:'Cloud9 Room', sub:'Access keys and entries for the private one-on-one room.', icon:'cloud', path:'cloud9-keys', act:'is_active',
-    cols:[['Name', r => `<b>${esc(r.title || r.name || r.label || '')}</b>`], ['Key', r => `<code>${esc(r.key || r.code || r.access_key || '')}</code>`], ['Member', r => esc(r.member_name || r.username || '')], ['Status', r => statusChip(r.status || (r.is_active === false ? 'off' : 'active'))]],
-    fields:[{n:'title',l:'Name',req:1},{n:'access_key',l:'Access key'},{n:'member_id',l:'Member ID (optional)'},{n:'is_active',l:'Active',bool:1,yes:'Yes',no:'No'}]},
-  campaigns:{title:'Campaigns', sub:'Messages to members by tier.', icon:'megaphone', path:'campaigns', act:'is_active',
-    cols:[['Campaign', r => `<b>${esc(r.name || r.title)}</b>`], ['Channel', r => esc(r.channel || '')], ['Audience', r => esc(r.audience || r.aud || 'all')], ['Status', r => statusChip(r.status || (r.is_active === false ? 'paused' : 'active'))]],
-    fields:[{n:'name',l:'Name',req:1},{n:'channel',l:'Channel',opts:[['email','Email'],['in_app','In-app'],['push','Push']],half:1},{n:'audience',l:'Audience',opts:[['all','Everyone'],...TIER_OPTS],half:1},{n:'message',l:'Message',area:1,rows:5},{n:'is_active',l:'Active',bool:1,yes:'Yes',no:'No'}]},
+  'cloud9-keys':{title:'Cloud9 Room', sub:'Access keys for the private one-on-one room. A new key is shown once.', icon:'cloud', path:'cloud9-keys', noEdit:true,
+    beforeNew: async m => { if (!D.members) D.members = listOf(await api('/api/admin/members?limit=200')); m.fields[0].opts = D.members.map(x => [x.id, (x.full_name || x.username || 'Member') + ' · ' + x.email]); },
+    cols:[['Member', r => esc(r.member_name || '')], ['Service', r => esc(r.service_type || '')], ['Used', r => num(r.usage_count) + ' / ' + num(r.max_uses)], ['Status', r => statusChip(r.status)]],
+    fields:[{n:'member_id',l:'Member',opts:[],req:1},{n:'service_type',l:'Service',req:1},{n:'max_uses',l:'How many times it can be used',t:'number',min:1,half:1},{n:'expires_at',l:'Expires (optional)',t:'date',half:1}]},
+  campaigns:{title:'Campaigns', sub:'Saved messages to members by tier.', icon:'megaphone', path:'campaigns',
+    cols:[['Campaign', r => `<b>${esc(r.title)}</b>`], ['Audience', r => esc(r.target_audience || 'all')], ['Status', r => statusChip(r.status || 'draft')]],
+    fields:[{n:'title',l:'Name',req:1},{n:'target_audience',l:'Audience',opts:[['all','Everyone'],...TIER_OPTS]},{n:'message',l:'Message',area:1,rows:5,req:1}]},
   notifications:{title:'Notifications', sub:'Announcements members see inside their account.', icon:'bell', path:'notifications', noEdit:true,
     cols:[['Title', r => `<b>${esc(r.title)}</b>`], ['Message', r => esc(String(r.body || r.message || '').slice(0, 80))], ['Audience', r => esc(r.audience || 'all')], ['Sent', r => ftime(r.created_at)]],
     fields:[{n:'title',l:'Title',req:1},{n:'body',l:'Message',area:1,rows:4,req:1},{n:'audience',l:'Send to',opts:[['all','Everyone'],...TIER_OPTS]}]},
   instructions:{title:'Instructions', sub:'Help text shown to members (how to pay, how to unlock…).', icon:'scroll', path:'instructions', act:'is_active',
     cols:[['Title', r => `<b>${esc(r.title || r.key)}</b>`], ['Text', r => esc(String(r.body || r.content || '').slice(0, 90))]],
     fields:[{n:'title',l:'Title',req:1},{n:'body',l:'Text',area:1,rows:6},{n:'is_active',l:'Visible',bool:1,yes:'Yes',no:'No'}]},
-  admins:{title:'Admin Users', sub:'Who can sign in to this control centre.', icon:'shield', path:'admins', act:'is_active',
-    cols:[['Name', r => `<b>${esc(r.name || r.full_name || '')}</b>`], ['Email', r => esc(r.email)], ['Role', r => esc(r.role || '')], ['Status', r => statusChip(r.is_active === false || r.is_active === 0 ? 'off' : 'active')]],
-    fields:[{n:'name',l:'Full name',req:1},{n:'email',l:'Email',t:'email',req:1},{n:'role',l:'Role',opts:['Super Administrator','Editor','Finance','Support']},{n:'password',l:'Password (leave empty to keep)',t:'password',secret:1},{n:'is_active',l:'Active',bool:1,yes:'Yes',no:'No'}]},
-  members:{title:'Members', sub:'Everyone who has signed up.', icon:'users', path:'members', act:null, noAdd:true,
-    cols:[['Member', r => `<b>${esc(r.name || r.full_name || r.username || '')}</b><div class="mut sm">${esc(r.email || '')}</div>`], ['Plan', r => tchip(r.plan_name || r.tier || r.membership_tier)], ['Status', r => statusChip(r.status || 'active')], ['Tokens', r => num(r.token_balance ?? r.tokens)], ['Joined', r => fdate(r.created_at)]],
+  admins:{title:'Admin Users', sub:'Who can sign in to this control centre.', icon:'shield', path:'admins', noDel:true, verb:'PATCH', act:'account_status', isOn: r => r.account_status === 'active', setOn: on => ({account_status: on ? 'active' : 'disabled'}),
+    cols:[['Name', r => `<b>${esc(r.full_name || '')}</b>`], ['Email', r => esc(r.email)], ['Role', r => esc(pretty(r.role || ''))], ['Status', r => statusChip(r.account_status === 'active' ? 'active' : 'off')]],
+    fields:[{n:'full_name',l:'Full name',req:1},{n:'email',l:'Email (cannot be changed later)',t:'email',req:1},{n:'role',l:'Role',opts:[['admin','Admin'],['moderator','Moderator'],['finance','Finance'],['editor','Editor'],['super_admin','Super admin']]},{n:'password',l:'Password, 12+ characters (empty = keep)',t:'password',secret:1},{n:'account_status',l:'Account',opts:[['active','Active'],['disabled','Disabled']]}]},
+  members:{title:'Members', sub:'Everyone who has signed up.', icon:'users', path:'members', act:null, noAdd:true, noDel:true,
+    cols:[['Member', r => `<b>${esc(r.name || r.full_name || r.username || '')}</b><div class="mut sm">${esc(r.email || '')}</div>`], ['Plan', r => tchip(r.plan_name || r.tier || r.membership_tier)], ['Status', r => statusChip(r.account_status || 'active')], ['Tokens', r => num(r.token_balance ?? r.tokens)], ['Joined', r => fdate(r.created_at)]],
     fields:[{n:'name',l:'Name',half:1},{n:'email',l:'Email',t:'email',half:1},{n:'plan_name',l:'Plan',opts:TIER_OPTS,half:1},{n:'status',l:'Status',opts:[['active','Active'],['suspended','Suspended']],half:1},{n:'plan_expires_at',l:'Plan ends',t:'date'}],
     extra:r => `<button class="ib sm" data-a="msgmember" data-id="${esc(r.id)}" title="Send a message" aria-label="Send a message">${I('chat')}</button><button class="ib sm" data-a="gifttokens" data-id="${esc(r.id)}" title="Gift tokens" aria-label="Gift tokens">${I('gift')}</button>`},
   'activity-logs':{title:'Activity Log', sub:'Everything done in the control centre.', icon:'scroll', path:'activity-logs', ro:true,
@@ -669,11 +677,79 @@ const MODS = {
   'wallet-transactions':{title:'Token Wallet History', sub:'Every token credit and spend.', icon:'receipt', path:'wallet-transactions', ro:true,
     cols:[['When', r => ftime(r.created_at)], ['Member', r => esc(r.member_name || r.username || r.member_id || '')], ['Type', r => esc(pretty(r.transaction_type || r.type || ''))], ['Tokens', r => { const n = Number(r.token_amount ?? r.tokens ?? r.amount ?? 0); return `<b style="color:${n < 0 ? 'var(--bad,#e5484d)' : 'var(--ok,#2eb67d)'}">${n > 0 ? '+' : ''}${num(n)}</b>`; }], ['Balance after', r => r.balance_after == null ? '—' : num(r.balance_after)], ['Note', r => esc(r.description || r.note || r.source || '')]]},
   comments:{title:'Comments', sub:'Member comments. Delete anything that should not be public.', icon:'chat', path:'comments',
-    cols:[['Member', r => esc(r.member_name || r.username || '')], ['Comment', r => esc(String(r.body || r.comment || '').slice(0, 120))], ['On', r => esc(r.content_title || r.content_id || '')], ['Posted', r => ftime(r.created_at)]], noAdd:true, noEdit:true},
-  appeals:{title:'Appeals', sub:'Requests from members who were restricted.', icon:'shield', path:'appeals',
-    cols:[['Member', r => esc(r.member_name || r.username || '')], ['Message', r => esc(String(r.message || r.body || '').slice(0, 120))], ['Status', r => statusChip(r.status || 'pending')], ['Sent', r => ftime(r.created_at)]],
-    fields:[{n:'status',l:'Decision',opts:[['pending','Pending'],['approved','Approved'],['rejected','Rejected']]},{n:'admin_note',l:'Note to member',area:1,rows:3}], noAdd:true}
+    cols:[['Member', r => esc(r.member_name || r.username || '')], ['Comment', r => esc(String(r.comment_text || r.body || '').slice(0, 120))], ['On', r => esc(r.content_title || r.content_id || '')], ['Status', r => statusChip(r.status || 'visible')], ['Posted', r => ftime(r.created_at)]], noAdd:true, noEdit:true},
+  appeals:{title:'Appeals', sub:'Requests from members who were restricted.', icon:'shield', path:'appeals', noDel:true,
+    cols:[['Member', r => esc(r.member_name || r.username || '')], ['Message', r => esc(String(r.appeal_message || '').slice(0, 120))], ['Status', r => statusChip(r.status || 'pending')], ['Sent', r => ftime(r.created_at)]],
+    fields:[{n:'status',l:'Decision',opts:[['pending','Pending'],['approved','Approved'],['rejected','Rejected']]},{n:'admin_response',l:'Note to member',area:1,rows:3}], noAdd:true}
 };
+
+/* ---------- member alerts: stored on the server, checked every 10 seconds ---------- */
+let ALERTS = [], ALERT_UNREAD = 0, ALERT_FIRST = true, alertT = 0, alertBusy = false, audioCtx = null;
+const ALERT_SEEN = new Set(), BASE_TITLE = document.title;
+const alertRoute = a => a.kind === 'message' ? 'inbox' : a.kind === 'appeal' ? 'appeals' : 'payment-requests';
+const alertLine = a => (a.member_name ? a.member_name + ' · ' : '') + (a.message || '');
+document.addEventListener('pointerdown', () => { try { audioCtx = audioCtx || new AudioContext(); if (audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {} }, {capture:true});
+function beep() { try { if (!audioCtx) return; const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.12, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + .35); o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + .36); } catch (e) {} }
+function popRoot() { let r = document.getElementById('popRoot'); if (!r) { r = document.createElement('div'); r.id = 'popRoot'; r.setAttribute('aria-live', 'polite'); document.body.appendChild(r); } return r; }
+function popup(title, text, open) {
+  const el = document.createElement('div'); el.className = 'pop';
+  el.innerHTML = `<b>${esc(title)}</b><p>${esc(text)}</p><button class="go" type="button">Open</button><button type="button">Dismiss</button>`;
+  const [go_, no] = el.querySelectorAll('button'); go_.onclick = () => { el.remove(); open(); }; no.onclick = () => el.remove();
+  popRoot().appendChild(el); setTimeout(() => el.remove(), 15000);
+}
+async function pollAlerts() {
+  if (alertBusy) return; alertBusy = true;
+  try {
+    const j = await api('/api/admin/alerts?limit=40'); if (!authed) return;
+    ALERTS = j.items || []; ALERT_UNREAD = j.unread || 0;
+    const fresh = ALERTS.filter(a => !ALERT_SEEN.has(a.id) && !a.is_read);
+    ALERTS.forEach(a => ALERT_SEEN.add(a.id));
+    renderBell(); document.title = (ALERT_UNREAD ? '(' + ALERT_UNREAD + ') ' : '') + BASE_TITLE;
+    if (ALERT_FIRST) { ALERT_FIRST = false; if (ALERT_UNREAD) popup('Waiting for you', ALERT_UNREAD + ' unread notification' + (ALERT_UNREAD > 1 ? 's' : ''), openAlerts); if (route === 'dashboard') render(); return; }
+    if (!fresh.length) return;
+    if (fresh.length > 3) popup('New activity', fresh.length + ' new messages and requests', openAlerts);
+    else fresh.slice().reverse().forEach(a => popup(a.title, alertLine(a), () => openAlert(a.id)));
+    beep();
+    if (document.hidden && window.Notification && Notification.permission === 'granted') { try { new Notification(fresh[0].title, {body:alertLine(fresh[0])}); } catch (e) {} }
+    const keys = new Set(fresh.map(a => a.kind === 'message' ? 'conversations' : a.kind === 'appeal' ? 'appeals' : 'payment-requests'));
+    for (const k of keys) await load(k, true);
+    try { const d = await api('/api/admin/dashboard'); DASH = d.stats || d.data || d; } catch (e) {}
+    if (route === 'dashboard' || (route === 'inbox' && keys.has('conversations'))) render();
+  } catch (e) { /* offline or signed out: try again on the next round */ }
+  finally { alertBusy = false; }
+}
+async function openAlert(id) {
+  const a = ALERTS.find(x => x.id === id); if (!a) return; closeModal();
+  if (!a.is_read) { a.is_read = 1; ALERT_UNREAD = Math.max(0, ALERT_UNREAD - 1); api('/api/admin/alerts/read', 'POST', {id}).catch(() => {}); }
+  const k = alertRoute(a) === 'inbox' ? 'conversations' : alertRoute(a); delete D[k]; renderBell(); go(alertRoute(a));
+}
+function openAlerts() {
+  if (window.Notification && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+  const rows = ALERTS.map(a => `<button type="button" class="alrow ${a.is_read ? '' : 'un'}" data-a="alertopen" data-id="${esc(a.id)}">${esc(a.title)}<small>${esc(alertLine(a))} — ${ftime(a.created_at)}</small></button>`).join('');
+  modal('Notifications', `<div style="max-height:55vh;overflow:auto">${rows || '<p class="mut">Nothing yet.</p>'}</div>`, 'Mark all read', async () => { await api('/api/admin/alerts/read', 'POST', {all:true}); ALERTS.forEach(a => a.is_read = 1); ALERT_UNREAD = 0; document.title = BASE_TITLE; renderBell(); if (route === 'dashboard') render(); });
+}
+function latestCard() {
+  const rows = ALERTS.slice(0, 5).map(a => `<button type="button" class="alrow ${a.is_read ? '' : 'un'}" data-a="alertopen" data-id="${esc(a.id)}">${esc(a.title)}<small>${esc(alertLine(a))} — ${ftime(a.created_at)}</small></button>`).join('');
+  return `<div class="card" style="margin-bottom:16px"><div class="sec-h"><h3>Latest from members</h3></div>${rows || '<p class="mut">No messages or requests yet.</p>'}</div>`;
+}
+function clearAlerts() { clearInterval(alertT); ALERTS = []; ALERT_UNREAD = 0; ALERT_SEEN.clear(); document.title = BASE_TITLE; const r = document.getElementById('popRoot'); if (r) r.innerHTML = ''; }
+function editMember(r) {
+  const open = async () => {
+    if (!D.plans) D.plans = listOf(await api('/api/admin/plans?limit=200'));
+    const status = r.account_status === 'suspended' ? 'suspended' : 'active';
+    const fields = [{n:'full_name',l:'Name',req:1},{n:'phone',l:'Phone',half:1},{n:'country',l:'Country',half:1},
+      {n:'status',l:'Status',opts:[['active','Active'],['suspended','Suspended']],half:1},
+      {n:'plan',l:'Plan' + (r.plan_name ? ' (now: ' + r.plan_name + ')' : ''),opts:[['','Leave as it is'],['none','Remove plan'],...D.plans.map(p => [p.id, 'Give ' + p.name])],half:1}];
+    modal('Edit member', buildForm(fields, {...r, status, plan:''}), 'Save changes', async fd => {
+      const o = await readForm(fields, fd), u = '/api/admin/members/' + encodeURIComponent(r.id);
+      await api(u, 'PATCH', {full_name:o.full_name, phone:o.phone, country:o.country});
+      if (o.status !== status) await api(u + '/control', 'POST', {account_status:o.status});
+      if (o.plan === 'none') await api(u + '/plan', 'DELETE'); else if (o.plan) await api(u + '/plan', 'POST', {plan_id:o.plan});
+      toast('Saved'); delete D.members; render();
+    });
+  };
+  open().catch(e => toast(e.message));
+}
 
 /* ---------- navigation ---------- */
 const NAV = [
@@ -692,7 +768,7 @@ function renderSide() {
     `<div class="sidefoot"><div class="m-who"><div class="av">${esc((admin && (admin.name || admin.email) || 'A').slice(0, 2).toUpperCase())}</div><b>${esc(admin && (admin.name || admin.email) || 'Admin')}</b><button class="btn ghost sm" data-a="logout">${I('logout')} Sign out</button></div></div>`;
 }
 const pendingCount = () => (D['payment-requests'] || []).filter(o => /pending|review|awaiting/i.test(String(o.status))).length;
-function renderBell() { const n = pendingCount(); const b = $('#bellBtn'); if (b) b.innerHTML = I('bell') + (n ? `<span class="badge">${n}</span>` : ''); }
+function renderBell() { const n = ALERT_UNREAD; const b = $('#bellBtn'); if (b) b.innerHTML = I('bell') + (n ? `<span class="badge">${n}</span>` : ''); }
 function go(r) { if (location.hash === '#' + r) render(); else location.hash = r; }
 
 /* ---------- generic module screen ---------- */
@@ -704,7 +780,7 @@ function moduleView(k) {
   const body = rows.length ? table([...m.cols.map(c => c[0]), ''], rows.map(r => `<tr>${m.cols.map(c => `<td>${c[1](r)}</td>`).join('')}<td style="text-align:right;white-space:nowrap">
       ${m.extra ? m.extra(r) : ''}${m.act ? toggle('mtoggle', r.id, m.isOn ? m.isOn(r) : m.act === 'enabled' ? !(r.enabled === false || r.enabled === 0) : (r[m.act] === undefined ? true : truthy(r[m.act])), m.actLabel || 'Active', k) : ''}
       ${m.ro || m.noEdit ? '' : `<button class="ib sm" data-a="medit" data-k="${k}" data-id="${esc(r.id)}" aria-label="Edit">${I('edit')}</button>`}
-      ${m.ro ? '' : `<button class="ib sm" data-a="mdel" data-k="${k}" data-id="${esc(r.id)}" aria-label="Delete">${I('trash')}</button>`}</td></tr>`).join(''))
+      ${m.ro || m.noDel ? '' : `<button class="ib sm" data-a="mdel" data-k="${k}" data-id="${esc(r.id)}" aria-label="Delete">${I('trash')}</button>`}</td></tr>`).join(''))
     : empty(m.icon, 'Nothing here yet.' + (add ? ' Use “Add” to create the first one.' : ''));
   return head(m.title, m.sub, `<button class="btn ghost" data-a="mreload" data-k="${k}">${I('refresh')} Refresh</button>${add}`) + `<div class="card">${body}</div>`;
 }
@@ -728,6 +804,8 @@ function shape(k, o) {     // turn form values into what the server saves
     if (o.status === 'published' && !o.media_url) throw new Error('Add a photo or video before publishing.');
   }
   if (k === 'live-shows' && o.starts_at) { o.scheduled_at = new Date(o.starts_at).toISOString(); delete o.starts_at; }
+  if (k === 'token-packages') { o.currency = 'USD'; o.bonus_tokens = o.bonus_tokens || 0; }
+  if (k === 'feature-prices') { o.currency = 'USD'; o.item_key = o.item_key || String(o.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60); }
   if (k === 'instructions') { o.instruction_text = o.body; delete o.body; }
   if (k === 'advertisements') {
     if (!o.ad_code && !o.image_url) throw new Error('Add a banner image or paste the ad code.');
@@ -742,7 +820,11 @@ function shape(k, o) {     // turn form values into what the server saves
 async function mSave(k, id, fd) {
   const m = MODS[k]; let o = await readForm(m.fields, fd); o = shape(k, o);
   if (k === 'instructions' && !id) o.instruction_key = String(o.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60) + '-' + Date.now().toString(36);
-  await api('/api/admin/' + m.path + (id ? '/' + id : ''), id ? 'PUT' : 'POST', o);
+  if (k === 'appeals') { if (o.status === 'pending') throw new Error('Choose Approved or Rejected.'); await api('/api/admin/appeals/' + id + '/review', 'POST', o); }
+  else {
+    const j = await api('/api/admin/' + m.path + (id ? '/' + id : ''), id ? (m.verb || 'PUT') : 'POST', o);
+    if (j.access_key) { delete D[k]; render(); setTimeout(() => modal('Copy this key now', `<p class="mut sm">It is shown only once. Send it to the member.</p><p><code style="word-break:break-all;user-select:all">${esc(j.access_key)}</code></p>`, 'Done', () => {}), 0); return; }
+  }
   toast('Saved'); delete D[k]; render();
 }
 
@@ -765,6 +847,7 @@ views.dashboard = () => {
   const isMoney = k => /revenue|amount|balance|total_paid|sales|income/i.test(k);
   const kpis = entries.map(([k, v]) => `<div class="card kpi"><div class="kl">${esc(pretty(k))}</div><div class="kv">${isMoney(k) ? money(v) : num(v)}</div></div>`).join('');
   return head('Overview', 'Live figures from the server.', `<button class="btn ghost" data-a="refreshdash">${I('refresh')} Refresh</button>`) +
+    latestCard() +
     (kpis ? `<div class="g g4">${kpis}</div>` : `<div class="card">${empty('chart', 'The server returned no figures yet.')}</div>`) +
     `<div class="card" style="margin-top:16px"><div class="sec-h"><h3>Payment requests waiting</h3><button class="lnk" data-a="go" data-r="payment-requests">Review →</button></div><div class="kv" style="font-size:28px">${num(pendingCount())}</div></div>`;
 };
@@ -778,7 +861,7 @@ views['payment-requests'] = () => {
   return head('Payment Requests', 'Approve or decline what members submit. Approving unlocks their purchase.', `<button class="btn ghost" data-a="mreload" data-k="${k}">${I('refresh')} Refresh</button>`) +
     `<div class="card">${rows.length ? table(['Member','For','Method','Amount','Proof','Status','Date',''], rows.map(o => {
       const pend = /pending|review|awaiting/i.test(String(o.status));
-      return `<tr><td><b>${esc(o.member_name || o.username || o.member_id || '')}</b></td><td>${esc(o.item_title || o.purchase_type || '')}</td><td>${esc(o.method_name || ({giftcard:'Gift card',crypto:'Crypto','card-link':'Card'})[o.payment_method_id] || o.payment_mode || '')}</td><td>${money(o.amount)}</td><td>${proof(o)}</td><td>${statusChip(o.status)}</td><td>${fdate(o.created_at)}</td>
+      return `<tr><td><b>${esc(o.member_name || o.username || o.member_id || '')}</b></td><td>${esc(o.item_title || o.purchase_type || '')}</td><td>${esc(o.method_name || ({giftcard:'Gift card',crypto:'Crypto','card-link':'Card'})[o.payment_method_id] || o.payment_mode || '')}</td><td>${o.payment_mode === 'tokens' ? num(o.token_cost) + ' tokens' : money(o.amount)}</td><td>${proof(o)}</td><td>${statusChip(o.status)}</td><td>${fdate(o.created_at)}</td>
       <td style="text-align:right;white-space:nowrap">${pend ? `<button class="btn pri sm" data-a="payok" data-id="${esc(o.id)}">Approve</button> <button class="btn ghost sm" data-a="payno" data-id="${esc(o.id)}">Decline</button>` : ''}</td></tr>`; }).join('')) : empty('receipt', 'No payment requests yet.')}</div>`;
 };
 async function decide(id, ok) {
@@ -953,16 +1036,17 @@ const A = {
   refresh: async () => { Object.keys(D).forEach(k => delete D[k]); DASH = null; PGSET = null; delete SET.__loaded; render(); toast('Refreshed from the server'); },
   refreshdash: () => { DASH = null; render(); },
   logout: () => signOut(),
-  bell: () => go('payment-requests'),
+  bell: () => openAlerts(),
+  alertopen: el => openAlert(el.dataset.id),
   mclose: (el, e) => { if (e.target === el) closeModal(); }, mclose2: () => closeModal(),
   adprev: el => { const r = rowOf('advertisements', el.dataset.id); if (!r) return; modal('Preview — ' + esc(r.title), adPreview(r) + '<p class="mut sm" style="margin-top:8px">This is how it is drawn on the website, in a sealed frame. Some networks show nothing until the site is on an approved web address.</p>', 'Close', () => {}); },
   mreload: el => { delete D[el.dataset.k]; render(); },
-  mnew: el => { const k = el.dataset.k, m = MODS[k]; modal('Add — ' + m.title, buildForm(m.fields, Object.assign({is_active:true, enabled:true, status: k === 'live-shows' ? 'scheduled' : 'published'}, m.defaults || {})), 'Save', fd => mSave(k, null, fd)); },
-  medit: el => { const k = el.dataset.k, m = MODS[k], r = rowOf(k, el.dataset.id); if (!r) return; modal('Edit — ' + m.title, buildForm(m.fields, prep(k, m.fields, r)), 'Save changes', fd => mSave(k, r.id, fd)); },
-  mdel: async el => { if (!confirm('Delete this? This cannot be undone.')) return; try { await api('/api/admin/' + MODS[el.dataset.k].path + '/' + el.dataset.id, 'DELETE'); toast('Deleted'); delete D[el.dataset.k]; render(); } catch (e) { toast(e.message); } },
+  mnew: async el => { const k = el.dataset.k, m = MODS[k]; if (m.beforeNew) { try { await m.beforeNew(m); } catch (e) { toast(e.message); return; } } modal('Add — ' + m.title, buildForm(m.fields, Object.assign({is_active:true, enabled:true, status: k === 'live-shows' ? 'scheduled' : 'published'}, m.defaults || {})), 'Save', fd => mSave(k, null, fd)); },
+  medit: el => { const k = el.dataset.k, m = MODS[k], r = rowOf(k, el.dataset.id); if (!r) return; if (k === 'members') { editMember(r); return; } modal('Edit — ' + m.title, buildForm(m.fields, prep(k, m.fields, r)), 'Save changes', fd => mSave(k, r.id, fd)); },
+  mdel: async el => { if (!confirm('Delete this? This cannot be undone.')) return; try { const u = '/api/admin/' + MODS[el.dataset.k].path + '/' + el.dataset.id; if (el.dataset.k === 'comments') await api(u, 'PATCH', {status:'removed'}); else await api(u, 'DELETE'); toast('Deleted'); delete D[el.dataset.k]; render(); } catch (e) { toast(e.message); } },
   mtoggle: async el => { const k = el.dataset.k, m = MODS[k], r = rowOf(k, el.dataset.id); if (!r) return;
     const cur = m.isOn ? m.isOn(r) : m.act === 'enabled' ? !(r.enabled === false || r.enabled === 0) : (r[m.act] === undefined ? true : truthy(r[m.act]));
-    try { await api('/api/admin/' + m.path + '/' + r.id, 'PUT', m.setOn ? m.setOn(!cur) : {[m.act]: !cur}); delete D[k]; render(); } catch (e) { toast(e.message); } },
+    try { await api('/api/admin/' + m.path + '/' + r.id, m.verb || 'PUT', m.setOn ? m.setOn(!cur) : {[m.act]: !cur}); delete D[k]; render(); } catch (e) { toast(e.message); } },
   payok: el => decide(el.dataset.id, true), payno: el => decide(el.dataset.id, false),
   gifttokens: el => giftModal(el.dataset.id),
   giftopen: () => giftModal(null),
@@ -1040,6 +1124,8 @@ function startSession() {
   $('#menuBtn').innerHTML = I('menu'); $('#refBtn').innerHTML = I('refresh'); $('#outBtn').innerHTML = I('logout');
   if (!location.hash) location.hash = '#dashboard';
   load('payment-requests'); render();
+  ALERT_FIRST = true; pollAlerts();
+  clearInterval(alertT); alertT = setInterval(() => { if (authed) pollAlerts(); }, 10000);
   clearInterval(pollT);
   pollT = setInterval(() => { if (authed) load('payment-requests', true); }, 30000);
 }
@@ -1047,7 +1133,7 @@ function signOut(msg) {
   const t = token; token = ''; authed = false; admin = null; clearSession();
   if (t) fetch(API + '/api/admin/logout', {method:'POST', headers:{Authorization:'Bearer ' + t, Accept:'application/json'}}).catch(() => {});
   Object.keys(D).forEach(k => delete D[k]); Object.keys(SET).forEach(k => delete SET[k]); DASH = PGSET = PGSTAT = null; HC = {}; WIRE_RES = null;
-  closeModal(); clearInterval(pollT);
+  closeModal(); clearInterval(pollT); clearAlerts();
   $('#app').classList.remove('on'); $('#login').style.display = 'grid'; $('#pw').value = ''; $('#loginErr').textContent = msg || '';
 }
 $('#loginForm').addEventListener('submit', async e => {
