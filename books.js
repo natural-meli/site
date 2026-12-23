@@ -3,12 +3,12 @@
 (function(){
 "use strict";
 var DEFAULTS=[
- {id:"midnight-whispers",kind:"photo",title:"Midnight Whispers",sub:"Some desires are only spoken in the dark.",img:"pics/story-1.webp",pos:"14% 30%",tier:"Regular",access:"FREE TEASER"},
- {id:"masked-desires",kind:"art",title:"Masked Desires",sub:"A masquerade, a stranger, a secret kept.",img:"pics/book-masked-desires.webp",tier:"Premium",access:"FULL STORY"},
- {id:"behind-the-mask",kind:"photo",title:"Behind The Mask",sub:"A night of candlelight. A secret waiting to unfold.",img:"pics/story-2.webp",pos:"14% 30%",tier:"VIP",access:"FULL STORY"},
- {id:"forbidden-flirts",kind:"art",title:"Forbidden Flirts",sub:"Some rules were made to be bent.",img:"pics/book-forbidden-flirts.webp",tier:"Regular",access:"FREE TEASER"},
- {id:"touch-of-temptation",kind:"photo",title:"Touch Of Temptation",sub:"One journey. One night. A memory that lingers.",img:"pics/story-3.webp",pos:"14% 30%",tier:"VIP",access:"EXCLUSIVE"},
- {id:"velvet-secrets",kind:"art",title:"Velvet Secrets",sub:"Behind the lace, every secret has a pulse.",img:"pics/book-velvet-secrets.webp",tier:"VIP",access:"FULL STORY"}
+ {id:"midnight-whispers",rating:"4",kind:"photo",title:"Midnight Whispers",sub:"Some desires are only spoken in the dark.",img:"images/story-1.webp",pos:"14% 30%",tier:"Regular",access:"FREE TEASER"},
+ {id:"masked-desires",rating:"5",kind:"art",title:"Masked Desires",sub:"A masquerade, a stranger, a secret kept.",img:"images/book-masked-desires.webp",tier:"Premium",access:"FULL STORY"},
+ {id:"behind-the-mask",rating:"5",kind:"photo",title:"Behind The Mask",sub:"A night of candlelight. A secret waiting to unfold.",img:"images/story-2.webp",pos:"14% 30%",tier:"VIP",access:"FULL STORY"},
+ {id:"forbidden-flirts",rating:"4",kind:"art",title:"Forbidden Flirts",sub:"Some rules were made to be bent.",img:"images/book-forbidden-flirts.webp",tier:"Regular",access:"FREE TEASER"},
+ {id:"touch-of-temptation",rating:"4.5",kind:"photo",title:"Touch Of Temptation",sub:"One journey. One night. A memory that lingers.",img:"images/story-3.webp",pos:"14% 30%",tier:"VIP",access:"EXCLUSIVE"},
+ {id:"velvet-secrets",rating:"4.5",kind:"art",title:"Velvet Secrets",sub:"Behind the lace, every secret has a pulse.",img:"images/book-velvet-secrets.webp",tier:"VIP",access:"FULL STORY"}
 ];
 var shelf=DEFAULTS.slice();
 var ICON={Regular:"♧",Premium:"❖",VIP:"♛"};
@@ -16,20 +16,36 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function safeImg(u){u=String(u||"").trim();if(!u||/^(javascript|vbscript):/i.test(u))return"";if(/^data:/i.test(u)&&!/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(u))return"";return u;}
 function go(){ if(typeof window.nav==="function") window.nav("login"); else location.href="app.html?start=login"; }
 
+function stars(v){
+  var n=Math.min(5,parseFloat(v)||0);if(n<=0)return"";
+  return '<span class="nm-stars" role="img" aria-label="'+n+' out of 5 stars"><i aria-hidden="true">★★★★★<em style="width:'+(n*20)+'%">★★★★★</em></i><span>'+n+'/5</span></span>';
+}
+function saved(){try{return JSON.parse(localStorage.getItem("nm_saved_books")||"[]")}catch(e){return[]}}
+var MARK='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+
 function build(b){
   var tier=ICON[b.tier]?b.tier:"Regular",cls=tier.toLowerCase();
   var el=document.createElement("article");
-  el.className="nm-book "+(b.kind==="art"?"art":"photo");
-  el.tabIndex=0;el.setAttribute("role","link");el.setAttribute("data-tier",cls);
-  el.setAttribute("aria-label",esc(b.title)+" — "+tier+" "+esc(b.access));
-  var parts=String(b.title||"").toUpperCase().split(" "),first=parts.shift(),title=esc(first)+(parts.length?"<br>"+esc(parts.join(" ")):"");
+  el.className="nm-book "+(b.kind==="art"?"art":"photo")+" t-"+cls;
+  el.tabIndex=0;el.setAttribute("role","link");el.setAttribute("data-tier",cls);el.setAttribute("data-id",b.id);
+  el.setAttribute("aria-label",b.title+" — "+tier+" "+b.access);
+  var on=saved().indexOf(b.id)>-1;
   el.innerHTML=
-   '<div class="nm-book-cover">'+
-     '<img src="'+esc(safeImg(b.img))+'" alt="'+(b.kind==="art"?esc(b.title)+" book cover":"")+'" draggable="false" loading="lazy" decoding="async"'+(b.pos?' style="object-position:'+esc(b.pos)+'"':"")+'>'+
-     (b.kind==="art"?"":'<div class="nm-grade"></div><div class="nm-title"><h3>'+title+'</h3><span class="rule">──── ♥ ────</span><p>'+esc(b.sub)+'</p></div>')+
+   '<div class="nm-book-stage">'+
      '<span class="nm-chip '+cls+'">'+ICON[tier]+' '+esc(tier.toUpperCase())+'</span>'+
+     '<div class="nm-book-cover">'+
+       '<img src="'+esc(safeImg(b.img))+'" alt="'+(b.kind==="art"?esc(b.title)+" book cover":"")+'" draggable="false" loading="lazy" decoding="async"'+(b.pos?' style="object-position:'+esc(b.pos)+'"':"")+'>'+
+       (b.kind==="art"?"":'<div class="nm-grade"></div><div class="nm-title"><h3>'+esc(String(b.title||"").toUpperCase())+'</h3><span class="rule">♥</span></div>')+
+     '</div>'+
    '</div>'+
-   '<div class="nm-cap"><b>'+ICON[tier]+' '+esc(tier.toUpperCase())+' · '+esc(b.access)+'</b>'+(b.kind==="art"?'<small>'+esc(b.sub)+'</small>':'')+'<span class="go">READ NOW →</span></div>';
+   '<div class="nm-cap">'+
+     '<span class="kind">Ebook · '+esc(b.access)+'</span>'+
+     '<b>'+esc(b.title)+'</b>'+
+     '<span class="author">'+esc(b.author||"Natural Meli")+'</span>'+
+     (b.sub?'<small>“'+esc(b.sub)+'”</small>':"")+
+     '<div class="nm-foot">'+stars(b.rating)+
+       '<button type="button" class="nm-save" aria-pressed="'+on+'" aria-label="Save '+esc(b.title)+'">'+MARK+'</button></div>'+
+   '</div>';
   return el;
 }
 
@@ -44,6 +60,7 @@ function wire(track,opts){
     setTimeout(function(){c.classList.remove("released");},800);
   }
   track.addEventListener("pointerdown",function(e){
+    if(e.target.closest(".nm-save"))return;
     var card=e.target.closest(".nm-book");if(!card||(e.pointerType==="mouse"&&e.button!==0))return;
     down=true;moved=false;sx=e.clientX;sl=track.scrollLeft;press(card);
   });
@@ -59,6 +76,9 @@ function wire(track,opts){
   track.addEventListener("click",function(e){
     var card=e.target.closest(".nm-book");if(!card)return;
     if(moved){moved=false;e.preventDefault();return;}
+    var mk=e.target.closest(".nm-save");
+    if(mk){var id=card.getAttribute("data-id"),list=saved(),at=list.indexOf(id);if(at>-1)list.splice(at,1);else list.push(id);
+      try{localStorage.setItem("nm_saved_books",JSON.stringify(list))}catch(x){}mk.setAttribute("aria-pressed",String(at<0));return;}
     setTimeout(go,160);                         /* let the press ease back first */
   });
   track.addEventListener("keydown",function(e){
@@ -88,16 +108,26 @@ function render(track){
   shelf.forEach(function(b){track.appendChild(build(b));});
 }
 
-/* CMS: up to 3 items replace the photo books in order; artwork books are untouched */
+/* CMS: the first 3 posted books take the place of the photo books; every further book is added at the end */
 function applyCms(items){
   if(!Array.isArray(items))return;
-  var vis=items.filter(function(x){return x&&x.visible!==false;}).slice(0,3),k=0;
-  shelf=DEFAULTS.map(function(b){
+  var vis=items.filter(function(x){return x&&x.visible!==false;}),k=0;
+  function make(it,b){
+    var t=/vip/i.test(it.tier)?"VIP":/prem/i.test(it.tier)?"Premium":"Regular",img=safeImg(it.image);
+    var r=it.rating==null||it.rating===""?b.rating:it.rating;
+    return {id:b.id,kind:it.cover==="art"&&img?"art":"photo",title:it.title||b.title,sub:String(it.text||it.description||b.sub||"").replace(/\n/g," "),
+      author:it.author||"",rating:r,img:img||b.img,pos:img?"center 30%":b.pos,tier:t,
+      access:String(it.accessLabel||"").replace(/^.*·\s*/,"")||(t==="Regular"?"FREE TEASER":"FULL STORY")};
+  }
+  var out=DEFAULTS.map(function(b){
     if(b.kind!=="photo")return b;
-    var it=vis[k++];if(!it)return b;
-    var t=/vip/i.test(it.tier)?"VIP":/prem/i.test(it.tier)?"Premium":"Regular";
-    return {id:b.id,kind:"photo",title:it.title||b.title,sub:String(it.description||b.sub).replace(/\n/g," "),img:safeImg(it.image)||b.img,pos:safeImg(it.image)?"center 30%":b.pos,tier:t,access:String(it.accessLabel||"").replace(/^.*·\s*/,"")||(t==="Regular"?"FREE TEASER":"FULL STORY")};
+    var it=vis[k++];return it?make(it,b):b;
   });
+  vis.slice(k).forEach(function(it,n){
+    if(!it.title||!safeImg(it.image))return;
+    out.push(make(it,{id:"cms-"+String(it.title).toLowerCase().replace(/\s+/g,"-")+"-"+n,sub:""}));
+  });
+  shelf=out;
 }
 
 window.NM_BOOKS={

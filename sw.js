@@ -1,12 +1,15 @@
 /* Natural MELI PWA shell. API requests and private/member data are never cached. */
-const CACHE_NAME = 'natural-meli-shell-v10';
+const CACHE_NAME = 'natural-meli-shell-v34';
 const CORE_ASSETS = [
   '/',
   '/index.html',
+  '/pwa.js',
+  '/images/favicon.ico',
+  '/images/logo.svg',
   '/manifest.webmanifest',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/apple-touch-icon.png'
+  '/images/icon-192.png',
+  '/images/icon-512.png',
+  '/images/icon-apple-touch-icon.png'
 ];
 
 self.addEventListener('install', event => {

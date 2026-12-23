@@ -335,13 +335,13 @@ td select{width:auto;padding:6px 10px;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 </style>
-</head>
+<link rel="icon" href="/images/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/images/icon-favicon-96.png"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png"></head>
 <body>
 
 <!-- ===== Login ===== -->
 <div id="login">
   <form id="loginForm" class="card login-card" autocomplete="off">
-    <div class="crest">✦</div>
+    <div class="crest"><img src="images/logo.svg" alt="" width="40" height="45"></div>
     <div class="brandname">NATURAL MELI</div>
     <h1>Control Centre</h1>
     <p class="mut" style="margin:0 0 22px">Sign in with your server admin account.</p>
@@ -489,9 +489,30 @@ async function uploadVideo(file) {
   } catch (e) { try { await api('/api/admin/media/' + s.id + '/upload' + q, 'DELETE'); } catch (x) {} throw e; }
 }
 const PREVIEW = {};   // saved link -> temporary link that can be shown before saving
+/* Shrink pictures in the browser before upload: longest side 2048px, high-quality WebP (JPEG on older phones).
+   Videos, GIFs, animated pictures and anything that would not get smaller are sent unchanged. */
+const IMG_MAX = 2048, IMG_Q = 0.86;
+async function shrinkImage(file) {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+  try {
+    if (file.type !== 'image/jpeg' && /acTL|ANIM/.test(await file.slice(0, 65536).text())) return file;
+    const bmp = await createImageBitmap(file, {imageOrientation: 'from-image'});
+    const k = Math.min(1, IMG_MAX / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
+    const make = t => new Promise(r => c.toBlob(r, t, IMG_Q));
+    let out = await make('image/webp');
+    if (!out || out.type !== 'image/webp') out = await make(file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png');
+    if (!out || out.size >= file.size) return file;
+    const ext = out.type.split('/')[1].replace('jpeg', 'jpg');
+    return new File([out], file.name.replace(/\.[^.]*$/, '') + '.' + ext, {type: out.type});
+  } catch (e) { return file; }
+}
 async function upload(file) {
   toast('Uploading ' + file.name + '…');
   if (/^video\//.test(file.type)) return uploadVideo(file);
+  file = await shrinkImage(file);
   const fd = new FormData(); fd.append('file', file);
   const j = await api('/api/admin/uploads', 'POST', fd, true);
   const u = j.url || j.file_url || (j.file && (j.file.url || j.file.file_url)) || (j.data && (j.data.url || j.data.file_url));
@@ -622,7 +643,7 @@ const MODS = {
   plans:{title:'Membership Plans', sub:'Names, prices and benefits shown on the site.', icon:'layers', path:'plans', act:'is_active',
     cols:[['Plan', r => `<b>${esc(r.name || r.plan_name)}</b>`], ['Price', r => money(r.price)], ['Days', r => esc(r.duration_days || '')], ['Active', r => statusChip(truthy(r.is_active) || r.is_active === undefined ? 'active' : 'off')]],
     fields:[{n:'name',l:'Plan name',req:1,half:1},{n:'price',l:'Price (USD)',t:'number',step:'0.01',min:0,req:1,half:1},{n:'duration_months',l:'Months',t:'number',min:1,half:1},
-      {n:'token_price',l:'Price in tokens (0 = cannot be bought with tokens)',t:'number',min:0},
+      {n:'token_price',l:'Price in tokens (0 = automatic from the token value in Payment Options)',t:'number',min:0},
       {n:'description',l:'Small badge text'},{n:'features',l:'Benefits — one per line',area:1,rows:6},{n:'is_active',l:'Show on site',bool:1,yes:'Yes',no:'No'}]},
   'token-packages':{title:'Token Packages', sub:'Packages members buy to get tokens.', icon:'card', path:'token-packages', act:'is_active',
     cols:[['Package', r => `<b>${esc(r.name)}</b>`], ['Tokens', r => num(r.token_amount)], ['Bonus', r => num(r.bonus_tokens || 0)], ['Price', r => money(r.price)], ['Active', r => statusChip(truthy(r.is_active) ? 'active' : 'off')]],
@@ -873,7 +894,7 @@ async function decide(id, ok) {
 /* Payment options: what members can choose at checkout */
 let CO = null;
 const ONOFF = [['0','Off'],['1','On']];
-const CO_FIELDS = [{n:'crypto_on',l:'1. Crypto (NOWPayments)',opts:ONOFF},{n:'api_key',l:'NOWPayments API key (leave empty to keep)'},{n:'ipn_secret',l:'NOWPayments IPN secret (leave empty to keep)'},
+const CO_FIELDS = [{n:'tokens_on',l:'Pay for memberships with tokens',opts:ONOFF},{n:'token_value',l:'Value of 1 token (USD)',t:'number',step:'0.01',min:0.01},{n:'crypto_on',l:'1. Crypto (NOWPayments)',opts:ONOFF},{n:'api_key',l:'NOWPayments API key (leave empty to keep)'},{n:'ipn_secret',l:'NOWPayments IPN secret (leave empty to keep)'},
   {n:'gift_on',l:'2. Gift card (you approve by hand)',opts:ONOFF},{n:'gift_brands',l:'Accepted gift cards'},{n:'gift_note',l:'Instructions to the member',area:1,rows:2},
   {n:'card_on',l:'3. Card payment',opts:ONOFF},{n:'card_provider',l:'Card checkout',opts:[['link','Checkout link from my processor (you approve by hand)'],['paygate','PayGate.to (not allowed for adult or nude content)']]},{n:'card_link',l:'Processor checkout link',t:'url'},{n:'card_note',l:'Instructions to the member',area:1,rows:2}];
 views.checkout = () => {
@@ -934,12 +955,12 @@ const HOME_FORMS = [
   ['hero','Hero', [{n:'site.hero.eyebrow',l:'Small line above the title'},{n:'site.hero.title',l:'Title (new line = line break)',area:1,rows:2},{n:'site.hero.description',l:'Description',area:1,rows:3},{n:'site.hero.joinButtonText',l:'Main button text',half:1},{n:'site.loginLabel',l:'Login button text',half:1},{n:'site.signupLabel',l:'Sign-up button text',half:1},{n:'site.hero.image',l:'Hero picture',up:'image'}]],
   ['membership','Membership heading', [{n:'site.membershipHeading',l:'Heading'},{n:'site.membershipSubheading',l:'Sub-heading',area:1,rows:2}]],
   ['gallerytext','Gallery heading', [{n:'gallery.title',l:'Title'},{n:'gallery.description',l:'Description',area:1,rows:2}]],
-  ['storytext','Stories heading', [{n:'stories.heading',l:'Heading'},{n:'site.storyQuote',l:'Quote line',area:1,rows:2}]],
+  ['storytext','Stories heading', [{n:'stories.heading',l:'Heading'},{n:'stories.subheading',l:'Sub-heading'},{n:'site.storyQuote',l:'Quote line',area:1,rows:2}]],
   ['footer','Footer', [{n:'footer.notice',l:'Footer notice'},{n:'footer.copyright',l:'Copyright line ({year} = current year)'}]]
 ];
 const HOME_LISTS = [
   ['gallery.images','Gallery pictures',[{n:'image',l:'Picture',up:'image'},{n:'caption',l:'Caption'},{n:'tier',l:'Who can see it',opts:[['Regular','Everyone'],['Premium','Premium and VIP'],['VIP','VIP only']]},{n:'link',l:'Link (optional)',t:'url'},{n:'visible',l:'Show',bool:1,yes:'Yes',no:'No'}], i => i.caption || 'Picture'],
-  ['stories.items','Stories',[{n:'title',l:'Title',req:1},{n:'text',l:'Text',area:1,rows:4},{n:'tier',l:'Who can see it',opts:[['Regular','Everyone'],['Premium','Premium and VIP'],['VIP','VIP only']]},{n:'image',l:'Picture',up:'image'},{n:'link',l:'Link (optional)',t:'url'},{n:'visible',l:'Show',bool:1,yes:'Yes',no:'No'}], i => i.title],
+  ['stories.items','Stories',[{n:'title',l:'Book name',req:1},{n:'author',l:'Author (empty = Natural Meli)',half:1},{n:'rating',l:'Stars',half:1,opts:[['','Automatic'],['5','5 stars'],['4.5','4.5 stars'],['4','4 stars'],['3.5','3.5 stars'],['3','3 stars'],['0','No stars']]},{n:'text',l:'Little quote',area:1,rows:2},{n:'cover',l:'Cover picture',opts:[['photo','Photo (put the book name on it)'],['art','Finished cover (name already on it)']]},{n:'tier',l:'Who can see it',opts:[['Regular','Everyone'],['Premium','Premium and VIP'],['VIP','VIP only']]},{n:'image',l:'Picture',up:'image'},{n:'link',l:'Link (optional)',t:'url'},{n:'visible',l:'Show',bool:1,yes:'Yes',no:'No'}], i => i.title],
   ['navigation','Menu links',[{n:'label',l:'Label',req:1,half:1},{n:'href',l:'Link or #section',req:1,half:1},{n:'visible',l:'Show',bool:1,yes:'Yes',no:'No'}], i => i.label]
 ];
 views.homepage = () => {

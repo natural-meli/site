@@ -2,9 +2,9 @@
 
 ## Root layout
 
-Deploy **everything in this folder** to the Cloudflare Pages site root, keeping the folder structure (all HTML, JS and CSS files, the manifest, and `icons/`, `images/`, `pics/`).
+Deploy **everything in this folder** to the Cloudflare Pages site root, keeping the folder structure (all HTML, JS and CSS files, the manifest, and `images/`).
 
-Paid photos must be uploaded through the CMS, never added to `images/` or `pics/`: files there are public. The copies shipped here are blurred previews.
+Paid photos must be uploaded through the CMS, never added to `images/`: files there are public. The copies shipped here are blurred previews.
 
 ## What changed in this release
 
