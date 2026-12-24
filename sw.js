@@ -1,5 +1,5 @@
 /* Natural MELI PWA shell. API requests and private/member data are never cached. */
-const CACHE_NAME = 'natural-meli-shell-v50';
+const CACHE_NAME = 'natural-meli-shell-v52';
 const CORE_ASSETS = [
   '/',
   '/index.html',
@@ -49,6 +49,22 @@ self.addEventListener('fetch', event => {
           return response;
         })
         .catch(async () => (await caches.match(request, { ignoreSearch: true })) || (await caches.match('/index.html')) || (await caches.match('/')) || Response.error())
+    );
+    return;
+  }
+
+  /* Split app parts: network first, so an edited part shows on the next load. */
+  if (url.pathname.startsWith('/parts/')) {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(async () => (await caches.match(request)) || Response.error())
     );
     return;
   }
