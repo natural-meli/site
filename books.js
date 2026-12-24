@@ -8,7 +8,8 @@ var DEFAULTS=[
  {id:"behind-the-mask",rating:"5",kind:"photo",title:"Behind The Mask",sub:"A night of candlelight. A secret waiting to unfold.",img:"images/story-2.webp",pos:"14% 30%",tier:"VIP",access:"FULL STORY"},
  {id:"forbidden-flirts",rating:"4",kind:"art",title:"Forbidden Flirts",sub:"Some rules were made to be bent.",img:"images/book-forbidden-flirts.webp",tier:"Regular",access:"FREE TEASER"},
  {id:"touch-of-temptation",rating:"4.5",kind:"photo",title:"Touch Of Temptation",sub:"One journey. One night. A memory that lingers.",img:"images/story-3.webp",pos:"14% 30%",tier:"VIP",access:"EXCLUSIVE"},
- {id:"velvet-secrets",rating:"4.5",kind:"art",title:"Velvet Secrets",sub:"Behind the lace, every secret has a pulse.",img:"images/book-velvet-secrets.webp",tier:"VIP",access:"FULL STORY"}
+ {id:"velvet-secrets",rating:"4.5",kind:"art",title:"Velvet Secrets",sub:"Behind the lace, every secret has a pulse.",img:"images/book-velvet-secrets.webp",tier:"VIP",access:"FULL STORY"},
+ {id:"coming-soon",rating:"",kind:"photo",title:"Coming Soon",sub:"A new story is on the way.",img:"images/gallery-5.webp",pos:"center 30%",tier:"Premium",access:"FULL STORY"}
 ];
 var shelf=DEFAULTS.slice();
 var ICON={Regular:"♧",Premium:"❖",VIP:"♛"};
@@ -119,13 +120,9 @@ function applyCms(items){
       author:it.author||"",rating:r,img:img||b.img,pos:img?"center 30%":b.pos,tier:t,
       access:String(it.accessLabel||"").replace(/^.*·\s*/,"")||(t==="Regular"?"FREE TEASER":"FULL STORY")};
   }
-  var out=DEFAULTS.map(function(b){
-    if(b.kind!=="photo")return b;
-    var it=vis[k++];return it?make(it,b):b;
-  });
-  vis.slice(k).forEach(function(it,n){
-    if(!it.title||!safeImg(it.image))return;
-    out.push(make(it,{id:"cms-"+String(it.title).toLowerCase().replace(/\s+/g,"-")+"-"+n,sub:""}));
+  if(!vis.length){shelf=DEFAULTS.slice();return;}
+  var out=vis.filter(function(it){return it.title;}).map(function(it,n){
+    return make(it,{id:String(it.title).toLowerCase().replace(/[^a-z0-9]+/g,"-")||("cms-"+n),title:it.title,sub:"",rating:"",img:"images/book-velvet-secrets.webp",pos:"center 30%"});
   });
   shelf=out;
 }
