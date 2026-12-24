@@ -1,0 +1,27 @@
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan="free"] {
+  --bg: #fdf6ec !important;
+  --s1: #fffaf1 !important;
+  --s2: #fbefe0 !important;
+  --s3: #f6e4cf !important;
+  --line: #e6cfa3 !important;
+  --tx: #0b4a52 !important;
+  --mu: #4f6d70 !important;
+  --gold: #a9792a !important;
+  --gold2: #c99a45 !important;
+  --acct: #0d6e70 !important;
+  --c1: #c99a45 !important;
+  --c2: #f06c55 !important;
+  --c3: #e9a15c !important;
+  --bA: #f06c55 !important;
+  --bB: #e9a15c !important;
+  --bC: #f06c55 !important;
+  --a1: #f06c55 !important;
+  --a2: #e9a15c !important;
+  --on: #fff !important;
+  --amb1: transparent !important;
+  --amb2: transparent !important;
+  color-scheme: light !important;
+  --tab: linear-gradient(90deg, #0d6e70, #1b9a98) !important;
+  --hero: linear-gradient(105deg, #fff3dc 0, #f4ecd9 45%, #a9ddd3 100%) !important;
+  --htx: #0b4a52 !important;
+}
