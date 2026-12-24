@@ -152,7 +152,7 @@ html:not(#x):not(#y):not(#z) :is(.btn.gold, .hbtn.main) {
 }
 html:not(#x):not(#y):not(#z) :is(.btn.rose) {
   background:
-    linear-gradient(180deg, #ffffff59, #fff0 52%), linear-gradient(135deg, #f0568c, #b52358) !important;
+    linear-gradient(180deg, #ffffff59, #fff0 52%), linear-gradient(135deg, #c069dd, #8735a3) !important;
   color: #fff !important;
 }
 html:not(#x):not(#y):not(#z) :is(.btn, .hbtn):hover {

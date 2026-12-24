@@ -1,5 +1,5 @@
 html[data-theme="night"] {
-  --tx: #fff7fb !important;
+  --tx: #fcf8fe !important;
   --mu: #c9b8cf !important;
   --bg: #120a14 !important;
   --s1: #1d1220 !important;
@@ -8,10 +8,10 @@ html[data-theme="night"] {
   --line: #4a2e52 !important;
 }
 html[data-theme="night"][data-mood="romantic"] {
-  --tx: #fff2f7 !important;
-  --mu: #e8bfd0 !important;
+  --tx: #fbf4fd !important;
+  --mu: #debfe8 !important;
   --bg: #1a0d18 !important;
-  --s1: #261423 !important;
+  --s1: #221426 !important;
   --s2: #331b30 !important;
 }
 .mut,

@@ -6,28 +6,28 @@ html[data-theme][data-mood] {
   border-radius: var(--radius) !important;
 }
 html[data-theme="night"][data-mood="romantic"] {
-  --tx: #fff2f7 !important;
-  --mu: #e8b8d0 !important;
+  --tx: #fbf4fd !important;
+  --mu: #dcb8e8 !important;
   --bg: #1a0d18 !important;
   --s1: #271424 !important;
   --s2: #331b30 !important;
   --s3: #422341 !important;
   --line: #553055 !important;
-  --acct: #ff8ab0 !important;
-  --a1: #ffc0d8 !important;
-  --a2: #e0457b !important;
-  --gold: #ffc0d8 !important;
-  --rose: #ff8ab0 !important;
-  --on: #3a0a1e !important;
+  --acct: #da99f0 !important;
+  --a1: #ebc8f7 !important;
+  --a2: #b058cd !important;
+  --gold: #ebc8f7 !important;
+  --rose: #da99f0 !important;
+  --on: #2b1034 !important;
   --radius: 26px;
 }
 html[data-theme="night"][data-mood="romantic"] body {
   background-image:
-    radial-gradient(900px 400px at 90% 0%, rgba(255, 192, 216, 0.28), transparent 60%),
-    radial-gradient(700px 400px at 0% 20%, rgba(224, 69, 123, 0.22), transparent 60%) !important;
+    radial-gradient(900px 400px at 90% 0%, rgba(235,200,247, 0.28), transparent 60%),
+    radial-gradient(700px 400px at 0% 20%, rgba(176,88,205, 0.22), transparent 60%) !important;
 }
 html[data-theme="night"][data-mood="romantic"] .btn.gold {
-  background: linear-gradient(135deg, #ffc0d8, #e0457b) !important;
+  background: linear-gradient(135deg, #ebc8f7, #b058cd) !important;
   color: #fff !important;
 }
 html[data-theme="night"][data-mood="romantic"] .card,
@@ -104,11 +104,11 @@ html[data-theme="night"][data-mood="romantic"] .card,
 html[data-theme="night"][data-mood="romantic"] {
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Jost", system-ui, sans-serif;
-  --bA: #ffc0d8;
-  --bB: #ec7fab;
-  --bT: #3a0d24;
+  --bA: #ebc8f7;
+  --bB: #ca8dde;
+  --bT: #2c1334;
   --ov: 50, 12, 40;
-  --hem: #ffc0d8;
+  --hem: #ebc8f7;
   --hbd: 255, 192, 216;
   --hw: 700;
 }
@@ -248,12 +248,12 @@ html[data-theme="heaven"][data-mood="glory"] {
   --a1: #ffd36b;
   --a2: #ff7a9c;
   --on: #3a1405;
-  --rose: #c73866;
+  --rose: #a338c7;
   --amb1: #f6b73c22;
-  --amb2: #e8548a22;
+  --amb2: #ba67d522;
   --c1: #f6b73c;
   --c2: #f2762e;
-  --c3: #e8548a;
+  --c3: #ba67d5;
   --bA: #ffd36b;
   --bC: #ff9a56;
   --bB: #ff7a9c;
@@ -311,31 +311,31 @@ html[data-theme="hell"][data-mood="satan"] :is(h1, h2, h3, .logo, .price, .gc-m,
   font-weight: 400;
 }
 html[data-theme="hell"][data-mood="lust"] {
-  --bg: #17030c;
-  --s1: #270815;
-  --s2: #36101f;
-  --s3: #48182b;
-  --line: #6e2a44;
-  --tx: #ffeef4;
-  --mu: #ffeef4;
-  --gold: #ff4d94;
+  --bg: #110514;
+  --s1: #1d0c23;
+  --s2: #2c1036;
+  --s3: #3c1848;
+  --line: #5d2a6e;
+  --tx: #faf0fd;
+  --mu: #faf0fd;
+  --gold: #c763e9;
   --gold2: #be123c;
-  --acct: #ff86b5;
+  --acct: #d995f0;
   --a1: #be123c;
-  --a2: #9f1239;
+  --a2: #73248d;
   --on: #ffffff;
-  --rose: #ff86b5;
-  --amb1: #ff2e7e22;
-  --amb2: #ff9bc222;
-  --c1: #ff2e7e;
+  --rose: #d995f0;
+  --amb1: #be48e522;
+  --amb2: #e0a8f222;
+  --c1: #be48e5;
   --c2: #e11d48;
-  --c3: #ff9bc2;
+  --c3: #e0a8f2;
   --bA: #be123c;
-  --bC: #db2777;
-  --bB: #9f1239;
+  --bC: #a33ec4;
+  --bB: #73248d;
   --bT: #ffffff;
   --ov: 50, 4, 24;
-  --hem: #ffb3d1;
+  --hem: #e7bcf6;
   --hbd: 255, 179, 209;
   --serif: "Italiana", "Playfair Display", serif;
   --sans: "Raleway", system-ui, sans-serif;

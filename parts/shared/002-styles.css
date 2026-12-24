@@ -8,7 +8,7 @@
   --mu: #a99ab5;
   --gold: #e6b54a;
   --gold2: #b98a12;
-  --rose: #e0457b;
+  --rose: #b058cd;
   --green: #2eb67d;
   --red: #e5484d;
   --blue: #4c7dff;
@@ -33,7 +33,7 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   background-image:
-    radial-gradient(1000px 500px at 85% -10%, rgba(224, 69, 123, 0.16), transparent 60%),
+    radial-gradient(1000px 500px at 85% -10%, rgba(176,88,205, 0.16), transparent 60%),
     radial-gradient(800px 500px at -10% 10%, rgba(230, 181, 74, 0.12), transparent 55%);
   background-attachment: fixed;
 }
@@ -120,7 +120,7 @@ h3 {
   color: #2a1d00;
 }
 .btn.rose {
-  background: linear-gradient(135deg, #f0568c, #b52358);
+  background: linear-gradient(135deg, #c069dd, #8735a3);
   color: #fff;
 }
 .btn.line {
@@ -333,7 +333,7 @@ main.pub {
   gap: 6px;
   padding: 5px 12px;
   border: 1.5px solid var(--rose);
-  color: #ffb3ce;
+  color: #e7bcf6;
   border-radius: 99px;
   font-size: 12px;
   font-weight: 800;
@@ -844,9 +844,9 @@ main.pub {
   font-size: 13px;
 }
 .like.on {
-  background: #e0457b2e;
+  background: #b058cd2e;
   border-color: var(--rose);
-  color: #ffb3ce;
+  color: #e7bcf6;
 }
 .like.on .i {
   fill: var(--rose);
@@ -967,7 +967,7 @@ main.pub {
 }
 .b.out {
   justify-self: end;
-  background: linear-gradient(135deg, #f0568c, #b52358);
+  background: linear-gradient(135deg, #c069dd, #8735a3);
   color: #fff;
   border-bottom-right-radius: 4px;
 }
@@ -1305,7 +1305,7 @@ main.pub {
   font-size: 13px;
 }
 .upsell {
-  background: linear-gradient(135deg, #a66bff2e, #e0457b24);
+  background: linear-gradient(135deg, #a66bff2e, #b058cd24);
   border-color: var(--pur);
 }
 .lnk {

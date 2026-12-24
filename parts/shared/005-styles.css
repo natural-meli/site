@@ -41,18 +41,18 @@ html[data-theme="night"][data-mood="romantic"] {
   --bg: #1a0d18;
   --s1: #2a1627;
   --s2: #371e33;
-  --s3: #462841;
+  --s3: #3f2846;
   --line: #644060;
-  --tx: #fff0f7;
-  --mu: #dcb6ce;
-  --gold: #f28ab5;
-  --gold2: #c4568a;
-  --acct: #ffaacd;
-  --a1: #ffc0d8;
-  --a2: #ec7fab;
-  --on: #3a0a22;
-  --rose: #ff8fb8;
-  --amb1: #ff78ae3d;
+  --tx: #faf2fd;
+  --mu: #d3b6dc;
+  --gold: #d297e5;
+  --gold2: #a856c4;
+  --acct: #e4b5f4;
+  --a1: #ebc8f7;
+  --a2: #ca8dde;
+  --on: #2b1034;
+  --rose: #dc9df1;
+  --amb1: #d589ee3d;
   --amb2: #a06bff2e;
   color-scheme: dark;
   --ok: #7be0b2;
@@ -157,7 +157,7 @@ body:before {
 }
 .btn.rose,
 .b.out {
-  background: linear-gradient(135deg, #a8455f, #76243e);
+  background: linear-gradient(135deg, #a8455f, #622476);
   color: #fff;
 }
 .btn.line,
@@ -418,9 +418,9 @@ html[data-theme][data-mood] .foot :is(.mut, p, button, b) {
   fill: #fff0a8;
 }
 .ib.mail {
-  background: #0f766e;
+  background: #57196c;
   color: #fff;
-  border-color: #0b5d57;
+  border-color: #441355;
 }
 .sbar {
   position: sticky;
@@ -480,7 +480,7 @@ html.nm-standalone main {
   min-height: 50px;
 }
 .ib.mail.on {
-  box-shadow: 0 0 0 3px color-mix(in srgb, #0f766e 35%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, #57196c 35%, transparent);
   filter: brightness(1.12);
 }
 .ib em {

@@ -5,7 +5,7 @@ html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] #
   -webkit-text-fill-color: var(--on) !important;
 }
 html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] #app .idc .av {
-  background: #cfe6df !important;
+  background: #dfd1e4 !important;
   box-shadow: 0 0 0 3px #e8bd62 !important;
 }
 html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] .dsh-tabs {

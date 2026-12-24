@@ -4,24 +4,24 @@ html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #le
   --s2: #fbefe0 !important;
   --s3: #f6e4cf !important;
   --line: #e6cfa3 !important;
-  --tx: #173f3a !important;
-  --mu: #4f6d70 !important;
+  --tx: #331b3b !important;
+  --mu: #66526d !important;
   --gold: #a9792a !important;
   --gold2: #c99a45 !important;
-  --acct: #0d6e70 !important;
-  --a1: #0f766e !important;
-  --a2: #173f3a !important;
+  --acct: #521766 !important;
+  --a1: #57196c !important;
+  --a2: #331b3b !important;
   --on: #fff !important;
   --rose: #d4503a !important;
   --c1: #c99a45 !important;
   --c2: #f06c55 !important;
   --c3: #e9a15c !important;
-  --bA: #0f766e !important;
-  --bB: #173f3a !important;
-  --bC: #0f766e !important;
+  --bA: #57196c !important;
+  --bB: #331b3b !important;
+  --bC: #57196c !important;
   color-scheme: light !important;
   background: #fdf5ea !important;
-  color: #173f3a !important;
+  color: #331b3b !important;
 }
 html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7)
   #legalPage
@@ -53,7 +53,7 @@ html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7) #le
 html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7)
   #legalPage
   button:is(.on, .active, [aria-selected="true"], [aria-current], [aria-pressed="true"]) {
-  background: #173f3a !important;
+  background: #331b3b !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }

@@ -1,5 +1,5 @@
 html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] #app .room-toggle {
-  background: linear-gradient(100deg, #06343b 10%, #0d6e70 45%, #d8894a 80%, #f7c77a) !important;
+  background: linear-gradient(100deg, #2b0b36 10%, #521766 45%, #d8894a 80%, #f7c77a) !important;
   border: 1.5px solid #c99a45 !important;
 }
 html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] #app .room-toggle *,
@@ -10,7 +10,7 @@ html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] #
   text-shadow: 0 1px 4px #0008 !important;
 }
 html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] #app .live-card {
-  background: linear-gradient(100deg, #06343b 15%, #0d6e70 50%, #e9824f 90%, #f7b56a) !important;
+  background: linear-gradient(100deg, #2b0b36 15%, #521766 50%, #e9824f 90%, #f7b56a) !important;
   border: 1.5px solid #c99a45 !important;
   box-shadow: 0 10px 22px #0003 !important;
 }

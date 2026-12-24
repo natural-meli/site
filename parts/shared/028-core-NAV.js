@@ -131,8 +131,8 @@ let ROOMS = [
     perks: ["Group show and event access", "Limited ticket availability", "Time-limited sessions"],
     action: "live",
     cta: "View show schedule",
-    base: "rgba(38,125,145,.28)",
-    glow: "rgba(75,210,219,.4)",
+    base: "rgba(113,49,134,.28)",
+    glow: "rgba(176,89,205,.4)",
   },
   {
     id: "afterhours",
@@ -190,9 +190,9 @@ function roomSection() {
   return `<section class="room-section" id="roomSection"><button class="room-toggle" type="button" data-act="roomtoggle" aria-expanded="false"><span><strong>Room</strong><small>Choose your space · ${ROOMS.length} experiences</small></span><span class="chev">⌄</span></button><div class="room-drop"><div class="room-controls"><span>Slide to explore rooms</span><div class="room-arrows"><button type="button" data-act="roomscroll" data-dir="-1" aria-label="Previous rooms">‹</button><button type="button" data-act="roomscroll" data-dir="1" aria-label="Next rooms">›</button></div></div><div class="room-track" id="roomTrack">${ROOMS.map((e, t) => `<button class="room-card" type="button" data-room="${e.id}" style="--room-base:${e.base};--room-glow:${e.glow}"><span class="room-no">ROOM 0${t + 1} · ${e.tag}</span><span class="room-icon">${e.icon}</span><h3>${e.name}</h3><p>${e.desc}</p><span class="room-enter">EXPLORE ROOM <b>↗</b></span></button>`).join("")}</div></div></section>`;
 }
 function viewRooms(e) {
-  return `<main><div class="wrap">${banners(e)}<h2 style="font-size:28px;margin-bottom:4px">Room</h2><p class="mut" style="margin-bottom:14px">Choose your space · ${ROOMS.length} experiences</p><div class="room-section open rm-page" id="roomSection"><div class="room-drop"><div class="room-track rm-stack" id="roomTrack">${ROOMS.map((t, a) => `<button class="room-card" type="button" data-room="${t.id}" style="--room-base:${t.base};--room-glow:${t.glow}"><span class="room-no">ROOM 0${a + 1} · ${t.tag}</span><span class="room-icon">${t.icon}</span><h3>${t.name}</h3><p>${t.desc}</p><span class="room-enter">EXPLORE ROOM <b>↗</b></span></button>`).join("")}</div></div></div></div></main>`;
+  return `<main><div class="wrap">${banners(e)}<h2 style="font-size:28px;margin-bottom:4px">Room</h2><p class="mut" style="margin-bottom:14px">Choose your space · ${ROOMS.length} experiences</p><div class="room-section open rm-page" id="roomSection"><div class="room-drop"><div class="room-track rm-stack" id="roomTrack">${ROOMS.map((t, a) => `<button class="room-card" type="button" data-room="${t.id}" style="--room-base:${t.base};--room-glow:${t.glow}"><span class="room-no">ROOM 0${a + 1} · ${t.tag}</span><span class="room-icon">${t.icon}</span><h3>${t.name}</h3><p>${t.desc}</p><span class="room-enter">EXPLORE ROOM <b>↗</b></span></button><a class="btn line full" style="text-decoration:none" href="room-chat.html?room=${t.id}">💬 Chat · ${t.name}</a>`).join("")}</div></div></div></div></main>`;
 }
 function viewRoom(e) {
   const t = ROOMS.find((a) => a.id === S.room) || ROOMS[0];
-  return `<main><div class="wrap">${banners(e)}<button class="btn line sm" data-go="rooms" style="margin-bottom:13px">← Back to rooms</button><section class="room-detail" style="--room-base:${t.base};background:radial-gradient(circle at 90% 5%,${t.glow},transparent 48%),linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035))"><div class="eyebrow">${t.tag}</div><div class="room-icon">${t.icon}</div><h2>${t.name}</h2><p>${t.detail}</p><div class="room-perks">${t.perks.map((a) => `<div>✦ &nbsp;${a}</div>`).join("")}</div><button class="btn gold full" data-go="${t.action}">${t.cta} &nbsp; →</button></section></div></main>`;
+  return `<main><div class="wrap">${banners(e)}<button class="btn line sm" data-go="rooms" style="margin-bottom:13px">← Back to rooms</button><section class="room-detail" style="--room-base:${t.base};background:radial-gradient(circle at 90% 5%,${t.glow},transparent 48%),linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035))"><div class="eyebrow">${t.tag}</div><div class="room-icon">${t.icon}</div><h2>${t.name}</h2><p>${t.detail}</p><a class="btn gold full" style="margin-bottom:12px;text-decoration:none" href="room-chat.html?room=${t.id}">💬 Open room chat</a><div class="room-perks">${t.perks.map((a) => `<div>✦ &nbsp;${a}</div>`).join("")}</div><button class="btn gold full" data-go="${t.action}">${t.cta} &nbsp; →</button></section></div></main>`;
 }

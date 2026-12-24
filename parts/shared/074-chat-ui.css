@@ -103,7 +103,7 @@ html:not(#x):not(#y):not(#z):not(#w) #pop[data-name="chat"] {
   font-size: 12.5px;
   font-weight: 800;
   color: var(--on, #fff);
-  background: linear-gradient(135deg, var(--a1, #f0568c), var(--a2, #b52358));
+  background: linear-gradient(135deg, var(--a1, #c069dd), var(--a2, #8735a3));
   border: 1.5px solid transparent;
 }
 .cm-set,
@@ -171,7 +171,7 @@ button.cm-srow:hover {
   background: var(--mu);
 }
 .cm-sw[aria-checked="true"] {
-  background: linear-gradient(135deg, var(--a1, #f0568c), var(--a2, #b52358));
+  background: linear-gradient(135deg, var(--a1, #c069dd), var(--a2, #8735a3));
   border-color: transparent;
 }
 .cm-sw[aria-checked="true"] i {
@@ -236,7 +236,7 @@ button.cm-srow:hover {
   border-bottom-left-radius: 5px;
 }
 .cm-row.out .cm-b {
-  background: linear-gradient(135deg, var(--a1, #f0568c), var(--a2, #b52358));
+  background: linear-gradient(135deg, var(--a1, #c069dd), var(--a2, #8735a3));
   color: var(--on, #fff);
   border-bottom-right-radius: 5px;
 }
@@ -407,7 +407,7 @@ button.cm-srow:hover {
   place-items: center;
   font-size: 18px;
   color: var(--on, #fff);
-  background: linear-gradient(135deg, var(--a1, #f0568c), var(--a2, #b52358));
+  background: linear-gradient(135deg, var(--a1, #c069dd), var(--a2, #8735a3));
 }
 .cmf .cm-in:not(.has) [data-act="sendmsg"] {
   display: none;
