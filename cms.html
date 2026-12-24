@@ -779,7 +779,7 @@ function editMember(r) {
 const NAV = [
   ['', [['dashboard','Overview','home']]],
   ['Content', [['content','Content Studio','file']]],
-  ['Site', [['sitesettings','Site Settings','settings'],['homepage','Home Page','brush'],['advertisements','Advertisements','megaphone'],['pages','Pages','scroll'],['live-shows','Live Shows','live'],['cloud9-keys','Cloud9 Room','cloud'],['inbox','Messages','inbox']]],
+  ['Site', [['sitesettings','Site Settings','settings'],['homepage','Home Page','brush'],['advertisements','Advertisements','megaphone'],['pages','Pages','scroll'],['live-shows','Live Shows','live'],['live-rooms','Live Rooms','live'],['cloud9-keys','Cloud9 Room','cloud'],['inbox','Messages','inbox']]],
   ['Members', [['members','Members','users'],['gift','Gift Tokens','gift'],['plans','Membership Plans','layers'],['comments','Comments','chat'],['appeals','Appeals','shield']]],
   ['Payments', [['checkout','Payment Options','card'],['paygate','Paygate','wallet'],['payment-methods','Payment Methods','card'],['payment-requests','Payment Requests','receipt'],['token-packages','Token Packages','dollar'],['feature-prices','Feature Prices','tag'],['wallet-transactions','Wallet History','clock']]],
   ['Marketing', [['campaigns','Campaigns','megaphone'],['notifications','Notifications','bell'],['instructions','Instructions','scroll']]],
@@ -1378,5 +1378,6 @@ const tick = () => { const d = new Date(); $('#clk').textContent = d.toLocaleTim
 tick(); setInterval(tick, 1000);
 
 </script>
+<script src="cms-rooms.js"></script>
 </body>
 </html>
