@@ -1,15 +1,14 @@
 /* Natural MELI — books: default shelf, card builder, drag-to-scroll and a subtle press effect.
-   Photo books (the woman's pictures) can be replaced from the CMS (stories.items); artwork books always stay in between. */
+   Covers are fixed in DEFAULTS. */
 (function(){
 "use strict";
 var DEFAULTS=[
- {id:"midnight-whispers",rating:"4",kind:"photo",title:"Midnight Whispers",sub:"Some desires are only spoken in the dark.",img:"images/story-1.webp",pos:"14% 30%",tier:"Regular",access:"FREE TEASER"},
+ {id:"midnight-whispers",rating:"4",kind:"photo",title:"Midnight Whispers",sub:"Some desires are only spoken in the dark.",img:"images/story-1.webp",tier:"Regular",access:"FREE TEASER"},
  {id:"masked-desires",rating:"5",kind:"art",title:"Masked Desires",sub:"A masquerade, a stranger, a secret kept.",img:"images/book-masked-desires.webp",tier:"Premium",access:"FULL STORY"},
- {id:"behind-the-mask",rating:"5",kind:"photo",title:"Behind The Mask",sub:"A night of candlelight. A secret waiting to unfold.",img:"images/story-2.webp",pos:"14% 30%",tier:"VIP",access:"FULL STORY"},
+ {id:"behind-the-mask",rating:"5",kind:"photo",title:"Behind The Mask",sub:"A night of candlelight. A secret waiting to unfold.",img:"images/story-2.webp",tier:"VIP",access:"FULL STORY"},
  {id:"forbidden-flirts",rating:"4",kind:"art",title:"Forbidden Flirts",sub:"Some rules were made to be bent.",img:"images/book-forbidden-flirts.webp",tier:"Regular",access:"FREE TEASER"},
- {id:"touch-of-temptation",rating:"4.5",kind:"photo",title:"Touch Of Temptation",sub:"One journey. One night. A memory that lingers.",img:"images/story-3.webp",pos:"14% 30%",tier:"VIP",access:"EXCLUSIVE"},
- {id:"velvet-secrets",rating:"4.5",kind:"art",title:"Velvet Secrets",sub:"Behind the lace, every secret has a pulse.",img:"images/book-velvet-secrets.webp",tier:"VIP",access:"FULL STORY"},
- {id:"coming-soon",rating:"",kind:"photo",title:"Coming Soon",sub:"A new story is on the way.",img:"images/gallery-5.webp",pos:"center 30%",tier:"Premium",access:"FULL STORY"}
+ {id:"touch-of-temptation",rating:"4.5",kind:"photo",title:"Touch Of Temptation",sub:"One journey. One night. A memory that lingers.",img:"images/story-3.webp",tier:"VIP",access:"EXCLUSIVE"},
+ {id:"velvet-secrets",rating:"4.5",kind:"art",title:"Velvet Secrets",sub:"Behind the lace, every secret has a pulse.",img:"images/book-velvet-secrets.webp",tier:"VIP",access:"FULL STORY"}
 ];
 var shelf=DEFAULTS.slice();
 var ICON={Regular:"♧",Premium:"❖",VIP:"♛"};
@@ -36,7 +35,7 @@ function build(b){
      '<span class="nm-chip '+cls+'">'+ICON[tier]+' '+esc(tier.toUpperCase())+'</span>'+
      '<div class="nm-book-cover">'+
        '<img src="'+esc(safeImg(b.img))+'" alt="'+(b.kind==="art"?esc(b.title)+" book cover":"")+'" draggable="false" loading="lazy" decoding="async"'+(b.pos?' style="object-position:'+esc(b.pos)+'"':"")+'>'+
-       (b.kind==="art"?"":'<div class="nm-grade"></div><div class="nm-title"><h3>'+esc(String(b.title||"").toUpperCase())+'</h3><span class="rule">♥</span></div>')+
+       (b.kind==="art"?"":'<div class="nm-title"><h3>'+esc(b.title)+'</h3><span class="rule" aria-hidden="true">❦</span></div>')+
      '</div>'+
    '</div>'+
    '<div class="nm-cap">'+
@@ -109,22 +108,21 @@ function render(track){
   shelf.forEach(function(b){track.appendChild(build(b));});
 }
 
-/* CMS: the first 3 posted books take the place of the photo books; every further book is added at the end */
+/* The six covers above always stay. New books posted in the CMS are added after them, never in their place. */
 function applyCms(items){
   if(!Array.isArray(items))return;
-  var vis=items.filter(function(x){return x&&x.visible!==false;}),k=0;
-  function make(it,b){
-    var t=/vip/i.test(it.tier)?"VIP":/prem/i.test(it.tier)?"Premium":"Regular",img=safeImg(it.image);
-    var r=it.rating==null||it.rating===""?b.rating:it.rating;
-    return {id:b.id,kind:it.cover==="art"&&img?"art":"photo",title:it.title||b.title,sub:String(it.text||it.description||b.sub||"").replace(/\n/g," "),
-      author:it.author||"",rating:r,img:img||b.img,pos:img?"center 30%":b.pos,tier:t,
-      access:String(it.accessLabel||"").replace(/^.*·\s*/,"")||(t==="Regular"?"FREE TEASER":"FULL STORY")};
-  }
-  if(!vis.length){shelf=DEFAULTS.slice();return;}
-  var out=vis.filter(function(it){return it.title;}).map(function(it,n){
-    return make(it,{id:String(it.title).toLowerCase().replace(/[^a-z0-9]+/g,"-")||("cms-"+n),title:it.title,sub:"",rating:"",img:"images/book-velvet-secrets.webp",pos:"center 30%"});
+  var key=function(t){return String(t||"").trim().toLowerCase();};
+  var seen=DEFAULTS.map(function(b){return key(b.title);});
+  shelf=DEFAULTS.slice();
+  items.forEach(function(it){
+    var img=it&&safeImg(it.image),k=it&&key(it.title);
+    if(!img||!k||it.visible===false||seen.indexOf(k)>-1)return;
+    seen.push(k);
+    var t=/vip/i.test(it.tier)?"VIP":/prem/i.test(it.tier)?"Premium":"Regular";
+    shelf.push({id:k.replace(/[^a-z0-9]+/g,"-"),kind:it.cover==="art"?"art":"photo",title:it.title,img:img,tier:t,author:it.author||"",rating:it.rating||"",
+      sub:String(it.text||it.description||"").replace(/\n/g," "),
+      access:String(it.accessLabel||"").replace(/^.*·\s*/,"")||(t==="Regular"?"FREE TEASER":"FULL STORY")});
   });
-  shelf=out;
 }
 
 window.NM_BOOKS={
