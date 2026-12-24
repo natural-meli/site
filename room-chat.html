@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Room chat · Natural MELI</title>
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{display:flex;flex-direction:column;height:100dvh;background:radial-gradient(circle at 90% 0,var(--g),transparent 55%),#0d0a10;color:#f4edf7;font:15px system-ui,sans-serif}
+header{display:flex;gap:12px;align-items:center;padding:max(12px,env(safe-area-inset-top)) 14px 12px;border-bottom:1px solid #ffffff1c}
+header a{color:inherit;text-decoration:none;font-size:22px}header b{display:block}header small,#rule{color:#a99ab5;font-size:12px}
+#rule{text-align:center;padding:8px 16px}
+#feed{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;align-self:flex-start;background:#ffffff12;border-radius:16px;padding:8px 12px;overflow-wrap:anywhere}
+.m b{display:block;font-size:12px;color:var(--a)}.m.me{align-self:flex-end;background:var(--b)}.m.me b{color:#fff}
+.m.host{border:1px solid var(--a)}.empty{margin:auto;text-align:center;color:#a99ab5}
+#note{min-height:18px;padding:0 16px;font-size:12px;color:#fda4af}
+form{display:flex;gap:8px;padding:8px 12px max(12px,env(safe-area-inset-bottom))}
+input,button{font:inherit;border:0;border-radius:99px;padding:12px 16px}
+input{flex:1;min-width:0;background:#ffffff14;color:#fff;font-size:16px}button{background:var(--b);color:#fff;font-weight:700}button:disabled{opacity:.4}
+.velvet .m{border-radius:22px 22px 22px 4px}.velvet header{background:#8a563755}
+.noir{font-family:Georgia,serif;background:#050505}.noir header{justify-content:center;border-color:#c9a45c}.noir .m{max-width:100%;align-self:stretch;background:none;border:0;border-bottom:1px solid #c9a45c44;border-radius:0;font-style:italic}.noir .m b{color:#c9a45c}.noir input,.noir button{border-radius:2px}.noir button{background:#c9a45c;color:#111}
+.mirage header{margin:10px;border:2px dashed var(--a);border-radius:14px;text-transform:uppercase}.mirage .m{align-self:center;text-align:center;border-radius:8px;background:#7de3e014}
+.afterhours{background:#08000c}.afterhours .m{border-radius:4px;background:#150018;border-left:3px solid #ff2d9b;box-shadow:0 0 14px #ff2d9b33}.afterhours header b{text-shadow:0 0 12px #ff2d9b;letter-spacing:.15em}
+.vault{font-family:ui-monospace,monospace;background:#14110b}.vault #feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));align-content:start}.vault .m{max-width:none;align-self:stretch;background:#e8dcc0;color:#2a2112;border-radius:3px;border-top:6px solid #7a5c20}.vault .m b{color:#7a5c20}.vault .empty{grid-column:1/-1}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px}#chips button{flex:none;padding:7px 12px;font-size:13px}
+</style><link rel="stylesheet" href="/final.css?v=3">
+</head><body>
+<header><a href="app.html" aria-label="Back">‹</a><div><b id="name"></b><small id="sub"></small></div></header>
+<p id="rule"></p><main id="feed"></main><div id="note" role="status"></div><div id="chips"></div>
+<form id="f"><input id="t" maxlength="240" autocomplete="off" aria-label="Message"><button>Send</button></form>
+<script>
+(()=>{
+const R={
+velvet:['✦ Velvet Lounge','Open to every member','Everyone can read this room. Be kind.','Say hello to the lounge…','#f4b37d','#8a5637'],
+noir:['♛ Noir Suite','Private · one to one','Only you and the creator see this chat.','Write privately…','#c6a4ff','#5b3fa0'],
+mirage:['✧ Mirage Room','Group · ticket show','Live group chat for ticket holders.','Join the show chat…','#7de3e0','#14666d'],
+afterhours:['☾ After Hours','PPV · exclusive','Talk about releases and custom requests.','Ask or request something…','#ff8abd','#9d2860'],
+vault:['⬡ The Vault','Fan club · archive','Fan club talk. Members see each other’s messages.','Share with the club…','#e6c58f','#7a5c20']};
+const id=new URLSearchParams(location.search).get('room'),room=R[id]?id:'velvet',c=R[room],solo=room==='noir';
+const $=x=>document.getElementById(x),API=String(window.NM_API_BASE||'https://api.melinatural.com').replace(/\/+$/,'');
+let token='';try{token=sessionStorage.getItem('nm_api_token')||''}catch(e){}
+if(!token)return location.replace('app.html');
+$('name').textContent=c[0];$('sub').textContent=c[1];$('rule').textContent=c[2];$('t').placeholder=c[3];
+document.body.className=room;
+({velvet:['👋 Hello everyone','💖','🔥'],noir:['I would like to book a private session'],mirage:['👏','🎉'],afterhours:['Custom request: ']}[room]||[]).forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>{$('t').value=q;$('t').focus()};$('chips').append(b)});
+document.body.style.cssText=`--a:${c[4]};--b:${c[5]};--g:${c[5]}66`;
+const base='/api/rooms/'+room,btn=$('f').querySelector('button');
+async function api(path,body){
+ const r=await fetch(API+path,{method:body?'POST':'GET',cache:'no-store',headers:{Authorization:'Bearer '+token,...(body&&{'Content-Type':'application/json'})},body:body&&JSON.stringify(body)});
+ const j=await r.json().catch(()=>({}));
+ if(r.status===401)location.replace('app.html');
+ if(!r.ok)throw Object.assign(new Error(j.message||'Something went wrong.'),{status:r.status});
+ return j}
+let sig=null,busy=false;
+function el(tag,cls,text){const n=document.createElement(tag);n.className=cls;n.textContent=text;return n}
+async function poll(){
+ if(busy||document.hidden)return;busy=true;
+ try{
+  const d=await api(base),list=d.messages||[],s=JSON.stringify(list.map(m=>[m.id,m.text])),feed=$('feed');
+  btn.disabled=false;
+  if($('note').textContent==='Reconnecting…')$('note').textContent='';
+  if(!solo&&d.viewers!=null)$('sub').textContent=c[1]+' · '+d.viewers+' here';
+  if(s!==sig){sig=s;
+   const end=feed.scrollHeight-feed.scrollTop-feed.clientHeight<80;
+   feed.replaceChildren(...list.map(m=>{
+    const host=m.from==='host',me=solo&&!host;
+    const row=el('div','m'+(me?' me':host?' host':''),'');
+    row.append(el('b','',me?'You':host?(m.name||'Natural MELI')+' · host':m.name||'Member'),document.createTextNode(m.text||'📎 Attachment — open Messages to view'));
+    return row}));
+   if(!list.length)feed.append(el('p','empty','No messages yet. Start the conversation.'));
+   if(end)feed.scrollTop=feed.scrollHeight;
+   }
+ }catch(e){
+  // A brief network or server problem keeps the messages already on screen.
+  if(sig!==null&&(!e.status||e.status>=500)){$('note').textContent='Reconnecting…';busy=false;return}
+  btn.disabled=true;
+  const p=el('p','empty',e.status===404?'This room’s chat is not open yet.':e.message);
+  if(e.status===402){const b=el('button','','Unlock with tokens');b.onclick=async()=>{b.disabled=true;try{await api(base+'/pass',{});await poll()}catch(x){$('note').textContent=x.message;b.disabled=false}};p.append(document.createElement('br'),b)}
+  if(sig!==e.message){if(e.status===403){const a=el('a','','Upgrade my plan');a.href='app.html#upgrade';a.style.color='var(--a)';p.append(document.createElement('br'),a)}
+  $('feed').replaceChildren(p);sig=e.message}}
+ busy=false}
+$('f').onsubmit=async e=>{e.preventDefault();const text=$('t').value.trim();if(!text||btn.disabled)return;
+ $('t').value='';$('note').textContent='';
+ try{await api(base+'/messages',{text});await poll()}
+ catch(err){$('t').value=text;$('note').textContent=err.message}};
+btn.disabled=true;poll();setInterval(poll,4000);
+})();
+</script></body></html>

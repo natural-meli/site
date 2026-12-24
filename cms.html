@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071655">
+<script>(function(){var ids=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],dark={jan:1,oct:1,dec:1},s={};try{s=JSON.parse(localStorage.getItem('nm_theme')||'{}')||{}}catch(e){}
+var id=(s.auto===false&&ids.indexOf(s.id)>-1)?s.id:ids[new Date().getMonth()],h=document.documentElement;h.setAttribute('data-theme',id);if(dark[id])h.setAttribute('data-mode','dark')})()</script>
+<title>Natural Meli — Control Centre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   NATURAL MELI CONTROL CENTRE — "Royal Ledger"
+   Deep-navy rail, ivory working surface, gold rules, serif headlines.
+   All colours come from the 12 monthly themes. Static only: no blur,
+   no looping animation, so it stays fast on every phone.
+   ===================================================================== */
+:root,html[data-theme="jan"]{--b9:#05060f;--b8:#0d1230;--b7:#161d4d;--b6:#2a3a9c;--gold:#F2CF6B;--gold2:#F2CF6B;--goldsoft:#FFF1C6;--bg:#07091a;--ivory:#121733;--ink:#F4F1E4;--muted:#A8AFCB;--line:#2B3260;--tile:#1b2250;--surface:#0f1430;--bd:#2B3260;--head:#FFE9A8;--link:#F2CF6B;--track:#2B3260;--field-bd:#3d4784;--o1:#2a3a9c;--o2:#F2CF6B;--o3:#0d1230;--mesh:radial-gradient(900px 520px at 100% -5%,#F2CF6B38,transparent 62%),radial-gradient(800px 520px at -5% 105%,#5B6CFF30,transparent 62%);--strip:linear-gradient(90deg,#F2CF6B,#fff,#F2CF6B,#7C8CFF,#F2CF6B);}
+html[data-theme="feb"]{--b9:#3a0620;--b8:#5c0a33;--b7:#7c1045;--b6:#9a1655;--gold:#FFB8CB;--gold2:#A3174F;--goldsoft:#FFE3EA;--bg:#FBEFF2;--ivory:#FFF7F9;--ink:#3A0A22;--muted:#7A5565;--line:#EBCFD8;--tile:#FCE3EA;--surface:#FFFFFF;--bd:#EBCFD8;--head:var(--b7);--link:var(--b6);--o1:#9a1655;--o2:#FFB8CB;--o3:#5c0a33;--mesh:radial-gradient(900px 520px at 100% -5%,#FB718538,transparent 62%),radial-gradient(800px 520px at -5% 105%,#F59EBB30,transparent 62%);--strip:linear-gradient(90deg,#FF7A9C,#fff,#FF7A9C,#FFB8CB,#FF7A9C);}
+html[data-theme="mar"]{--b9:#06352a;--b8:#0a4d3c;--b7:#0f6650;--b6:#137a60;--gold:#FFC1D9;--gold2:#B02A63;--goldsoft:#FFE6F0;--bg:#F3F7F2;--ivory:#FAFCF8;--ink:#12332A;--muted:#58756A;--line:#D6E6DD;--tile:#E1F2EA;--surface:#FFFFFF;--bd:#D6E6DD;--head:var(--b7);--link:var(--b6);--o1:#137a60;--o2:#FFC1D9;--o3:#0a4d3c;--mesh:radial-gradient(900px 520px at 100% -5%,#FFB7D138,transparent 62%),radial-gradient(800px 520px at -5% 105%,#34D39930,transparent 62%);}
+html[data-theme="apr"]{--b9:#10243d;--b8:#1a3a5e;--b7:#25507f;--b6:#2f66a3;--gold:#A9E4D2;--gold2:#1E7F66;--goldsoft:#DDF6EE;--bg:#EDF2F7;--ivory:#F7FAFD;--ink:#12263F;--muted:#53677F;--line:#D3DDE8;--tile:#E1EAF5;--surface:#FFFFFF;--bd:#D3DDE8;--head:var(--b7);--link:var(--b6);--o1:#2f66a3;--o2:#A9E4D2;--o3:#1a3a5e;--mesh:radial-gradient(900px 520px at 100% -5%,#60A5FA38,transparent 62%),radial-gradient(800px 520px at -5% 105%,#6EE7B730,transparent 62%);}
+html[data-theme="may"]{--b9:#2d1b4e;--b8:#43296f;--b7:#5a3a90;--b6:#6e4aa8;--gold:#F7DE6B;--gold2:#7D5F00;--goldsoft:#FFF4BF;--bg:#F4F1FA;--ivory:#FAF8FE;--ink:#271845;--muted:#675A85;--line:#DDD5EE;--tile:#ECE5F8;--surface:#FFFFFF;--bd:#DDD5EE;--head:var(--b7);--link:var(--b6);--o1:#6e4aa8;--o2:#F7DE6B;--o3:#43296f;--mesh:radial-gradient(900px 520px at 100% -5%,#B79CED38,transparent 62%),radial-gradient(800px 520px at -5% 105%,#F7DE6B30,transparent 62%);}
+html[data-theme="jun"]{--b9:#5c2300;--b8:#7d3000;--b7:#9a3f00;--b6:#b84f00;--gold:#FFE08A;--gold2:#A24500;--goldsoft:#FFF0C7;--bg:#FFF6E3;--ivory:#FFFBF0;--ink:#4A2200;--muted:#85613A;--line:#F0DAB0;--tile:#FFEAC2;--surface:#FFFFFF;--bd:#F0DAB0;--head:var(--b7);--link:var(--b6);--o1:#b84f00;--o2:#FFE08A;--o3:#7d3000;--mesh:radial-gradient(900px 520px at 100% -5%,#FBBF2438,transparent 62%),radial-gradient(800px 520px at -5% 105%,#FB923C30,transparent 62%);}
+html[data-theme="jul"]{--b9:#00323a;--b8:#00505c;--b7:#007283;--b6:#008a9b;--gold:#FF9E80;--gold2:#B83D1E;--goldsoft:#FFE1D6;--bg:#E8F6F5;--ivory:#F4FCFB;--ink:#06303A;--muted:#4A6F73;--line:#C6E4E2;--tile:#D5F0EE;--surface:#FFFFFF;--bd:#C6E4E2;--head:var(--b7);--link:var(--b6);--o1:#008a9b;--o2:#FF9E80;--o3:#00505c;--mesh:radial-gradient(900px 520px at 100% -5%,#22D3EE38,transparent 62%),radial-gradient(800px 520px at -5% 105%,#FF8A7530,transparent 62%);}
+html[data-theme="aug"]{--b9:#2b0b2e;--b8:#4d1245;--b7:#7a1a5a;--b6:#a02266;--gold:#FFB35C;--gold2:#B5470C;--goldsoft:#FFE0BD;--bg:#FBEFE8;--ivory:#FFF8F3;--ink:#3A1031;--muted:#7C5568;--line:#EFD3C6;--tile:#FDE2D4;--surface:#FFFFFF;--bd:#EFD3C6;--head:var(--b7);--link:var(--b6);--o1:#a02266;--o2:#FFB35C;--o3:#4d1245;--mesh:radial-gradient(900px 520px at 100% -5%,#F43F8E38,transparent 62%),radial-gradient(800px 520px at -5% 105%,#FFB35C30,transparent 62%);}
+html[data-theme="sep"]{--b9:#27300f;--b8:#3d4a14;--b7:#55681b;--b6:#6b8222;--gold:#F0C24B;--gold2:#7B5A00;--goldsoft:#FBEBB8;--bg:#F5F2E1;--ivory:#FBFAEE;--ink:#252C0C;--muted:#677044;--line:#DFE2BE;--tile:#ECEFCB;--surface:#FFFFFF;--bd:#DFE2BE;--head:var(--b7);--link:var(--b6);--o1:#6b8222;--o2:#F0C24B;--o3:#3d4a14;--mesh:radial-gradient(900px 520px at 100% -5%,#E3B34138,transparent 62%),radial-gradient(800px 520px at -5% 105%,#9CB34A30,transparent 62%);}
+html[data-theme="oct"]{--b9:#08040d;--b8:#1a0d29;--b7:#2d1646;--b6:#4a2370;--gold:#FF8A1F;--gold2:#FF8A1F;--goldsoft:#FFD9B0;--bg:#0f0816;--ivory:#1b1026;--ink:#F6EBDD;--muted:#B9A5C6;--line:#3A2350;--tile:#26163A;--surface:#170d22;--bd:#3A2350;--head:#FFB066;--link:#FF9A3C;--track:#3A2350;--field-bd:#55337a;--o1:#4a2370;--o2:#FF8A1F;--o3:#1a0d29;--mesh:radial-gradient(900px 520px at 100% -5%,#FF8A1F38,transparent 62%),radial-gradient(800px 520px at -5% 105%,#8B5CF630,transparent 62%);--strip:linear-gradient(90deg,#FF8A1F,#A855F7,#FF8A1F,#FFD9B0,#FF8A1F);}
+html[data-theme="nov"]{--b9:#2a1409;--b8:#4a2412;--b7:#6d3a1d;--b6:#8a4b25;--gold:#E8A365;--gold2:#8A4B1E;--goldsoft:#F8DDBF;--bg:#F4ECE4;--ivory:#FBF6F0;--ink:#2E1709;--muted:#7A6150;--line:#E4D2C0;--tile:#F1E1D0;--surface:#FFFFFF;--bd:#E4D2C0;--head:var(--b7);--link:var(--b6);--o1:#8a4b25;--o2:#E8A365;--o3:#4a2412;--mesh:radial-gradient(900px 520px at 100% -5%,#E8A36538,transparent 62%),radial-gradient(800px 520px at -5% 105%,#F2C58E30,transparent 62%);}
+html[data-theme="dec"]{--b9:#04170f;--b8:#0a3a28;--b7:#0f5239;--b6:#117a4a;--gold:#F6D26B;--gold2:#F6D26B;--goldsoft:#FFF0C4;--bg:#06150f;--ivory:#0e2a20;--ink:#F3F7F2;--muted:#9FBFB0;--line:#1F4A39;--tile:#13362a;--surface:#0b2018;--bd:#1F4A39;--head:#FFF1C9;--link:#7FE0B0;--track:#1F4A39;--field-bd:#2c6b53;--o1:#117a4a;--o2:#F6D26B;--o3:#0a3a28;--mesh:radial-gradient(900px 520px at 100% -5%,#EF444438,transparent 62%),radial-gradient(800px 520px at -5% 105%,#F6D26B30,transparent 62%);--strip:linear-gradient(90deg,#EF4444,#F6D26B,#22C55E,#F6D26B,#EF4444);}
+
+:root{
+  --surface:#fff;--head:var(--b7);--link:var(--b6);--track:#D9DDEA;--field-bd:color-mix(in srgb,var(--ink) 28%,var(--line));
+  --strip:linear-gradient(90deg,var(--gold),var(--goldsoft),var(--gold));
+  --display:'Cormorant Garamond',Georgia,serif;
+  --ui:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sh:0 1px 0 color-mix(in srgb,var(--surface) 70%,transparent) inset,0 1px 2px color-mix(in srgb,var(--b9) 10%,transparent),0 14px 30px -18px color-mix(in srgb,var(--b8) 45%,transparent);
+  --ok:#0E6B41;--bad:#C21F30;
+}
+html[data-mode="dark"]{color-scheme:dark;--ok:#6EE7B7;--bad:#FDA4AF}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--ui);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3,h4{margin:0;font-family:var(--display);color:var(--head);font-weight:700;letter-spacing:0}
+code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--tile);padding:2px 7px;border-radius:6px}
+svg.i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.mut{color:var(--muted)}
+.sm{font-size:12px}
+.lnk{color:var(--link);font-size:13px;font-weight:700}
+.lnk:hover{text-decoration:underline}
+.foot{margin-top:32px;text-align:center;color:var(--muted);font-size:12px}
+#fx,#themeMark{display:none!important}
+.scrim{display:none}
+
+/* ---------- sign in ---------- */
+#login{position:fixed;inset:0;display:grid;place-items:center;padding:16px;overflow:auto;
+  background:
+    radial-gradient(900px 520px at 88% -8%,color-mix(in srgb,var(--gold) 34%,transparent),transparent 62%),
+    radial-gradient(780px 560px at -8% 108%,color-mix(in srgb,var(--b6) 80%,transparent),transparent 62%),
+    linear-gradient(165deg,var(--b9),var(--b7))}
+.login-card{width:100%;max-width:430px;margin:auto;padding:42px 34px 34px;text-align:center;border-radius:26px;
+  background:var(--ivory);border:1.5px solid var(--gold);
+  box-shadow:0 0 0 7px color-mix(in srgb,var(--gold) 20%,transparent),0 46px 90px -26px rgba(0,0,0,.65)}
+.login-card::before{display:none}
+.crest{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:34px;color:var(--gold);
+  background:radial-gradient(circle at 32% 24%,var(--b6),var(--b9));border:3px solid var(--gold);
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 22%,transparent)}
+.brandname{color:var(--gold2);letter-spacing:.3em;font-size:11px;font-weight:800;margin-bottom:6px}
+.login-card h1{font-size:44px;line-height:1;margin-bottom:8px}
+.login-card .fl{text-align:left}
+.err{min-height:20px;color:var(--bad);font-weight:700;font-size:13px;margin:6px 0}
+.shake{animation:shake .35s 1}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ---------- fields ---------- */
+.fl{display:grid;gap:6px;margin-bottom:14px;font-weight:700;font-size:12.5px}
+.fl small{display:block;margin-top:2px;font-size:11.5px;font-weight:500}
+input,select,textarea{width:100%;min-width:0;border-radius:12px;border:1.5px solid var(--field-bd);background:var(--surface);color:var(--ink);padding:11px 14px;font:inherit;font-weight:500}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--b6);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 50%,transparent)}
+select option{background:var(--surface);color:var(--ink)}
+input[type=file]{display:none}
+textarea{resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pickrow{display:flex;gap:8px;flex-wrap:wrap}
+label.pick{display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:12px;border:1.5px dashed var(--gold2);background:var(--tile);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+label.pick:hover{border-style:solid;border-color:var(--gold)}
+.up-state{min-height:14px}
+.up-prev{display:block;max-width:150px;max-height:96px;border-radius:12px;margin:6px 0;object-fit:cover;border:1px solid var(--line)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:12px;border:1.5px solid transparent;font-weight:700;font-size:13.5px;white-space:nowrap}
+.btn.pri,.btn.light{background:linear-gradient(135deg,var(--b6),var(--b8));color:var(--goldsoft);border-color:var(--gold);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 20px -12px color-mix(in srgb,var(--b9) 90%,transparent)}
+.btn.pri:hover,.btn.light:hover{filter:brightness(1.14)}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--tile);border-color:var(--gold)}
+.btn.danger{background:var(--bad);color:#fff}
+.btn.sm{padding:7px 14px;font-size:12.5px}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn:active,.ib:active{filter:brightness(.92)}
+.ib{display:inline-grid;place-items:center;position:relative;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:17px}
+.ib:hover{background:var(--tile);border-color:var(--gold)}
+.ib.sm{width:32px;height:32px;font-size:15px;border-radius:10px}
+.badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#D92D4A;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--b8)}
+
+/* ---------- chips ---------- */
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 9px;border-radius:99px;font-size:12px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.chip::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.t-regular{background:var(--tile);color:var(--b7);border-color:color-mix(in srgb,var(--b6) 30%,transparent)}
+.t-premium{background:#FBF0C8;color:#6F5200;border-color:var(--gold)}
+.t-vip{background:var(--b9);color:var(--goldsoft);border-color:var(--gold)}
+.s-ok{background:#DDF3E8;color:#0E6B41}
+.s-warn{background:#FBF0C8;color:#7A5C00}
+.s-bad{background:#FBE3E6;color:#C21F30}
+.s-mute{background:var(--tile);color:var(--b7)}
+html[data-mode="dark"] .t-regular{background:#1F2A55;color:#C5D0F2;border-color:#3A4A8C}
+html[data-mode="dark"] .t-premium{background:#3A2E0A;color:#F6E9BC;border-color:var(--gold)}
+html[data-mode="dark"] .s-ok{background:#12372A;color:#6EE7B7}
+html[data-mode="dark"] .s-warn{background:#3A2E0A;color:#FCD34D}
+html[data-mode="dark"] .s-bad{background:#3D1520;color:#FDA4AF}
+html[data-mode="dark"] .s-mute{background:var(--tile);color:var(--ink)}
+
+/* ---------- app shell ---------- */
+#app{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;display:none;grid-template-columns:minmax(0,1fr);grid-template-rows:calc(64px + env(safe-area-inset-top)) minmax(0,1fr)}
+#app.on{display:grid}
+.hdr{position:relative;z-index:50;display:flex;align-items:center;gap:12px;min-width:0;
+  padding:env(safe-area-inset-top) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));
+  background:linear-gradient(95deg,var(--b9),var(--b7) 62%,var(--b6));color:var(--goldsoft)}
+.hdr::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--strip)}
+.hdr .brand{font-family:var(--display);font-size:25px;font-weight:700;color:var(--goldsoft);white-space:nowrap;line-height:1}
+.hdr .brand::before{content:'✦';color:var(--gold);font-size:17px;margin-right:10px;vertical-align:3px}
+.hdr .brand b{color:var(--gold);font-weight:700}
+.hdr .sp{flex:1}
+.hdr .clock{display:none;text-align:right;line-height:1.2;font-size:12px;color:var(--goldsoft)}
+.hdr .clock b{display:block;font-size:15px;font-variant-numeric:tabular-nums;color:var(--goldsoft)}
+@media(min-width:900px){.hdr .clock{display:block}}
+.hdr .ib{background:rgba(255,255,255,.08);border-color:color-mix(in srgb,var(--gold) 50%,transparent);color:var(--goldsoft)}
+.hdr .ib:hover{background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--goldsoft)}
+#menuBtn{display:none}
+
+/* round theme button */
+#themeBtn{position:relative;flex:none;width:42px;height:42px;padding:0;border:2px solid var(--goldsoft);border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 22%,var(--goldsoft),var(--gold) 60%,var(--gold2));
+  box-shadow:0 6px 14px -6px rgba(0,0,0,.6),inset 0 -3px 6px rgba(0,0,0,.18)}
+#themeBtn:hover{filter:brightness(1.08)}
+#themeBtn .the{font-size:20px;line-height:1}
+#themeBtn.hint::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gold);pointer-events:none}
+.thn{position:absolute;right:-6px;bottom:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--b9);color:var(--goldsoft);
+  font:800 8.5px/13px var(--ui);text-align:center;border:1.5px solid var(--gold)}
+
+.shell{display:grid;grid-template-columns:268px minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0}
+
+/* ---------- navigation rail ---------- */
+.side{overflow:auto;display:flex;flex-direction:column;gap:2px;padding:16px 12px 20px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--gold) 55%,transparent) transparent;
+  background:linear-gradient(180deg,var(--b9),var(--b8) 65%,var(--b7));border-right:1px solid color-mix(in srgb,var(--gold) 45%,transparent);color:var(--goldsoft)}
+.side .grp{display:flex;align-items:center;gap:10px;margin:20px 8px 6px;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--gold)}
+.side .grp::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 60%,transparent),transparent)}
+.nv{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid transparent;color:color-mix(in srgb,var(--goldsoft) 90%,transparent);font-weight:600;text-align:left}
+.nv .i{font-size:18px;color:var(--gold)}
+.nv:hover{background:rgba(255,255,255,.08);border-color:color-mix(in srgb,var(--gold) 30%,transparent)}
+.nv.on,.nv.on:hover{background:linear-gradient(135deg,var(--gold),color-mix(in srgb,var(--gold) 65%,#fff));color:var(--b9);font-weight:800;border-color:transparent;
+  box-shadow:0 10px 20px -12px rgba(0,0,0,.7)}
+.nv.on .i{color:var(--b9)}
+.sidefoot{margin-top:auto;padding-top:16px}
+.m-who{display:none}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--b9);background:linear-gradient(135deg,var(--goldsoft),var(--gold));flex:none}
+.side .btn.ghost{background:rgba(255,255,255,.08);color:var(--goldsoft);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+
+/* ---------- main area ---------- */
+.view{overflow:auto;min-width:0;overscroll-behavior:contain;scrollbar-width:thin;
+  padding:30px max(32px,env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) 32px;
+  background:
+    radial-gradient(900px 420px at 100% 0,color-mix(in srgb,var(--gold) 14%,transparent),transparent 65%),
+    radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 0) 0 0/24px 24px,
+    var(--bg)}
+.view>*{max-width:1500px;margin-left:auto;margin-right:auto}
+.page-h{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.page-h::after{content:'';position:absolute;left:0;bottom:-1px;width:96px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.page-h h2{font-size:clamp(32px,4.4vw,52px);line-height:1}
+.page-h p{margin:10px 0 0;color:var(--muted);max-width:62ch}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- cards ---------- */
+.card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh)}
+.card::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--b6),var(--gold) 50%,var(--b6))}
+.card.flat{box-shadow:none;padding:14px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.sec-h h3{font-size:26px;line-height:1.1}
+.warn-card{border-color:var(--gold)}
+
+/* ---------- grids and figures ---------- */
+.g{display:grid;gap:16px;margin-bottom:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi{padding:20px 22px 20px 28px}
+.kpi::after{content:'';position:absolute;left:0;top:18px;bottom:18px;width:5px;border-radius:0 5px 5px 0;background:linear-gradient(var(--gold),var(--gold2))}
+.kl{color:var(--muted);font-size:13px;font-weight:600}
+.kv{margin-top:4px;font-family:var(--display);font-size:46px;font-weight:700;line-height:1.05;color:var(--head)}
+.empty{text-align:center;padding:40px 12px;color:var(--muted)}
+.empty .i{font-size:36px;color:var(--gold2)}
+.empty p{margin:10px 0 0}
+
+/* ---------- tables ---------- */
+.tw{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;padding:12px 14px;font-size:12.5px;font-weight:800;color:var(--muted);white-space:nowrap;
+  background:color-mix(in srgb,var(--tile) 60%,var(--surface));border-bottom:2px solid color-mix(in srgb,var(--gold) 60%,var(--line))}
+td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:color-mix(in srgb,var(--tile) 65%,transparent)}
+td select{width:auto;padding:6px 10px;font-size:13px}
+
+/* ---------- switches ---------- */
+.tg{position:relative;flex:none;width:44px;height:25px;border-radius:99px;background:var(--track);vertical-align:middle;margin:0 4px}
+.tg::after{content:'';position:absolute;left:3px;top:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.tg.on{background:var(--b6);box-shadow:0 0 0 1.5px var(--gold)}
+.tg.on::after{transform:translateX(19px)}
+
+/* ---------- dialogs and messages ---------- */
+.mb{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;overflow:auto;background:rgba(4,9,36,.68)}
+.card.md{width:100%;max-width:540px;max-height:92vh;max-height:92dvh;overflow:auto;background:var(--ivory);border:1.5px solid var(--gold);border-radius:22px;box-shadow:0 44px 90px -24px rgba(0,0,0,.7)}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.mh h3{font-size:28px}
+.mf{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+#popRoot{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:320;display:grid;gap:10px;width:min(340px,calc(100vw - 24px));pointer-events:none}
+.pop{pointer-events:auto;background:#fff;color:#1a1020;border-radius:14px;border-left:5px solid #D92D4A;box-shadow:0 12px 36px rgba(0,0,0,.35);padding:12px 14px}
+.pop b{display:block}.pop p{margin:2px 0 8px;font-size:13px;overflow-wrap:anywhere}
+.pop button{border:0;border-radius:8px;padding:6px 12px;font:700 12px inherit;cursor:pointer;margin-right:6px;background:#eee;color:#1a1020}.pop button.go{background:#D92D4A;color:#fff}
+.alrow{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(128,128,128,.25);color:inherit;padding:10px 4px;cursor:pointer;font:inherit}
+.alrow.un{font-weight:800}.alrow small{display:block;font-weight:500;opacity:.7;overflow-wrap:anywhere}
+#toastRoot{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;display:grid;gap:8px;justify-items:center;pointer-events:none;width:max-content;max-width:calc(100vw - 24px)}
+.toast{background:var(--b9);color:var(--goldsoft);border:1.5px solid var(--gold);padding:11px 20px;border-radius:14px;font-weight:700;box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
+
+/* ---------- theme picker ---------- */
+.thp{position:fixed;z-index:150;display:flex;flex-direction:column;width:min(372px,calc(100vw - 20px));max-height:calc(100dvh - 90px);padding:8px;
+  background:var(--ivory);color:var(--ink);border:2px solid var(--gold);border-radius:18px;box-shadow:0 30px 60px -16px rgba(5,10,40,.65)}
+.thp::before{content:'';position:absolute;top:-8px;left:calc(var(--ox,90%) - 7px);width:12px;height:12px;background:var(--ivory);border-left:2px solid var(--gold);border-top:2px solid var(--gold);transform:rotate(45deg);border-radius:3px 0 0 0}
+.thp-h{display:grid;gap:1px;padding:6px 10px 8px}
+.thp-h b{font-family:var(--display);font-size:24px;line-height:1.1;color:var(--head)}
+.thp-h span{font-size:12px;color:var(--muted)}
+.thp-l{display:grid;gap:4px;overflow:auto;min-height:0}
+.thp-i{display:grid;grid-template-columns:28px minmax(0,1fr) auto 16px;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:12px;border:1.5px solid transparent;text-align:left;color:var(--ink)}
+.thp-i:hover{background:var(--tile);border-color:var(--gold)}
+.thp-i.on{background:linear-gradient(135deg,var(--b6),var(--b8));border-color:var(--gold);color:var(--goldsoft)}
+.thp-n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tile);font-size:15px}
+.thp-i.on .thp-n{background:var(--gold)}
+.thp-t{display:grid;min-width:0}
+.thp-t b{font-size:14px;display:flex;align-items:center;gap:6px}
+.thp-t em{font-style:normal;font-size:10px;font-weight:800;padding:1px 7px;border-radius:99px;background:var(--goldsoft);color:var(--b9)}
+.thp-t small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thp-i.on .thp-t small{color:var(--goldsoft);opacity:.85}
+.thp-sw{display:flex}
+.thp-sw i{width:13px;height:13px;border-radius:50%;margin-left:-4px;box-shadow:0 0 0 1.5px var(--ivory)}
+.thp-sw i:first-child{margin-left:0}
+.thp-i.on .thp-sw i{box-shadow:0 0 0 1.5px var(--b7)}
+.thp-ck{color:var(--gold);visibility:hidden;display:grid}
+.thp-i.on .thp-ck{visibility:visible}
+.thp-f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding:10px 10px 4px;border-top:1px solid var(--line);font-weight:600;font-size:13px}
+.thp-f small{display:block;color:var(--muted);font-weight:500;font-size:11.5px}
+
+/* ---------- responsive: laptop, tablet, phone ---------- */
+@media(max-width:1180px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:901px) and (max-width:1280px){.shell{grid-template-columns:224px minmax(0,1fr)}.view{padding-left:22px;padding-right:22px}}
+@media(min-width:1800px){body{font-size:15px}.view>*{max-width:1720px}}
+
+/* tablet and phone: slide-out menu */
+@media(max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;left:0;top:calc(64px + env(safe-area-inset-top));bottom:0;width:min(290px,85vw);z-index:60;visibility:hidden;transform:translateX(-105%);
+    padding-bottom:calc(20px + env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left))}
+  .side.open{visibility:visible;transform:none}
+  .scrim.on{display:block;position:fixed;left:0;right:0;bottom:0;top:calc(64px + env(safe-area-inset-top));background:rgba(0,0,0,.5);z-index:55}
+  #menuBtn{display:inline-grid}
+  .hdr .brand{font-size:21px}
+  .view{padding:18px max(14px,env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+  /* tables become cards */
+  .tw table,.tw tbody,.tw tr{display:block;width:100%}
+  .tw thead{display:none}
+  .tw tr{border:1px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:10px;background:var(--surface)}
+  .tw td{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:8px 0;text-align:right;min-width:0;white-space:normal!important;overflow-wrap:anywhere;border-bottom:1px solid var(--line)}
+  .tw tr td:last-child{border-bottom:0}
+}
+@media(max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:1fr}}
+@media(max-width:700px){
+  .card{padding:16px;border-radius:16px}
+  .mf>.btn{flex:1}
+  .login-card{padding:32px 22px 26px}
+}
+@media(max-width:520px){
+  .hdr{gap:8px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  .g4{gap:10px}
+  .kpi{padding:14px 14px 14px 20px}
+  .kv{font-size:clamp(24px,8vw,34px);overflow-wrap:anywhere}
+  .page-h .acts{width:100%}
+  .page-h .acts>.btn{flex:1 1 auto}
+}
+@media(max-width:360px){.g4{grid-template-columns:minmax(0,1fr)}.hdr .brand{font-size:17px}}
+@media(pointer:coarse){input,select,textarea,td select{font-size:16px}.ib,.ib.sm{min-width:40px;height:40px}.btn.sm,.nv{min-height:40px}}
+
+/* phones: icon rail on the left, menu stays visible */
+@media(max-width:640px),(max-width:950px) and (max-height:500px) and (pointer:coarse){
+  #app{grid-template-rows:calc(56px + env(safe-area-inset-top)) minmax(0,1fr)}
+  #menuBtn,#bellBtn,#outBtn,.hdr .sp,.hdr .clock,.scrim.on{display:none}
+  .hdr{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;gap:8px;padding-left:10px;padding-right:10px}
+  #themeBtn{grid-column:1;grid-row:1;width:38px;height:38px;justify-self:center}
+  .hdr .brand{grid-column:2;grid-row:1;text-align:center;font-size:19px;overflow:hidden;text-overflow:ellipsis}
+  .hdr .brand::before{display:none}
+  #refBtn{display:inline-grid;grid-column:3;grid-row:1}
+  .shell{grid-template-columns:92px minmax(0,1fr)}
+  .side{position:static;width:auto;visibility:visible;transform:none;padding:6px 6px 14px;scrollbar-width:none}
+  .side.open{transform:none}
+  .side .grp{margin:14px 0 6px;font-size:10px;justify-content:center;letter-spacing:.02em}
+  .side .grp::after{display:none}
+  .nv{flex-direction:column;gap:5px;padding:7px 2px;text-align:center;font-size:10.5px;line-height:1.2;font-weight:600;border:0;flex:none}
+  .nv .i{width:46px;height:46px;padding:12px;border-radius:14px;background:rgba(255,255,255,.08);border:1.5px solid transparent}
+  .nv:hover,.nv.on,.nv.on:hover{background:none;box-shadow:none;border:0;color:var(--goldsoft)}
+  .nv.on{font-weight:800;color:var(--gold)}
+  .nv.on .i{background:linear-gradient(135deg,var(--gold),color-mix(in srgb,var(--gold) 65%,#fff));color:var(--b9)}
+  .m-who{display:grid;justify-items:center;gap:6px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--gold) 40%,transparent);font-size:11px;text-align:center;overflow-wrap:anywhere}
+  .m-who .btn{width:100%;padding:6px 2px;gap:4px;font-size:11px}
+  .view{padding:14px 10px 24px}
+  #toastRoot{bottom:calc(20px + env(safe-area-inset-bottom))}
+  input[type=datetime-local]{-webkit-appearance:none;appearance:none;max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+<link rel="icon" href="/images/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/images/icon-favicon-96.png"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png"></head>
+<body>
+
+<!-- ===== Login ===== -->
+<div id="login">
+  <form id="loginForm" class="card login-card" autocomplete="off">
+    <div class="crest"><img src="images/logo.svg" alt="" width="40" height="45"></div>
+    <div class="brandname">NATURAL MELI</div>
+    <h1>Control Centre</h1>
+    <p class="mut" style="margin:0 0 22px">Sign in with your server admin account.</p>
+    <label class="fl">Email
+      <input id="em" type="email" placeholder="Admin email" autocomplete="username" autofocus>
+    </label>
+    <label class="fl">Password
+      <input id="pw" type="password" placeholder="Admin password" autocomplete="current-password">
+    </label>
+    <div class="err" id="loginErr" role="alert"></div>
+    <button class="btn pri" style="width:100%;padding:14px" type="submit">Sign in</button>
+  </form>
+</div>
+
+<!-- ===== App ===== -->
+<div id="app">
+  <header class="hdr">
+    <button class="ib" id="menuBtn" data-a="side" aria-label="Open menu"></button>
+    <div class="brand"><b>Natural Meli</b> / Control Centre</div>
+    <div class="sp"></div>
+    <div class="clock"><b id="clk"></b><span id="clkd"></span></div>
+    <button class="ib circ" id="themeBtn" data-a="theme" aria-label="Choose theme"></button>
+    <button class="ib" data-a="bell" aria-label="Notifications" id="bellBtn"></button>
+    <button class="ib" data-a="refresh" aria-label="Refresh" id="refBtn"></button>
+    <button class="ib" data-a="logout" aria-label="Sign out" id="outBtn"></button>
+  </header>
+  <div class="shell">
+    <aside class="side" id="side"></aside>
+    <div class="scrim" id="scrim" data-a="side"></div>
+    <main class="view" id="view"></main>
+  </div>
+</div>
+<div id="modalRoot"></div>
+<div id="toastRoot" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   Natural Meli — Control Centre
+   Everything here reads from and writes to the server (api.melinatural.com).
+   Nothing is kept in the browser: no browser storage of any kind,
+   no cookies, no demo data. The sign-in token lives in memory only.
+   ===================================================================== */
+const API = 'https://api.melinatural.com';
+const IDLE_MINUTES = 2;             // auto sign-out after this much inactivity
+const DECLINE_WORD = 'rejected';    // word the server expects when declining a payment
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$' + Number(n || 0).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const num = n => Number(n || 0).toLocaleString('en-US');
+const fdate = d => d ? new Date(d).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) : '—';
+const ftime = d => d ? new Date(d).toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) : '—';
+const pretty = k => String(k).replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+const listOf = j => Array.isArray(j) ? j : (j && (j.items || j.data || j.rows || j.results || j.plans || j.members || j.settings)) || [];
+const truthy = v => v === true || v === 1 || v === '1' || v === 'true';
+
+/* ---------- icons ---------- */
+const P = {
+  home:'M3 11l9-8 9 8M5 10v10h14V10', file:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7', folder:'M3 6h7l2 2h9v11H3z',
+  image:'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M8.5 9.5h.01', tag:'M3 12V3h9l9 9-9 9zM7.5 7.5h.01',
+  users:'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-1a6 6 0 0112 0v1M17 4a4 4 0 010 7M22 21v-1a5 5 0 00-4-5',
+  user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0', crown:'M3 8l4 4 5-7 5 7 4-4-2 11H5z', layers:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
+  key:'M8 15a4 4 0 110-8 4 4 0 010 8zM11 11h10v3h-3v3h-3v-3h-4', gift:'M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C9 9 8 5 10 4s3 2 2 5zM12 9c3 0 4-4 2-5s-3 2-2 5z',
+  wallet:'M3 7h16a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l2-3h12M16 14h2', receipt:'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6',
+  chart:'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3', megaphone:'M3 11v3l12 5V6zM15 8c3 0 5 1.5 5 4s-2 4-5 4M6 15l1 5h3',
+  mail:'M3 5h18v14H3zM3 6l9 7 9-7', shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+  settings:'M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',
+  scroll:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h4', pulse:'M3 12h4l3-8 4 16 3-8h4', plus:'M12 5v14M5 12h14', search:'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5',
+  bell:'M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4', logout:'M9 4H4v16h5M16 8l4 4-4 4M20 12H9', menu:'M4 6h16M4 12h16M4 18h16', x:'M6 6l12 12M18 6L6 18',
+  refresh:'M20 11a8 8 0 10-2 6M20 4v7h-7', check:'M5 12l5 5 9-10', trash:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',
+  edit:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 100-6 3 3 0 000 6z',
+  upload:'M12 16V4M7 9l5-5 5 5M4 20h16', dollar:'M12 3v18M16 7h-6a3 3 0 000 6h4a3 3 0 010 6H8', card:'M3 6h18v12H3zM3 10h18M7 15h4',
+  lock:'M6 11h12v10H6zM8 11V7a4 4 0 018 0v4', video:'M3 6h13v12H3zM16 10l5-3v10l-5-3z', clock:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2',
+  send:'M21 3L3 11l7 3 3 7zM10 14l11-11', heart:'M12 20s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z', sparkle:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',
+  cloud:'M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z', live:'M12 12h.01M8.5 8.5a5 5 0 000 7M15.5 8.5a5 5 0 010 7M5.5 5.5a9 9 0 000 13M18.5 5.5a9 9 0 010 13',
+  inbox:'M3 13h5l1 3h6l1-3h5M5 5h14l2 8v6H3v-6z', brush:'M4 20c3 0 4-2 4-4l8-8-4-4-8 8c-2 0-4 1-4 4zM14 6l4 4',
+  globe:'M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3.2 3.5 3.2 14.5 0 18M12 3c-3.2 3.5-3.2 14.5 0 18',
+  up:'M12 19V5M6 11l6-6 6 6', down:'M12 5v14M6 13l6 6 6-6'
+};
+const I = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n] || P.sparkle}"/></svg>`;
+
+/* ---------- ui primitives ---------- */
+const toast = msg => { const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; $('#toastRoot').appendChild(el); setTimeout(() => el.remove(), 3200); };
+let modalCb = null;
+const closeModal = () => { $('#modalRoot').innerHTML = ''; modalCb = null; };
+function modal(title, body, submit, cb) {
+  modalCb = cb;
+  $('#modalRoot').innerHTML = `<div class="mb" data-a="mclose"><form class="md card" data-f="modal">
+    <div class="mh"><h3>${title}</h3><button type="button" class="ib sm" data-a="mclose2" aria-label="Close">${I('x')}</button></div>
+    ${body}<div class="mf"><button type="button" class="btn ghost" data-a="mclose2">Cancel</button><button class="btn pri">${submit}</button></div></form></div>`;
+  const f = $('#modalRoot input:not([type=hidden]):not([type=file]),#modalRoot select,#modalRoot textarea'); if (f) f.focus();
+}
+const toggle = (action, id, on, label, k) => `<button type="button" class="tg ${on ? 'on' : ''}" role="switch" aria-checked="${!!on}" aria-label="${esc(label || 'Toggle')}" data-a="${action}" data-id="${esc(id)}" ${k ? `data-k="${k}"` : ''}></button>`;
+const empty = (icon, text) => `<div class="empty">${I(icon)}<p>${text}</p></div>`;
+const head = (title, sub, actions = '') => `<div class="page-h"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div><div class="acts">${actions}</div></div>`;
+const table = (cols, rowsHtml) => `<div class="tw"><table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+const chip = (text, kind) => `<span class="chip ${kind || 's-mute'}">${esc(text)}</span>`;
+function statusChip(s) {
+  const v = String(s ?? '').toLowerCase();
+  if (!v) return chip('—');
+  if (/^(approved|completed|published|active|successful|success|paid|on|live|open)$/.test(v)) return chip(s, 's-ok');
+  if (/(pending|draft|review|awaiting|scheduled|processing)/.test(v)) return chip(s, 's-warn');
+  if (/(reject|declin|fail|suspend|cancel|expired|banned|off)/.test(v)) return chip(s, 's-bad');
+  return chip(s, 's-mute');
+}
+
+/* ---------- forms: built from a field list, uploads go to the server ---------- */
+function ctl(f, v) {
+  const raw = v[f.n]; let cur = raw == null ? '' : raw;
+  if (f.json && cur !== '' && typeof cur !== 'string') cur = JSON.stringify(cur, null, 2);
+  const hint = f.hint ? `<small class="mut">${f.hint}</small>` : '';
+  if (f.up) {
+    const isImg = cur && !/\.(mp4|webm|mov|m4v)(\?|$)/i.test(cur);
+    const kinds = f.up.split(','), acc = kinds.map(x => x + '/*').join(',');
+    const cam = kinds.includes('image') ? `<label class="pick">📷 Take photo<input type="file" data-up="${f.n}" accept="image/*" capture="environment"></label>` : '';
+    return `<div class="fl"><span>${f.l}</span>${isImg ? `<img class="up-prev" src="${esc(PREVIEW[cur] || cur)}" alt="">` : ''}
+      <div class="pickrow"><label class="pick">${kinds.includes('image') ? '🖼️ Choose from gallery' : '📁 Choose file'}<input type="file" name="__up_${f.n}" data-up="${f.n}" accept="${acc}"></label>${cam}</div>
+      <small class="up-state mut"></small>
+      <input name="${f.n}" value="${esc(cur)}" placeholder="…or paste a picture link">${hint}</div>`;
+  }
+  if (f.bool) cur = truthy(raw) ? '1' : '0';
+  if (f.opts) return `<label class="fl"><span>${f.l}</span><select name="${f.n}">${f.opts.map(x => { const [val, lab] = Array.isArray(x) ? x : [x, x]; return `<option value="${esc(val)}" ${String(val) === String(cur) ? 'selected' : ''}>${esc(lab)}</option>`; }).join('')}</select>${hint}</label>`;
+  if (f.bool) return `<label class="fl"><span>${f.l}</span><select name="${f.n}"><option value="1" ${cur === '1' ? 'selected' : ''}>${f.yes || 'On'}</option><option value="0" ${cur === '0' ? 'selected' : ''}>${f.no || 'Off'}</option></select>${hint}</label>`;
+  if (f.area || f.json) return `<label class="fl"><span>${f.l}</span><textarea name="${f.n}" rows="${f.rows || 4}" ${f.req ? 'required' : ''} placeholder="${esc(f.ph || '')}">${esc(cur)}</textarea>${hint}</label>`;
+  const t = f.t || 'text';
+  const ph = f.secret && f.has ? '•••••• saved — type to replace' : (f.ph || '');
+  return `<label class="fl"><span>${f.l}</span><input name="${f.n}" type="${t}" value="${f.secret ? '' : esc(cur)}" ${f.req ? 'required' : ''} placeholder="${esc(ph)}" ${f.step ? `step="${f.step}"` : ''} ${f.min != null ? `min="${f.min}"` : ''} autocomplete="off">${hint}</label>`;
+}
+const buildForm = (fields, v = {}) => { let out = '', row = []; 
+  const flush = () => { if (row.length) { out += `<div class="row2">${row.join('')}</div>`; row = []; } };
+  fields.forEach(f => { if (f.half) { row.push(ctl(f, v)); if (row.length === 2) flush(); } else { flush(); out += ctl(f, v); } }); flush(); return out; };
+async function uploadVideo(file) {
+  const s = await api('/api/admin/media/video/start', 'POST', {name: file.name, size: file.size});
+  const q = '?upload_id=' + encodeURIComponent(s.upload_id), SIZE = 50 * 1024 * 1024, parts = [];
+  try {
+    for (let i = 0, n = 1; i < file.size; i += SIZE, n++) {
+      toast('Uploading video ' + Math.round(i / file.size * 100) + '%');
+      const p = await api('/api/admin/media/' + s.id + '/part' + q + '&n=' + n, 'PUT', file.slice(i, i + SIZE), true);
+      parts.push({part_number: p.part_number, etag: p.etag});
+    }
+    return (await api('/api/admin/media/' + s.id + '/complete', 'POST', {upload_id: s.upload_id, parts})).url;
+  } catch (e) { try { await api('/api/admin/media/' + s.id + '/upload' + q, 'DELETE'); } catch (x) {} throw e; }
+}
+const PREVIEW = {};   // saved link -> temporary link that can be shown before saving
+/* Shrink pictures in the browser before upload: longest side 2048px, high-quality WebP (JPEG on older phones).
+   Videos, GIFs, animated pictures and anything that would not get smaller are sent unchanged. */
+const IMG_MAX = 2048, IMG_Q = 0.86;
+async function shrinkImage(file) {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+  try {
+    if (file.type !== 'image/jpeg' && /acTL|ANIM/.test(await file.slice(0, 65536).text())) return file;
+    const bmp = await createImageBitmap(file, {imageOrientation: 'from-image'});
+    const k = Math.min(1, IMG_MAX / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
+    const make = t => new Promise(r => c.toBlob(r, t, IMG_Q));
+    let out = await make('image/webp');
+    if (!out || out.type !== 'image/webp') out = await make(file.type === 'image/jpeg' ? 'image/jpeg' : 'image/png');
+    if (!out || out.size >= file.size) return file;
+    const ext = out.type.split('/')[1].replace('jpeg', 'jpg');
+    return new File([out], file.name.replace(/\.[^.]*$/, '') + '.' + ext, {type: out.type});
+  } catch (e) { return file; }
+}
+async function upload(file) {
+  toast('Uploading ' + file.name + '…');
+  if (/^video\//.test(file.type)) return uploadVideo(file);
+  file = await shrinkImage(file);
+  const fd = new FormData(); fd.append('file', file);
+  const j = await api('/api/admin/uploads', 'POST', fd, true);
+  const u = j.url || j.file_url || (j.file && (j.file.url || j.file.file_url)) || (j.data && (j.data.url || j.data.file_url));
+  if (!u) throw new Error('Upload finished but the server returned no file link.');
+  if (j.preview_url) PREVIEW[u] = j.preview_url;
+  return u;
+}
+
+/* ---------- photo pickers: upload as soon as a picture is chosen ---------- */
+document.addEventListener('change', async e => {
+  const inp = e.target;
+  if (!(inp instanceof HTMLInputElement) || inp.type !== 'file') return;
+  const files = [...(inp.files || [])]; if (!files.length) return;
+  if (inp.dataset.quick) {                         // Home Page > Quick photos: upload and publish straight away
+    try {
+      const urls = []; for (const f of files) urls.push(await upload(f));
+      if (inp.dataset.quick === 'hero') hcSet('site.hero.image', urls[0]);
+      else { const arr = hcGet('gallery.images', []).slice(); urls.forEach(u => arr.push({image: u, visible: true})); hcSet('gallery.images', arr); }
+      await hcSave();
+    } catch (err) { toast(err.message || 'Upload failed'); }
+    inp.value = ''; return;
+  }
+  if (!inp.dataset.up) return;
+  const box = inp.closest('.fl'), st = box && box.querySelector('.up-state'), file = files[0];
+  const urlIn = box && [...box.querySelectorAll('input')].find(i => i.name === inp.dataset.up);
+  if (st) st.textContent = 'Uploading ' + file.name + '…';
+  try {
+    const u = await upload(file);
+    if (urlIn) urlIn.value = u;
+    const shown = PREVIEW[u] || u;
+    if (/^image\//.test(file.type)) { let im = box.querySelector('img.up-prev'); if (!im) { im = document.createElement('img'); im.className = 'up-prev'; im.alt = ''; box.querySelector('.pickrow').before(im); } im.src = shown; }
+    if (st) st.textContent = '✓ Uploaded — press Save to publish it.';
+  } catch (err) { if (st) st.textContent = ''; toast(err.message || 'Upload failed'); }
+  inp.value = '';
+});
+async function readForm(fields, fd) {
+  const o = {};
+  for (const f of fields) {
+    let v;
+    if (f.up) { const file = fd.getAll('__up_' + f.n).find(x => x && x.size); v = (file && file.size) ? await upload(file) : String(fd.get(f.n) || '').trim(); }
+    else v = fd.get(f.n);
+    if (v == null) continue;
+    if (typeof v === 'string') v = v.trim();
+    if (f.secret && !v) continue;
+    if (f.t === 'number') v = v === '' ? null : Number(v);
+    if (f.bool) v = v === '1';
+    if (f.json) { try { v = v ? JSON.parse(v) : null; } catch (e) { throw new Error(f.l + ' is not valid JSON.'); } }
+    o[f.n] = v;
+  }
+  return o;
+}
+
+/* ---------- server connection (token kept in memory only) ---------- */
+let token = '', authed = false;
+async function api(path, method = 'GET', data, isForm) {
+  const h = {Accept:'application/json'}; if (token) h.Authorization = 'Bearer ' + token;
+  let body; if (data !== undefined) { if (isForm) body = data; else { h['Content-Type'] = 'application/json'; body = JSON.stringify(data); } }
+  const r = await fetch(API + path, {method, headers:h, body});
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  if (r.status === 401 && token && path !== '/api/admin/login') { signOut('Your session ended. Please sign in again.'); throw new Error('Session ended'); }
+  if (!r.ok || j.success === false) throw new Error(j.message || ('Request failed (' + r.status + ')'));
+  return j;
+}
+
+/* ---------- data caches (memory only) ---------- */
+const D = {};        // module data lists
+const LOADING = {};  // modules currently loading
+const SET = {};      // site settings (key -> value)
+let DASH = null, PGSTAT = null, PGSET = null, HC = {};
+const jget = (k, d) => { const v = SET[k]; if (v == null || v === '') return d; if (typeof v !== 'string') return v; try { return JSON.parse(v); } catch (e) { return d; } };
+async function loadSettings() {
+  const j = await api('/api/admin/settings');
+  Object.assign(PREVIEW, j.previews || {});
+  let L = listOf(j);
+  if (!Array.isArray(L)) L = Object.entries(L || {}).map(([key, value]) => ({key, value}));   // server may answer with a key/value map
+  L.forEach(s => { const k = s.setting_key || s.key; if (k) SET[k] = s.setting_value ?? s.value; });
+  HC = jget('home_content', {}) || {};
+  // Starter entries: listed so they can be edited, saved with the next change
+  if (!hcGet('stories.items')) hcSet('stories.items', [{"title": "Midnight Whispers", "image": "images/story-1.webp", "cover": "photo", "tier": "Regular", "rating": "4", "text": "Some desires are only spoken in the dark.", "visible": true}, {"title": "Masked Desires", "image": "images/book-masked-desires.webp", "cover": "art", "tier": "Premium", "rating": "5", "text": "A masquerade, a stranger, a secret kept.", "visible": true}, {"title": "Behind The Mask", "image": "images/story-2.webp", "cover": "photo", "tier": "VIP", "rating": "5", "text": "A night of candlelight. A secret waiting to unfold.", "visible": true}, {"title": "Forbidden Flirts", "image": "images/book-forbidden-flirts.webp", "cover": "art", "tier": "Regular", "rating": "4", "text": "Some rules were made to be bent.", "visible": true}, {"title": "Touch Of Temptation", "image": "images/story-3.webp", "cover": "photo", "tier": "VIP", "rating": "4.5", "text": "One journey. One night. A memory that lingers.", "visible": true}, {"title": "Velvet Secrets", "image": "images/book-velvet-secrets.webp", "cover": "art", "tier": "VIP", "rating": "4.5", "text": "Behind the lace, every secret has a pulse.", "visible": true}, {"title": "Coming Soon", "image": "images/gallery-5.webp", "cover": "photo", "tier": "Premium", "rating": "", "text": "", "visible": true}]);
+  if (!hcGet('gallery.images')) hcSet('gallery.images', [{"image": "images/gallery-1.webp", "tier": "Regular", "caption": "Picture 1", "visible": true}, {"image": "images/gallery-2.webp", "tier": "Regular", "caption": "Picture 2", "visible": true}, {"image": "images/gallery-3.webp", "tier": "Regular", "caption": "Picture 3", "visible": true}, {"image": "images/gallery-4.webp", "tier": "Regular", "caption": "Picture 4", "visible": true}, {"image": "images/gallery-5.webp", "tier": "Regular", "caption": "Picture 5", "visible": true}, {"image": "images/gallery-6.webp", "tier": "Premium", "caption": "Picture 6", "visible": true}, {"image": "images/gallery-7.webp", "tier": "VIP", "caption": "Picture 7", "visible": true}]);
+}
+async function saveSettings(obj, group = 'site') {
+  const settings = Object.entries(obj).map(([key, value]) => ({key, value: typeof value === 'string' ? value : JSON.stringify(value), group}));
+  await api('/api/admin/settings', 'PUT', {settings});
+  settings.forEach(s => { SET[s.key] = s.value; });
+}
+/* silent = background refresh (the 30-second payment check): never shows errors and never wipes the Connection Check page */
+async function load(k, silent) {
+  if (LOADING[k]) return; LOADING[k] = true;
+  try { D[k] = listOf(await api('/api/admin/' + k + '?limit=200')); if (MODS[k] && MODS[k].after) await MODS[k].after(D[k]); }
+  catch (e) { D[k] = D[k] || []; if (!silent) toast(pretty(k) + ': ' + e.message); }
+  LOADING[k] = false;
+  if (!authed) return;
+  if (route === 'wirecheck') { renderBell(); return; }
+  if (silent) { route === k ? render() : renderBell(); return; }
+  if (route === k || (!MODS[route] && !LOADING[route])) render(); else renderBell();
+}
+
+/* ---------- module definitions: one place to change field names ---------- */
+const TIER_OPTS = [['regular','Regular'],['premium','Premium'],['vip','VIP']];
+const tierOf = m => { const t = String((m && (m.plan_name || m.tier || m.membership_tier || m.plan || m.visibility)) || 'regular').toLowerCase(); return t.includes('vip') ? 'vip' : t.includes('premium') ? 'premium' : 'regular'; };
+const tchip = t => `<span class="chip t-${tierOf({tier:t})}">${esc(pretty(tierOf({tier:t})))}</span>`;
+const PLACEMENTS = [['homepage_top','Home page — top banner'],['homepage_after_hero','Home page — under the main picture'],['homepage_middle','Home page — middle (before memberships)'],['homepage_bottom','Home page — bottom'],['dashboard_top','Member dashboard — top'],['dashboard_mid','Member dashboard — middle'],['content','Inside content feed'],['footer','Footer']];
+const ADSTAT = {};   // ad id -> {impression, click}, from the server's ad_events
+const adState = r => {
+  const t = new Date().toISOString().slice(0, 10), st = String(r.status || '');
+  if (st === 'paused') return ['Paused', 's-warn'];
+  if (st !== 'active') return [st === 'ended' ? 'Ended' : 'Off', 's-mute'];
+  if (r.start_date && String(r.start_date).slice(0, 10) > t) return ['Scheduled', 's-warn'];
+  if (r.end_date && String(r.end_date).slice(0, 10) < t) return ['Ended', 's-mute'];
+  return ['Live now', 's-ok'];
+};
+async function loadAdStats(rows) {
+  await Promise.all((rows || []).slice(0, 60).map(async r => {
+    try { const j = await api('/api/admin/advertisements/' + encodeURIComponent(r.id) + '/stats'); const o = {impression: 0, click: 0}; (j.events || []).forEach(e => { o[e.event_type] = Number(e.c) || 0; }); ADSTAT[r.id] = o; } catch (e) {}
+  }));
+}
+const AD_SANDBOX = 'allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms';
+function adPreview(r) {
+  if (r.ad_code) return `<iframe sandbox="${AD_SANDBOX}" referrerpolicy="no-referrer" title="Ad preview" style="width:100%;height:${Math.min(900, Math.max(60, Number(r.ad_height) || 250))}px;border:1px dashed var(--line,#999);border-radius:10px;background:#fff" srcdoc="${esc('<!doctype html><meta charset="utf-8"><body style="margin:0;display:flex;justify-content:center">' + r.ad_code)}"></iframe>`;
+  if (r.image_url) return `<img src="${esc(r.image_url)}" alt="" style="max-width:100%;border-radius:10px">`;
+  return '<p class="mut">This ad has no code or banner image yet.</p>';
+}
+const MODS = {
+  content:{title:'Content Studio', sub:'Photos, videos and posts members see, by tier.', icon:'file', path:'content', act:'status', actLabel:'Published', isOn: r => r.status === 'published', setOn: on => ({status: on ? 'published' : 'draft'}),
+    cols:[['Title', r => `<b>${esc(r.title)}</b>`], ['Type', r => esc(r.content_type || '')], ['Category', r => esc(r.category || r.category_name || '')], ['Access', r => tchip(r.visibility || r.tier)], ['Status', r => statusChip(r.status)], ['Created', r => fdate(r.created_at)]],
+    fields:[{n:'title',l:'Title',req:1},{n:'type',l:'Type',opts:[['photo','Photo'],['set','Photo set'],['video','Video']],half:1},{n:'category',l:'Category',half:1,hint:'Type any name — members filter by it'},
+      {n:'visibility',l:'Who can see it',opts:TIER_OPTS,half:1},{n:'status',l:'Status',opts:[['published','Published'],['draft','Draft']],half:1},
+      {n:'media_url',l:'Main photo or video',up:'image,video'},{n:'thumbnail_url',l:'Preview image',up:'image'},
+      {n:'body',l:'Caption / description',area:1}]},
+  plans:{title:'Membership Plans', sub:'Names, prices and benefits shown on the site.', icon:'layers', path:'plans', act:'is_active',
+    cols:[['Plan', r => `<b>${esc(r.name || r.plan_name)}</b>`], ['Price', r => money(r.price)], ['Days', r => esc(r.duration_days || '')], ['Active', r => statusChip(truthy(r.is_active) || r.is_active === undefined ? 'active' : 'off')]],
+    fields:[{n:'name',l:'Plan name',req:1,half:1},{n:'price',l:'Price (USD)',t:'number',step:'0.01',min:0,req:1,half:1},{n:'duration_months',l:'Months',t:'number',min:1,half:1},
+      {n:'token_price',l:'Price in tokens (0 = automatic from the token value in Payment Options)',t:'number',min:0},
+      {n:'description',l:'Small badge text'},{n:'features',l:'Benefits — one per line',area:1,rows:6},{n:'is_active',l:'Show on site',bool:1,yes:'Yes',no:'No'}]},
+  'token-packages':{title:'Token Packages', sub:'Packages members buy to get tokens.', icon:'card', path:'token-packages', act:'is_active',
+    cols:[['Package', r => `<b>${esc(r.name)}</b>`], ['Tokens', r => num(r.token_amount)], ['Bonus', r => num(r.bonus_tokens || 0)], ['Price', r => money(r.price)], ['Active', r => statusChip(truthy(r.is_active) ? 'active' : 'off')]],
+    fields:[{n:'name',l:'Package name',req:1},{n:'token_amount',l:'Tokens',t:'number',min:1,req:1,half:1},{n:'price',l:'Price (USD, whole dollars)',t:'number',step:'1',min:1,req:1,half:1},{n:'bonus_tokens',l:'Bonus tokens',t:'number',min:0},{n:'is_active',l:'Show on site',bool:1,yes:'Yes',no:'No'}]},
+  'feature-prices':{title:'Feature Prices', sub:'Token or dollar prices for paid features.', icon:'dollar', path:'feature-prices', act:'is_active',
+    cols:[['Feature', r => `<b>${esc(r.title)}</b>`], ['Kind', r => `<code>${esc(r.feature_key)}</code>`], ['Tokens', r => num(r.token_price)], ['Price', r => money(r.cash_price)], ['Active', r => statusChip(truthy(r.is_active) ? 'active' : 'off')]],
+    fields:[{n:'title',l:'Name',req:1},{n:'feature_key',l:'Kind',opts:[['tip','Tip'],['shout','Shout-out'],['ppv','Pay-per-view'],['custom','Custom request'],['visit','Visit'],['cloud9','Cloud9 key']],half:1},{n:'item_key',l:'Item key (empty = automatic; for pay-per-view use the content ID)',half:1},{n:'token_price',l:'Price in tokens (0 = off)',t:'number',min:0,half:1},{n:'cash_price',l:'Price (USD, whole dollars)',t:'number',min:0,half:1},{n:'is_active',l:'Active',bool:1,yes:'Yes',no:'No'}]},
+  'payment-methods':{title:'Payment Methods', sub:'Every way a member can pay. Add, edit, switch on/off.', icon:'wallet', path:'payment-methods', act:'is_active', actLabel:'Enabled',
+    cols:[['Method', r => `<b>${esc(r.method_name)}</b>`], ['Type', r => esc(r.method_type || '')], ['Instructions', r => esc(String(r.instructions || '').slice(0, 70))], ['Status', r => statusChip(truthy(r.is_active) ? 'on' : 'off')]],
+    fields:[{n:'method_name',l:'Name shown to members',req:1},{n:'method_type',l:'Type',opts:[['paygate','Paygate (card / bank)'],['giftcard','Gift card'],['manual','Manual transfer (Cash App, Zelle, bank…)'],['custom','Other']],half:1},{n:'display_order',l:'Order',t:'number',min:0,half:1},
+      {n:'logo_url',l:'Logo',up:'image'},{n:'payment_details',l:'Account / wallet details shown to member',area:1,rows:3},{n:'instructions',l:'Instructions for the member',area:1,rows:4},{n:'is_active',l:'Available to members',bool:1,yes:'Yes',no:'No'}]},
+  advertisements:{title:'Advertisements', sub:'Paste the ad-network code (or upload a banner) for each endorsement. Saved ads appear on the website automatically — no extra publishing step.', icon:'megaphone', path:'advertisements',
+    act:'status', actLabel:'Live', isOn: r => r.status === 'active', setOn: on => ({status: on ? 'active' : 'inactive'}), defaults:{status:'active'}, after: loadAdStats,
+    extra: r => `<button class="ib sm" data-a="adprev" data-id="${esc(r.id)}" aria-label="Preview" title="Preview">${I('eye')}</button>`,
+    cols:[['Ad', r => `<b>${esc(r.title)}</b><div class="mut sm">${esc(r.advertiser_name || '')}</div>`], ['Where', r => esc((PLACEMENTS.find(p => p[0] === r.placement) || [0, r.placement || ''])[1])], ['Kind', r => chip(r.ad_code ? 'Ad code' : 'Banner', r.ad_code ? 's-warn' : 's-mute')], ['Runs', r => `${fdate(r.start_date)} → ${r.end_date ? fdate(r.end_date) : 'no end'}`], ['Status', r => { const [t, c] = adState(r); return chip(t, c); }], ['Views', r => ADSTAT[r.id] ? num(ADSTAT[r.id].impression) : '—'], ['Clicks', r => ADSTAT[r.id] ? num(ADSTAT[r.id].click) : '—']],
+    fields:[{n:'title',l:'Ad name',req:1,half:1},{n:'advertiser_name',l:'Sponsor / company',half:1},
+      {n:'placement',l:'Where it shows',opts:PLACEMENTS,hint:'Home-page spots show on the public home page (and in the member app\'s home area). Dashboard, feed and footer spots show inside the member app.'},
+      {n:'ad_code',l:'Ad network code (HTML / script / iframe)',area:1,rows:7,hint:'Paste the code exactly as the network gives it. It runs in a sealed frame and cannot reach member data. Leave empty if you are using a banner image instead.'},
+      {n:'ad_height',l:'Height in pixels (code ads)',t:'number',min:50,half:1,hint:'e.g. 90 for a 970×90 banner, 250 for 300×250. The page also adjusts to the ad automatically.'},
+      {n:'status',l:'Status',opts:[['active','Live'],['inactive','Off (saved, not shown)'],['paused','Paused']],half:1},
+      {n:'image_url',l:'Or: banner image (use this OR the ad code)',up:'image'},{n:'destination_url',l:'Link when the banner is clicked',t:'url',ph:'https://'},
+      {n:'start_date',l:'Starts (empty = now)',t:'date',half:1},{n:'end_date',l:'Ends (empty = no end)',t:'date',half:1}]},
+  pages:{title:'Pages', sub:'Terms, Privacy, About and any other page of text.', icon:'scroll', path:'pages', act:'status', actLabel:'Published', isOn: r => r.status === 'published', setOn: on => ({status: on ? 'published' : 'draft'}),
+    cols:[['Page', r => `<b>${esc(r.title)}</b>`], ['Address', r => `<code>${esc(r.slug || '')}</code>`], ['Updated', r => fdate(r.updated_at || r.created_at)], ['Status', r => statusChip(r.status)]],
+    fields:[{n:'title',l:'Page title',req:1,half:1},{n:'slug',l:'Address (e.g. terms)',req:1,half:1},{n:'content',l:'Page text (HTML allowed)',area:1,rows:12},{n:'status',l:'Status',opts:[['published','Published'],['draft','Draft']]}]},
+  'live-shows':{title:'Live Shows', sub:'Upcoming shows appear in the member dashboard.', icon:'live', path:'live-shows',
+    cols:[['Show', r => `<b>${esc(r.title)}</b>`], ['Starts', r => ftime(r.scheduled_at)], ['Minutes', r => esc(r.duration_minutes || '')], ['For', r => tchip(r.visibility)], ['Status', r => statusChip(r.status)]],
+    fields:[{n:'title',l:'Title',req:1},{n:'visibility',l:'Who can join',opts:TIER_OPTS,half:1},{n:'status',l:'Status',opts:[['scheduled','Scheduled'],['live','Live now'],['ended','Ended'],['cancelled','Cancelled']],half:1},
+      {n:'starts_at',l:'Starts',t:'datetime-local',req:1,half:1},{n:'duration_minutes',l:'Minutes',t:'number',min:1,half:1},{n:'streaming_url',l:'Stream link (https)',t:'url'},{n:'description',l:'Description',area:1,rows:3}]},
+  'cloud9-keys':{title:'Cloud9 Room', sub:'Access keys for the private one-on-one room. A new key is shown once.', icon:'cloud', path:'cloud9-keys', noEdit:true,
+    beforeNew: async m => { if (!D.members) D.members = listOf(await api('/api/admin/members?limit=200')); m.fields[0].opts = D.members.map(x => [x.id, (x.full_name || x.username || 'Member') + ' · ' + x.email]); },
+    cols:[['Member', r => esc(r.member_name || '')], ['Service', r => esc(r.service_type || '')], ['Used', r => num(r.usage_count) + ' / ' + num(r.max_uses)], ['Status', r => statusChip(r.status)]],
+    fields:[{n:'member_id',l:'Member',opts:[],req:1},{n:'service_type',l:'Service',req:1},{n:'max_uses',l:'How many times it can be used',t:'number',min:1,half:1},{n:'expires_at',l:'Expires (optional)',t:'date',half:1}]},
+  campaigns:{title:'Campaigns', sub:'Saved messages to members by tier.', icon:'megaphone', path:'campaigns',
+    cols:[['Campaign', r => `<b>${esc(r.title)}</b>`], ['Audience', r => esc(r.target_audience || 'all')], ['Status', r => statusChip(r.status || 'draft')]],
+    fields:[{n:'title',l:'Name',req:1},{n:'target_audience',l:'Audience',opts:[['all','Everyone'],...TIER_OPTS]},{n:'message',l:'Message',area:1,rows:5,req:1}]},
+  notifications:{title:'Notifications', sub:'Announcements members see inside their account.', icon:'bell', path:'notifications', noEdit:true,
+    cols:[['Title', r => `<b>${esc(r.title)}</b>`], ['Message', r => esc(String(r.body || r.message || '').slice(0, 80))], ['Audience', r => esc(r.audience || 'all')], ['Sent', r => ftime(r.created_at)]],
+    fields:[{n:'title',l:'Title',req:1},{n:'body',l:'Message',area:1,rows:4,req:1},{n:'audience',l:'Send to',opts:[['all','Everyone'],...TIER_OPTS]}]},
+  instructions:{title:'Instructions', sub:'Help text shown to members (how to pay, how to unlock…).', icon:'scroll', path:'instructions', act:'is_active',
+    cols:[['Title', r => `<b>${esc(r.title || r.key)}</b>`], ['Text', r => esc(String(r.body || r.content || '').slice(0, 90))]],
+    fields:[{n:'title',l:'Title',req:1},{n:'body',l:'Text',area:1,rows:6},{n:'is_active',l:'Visible',bool:1,yes:'Yes',no:'No'}]},
+  admins:{title:'Admin Users', sub:'Who can sign in to this control centre.', icon:'shield', path:'admins', noDel:true, verb:'PATCH', act:'account_status', isOn: r => r.account_status === 'active', setOn: on => ({account_status: on ? 'active' : 'disabled'}),
+    cols:[['Name', r => `<b>${esc(r.full_name || '')}</b>`], ['Email', r => esc(r.email)], ['Role', r => esc(pretty(r.role || ''))], ['Status', r => statusChip(r.account_status === 'active' ? 'active' : 'off')]],
+    fields:[{n:'full_name',l:'Full name',req:1},{n:'email',l:'Email (cannot be changed later)',t:'email',req:1},{n:'role',l:'Role',opts:[['admin','Admin'],['moderator','Moderator'],['finance','Finance'],['editor','Editor'],['super_admin','Super admin']]},{n:'password',l:'Password, 12+ characters (empty = keep)',t:'password',secret:1},{n:'account_status',l:'Account',opts:[['active','Active'],['disabled','Disabled']]}]},
+  members:{title:'Members', sub:'Everyone who has signed up.', icon:'users', path:'members', act:null, noAdd:true, noDel:true,
+    cols:[['Member', r => `<b>${esc(r.name || r.full_name || r.username || '')}</b><div class="mut sm">${esc(r.email || '')}</div>`], ['Plan', r => tchip(r.plan_name || r.tier || r.membership_tier)], ['Status', r => statusChip(r.account_status || 'active')], ['Tokens', r => num(r.token_balance ?? r.tokens)], ['Joined', r => fdate(r.created_at)]],
+    fields:[{n:'name',l:'Name',half:1},{n:'email',l:'Email',t:'email',half:1},{n:'plan_name',l:'Plan',opts:TIER_OPTS,half:1},{n:'status',l:'Status',opts:[['active','Active'],['suspended','Suspended']],half:1},{n:'plan_expires_at',l:'Plan ends',t:'date'}],
+    extra:r => `<button class="ib sm" data-a="msgmember" data-id="${esc(r.id)}" title="Send a message" aria-label="Send a message">${I('chat')}</button><button class="ib sm" data-a="gifttokens" data-id="${esc(r.id)}" title="Gift tokens" aria-label="Gift tokens">${I('gift')}</button>`},
+  'activity-logs':{title:'Activity Log', sub:'Everything done in the control centre.', icon:'scroll', path:'activity-logs', ro:true,
+    cols:[['When', r => ftime(r.created_at)], ['Who', r => esc(r.admin_name || r.admin_email || r.admin_id || '')], ['Action', r => esc(r.action || '')], ['On', r => esc((r.target_type || '') + ' ' + (r.target_id || ''))]]},
+  'wallet-transactions':{title:'Token Wallet History', sub:'Every token credit and spend.', icon:'receipt', path:'wallet-transactions', ro:true,
+    cols:[['When', r => ftime(r.created_at)], ['Member', r => esc(r.member_name || r.username || r.member_id || '')], ['Type', r => esc(pretty(r.transaction_type || r.type || ''))], ['Tokens', r => { const n = Number(r.token_amount ?? r.tokens ?? r.amount ?? 0); return `<b style="color:${n < 0 ? 'var(--bad,#e5484d)' : 'var(--ok,#2eb67d)'}">${n > 0 ? '+' : ''}${num(n)}</b>`; }], ['Balance after', r => r.balance_after == null ? '—' : num(r.balance_after)], ['Note', r => esc(r.description || r.note || r.source || '')]]},
+  comments:{title:'Comments', sub:'Member comments. Delete anything that should not be public.', icon:'chat', path:'comments',
+    cols:[['Member', r => esc(r.member_name || r.username || '')], ['Comment', r => esc(String(r.comment_text || r.body || '').slice(0, 120))], ['On', r => esc(r.content_title || r.content_id || '')], ['Status', r => statusChip(r.status || 'visible')], ['Posted', r => ftime(r.created_at)]], noAdd:true, noEdit:true},
+  appeals:{title:'Appeals', sub:'Requests from members who were restricted.', icon:'shield', path:'appeals', noDel:true,
+    cols:[['Member', r => esc(r.member_name || r.username || '')], ['Message', r => esc(String(r.appeal_message || '').slice(0, 120))], ['Status', r => statusChip(r.status || 'pending')], ['Sent', r => ftime(r.created_at)]],
+    fields:[{n:'status',l:'Decision',opts:[['pending','Pending'],['approved','Approved'],['rejected','Rejected']]},{n:'admin_response',l:'Note to member',area:1,rows:3}], noAdd:true}
+};
+
+/* ---------- member alerts: stored on the server, checked every 10 seconds ---------- */
+let ALERTS = [], ALERT_UNREAD = 0, ALERT_FIRST = true, alertT = 0, alertBusy = false, audioCtx = null;
+const ALERT_SEEN = new Set(), BASE_TITLE = document.title;
+const alertRoute = a => a.kind === 'message' ? 'inbox' : a.kind === 'appeal' ? 'appeals' : 'payment-requests';
+const alertLine = a => (a.member_name ? a.member_name + ' · ' : '') + (a.message || '');
+document.addEventListener('pointerdown', () => { try { audioCtx = audioCtx || new AudioContext(); if (audioCtx.state === 'suspended') audioCtx.resume(); } catch (e) {} }, {capture:true});
+function beep() { try { if (!audioCtx) return; const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.12, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + .35); o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + .36); } catch (e) {} }
+function popRoot() { let r = document.getElementById('popRoot'); if (!r) { r = document.createElement('div'); r.id = 'popRoot'; r.setAttribute('aria-live', 'polite'); document.body.appendChild(r); } return r; }
+function popup(title, text, open) {
+  const el = document.createElement('div'); el.className = 'pop';
+  el.innerHTML = `<b>${esc(title)}</b><p>${esc(text)}</p><button class="go" type="button">Open</button><button type="button">Dismiss</button>`;
+  const [go_, no] = el.querySelectorAll('button'); go_.onclick = () => { el.remove(); open(); }; no.onclick = () => el.remove();
+  popRoot().appendChild(el); setTimeout(() => el.remove(), 15000);
+}
+async function pollAlerts() {
+  if (alertBusy) return; alertBusy = true;
+  try {
+    const j = await api('/api/admin/alerts?limit=40'); if (!authed) return;
+    ALERTS = j.items || []; ALERT_UNREAD = j.unread || 0;
+    const fresh = ALERTS.filter(a => !ALERT_SEEN.has(a.id) && !a.is_read);
+    ALERTS.forEach(a => ALERT_SEEN.add(a.id));
+    renderBell(); document.title = (ALERT_UNREAD ? '(' + ALERT_UNREAD + ') ' : '') + BASE_TITLE;
+    if (ALERT_FIRST) { ALERT_FIRST = false; if (ALERT_UNREAD) popup('Waiting for you', ALERT_UNREAD + ' unread notification' + (ALERT_UNREAD > 1 ? 's' : ''), openAlerts); if (route === 'dashboard') render(); return; }
+    if (!fresh.length) return;
+    if (fresh.length > 3) popup('New activity', fresh.length + ' new messages and requests', openAlerts);
+    else fresh.slice().reverse().forEach(a => popup(a.title, alertLine(a), () => openAlert(a.id)));
+    beep();
+    if (document.hidden && window.Notification && Notification.permission === 'granted') { try { new Notification(fresh[0].title, {body:alertLine(fresh[0])}); } catch (e) {} }
+    const keys = new Set(fresh.map(a => a.kind === 'message' ? 'conversations' : a.kind === 'appeal' ? 'appeals' : 'payment-requests'));
+    for (const k of keys) await load(k, true);
+    try { const d = await api('/api/admin/dashboard'); DASH = d.stats || d.data || d; } catch (e) {}
+    if (route === 'dashboard' || (route === 'inbox' && keys.has('conversations'))) render();
+  } catch (e) { /* offline or signed out: try again on the next round */ }
+  finally { alertBusy = false; }
+}
+async function openAlert(id) {
+  const a = ALERTS.find(x => x.id === id); if (!a) return; closeModal();
+  if (!a.is_read) { a.is_read = 1; ALERT_UNREAD = Math.max(0, ALERT_UNREAD - 1); api('/api/admin/alerts/read', 'POST', {id}).catch(() => {}); }
+  const k = alertRoute(a) === 'inbox' ? 'conversations' : alertRoute(a); delete D[k]; renderBell(); go(alertRoute(a));
+}
+function openAlerts() {
+  if (window.Notification && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+  const rows = ALERTS.map(a => `<button type="button" class="alrow ${a.is_read ? '' : 'un'}" data-a="alertopen" data-id="${esc(a.id)}">${esc(a.title)}<small>${esc(alertLine(a))} — ${ftime(a.created_at)}</small></button>`).join('');
+  modal('Notifications', `<div style="max-height:55vh;overflow:auto">${rows || '<p class="mut">Nothing yet.</p>'}</div>`, 'Mark all read', async () => { await api('/api/admin/alerts/read', 'POST', {all:true}); ALERTS.forEach(a => a.is_read = 1); ALERT_UNREAD = 0; document.title = BASE_TITLE; renderBell(); if (route === 'dashboard') render(); });
+}
+function latestCard() {
+  const rows = ALERTS.slice(0, 5).map(a => `<button type="button" class="alrow ${a.is_read ? '' : 'un'}" data-a="alertopen" data-id="${esc(a.id)}">${esc(a.title)}<small>${esc(alertLine(a))} — ${ftime(a.created_at)}</small></button>`).join('');
+  return `<div class="card" style="margin-bottom:16px"><div class="sec-h"><h3>Latest from members</h3></div>${rows || '<p class="mut">No messages or requests yet.</p>'}</div>`;
+}
+function clearAlerts() { clearInterval(alertT); ALERTS = []; ALERT_UNREAD = 0; ALERT_SEEN.clear(); document.title = BASE_TITLE; const r = document.getElementById('popRoot'); if (r) r.innerHTML = ''; }
+function editMember(r) {
+  const open = async () => {
+    if (!D.plans) D.plans = listOf(await api('/api/admin/plans?limit=200'));
+    const status = r.account_status === 'suspended' ? 'suspended' : 'active';
+    const fields = [{n:'full_name',l:'Name',req:1},{n:'phone',l:'Phone',half:1},{n:'country',l:'Country',half:1},
+      {n:'status',l:'Status',opts:[['active','Active'],['suspended','Suspended']],half:1},
+      {n:'plan',l:'Plan' + (r.plan_name ? ' (now: ' + r.plan_name + ')' : ''),opts:[['','Leave as it is'],['none','Remove plan'],...D.plans.map(p => [p.id, 'Give ' + p.name])],half:1}];
+    modal('Edit member', buildForm(fields, {...r, status, plan:''}), 'Save changes', async fd => {
+      const o = await readForm(fields, fd), u = '/api/admin/members/' + encodeURIComponent(r.id);
+      await api(u, 'PATCH', {full_name:o.full_name, phone:o.phone, country:o.country});
+      if (o.status !== status) await api(u + '/control', 'POST', {account_status:o.status});
+      if (o.plan === 'none') await api(u + '/plan', 'DELETE'); else if (o.plan) await api(u + '/plan', 'POST', {plan_id:o.plan});
+      toast('Saved'); delete D.members; render();
+    });
+  };
+  open().catch(e => toast(e.message));
+}
+
+/* ---------- navigation ---------- */
+const NAV = [
+  ['', [['dashboard','Overview','home']]],
+  ['Content', [['content','Content Studio','file']]],
+  ['Site', [['sitesettings','Site Settings','settings'],['homepage','Home Page','brush'],['advertisements','Advertisements','megaphone'],['pages','Pages','scroll'],['live-shows','Live Shows','live'],['live-rooms','Live Rooms','live'],['cloud9-keys','Cloud9 Room','cloud'],['inbox','Messages','inbox']]],
+  ['Members', [['members','Members','users'],['gift','Gift Tokens','gift'],['plans','Membership Plans','layers'],['comments','Comments','chat'],['appeals','Appeals','shield']]],
+  ['Payments', [['checkout','Payment Options','card'],['paygate','Paygate','wallet'],['payment-methods','Payment Methods','card'],['payment-requests','Payment Requests','receipt'],['token-packages','Token Packages','dollar'],['feature-prices','Feature Prices','tag'],['wallet-transactions','Wallet History','clock']]],
+  ['Marketing', [['campaigns','Campaigns','megaphone'],['notifications','Notifications','bell'],['instructions','Instructions','scroll']]],
+  ['System', [['admins','Admin Users','key'],['activity-logs','Activity Log','scroll'],['wirecheck','Connection Check','pulse']]]
+];
+let route = 'dashboard';
+function renderSide() {
+  $('#side').innerHTML = NAV.map(([g, items]) => (g ? `<div class="grp">${g}</div>` : '') +
+    items.map(([r, l, ic]) => `<button class="nv ${r === route ? 'on' : ''}" data-a="go" data-r="${r}">${I(ic)}<span>${l}</span></button>`).join('')).join('') +
+    `<div class="sidefoot"><div class="m-who"><div class="av">${esc((admin && (admin.name || admin.email) || 'A').slice(0, 2).toUpperCase())}</div><b>${esc(admin && (admin.name || admin.email) || 'Admin')}</b><button class="btn ghost sm" data-a="logout">${I('logout')} Sign out</button></div></div>`;
+}
+const pendingCount = () => (D['payment-requests'] || []).filter(o => /pending|review|awaiting/i.test(String(o.status))).length;
+function renderBell() { const n = ALERT_UNREAD; const b = $('#bellBtn'); if (b) b.innerHTML = I('bell') + (n ? `<span class="badge">${n}</span>` : ''); }
+function go(r) { if (location.hash === '#' + r) render(); else location.hash = r; }
+
+/* ---------- generic module screen ---------- */
+function moduleView(k) {
+  const m = MODS[k];
+  if (!D[k]) { load(k); return head(m.title, m.sub) + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }
+  const add = (m.ro || m.noAdd) ? '' : `<button class="btn pri" data-a="mnew" data-k="${k}">${I('plus')} Add</button>`;
+  const rows = D[k];
+  const body = rows.length ? table([...m.cols.map(c => c[0]), ''], rows.map(r => `<tr>${m.cols.map(c => `<td>${c[1](r)}</td>`).join('')}<td style="text-align:right;white-space:nowrap">
+      ${m.extra ? m.extra(r) : ''}${m.act ? toggle('mtoggle', r.id, m.isOn ? m.isOn(r) : m.act === 'enabled' ? !(r.enabled === false || r.enabled === 0) : (r[m.act] === undefined ? true : truthy(r[m.act])), m.actLabel || 'Active', k) : ''}
+      ${m.ro || m.noEdit ? '' : `<button class="ib sm" data-a="medit" data-k="${k}" data-id="${esc(r.id)}" aria-label="Edit">${I('edit')}</button>`}
+      ${m.ro || m.noDel ? '' : `<button class="ib sm" data-a="mdel" data-k="${k}" data-id="${esc(r.id)}" aria-label="Delete">${I('trash')}</button>`}</td></tr>`).join(''))
+    : empty(m.icon, 'Nothing here yet.' + (add ? ' Use “Add” to create the first one.' : ''));
+  return head(m.title, m.sub, `<button class="btn ghost" data-a="mreload" data-k="${k}">${I('refresh')} Refresh</button>${add}`) + `<div class="card">${body}</div>`;
+}
+const rowOf = (k, id) => (D[k] || []).find(x => String(x.id) === String(id));
+function prep(k, f, r) {   // turn server values into form values
+  const v = {...r};
+  if (k === 'plans') { let f = []; try { f = JSON.parse(r.benefits || '[]'); } catch (e) { f = [r.benefits]; } v.features = [].concat(f).join('\n'); v.duration_months = Math.round((r.duration_days || 30) / 30); }
+  if (k === 'content') { v.type = r.content_type; v.media_url = r.media_url || r.cover_image_url || ''; }
+  if (k === 'live-shows') v.starts_at = r.scheduled_at;
+  if (k === 'instructions') v.body = r.instruction_text;
+  ['starts_at'].forEach(n => { if (v[n]) { const d = new Date(v[n]); if (!isNaN(d)) v[n] = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16); } });
+  ['start_date','end_date','plan_expires_at'].forEach(n => { if (v[n]) v[n] = String(v[n]).slice(0, 10); });
+  return v;
+}
+function shape(k, o) {     // turn form values into what the server saves
+  if (k === 'plans') { o.benefits = String(o.features || '').split('\n').map(x => x.trim()).filter(Boolean); o.duration_days = (Number(o.duration_months) || 1) * 30; o.currency = 'USD'; delete o.features; delete o.duration_months; }
+  if (k === 'content') {
+    o.content_type = o.type; delete o.type;
+    o.cover_image_url = o.thumbnail_url || (o.content_type === 'video' ? '' : o.media_url);
+    o.excerpt = String(o.body || '').slice(0, 300);
+    if (o.status === 'published' && !o.media_url) throw new Error('Add a photo or video before publishing.');
+  }
+  if (k === 'live-shows' && o.starts_at) { o.scheduled_at = new Date(o.starts_at).toISOString(); delete o.starts_at; }
+  if (k === 'token-packages') { o.currency = 'USD'; o.bonus_tokens = o.bonus_tokens || 0; }
+  if (k === 'feature-prices') { o.currency = 'USD'; o.item_key = o.item_key || String(o.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60); }
+  if (k === 'instructions') { o.instruction_text = o.body; delete o.body; }
+  if (k === 'advertisements') {
+    if (!o.ad_code && !o.image_url) throw new Error('Add a banner image or paste the ad code.');
+    if (o.ad_code && o.ad_code.length > 20000) throw new Error('That ad code is too long (limit 20,000 characters).');
+    if (o.destination_url && !/^https?:\/\//i.test(o.destination_url)) throw new Error('The banner link must start with https://');
+    if (o.start_date && o.end_date && o.end_date < o.start_date) throw new Error('The end date is before the start date.');
+    o.ad_type = o.ad_code ? 'code' : 'banner';   // the website reads this to know how to draw it
+    o.start_date = o.start_date || null; o.end_date = o.end_date || null;
+  }
+  return o;
+}
+async function mSave(k, id, fd) {
+  const m = MODS[k]; let o = await readForm(m.fields, fd); o = shape(k, o);
+  if (k === 'instructions' && !id) o.instruction_key = String(o.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60) + '-' + Date.now().toString(36);
+  if (k === 'appeals') { if (o.status === 'pending') throw new Error('Choose Approved or Rejected.'); await api('/api/admin/appeals/' + id + '/review', 'POST', o); }
+  else {
+    const j = await api('/api/admin/' + m.path + (id ? '/' + id : ''), id ? (m.verb || 'PUT') : 'POST', o);
+    if (j.access_key) { delete D[k]; render(); setTimeout(() => modal('Copy this key now', `<p class="mut sm">It is shown only once. Send it to the member.</p><p><code style="word-break:break-all;user-select:all">${esc(j.access_key)}</code></p>`, 'Done', () => {}), 0); return; }
+  }
+  toast('Saved'); delete D[k]; render();
+}
+
+/* ---------- special screens ---------- */
+const views = {};
+/* ---------- Gift tokens: credits go to the member's server wallet (database), never the browser ---------- */
+views.gift = () => {
+  if (!D.members) { load('members'); return head('Gift Tokens', 'Give any member any amount of tokens.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }
+  if (!D['wallet-transactions']) { load('wallet-transactions'); }
+  const gifts = (D['wallet-transactions'] || []).filter(t => String(t.transaction_type || t.type) === 'admin_credit');
+  const rows = gifts.length ? table(['When', 'Member', 'Tokens', 'Balance after', 'Note'], gifts.map(t => `<tr><td>${ftime(t.created_at)}</td><td><b>${esc(t.member_name || t.member_id || '')}</b></td><td><b style="color:var(--ok,#2eb67d)">+${num(t.token_amount)}</b></td><td>${t.balance_after == null ? '—' : num(t.balance_after)}</td><td>${esc(t.description || '')}</td></tr>`).join('')) : empty('gift', 'No gifts sent yet.');
+  return head('Gift Tokens', 'Give any member any amount of tokens. They appear on the member’s dashboard within seconds and can be spent on plans, content and paid features.',
+    `<button class="btn ghost" data-a="giftreload">${I('refresh')} Refresh</button><button class="btn pri" data-a="giftopen">${I('gift')} Gift</button>`) +
+    `<div class="card"><div class="sec-h"><h3>Recent gifts</h3></div>${rows}</div>`;
+};
+views.dashboard = () => {
+  if (!DASH) { api('/api/admin/dashboard').then(j => { DASH = j.stats || j.data || j || {}; render(); }).catch(e => { DASH = {}; toast('Overview: ' + e.message); render(); }); return head('Overview', 'Live figures from the server.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }
+  load('payment-requests');
+  const entries = Object.entries(DASH).filter(([, v]) => typeof v === 'number' || (typeof v === 'string' && v !== '' && !isNaN(v)));
+  const isMoney = k => /revenue|amount|balance|total_paid|sales|income/i.test(k);
+  const kpis = entries.map(([k, v]) => `<div class="card kpi"><div class="kl">${esc(pretty(k))}</div><div class="kv">${isMoney(k) ? money(v) : num(v)}</div></div>`).join('');
+  return head('Overview', 'Live figures from the server.', `<button class="btn ghost" data-a="refreshdash">${I('refresh')} Refresh</button>`) +
+    latestCard() +
+    (kpis ? `<div class="g g4">${kpis}</div>` : `<div class="card">${empty('chart', 'The server returned no figures yet.')}</div>`) +
+    `<div class="card" style="margin-top:16px"><div class="sec-h"><h3>Payment requests waiting</h3><button class="lnk" data-a="go" data-r="payment-requests">Review →</button></div><div class="kv" style="font-size:28px">${num(pendingCount())}</div></div>`;
+};
+views['payment-requests'] = () => {
+  const k = 'payment-requests';
+  if (!D[k]) { load(k); return head('Payment Requests', 'Approve or decline what members submit.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }
+  const rows = D[k];
+  const proof = o => { const p = o.latest_receipt; if (!p) return '—'; const u = String(p.receipt_file_url || '');
+    const pic = /^data:image\/(jpeg|png|webp);base64,/.test(u) ? `<details><summary class="lnk">View photo</summary><img src="${esc(u)}" alt="Proof" style="max-width:240px"></details>` : /^https:\/\//.test(u) ? `<a class="lnk" target="_blank" rel="noopener" href="${esc(u)}">View</a>` : '';
+    return pic + (p.transaction_reference ? `<div class="sm">Code: <b>${esc(p.transaction_reference)}</b></div>` : ''); };
+  return head('Payment Requests', 'Approve or decline what members submit. Approving unlocks their purchase.', `<button class="btn ghost" data-a="mreload" data-k="${k}">${I('refresh')} Refresh</button>`) +
+    `<div class="card">${rows.length ? table(['Member','For','Method','Amount','Proof','Status','Date',''], rows.map(o => {
+      const pend = /pending|review|awaiting/i.test(String(o.status));
+      return `<tr><td><b>${esc(o.member_name || o.username || o.member_id || '')}</b></td><td>${esc(o.item_title || o.purchase_type || '')}</td><td>${esc(o.method_name || ({giftcard:'Gift card',crypto:'Crypto','card-link':'Card'})[o.payment_method_id] || o.payment_mode || '')}</td><td>${o.payment_mode === 'tokens' ? num(o.token_cost) + ' tokens' : money(o.amount)}</td><td>${proof(o)}</td><td>${statusChip(o.status)}</td><td>${fdate(o.created_at)}</td>
+      <td style="text-align:right;white-space:nowrap">${pend ? `<button class="btn pri sm" data-a="payok" data-id="${esc(o.id)}">Approve</button> <button class="btn ghost sm" data-a="payno" data-id="${esc(o.id)}">Decline</button>` : ''}</td></tr>`; }).join('')) : empty('receipt', 'No payment requests yet.')}</div>`;
+};
+async function decide(id, ok) {
+  const o = rowOf('payment-requests', id); if (!confirm(ok ? 'Approve this payment?' : 'Decline this payment?')) return;
+  try { await api('/api/admin/payment-requests/' + id + '/decision', 'POST', {decision: ok ? 'approved' : DECLINE_WORD, credit_tokens: ok, tokens: o ? Number(o.tokens || 0) : 0}); toast(ok ? 'Approved' : 'Declined'); delete D['payment-requests']; render(); }
+  catch (e) { toast(e.message); }
+}
+
+/* Payment options: what members can choose at checkout */
+let CO = null;
+const ONOFF = [['0','Off'],['1','On']];
+const CO_FIELDS = [{n:'tokens_on',l:'Pay for memberships with tokens',opts:ONOFF},{n:'token_value',l:'Value of 1 token (USD)',t:'number',step:'0.01',min:0.01},{n:'crypto_on',l:'1. Crypto (NOWPayments)',opts:ONOFF},{n:'api_key',l:'NOWPayments API key (leave empty to keep)'},{n:'ipn_secret',l:'NOWPayments IPN secret (leave empty to keep)'},
+  {n:'gift_on',l:'2. Gift card (you approve by hand)',opts:ONOFF},{n:'gift_brands',l:'Accepted gift cards'},{n:'gift_note',l:'Instructions to the member',area:1,rows:2},
+  {n:'card_on',l:'3. Card payment',opts:ONOFF},{n:'card_provider',l:'Card checkout',opts:[['link','Checkout link from my processor (you approve by hand)'],['paygate','PayGate.to (not allowed for adult or nude content)']]},{n:'card_link',l:'Processor checkout link',t:'url'},{n:'card_note',l:'Instructions to the member',area:1,rows:2}];
+views.checkout = () => {
+  if (!CO) { api('/api/admin/checkout').then(j => { CO = j; render(); }).catch(e => toast(e.message)); return head('Payment Options', 'Crypto, gift card and card.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }
+  const state = Object.entries(CO.ready).map(([k, v]) => `${k}: <b>${v ? 'showing to members' : 'hidden'}</b>`).join(' · ');
+  return head('Payment Options', 'What members can choose at checkout.') + `<div class="card" style="margin-bottom:16px"><p class="mut">${state}</p><p class="mut sm">NOWPayments keys: API ${CO.api_key_set ? 'saved' : 'missing'}, IPN ${CO.ipn_secret_set ? 'saved' : 'missing'}</p></div>
+    <form class="card" data-f="checkout">${buildForm(CO_FIELDS, CO.config)}<div class="acts" style="margin-top:14px"><button class="btn pri">${I('check')} Save payment options</button></div></form>`;
+};
+
+/* Paygate: everything set from here, secrets stay on the server */
+const PG_FIELDS = () => [
+  {n:'enabled',l:'Paygate',bool:1,yes:'Switched on',no:'Switched off',half:1},{n:'mode',l:'Mode',opts:[['test','Test (no real money)'],['live','Live']],half:1},
+  {n:'merchant_id',l:'Merchant / account ID',half:1},{n:'currency',l:'Currency',half:1,ph:'USD'},
+  {n:'api_key',l:'API key',t:'password',secret:1,has:PGSET && (PGSET.has_api_key || PGSET.api_key_set || PGSET.api_key),half:1},
+  {n:'secret_key',l:'Secret key',t:'password',secret:1,has:PGSET && (PGSET.has_secret_key || PGSET.secret_key_set || PGSET.secret_key),half:1},
+  {n:'webhook_secret',l:'Webhook signing secret',t:'password',secret:1,has:PGSET && (PGSET.has_webhook_secret || PGSET.webhook_secret_set || PGSET.webhook_secret)},
+  {n:'callback_url',l:'Return / callback URL',t:'url',half:1},{n:'webhook_url',l:'Webhook URL (give this to Paygate)',t:'url',half:1},
+  {n:'min_amount',l:'Smallest payment (USD)',t:'number',step:'0.01',min:0,half:1},{n:'max_amount',l:'Largest payment (USD)',t:'number',step:'0.01',min:0,half:1},
+  {n:'note',l:'Note shown to members at checkout',area:1,rows:3}];
+views.paygate = () => {
+  if (PGSET === null) {
+    Promise.all([api('/api/admin/paygate/settings').then(r => r.settings || r.data || r).catch(e => ({__err:e.message})), api('/api/admin/paygate/status').catch(() => null)])
+      .then(([s, st]) => { PGSET = s && s.__err ? {} : (s || {}); PGSTAT = st; if (s && s.__err) toast('Paygate: ' + s.__err); render(); });
+    return head('Paygate', 'Payment gateway settings.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`;
+  }
+  const on = PGSTAT && (PGSTAT.connected === true || PGSTAT.success === true || /ok|connected|active|live|test/i.test(String(PGSTAT.status || '')));
+  const state = PGSTAT ? (on ? chip('Connected' + (PGSET.mode ? ' · ' + PGSET.mode : ''), 's-ok') : chip('Not connected', 's-bad')) : chip('Status unknown', 's-mute');
+  return head('Paygate', 'Set up the payment gateway here. Keys are saved on the server only and are never shown again.', `${state}`) +
+    `<form class="card" data-f="paygate"><div class="sec-h"><h3>Gateway settings</h3></div>${buildForm(PG_FIELDS(), PGSET)}
+      <div class="acts" style="margin-top:14px"><button class="btn pri">${I('check')} Save Paygate settings</button><button type="button" class="btn ghost" data-a="pgtest">${I('pulse')} Test connection</button></div></form>`;
+};
+
+/* Site settings (brand, contact, links, prompts) — one setting per key on the server */
+const SITE_FIELDS = [
+  ['Brand', [{n:'name',l:'Site name',half:1},{n:'modelName',l:'Model name',half:1},{n:'tagline',l:'Tagline'},{n:'logo_url',l:'Logo',up:'image'},{n:'favicon_url',l:'Icon / favicon',up:'image'},{n:'announce',l:'Announcement bar (empty = hidden)'}]],
+  ['Contact and chat links', [{n:'contact_email',l:'Support email',t:'email',half:1},{n:'contact_hours',l:'Hours',half:1},{n:'whatsapp_url',l:'WhatsApp link',t:'url',half:1},{n:'telegram_url',l:'Telegram link',t:'url',half:1},{n:'chat_widget',l:'Floating chat buttons',bool:1,yes:'Show',no:'Hide'}]],
+  ['Social links', [{n:'instagram_url',l:'Instagram',t:'url',half:1},{n:'facebook_url',l:'Facebook',t:'url',half:1},{n:'x_url',l:'X (Twitter)',t:'url',half:1},{n:'tiktok_url',l:'TikTok',t:'url',half:1},{n:'youtube_url',l:'YouTube',t:'url',half:1},{n:'telegram_channel_url',l:'Telegram channel',t:'url',half:1}]],
+  ['Age gate', [{n:'ageGate',l:'18+ entry screen',bool:1,yes:'Show',no:'Hide'},{n:'age_gate_text',l:'Age gate message',area:1,rows:3},{n:'age_confirm_label',l:'Confirm button',half:1},{n:'age_leave_label',l:'Leave button',half:1}]],
+  ['Member messages', [{n:'upgradeRegular',l:'Prompt shown to Regular members'},{n:'upgradePremium',l:'Prompt shown to Premium members'},{n:'cloud9Name',l:'Name of the private room'},{n:'footer',l:'Footer text'}]],
+  ['Install as app', [{n:'install_title',l:'Install popup title'},{n:'install_text',l:'Install popup text',area:1,rows:2},{n:'app_icon_url',l:'App icon',up:'image'}]],
+  ['Search and tracking', [{n:'seo_title',l:'Page title'},{n:'seo_description',l:'Description for search engines',area:1,rows:2},{n:'share_image_url',l:'Image when shared on social media',up:'image'},{n:'analytics_id',l:'Google Analytics ID (G-XXXX)'}]],
+  ['Access', [{n:'signups',l:'New sign-ups',bool:1,yes:'Open',no:'Closed',half:1},{n:'maintenance',l:'Maintenance mode',bool:1,yes:'On (site closed)',no:'Off',half:1}]]
+];
+views.sitesettings = () => {
+  if (!SET.__loaded) { loadSettings().then(() => { SET.__loaded = '1'; delete SET.__err; render(); }).catch(e => { SET.__loaded = '1'; SET.__err = e.message || 'Request failed'; render(); }); return head('Site Settings', 'Brand, links and messages.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }
+  if (SET.__err) return head('Site Settings', 'Brand, links and messages.') + `<div class="card"><h3>Could not load the settings</h3><p class="mut" style="margin:8px 0 14px">${esc(SET.__err)}</p><p class="mut sm" style="margin:0 0 14px">The form is hidden on purpose, so empty fields can never be saved over your real settings. If this says “Server error”, open Cloudflare → Workers → Logs for the exact cause, then try again.</p><button class="btn pri" data-a="retryset">${I('refresh')} Try again</button></div>`;
+  const vals = {}; SITE_FIELDS.forEach(([, fs]) => fs.forEach(f => { vals[f.n] = SET[f.n]; }));
+  return head('Site Settings', 'Everything here is saved on the server and shows on the live site.') +
+    `<form data-f="sitesettings">${SITE_FIELDS.map(([t, fs]) => `<div class="card" style="margin-bottom:16px"><div class="sec-h"><h3>${t}</h3></div>${buildForm(fs, vals)}</div>`).join('')}
+    <button class="btn pri">${I('check')} Save settings</button></form>`;
+};
+
+/* Home page: hero, gallery, stories, navigation, section order — saved as one block on the server */
+const hcGet = (p, d) => p.split('.').reduce((o, k) => (o == null ? o : o[k]), HC) ?? d;
+const hcSet = (p, v) => { const a = p.split('.'), l = a.pop(); let o = HC; a.forEach(k => { o = o[k] = o[k] || {}; }); o[l] = v; };
+const SECTION_KEYS = [['hero','Hero (top banner)'],['gallery','Gallery'],['membership','Membership plans'],['stories','Stories'],['videos','Videos'],['lives','Live shows']];
+const HOME_FORMS = [
+  ['planpics','Membership plan pictures (public)', [{n:'site.planImage.regular',l:'Regular picture',up:'image'},{n:'site.planImage.premium',l:'Premium picture',up:'image'},{n:'site.planImage.vip',l:'VIP picture',up:'image'}]],
+  ['social','Footer social links', [{n:'site.social.instagram',l:'Instagram link (https://…)'},{n:'site.social.tiktok',l:'TikTok link'},{n:'site.social.pinterest',l:'Pinterest link'},{n:'site.social.youtube',l:'YouTube link'}]],
+  ['hero','Hero', [{n:'site.hero.eyebrow',l:'Small line above the title'},{n:'site.hero.title',l:'Title (new line = line break)',area:1,rows:2},{n:'site.hero.description',l:'Description',area:1,rows:3},{n:'site.hero.joinButtonText',l:'Main button text',half:1},{n:'site.loginLabel',l:'Login button text',half:1},{n:'site.signupLabel',l:'Sign-up button text',half:1},{n:'site.hero.badge',l:'Small label on the picture (e.g. New Season)'},{n:'site.hero.members',l:'Members line (only a true number; empty = hidden)'},{n:'site.hero.rating',l:'Rating line (only a real rating; empty = hidden)'},{n:'site.hero.avatar1',l:'Member circle 1 (with their permission)',up:'image'},{n:'site.hero.avatar2',l:'Member circle 2 (with their permission)',up:'image'},{n:'site.hero.avatar3',l:'Member circle 3 (with their permission)',up:'image'},{n:'site.hero.avatar4',l:'Member circle 4 (with their permission)',up:'image'},{n:'site.hero.image',l:'Hero picture',up:'image'}]],
+  ['membership','Membership heading', [{n:'site.membershipHeading',l:'Heading'},{n:'site.membershipSubheading',l:'Sub-heading',area:1,rows:2}]],
+  ['gallerytext','Gallery heading', [{n:'gallery.title',l:'Title'},{n:'site.galleryFree',l:'Clear pictures on the home page before the blur (empty = 5)',t:'number'},{n:'gallery.description',l:'Description',area:1,rows:2}]],
+  ['storytext','Stories heading', [{n:'stories.heading',l:'Heading'},{n:'stories.subheading',l:'Sub-heading'},{n:'site.storyQuote',l:'Quote line',area:1,rows:2}]],
+  ['footer','Footer', [{n:'footer.notice',l:'Footer notice'},{n:'footer.copyright',l:'Copyright line ({year} = current year)'}]]
+];
+const HOME_LISTS = [
+  ['gallery.images','Gallery pictures',[{n:'image',l:'Picture',up:'image'},{n:'caption',l:'Caption'},{n:'tier',l:'Who can see it',opts:[['Regular','Everyone'],['Premium','Premium and VIP'],['VIP','VIP only']]},{n:'link',l:'Link (optional)',t:'url'},{n:'visible',l:'Show',bool:1,yes:'Yes',no:'No'}], i => i.caption || 'Picture'],
+  ['stories.items','Stories',[{n:'title',l:'Book name',req:1},{n:'author',l:'Author (empty = Natural Meli)',half:1},{n:'rating',l:'Stars',half:1,opts:[['','Automatic'],['5','5 stars'],['4.5','4.5 stars'],['4','4 stars'],['3.5','3.5 stars'],['3','3 stars'],['0','No stars']]},{n:'text',l:'Little quote',area:1,rows:2},{n:'cover',l:'Cover picture',opts:[['photo','Photo (put the book name on it)'],['art','Finished cover (name already on it)']]},{n:'tier',l:'Who can see it',opts:[['Regular','Everyone'],['Premium','Premium and VIP'],['VIP','VIP only']]},{n:'image',l:'Picture',up:'image'},{n:'link',l:'Link (optional)',t:'url'},{n:'visible',l:'Show',bool:1,yes:'Yes',no:'No'}], i => i.title],
+  ['navigation','Menu links',[{n:'label',l:'Label',req:1,half:1},{n:'href',l:'Link or #section',req:1,half:1},{n:'visible',l:'Show',bool:1,yes:'Yes',no:'No'}], i => i.label]
+];
+views.homepage = () => {
+  if (!SET.__loaded) { loadSettings().then(() => { SET.__loaded = '1'; render(); }).catch(e => toast('Settings: ' + e.message)); return head('Home Page', 'What visitors see first.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }
+  const forms = HOME_FORMS.map(([id, t, fs]) => { const v = {}; fs.forEach(f => { v[f.n] = hcGet(f.n, ''); });
+    return `<form class="card" style="margin-bottom:16px" data-f="homeform" data-id="${id}"><div class="sec-h"><h3>${t}</h3></div>${buildForm(fs, v)}<button class="btn pri sm" style="margin-top:10px">${I('check')} Save</button></form>`; }).join('');
+  const lists = HOME_LISTS.map(([p, t, fs, lab]) => { const arr = hcGet(p, []);
+    return `<div class="card" style="margin-bottom:16px"><div class="sec-h"><h3>${t}</h3><button class="btn pri sm" data-a="hlnew" data-p="${p}">${I('plus')} Add</button></div>
+      ${arr.length ? table(['', 'Item', ''], arr.map((it, i) => `<tr><td style="width:64px">${it.image ? `<img class="up-prev" style="margin:0;max-width:56px;max-height:40px" src="${esc(PREVIEW[it.image] || it.image)}" alt="">` : ''}</td><td><b>${esc(lab(it))}</b> ${it.visible === false ? chip('hidden', 's-mute') : ''}</td>
+        <td style="text-align:right;white-space:nowrap"><button class="ib sm" data-a="hlup" data-p="${p}" data-i="${i}" aria-label="Move up">${I('up')}</button><button class="ib sm" data-a="hldown" data-p="${p}" data-i="${i}" aria-label="Move down">${I('down')}</button><button class="ib sm" data-a="hledit" data-p="${p}" data-i="${i}" aria-label="Edit">${I('edit')}</button><button class="ib sm" data-a="hldel" data-p="${p}" data-i="${i}" aria-label="Delete">${I('trash')}</button></td></tr>`).join('')) : empty('image', 'Nothing added yet.')}</div>`; }).join('');
+  const order = (() => { const saved = hcGet('sections.order', null); const keys = SECTION_KEYS.map(s => s[0]); const o = saved ? [...saved.filter(k => keys.includes(k)), ...keys.filter(k => !saved.includes(k))] : keys; return o; })();
+  const sections = `<div class="card" style="margin-bottom:16px"><div class="sec-h"><h3>Sections: show / hide and order</h3></div>${table(['Section', 'Visible', ''], order.map((k, i) => `<tr><td><b>${esc((SECTION_KEYS.find(s => s[0] === k) || [0, k])[1])}</b></td><td>${toggle('hsvis', k, hcGet('sections.' + k + '.visible', true) !== false, 'Visible')}</td>
+    <td style="text-align:right"><button class="ib sm" data-a="hsup" data-i="${i}">${I('up')}</button><button class="ib sm" data-a="hsdown" data-i="${i}">${I('down')}</button></td></tr>`).join(''))}</div>`;
+  const heroNow = hcGet('site.hero.image', '');
+  const quick = `<div class="card" style="margin-bottom:16px"><div class="sec-h"><h3>Quick photos</h3></div>
+    <p class="mut sm">Tap a button, pick or take a picture, and it goes live on the home page straight away.</p>
+    <div class="fl"><span>Main picture (top of the home page)</span>${heroNow ? `<img class="up-prev" src="${esc(PREVIEW[heroNow] || heroNow)}" alt="">` : ''}
+      <div class="pickrow"><label class="pick">🖼️ Choose from gallery<input type="file" data-quick="hero" accept="image/*"></label><label class="pick">📷 Take photo<input type="file" data-quick="hero" accept="image/*" capture="environment"></label></div></div>
+    <div class="fl"><span>Gallery pictures (you can pick several)</span>
+      <div class="pickrow"><label class="pick">🖼️ Add from gallery<input type="file" data-quick="gallery" accept="image/*" multiple></label><label class="pick">📷 Take photo<input type="file" data-quick="gallery" accept="image/*" capture="environment"></label></div></div></div>`;
+  return head('Home Page', 'Change anything visitors see on the public home page. Membership cards come from Membership Plans; ads from Advertisements.') + quick + forms + lists + sections;
+};
+async function hcSave() {
+  try { await saveSettings({home_content: HC}); }
+  catch (e) { HC = jget('home_content', {}) || {}; render(); throw e; }   // failed: show what the server really has
+  toast('Saved'); render();
+}
+
+/* Messages */
+let THREAD = null;
+views.inbox = () => {
+  const k = 'conversations';
+  if (!D[k]) { load(k); return head('Messages', 'Conversations with members.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }
+  const rows = D[k];
+  return head('Messages', 'Conversations with members.', `<button class="btn" data-a="newmsg">${I('plus')} New message</button> <button class="btn ghost" data-a="mreload" data-k="${k}">${I('refresh')} Refresh</button>`) +
+    `<div class="card">${rows.length ? table(['Member','Last message','Updated',''], rows.map(c => `<tr><td><b>${esc(c.member_name || c.username || c.member_id || '')}</b>${c.unread ? ` <span class="chip y">${c.unread} new</span>` : ''}</td><td>${esc(String(c.last_message || c.body || '').slice(0, 90))}</td><td>${ftime(c.updated_at || c.created_at)}</td><td style="text-align:right"><button class="btn ghost sm" data-a="thread" data-id="${esc(c.id)}">Open</button></td></tr>`).join('')) : empty('inbox', 'No messages yet.')}</div>`;
+};
+
+/* Connection check — results are kept in memory so the page never loses them when it redraws */
+let WIRE_RES = null;
+const wireHtml = () => !WIRE_RES ? '<p class="mut">Press “Run check”.</p>' :
+  `<div class="tw"><table><thead><tr><th>Part</th><th>Route</th><th>Result</th></tr></thead><tbody>${WIRE_RES.map(r => `<tr><td><b>${esc(r[0])}</b></td><td><code>${esc(r[1])}</code></td><td>${chip(r[2], r[3] ? 's-ok' : 's-bad')}</td></tr>`).join('')}</tbody></table></div>`;
+views.wirecheck = () => head('Connection Check', 'Tests every part of the server this control centre depends on. Red = missing on the server.', `<button class="btn pri" data-a="runwire">${I('pulse')} Run check</button>`) + `<div class="card" id="wireOut">${wireHtml()}</div>`;
+const WIRE = [['Admin session','/api/admin/me'],['Overview','/api/admin/dashboard'],['Settings','/api/admin/settings'],['File upload (needed for pictures and videos)','/api/admin/uploads','OPTIONS'],['Photo storage (Backblaze)','/api/admin/storage-check'],['Paygate settings','/api/admin/paygate/settings'],['Paygate status','/api/admin/paygate/status'],
+  ...Object.values(MODS).map(m => [m.title, '/api/admin/' + m.path + '?limit=1']), ['Payment requests','/api/admin/payment-requests?limit=1'],['Messages','/api/admin/conversations?limit=1'],['Public advertisements (what the website shows)','/api/ads'],['Public gallery feed (what members see) — at least one of the next four must be green','/api/content'],['Public gallery feed · option 2','/api/public/content'],['Public gallery feed · option 3','/api/gallery'],['Public gallery feed · option 4','/api/public/gallery'],['Public site content (what visitors read)','/api/homepage'],['Public pages','/api/pages'],['Public settings','/api/settings']];
+
+/* ---------- render ---------- */
+function render() {
+  if (!authed) return;
+  const r = (location.hash || '#dashboard').slice(1);
+  const known = views[r] || MODS[r];
+  route = known ? r : 'dashboard';
+  renderSide(); renderBell();
+  $('#view').innerHTML = (views[route] ? views[route]() : moduleView(route)) + `<div class="foot">Natural Meli Control Centre · all changes are saved to the server</div>`;
+  $('#side').classList.remove('open'); $('#scrim').classList.remove('on');
+  if (pendingScroll != null) { const y = pendingScroll; $('#view').scrollTop = y; requestAnimationFrame(() => { if (pendingScroll != null) $('#view').scrollTop = y; }); }
+}
+window.addEventListener('hashchange', () => { if (authed) pendingScroll = null; render(); saveSession(); });
+
+/* Reads a member's current wallet balance from the server (null when the server does not say) */
+async function memberBalance(id) {
+  try { const j = await api('/api/admin/members/' + id), m = (j && (j.data || j.member)) || j || {};
+    const v = m.token_balance ?? m.tokens ?? m.wallet_balance ?? (m.wallet && m.wallet.balance);
+    return v == null || isNaN(Number(v)) ? null : Number(v); } catch (e) { return null; }
+}
+/* Gift tokens: one call to the server's wallet route. The server writes the wallet, the history, the audit log and a notification to the member. */
+function giftModal(presetId) {
+  const members = D.members || [];
+  const nameOf = m => m.name || m.full_name || m.username || m.email || 'Member';
+  const fields = [];
+  if (presetId) {
+    const m = rowOf('members', presetId) || {};
+    fields.push({n:'member_id', l:'Member', opts:[[presetId, nameOf(m) + (m.email ? ' · ' + m.email : '')]]});
+  } else {
+    if (!members.length) { toast('No members to gift yet.'); return; }
+    fields.push({n:'member_id', l:'Member', opts:members.map(m => [m.id, nameOf(m) + (m.email ? ' · ' + m.email : '') + ' · ' + num(m.token_balance ?? 0) + ' tk'])});
+  }
+  fields.push({n:'tokens', l:'Tokens to gift', t:'number', min:1, req:1}, {n:'note', l:'Message to the member (optional)', ph:'Thank you for being with me'});
+  modal('Gift tokens', `<p class="mut sm" style="margin:0 0 12px">Tokens go straight into the member’s wallet in the database and show on their dashboard within seconds. They can use them for plans, content and paid features.</p>` + buildForm(fields, {}), 'Gift tokens', async fd => {
+    const id = String(fd.get('member_id') || ''), tokens = Math.floor(Number(fd.get('tokens')));
+    if (!id) { toast('Choose a member.'); return false; }
+    if (!(tokens > 0)) { toast('Enter a token amount above zero.'); return false; }
+    const note = String(fd.get('note') || '').trim();
+    const m = rowOf('members', id) || {};
+    const j = await api('/api/admin/members/' + encodeURIComponent(id) + '/wallet', 'POST', {action_type:'credit', token_amount:tokens, reason: note ? 'Gift: ' + note : 'Gift from management'});
+    toast(num(tokens) + ' tokens gifted to ' + nameOf(m) + ' · new balance ' + num(j.after));
+    delete D.members; delete D['wallet-transactions']; render();
+  });
+}
+/* ---------- actions ---------- */
+const A = {
+  go: el => go(el.dataset.r),
+  side: () => { $('#side').classList.toggle('open'); $('#scrim').classList.toggle('on'); },
+  refresh: async () => { Object.keys(D).forEach(k => delete D[k]); DASH = null; PGSET = null; delete SET.__loaded; render(); toast('Refreshed from the server'); },
+  refreshdash: () => { DASH = null; render(); },
+  logout: () => signOut(),
+  bell: () => openAlerts(),
+  alertopen: el => openAlert(el.dataset.id),
+  mclose: (el, e) => { if (e.target === el) closeModal(); }, mclose2: () => closeModal(),
+  adprev: el => { const r = rowOf('advertisements', el.dataset.id); if (!r) return; modal('Preview — ' + esc(r.title), adPreview(r) + '<p class="mut sm" style="margin-top:8px">This is how it is drawn on the website, in a sealed frame. Some networks show nothing until the site is on an approved web address.</p>', 'Close', () => {}); },
+  mreload: el => { delete D[el.dataset.k]; render(); },
+  mnew: async el => { const k = el.dataset.k, m = MODS[k]; if (m.beforeNew) { try { await m.beforeNew(m); } catch (e) { toast(e.message); return; } } modal('Add — ' + m.title, buildForm(m.fields, Object.assign({is_active:true, enabled:true, status: k === 'live-shows' ? 'scheduled' : 'published'}, m.defaults || {})), 'Save', fd => mSave(k, null, fd)); },
+  medit: el => { const k = el.dataset.k, m = MODS[k], r = rowOf(k, el.dataset.id); if (!r) return; if (k === 'members') { editMember(r); return; } modal('Edit — ' + m.title, buildForm(m.fields, prep(k, m.fields, r)), 'Save changes', fd => mSave(k, r.id, fd)); },
+  mdel: async el => { if (!confirm('Delete this? This cannot be undone.')) return; try { const u = '/api/admin/' + MODS[el.dataset.k].path + '/' + el.dataset.id; if (el.dataset.k === 'comments') await api(u, 'PATCH', {status:'removed'}); else await api(u, 'DELETE'); toast('Deleted'); delete D[el.dataset.k]; render(); } catch (e) { toast(e.message); } },
+  mtoggle: async el => { const k = el.dataset.k, m = MODS[k], r = rowOf(k, el.dataset.id); if (!r) return;
+    const cur = m.isOn ? m.isOn(r) : m.act === 'enabled' ? !(r.enabled === false || r.enabled === 0) : (r[m.act] === undefined ? true : truthy(r[m.act]));
+    try { await api('/api/admin/' + m.path + '/' + r.id, m.verb || 'PUT', m.setOn ? m.setOn(!cur) : {[m.act]: !cur}); delete D[k]; render(); } catch (e) { toast(e.message); } },
+  payok: el => decide(el.dataset.id, true), payno: el => decide(el.dataset.id, false),
+  gifttokens: el => giftModal(el.dataset.id),
+  giftopen: () => giftModal(null),
+  giftreload: () => { delete D.members; delete D['wallet-transactions']; render(); },
+  pgtest: async () => { try { const j = await api('/api/admin/paygate/test', 'POST', {}); toast(j.message || 'Paygate responded OK'); } catch (e) { try { PGSTAT = await api('/api/admin/paygate/status'); toast('Status checked'); render(); } catch (e2) { toast(e.message); } } },
+  thread: async el => { const id = el.dataset.id; let msgs = []; try { const j = await api('/api/admin/conversations/' + id + '/messages'); msgs = Array.isArray(j && j.messages) ? j.messages : listOf(j); } catch (e) { toast(e.message || 'Could not load the conversation'); return; }
+    const bubble = m => { const mine = (m.sender_type || m.sender) === 'admin';
+      const media = m.kind === 'image' && m.attachment_url && /^data:image\//.test(m.attachment_url) ? `<br><img src="${esc(m.attachment_url)}" alt="Photo" style="max-width:220px;max-height:220px;border-radius:10px;margin-top:6px">`
+        : m.kind === 'audio' && m.attachment_url && /^data:audio\//.test(m.attachment_url) ? `<br><audio controls src="${esc(m.attachment_url)}" style="margin-top:6px;max-width:100%"></audio>` : '';
+      return `<p style="margin:0 0 10px"><b>${mine ? 'You' : esc((rowOf('conversations', id) || {}).member_name || 'Member')}</b> <span class="mut sm">${ftime(m.created_at)}</span><br>${esc(m.message_body || m.body || '')}${media}</p>`; };
+    modal('Conversation', `<div style="max-height:46vh;overflow:auto;margin-bottom:12px">${msgs.length ? msgs.map(bubble).join('') : '<p class="mut">No messages yet.</p>'}</div>${buildForm([{n:'message_body',l:'Reply',area:1,rows:3,req:1}], {})}`, 'Send reply',
+      async fd => { await api('/api/admin/conversations/' + id + '/messages', 'POST', {message_body: fd.get('message_body').trim()}); toast('Sent'); delete D.conversations; render(); }); },
+  newmsg: async el => { if (!D.members) { try { D.members = listOf(await api('/api/admin/members?limit=200')); } catch (e) { toast(e.message || 'Could not load members'); return; } }
+    const opts = D.members.map(m => [m.id, (m.name || m.full_name || m.username || m.email || m.id) + (m.email ? ' — ' + m.email : '')]);
+    modal('New message', buildForm([{n:'member_id',l:'Member',opts,req:1},{n:'message_body',l:'Message',area:1,rows:4,req:1}], {}), 'Send',
+      async fd => { await api('/api/admin/conversations', 'POST', {member_id: fd.get('member_id'), message_body: fd.get('message_body').trim()}); toast('Message sent'); delete D.conversations; render(); }); },
+  msgmember: async el => { const id = el.dataset.id, m = rowOf('members', id) || {};
+    modal('Message ' + (m.name || m.full_name || m.username || 'member'), buildForm([{n:'message_body',l:'Message',area:1,rows:4,req:1}], {}), 'Send',
+      async fd => { await api('/api/admin/conversations', 'POST', {member_id: id, message_body: fd.get('message_body').trim()}); toast('Message sent'); delete D.conversations; render(); }); },
+  /* Connection check: uses plain fetch so a 401 on one route can never sign you out, and keeps results in memory */
+  runwire: async () => {
+    WIRE_RES = []; const out0 = $('#wireOut'); if (out0) out0.innerHTML = '<p class="mut">Checking…</p>';
+    for (const [name, p, method] of WIRE) {
+      let ok = false, msg = '';
+      try {
+        const h = {Accept:'application/json'}; if (token) h.Authorization = 'Bearer ' + token;
+        const r = await fetch(API + p, {method: method || 'GET', headers: h});
+        if (method === 'OPTIONS') { ok = r.status !== 404; msg = ok ? 'Route exists' : 'Missing (404)'; }
+        else { ok = r.ok; const why = ok ? '' : await r.json().then(x => x.message).catch(() => ''); msg = ok ? 'Connected' : (r.status === 404 ? 'Missing (404)' : r.status === 401 ? 'Not allowed (401)' : why || 'Error (' + r.status + ')'); }
+      } catch (e) { msg = 'Cannot reach server'; }
+      WIRE_RES.push([name, p, msg, ok]);
+      const o = $('#wireOut'); if (o && route === 'wirecheck') o.innerHTML = wireHtml();
+    }
+  },
+  hlnew: el => { const p = el.dataset.p, [, t, fs] = HOME_LISTS.find(x => x[0] === p); modal('Add — ' + t, buildForm(fs, {visible:true}), 'Add', async fd => { const o = await readForm(fs, fd); if (p === 'gallery.images' && !o.image) throw new Error('Choose a picture first.'); const arr = hcGet(p, []).slice(); arr.push(o); hcSet(p, arr); await hcSave(); }); },
+  hledit: el => { const p = el.dataset.p, i = +el.dataset.i, [, t, fs] = HOME_LISTS.find(x => x[0] === p); modal('Edit — ' + t, buildForm(fs, hcGet(p, [])[i]), 'Save', async fd => { const o = await readForm(fs, fd); const arr = hcGet(p, []).slice(); arr[i] = {...arr[i], ...o}; hcSet(p, arr); await hcSave(); }); },
+  hldel: async el => { if (!confirm('Remove this?')) return; const arr = hcGet(el.dataset.p, []).slice(); arr.splice(+el.dataset.i, 1); hcSet(el.dataset.p, arr); try { await hcSave(); } catch (e) { toast(e.message); } },
+  hlup: async el => { const i = +el.dataset.i; if (!i) return; const arr = hcGet(el.dataset.p, []).slice(); [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; hcSet(el.dataset.p, arr); try { await hcSave(); } catch (e) { toast(e.message); } },
+  hldown: async el => { const i = +el.dataset.i, arr = hcGet(el.dataset.p, []).slice(); if (i >= arr.length - 1) return; [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; hcSet(el.dataset.p, arr); try { await hcSave(); } catch (e) { toast(e.message); } },
+  hsvis: async el => { const k = el.dataset.id; hcSet('sections.' + k + '.visible', !(hcGet('sections.' + k + '.visible', true) !== false)); try { await hcSave(); } catch (e) { toast(e.message); } },
+  hsup: async el => { const o = sectionOrder(), i = +el.dataset.i; if (!i) return; [o[i - 1], o[i]] = [o[i], o[i - 1]]; hcSet('sections.order', o); try { await hcSave(); } catch (e) { toast(e.message); } },
+  hsdown: async el => { const o = sectionOrder(), i = +el.dataset.i; if (i >= o.length - 1) return; [o[i + 1], o[i]] = [o[i], o[i + 1]]; hcSet('sections.order', o); try { await hcSave(); } catch (e) { toast(e.message); } }
+};
+function sectionOrder() { const saved = hcGet('sections.order', null), keys = SECTION_KEYS.map(s => s[0]); return saved ? [...saved.filter(k => keys.includes(k)), ...keys.filter(k => !saved.includes(k))] : keys; }
+const F = {
+  modal: async (f, fd) => { if (!modalCb) return; const b = $('.mf .pri', f); if (b) b.disabled = true; try { const r = await modalCb(fd); if (r !== false) closeModal(); } catch (e) { toast(e.message); } finally { if (b) b.disabled = false; } },
+  checkout: async (f, fd) => { const b = $('.pri', f); b.disabled = true; try { const o = await readForm(CO_FIELDS, fd); await api('/api/admin/checkout', 'PUT', o); toast('Saved'); CO = null; render(); } catch (e) { toast(e.message); b.disabled = false; } },
+  paygate: async (f, fd) => { const b = $('.pri', f); b.disabled = true; try { const o = await readForm(PG_FIELDS(), fd); await api('/api/admin/paygate/settings', 'PUT', {...o, settings:o}); toast('Paygate settings saved'); PGSET = null; PGSTAT = null; render(); } catch (e) { toast(e.message); } finally { b.disabled = false; } },
+  sitesettings: async (f, fd) => { const b = $('.pri', f.parentNode); try { const all = SITE_FIELDS.flatMap(x => x[1]); const o = await readForm(all, fd); await saveSettings(o); toast('Site settings saved'); render(); } catch (e) { toast(e.message); } },
+  homeform: async (f, fd) => { try { const def = HOME_FORMS.find(x => x[0] === f.dataset.id); const o = await readForm(def[2], fd); Object.entries(o).forEach(([p, v]) => hcSet(p, v)); await hcSave(); } catch (e) { toast(e.message); } }
+};
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (el && A[el.dataset.a]) { if (el.tagName !== 'LABEL' && !(el.dataset.a === 'mclose' && e.target !== el)) e.preventDefault(); A[el.dataset.a](el, e); } });
+document.addEventListener('submit', e => { const f = e.target.closest('form[data-f]'); if (f && F[f.dataset.f]) { e.preventDefault(); F[f.dataset.f](f, new FormData(f)); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#modalRoot').innerHTML) closeModal(); });
+
+/* ---------- sign in / out ---------- */
+let admin = null, lastActive = 0, pollT = 0, lastSaved = 0;
+/* Session is kept in sessionStorage so a page refresh does not sign the admin out.
+   It is cleared on sign-out, on idle timeout, and when the browser tab is closed. */
+const SESS_KEY = 'nm_cms_session';
+let pendingScroll = null;   // scroll position to re-apply after a refresh, until the user interacts
+function saveSession() {
+  if (!token) return;
+  const v = document.getElementById('view');
+  try { sessionStorage.setItem(SESS_KEY, JSON.stringify({token, admin, lastActive, hash: location.hash, scroll: pendingScroll != null ? pendingScroll : (v ? v.scrollTop : 0)})); } catch (e) {}
+}
+function clearSession() { try { sessionStorage.removeItem(SESS_KEY); } catch (e) {} }
+function loadSession() { try { return JSON.parse(sessionStorage.getItem(SESS_KEY) || 'null'); } catch (e) { return null; } }
+function startSession() {
+  authed = true; lastActive = Date.now(); saveSession();
+  $('#loginErr').textContent = ''; $('#pw').value = '';
+  $('#login').style.display = 'none'; $('#app').classList.add('on');
+  $('#menuBtn').innerHTML = I('menu'); $('#refBtn').innerHTML = I('refresh'); $('#outBtn').innerHTML = I('logout');
+  if (!location.hash) location.hash = '#dashboard';
+  load('payment-requests'); render();
+  ALERT_FIRST = true; pollAlerts();
+  clearInterval(alertT); alertT = setInterval(() => { if (authed) pollAlerts(); }, 10000);
+  clearInterval(pollT);
+  pollT = setInterval(() => { if (authed) load('payment-requests', true); }, 30000);
+}
+function signOut(msg) {
+  const t = token; token = ''; authed = false; admin = null; clearSession();
+  if (t) fetch(API + '/api/admin/logout', {method:'POST', headers:{Authorization:'Bearer ' + t, Accept:'application/json'}}).catch(() => {});
+  Object.keys(D).forEach(k => delete D[k]); Object.keys(SET).forEach(k => delete SET[k]); DASH = PGSET = PGSTAT = null; HC = {}; WIRE_RES = null;
+  closeModal(); clearInterval(pollT); clearAlerts();
+  $('#app').classList.remove('on'); $('#login').style.display = 'grid'; $('#pw').value = ''; $('#loginErr').textContent = msg || '';
+}
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault(); const btn = $('button[type=submit]', e.target); btn.disabled = true;
+  try {
+    const r = await api('/api/admin/login', 'POST', {email:$('#em').value.trim(), password:$('#pw').value});
+    token = r.token || (r.data && r.data.token) || ''; admin = r.admin || (r.data && r.data.admin) || {email:$('#em').value.trim()};
+    if (!token) throw new Error('The server did not return a sign-in token.');
+    startSession();
+  } catch (err) { $('#loginErr').textContent = err.message || 'Sign in failed.'; const c = $('.login-card'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
+  finally { btn.disabled = false; }
+});
+['pointerdown','keydown','touchstart','scroll','mousemove'].forEach(ev => window.addEventListener(ev, () => {
+  if (!authed) return;
+  const n = Date.now(); lastActive = n;
+  if (n - lastSaved > 1000) { lastSaved = n; saveSession(); }   // throttled so refresh keeps the idle clock
+}, {capture:true, passive:true}));
+document.getElementById('view').addEventListener('scroll', () => { if (!authed || pendingScroll != null) return; const n = Date.now(); if (n - lastSaved > 500) { lastSaved = n; saveSession(); } }, {passive:true});
+window.addEventListener('pagehide', () => { if (authed) saveSession(); });
+function checkIdle() { if (authed && Date.now() - lastActive > IDLE_MINUTES * 60000) signOut('Signed out after ' + IDLE_MINUTES + ' minutes of inactivity.'); }
+setInterval(checkIdle, 5000);
+document.addEventListener('visibilitychange', checkIdle);
+
+/* Restore the session after a refresh (if still within the idle limit and the server accepts the token) */
+(async function restoreSession() {
+  const s = loadSession(); if (!s || !s.token) return;
+  if (Date.now() - (s.lastActive || 0) > IDLE_MINUTES * 60000) { clearSession(); $('#loginErr').textContent = 'Signed out after ' + IDLE_MINUTES + ' minutes of inactivity.'; return; }
+  token = s.token; admin = s.admin || null;
+  if (s.hash && !location.hash) location.hash = s.hash;   // come back to the exact page
+  if (s.scroll > 0) { pendingScroll = s.scroll; const drop = () => { pendingScroll = null; }; ['pointerdown','keydown','touchstart','wheel'].forEach(ev => window.addEventListener(ev, drop, {once:true, capture:true, passive:true})); setTimeout(drop, 6000); }
+  try {
+    const r = await api('/api/admin/me');            // a 401 here signs out automatically
+    const me = r && (r.admin || r.data); if (me && typeof me === 'object' && !Array.isArray(me)) admin = me;
+    startSession();
+  } catch (e) { if (token) { token = ''; admin = null; $('#loginErr').textContent = 'Could not reach the server. Please sign in again.'; } }
+})();
+
+/* =====================================================================
+   THEMES — twelve monthly looks, a round picker button and magic effects
+   ===================================================================== */
+const TH = [
+  {id:'jan', name:'January',   theme:'New Year Gold',     mood:'Fireworks over midnight',   emoji:'🎆', dark:1, sw:['#161d4d','#F2CF6B','#07091a'], cols:['#F2CF6B','#FFF1C6','#9BB0FF','#FF9AC8'], fx:[['firework'],['spark',30]]},
+  {id:'feb', name:'February',  theme:'Velvet Rose',       mood:'Romance in full bloom',     emoji:'💖', sw:['#7c1045','#FFB8CB','#FBEFF2'], cols:['#E11D48','#FB7185','#FDA4AF','#BE185D'], fx:[['heart',26]]},
+  {id:'mar', name:'March',     theme:'Spring Blossom',    mood:'Fresh petals, new beginnings', emoji:'🌸', sw:['#0f6650','#FFC1D9','#F3F7F2'], cols:['#FFB7D1','#FF9CC0','#F7A8C8','#E985AE'], fx:[['petal',34]]},
+  {id:'apr', name:'April',     theme:'April Showers',     mood:'Cool rain, mint calm',      emoji:'🌦️', sw:['#25507f','#A9E4D2','#EDF2F7'], cols:['#3B82C4','#5AA0D8','#7BB8E0'], fx:[['rain',70]]},
+  {id:'may', name:'May',       theme:'Meadow Bloom',      mood:'Lavender fields',           emoji:'🦋', sw:['#5a3a90','#F7DE6B','#F4F1FA'], cols:['#F5C518','#B79CED','#8FD18A','#D6C4F5'], fx:[['pollen',32],['petal',12]]},
+  {id:'jun', name:'June',      theme:'Golden Summer',     mood:'Sun-kissed glow',           emoji:'☀️', sw:['#9a3f00','#FFE08A','#FFF6E3'], cols:['#F59E0B','#FBBF24','#FB923C'], fx:[['star',20],['spark',16]]},
+  {id:'jul', name:'July',      theme:'Ocean Breeze',      mood:'Turquoise waves, coral',    emoji:'🌊', sw:['#007283','#FF9E80','#E8F6F5'], cols:['#06B6D4','#22D3EE','#FF7F6B'], fx:[['bubble',30]]},
+  {id:'aug', name:'August',    theme:'Savanna Sunset',    mood:'Magenta skies, embers',     emoji:'🌅', sw:['#7a1a5a','#FFB35C','#FBEFE8'], cols:['#FF8A3D','#F43F8E','#FFC15E'], fx:[['ember',44]]},
+  {id:'sep', name:'September', theme:'Harvest Gold',      mood:'Golden leaves, warm fields',emoji:'🌾', sw:['#55681b','#F0C24B','#F5F2E1'], cols:['#C9902B','#A3641B','#7B8F2A','#D9A441'], fx:[['leaf',22]]},
+  {id:'oct', name:'October',   theme:'Midnight Pumpkin',  mood:'Spooky glow, flying bats',  emoji:'🎃', dark:1, sw:['#2d1646','#FF8A1F','#0f0816'], cols:['#FF8A1F','#FFB066','#9B5DE5'], fx:[['bat',6],['ember',34]]},
+  {id:'nov', name:'November',  theme:'Cozy Copper',       mood:'Candlelight and fireflies', emoji:'🕯️', sw:['#6d3a1d','#E8A365','#F4ECE4'], cols:['#F2B66D','#FFD9A0','#E8A365','#B5651D'], fx:[['firefly',34],['leaf',8]]},
+  {id:'dec', name:'December',  theme:'Winter Wonderland', mood:'Snowfall, emerald & gold',  emoji:'🎄', dark:1, sw:['#0f5239','#F6D26B','#06150f'], cols:['#F6D26B','#FFFFFF','#FF6B6B'], fx:[['snow',58],['star',12]]}
+];
+let TS = {}; try { TS = JSON.parse(localStorage.getItem('nm_theme') || '{}') || {}; } catch (e) {}
+if (TS.auto === undefined) TS.auto = true;
+TS.fx = false;   // performance: falling snow / petals / sparks are switched off
+const saveTS = () => { try { localStorage.setItem('nm_theme', JSON.stringify(TS)); } catch (e) {} };
+const curMonth = () => new Date().getMonth();
+const activeIdx = () => TS.auto ? curMonth() : Math.max(0, TH.findIndex(t => t.id === TS.id));
+
+/* ---------- magic effects (one light canvas, pauses when the tab is hidden) ---------- */
+const FX = (() => {
+  const cv = document.createElement('canvas'); cv.id = 'fx'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
+  const ctx = cv.getContext('2d'), rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let W = 0, H = 0, ps = [], bs = [], cfg = {fx:[], cols:['#fff']}, raf = 0, last = 0, on = true, fwT = 1;
+  const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+  function size() { const d = Math.min(window.devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+  function make(k) {
+    const p = {k, x:rnd(0, W), y:rnd(0, H), vx:0, vy:0, s:3, r:rnd(0, 6.28), vr:0, a:.8, t:rnd(0, 9), sf:rnd(.8, 2), sw:0, c:pick(cfg.cols)};
+    switch (k) {
+      case 'snow': p.vy = rnd(22, 55); p.s = rnd(1.4, 3.6); p.sw = rnd(8, 24); p.a = rnd(.5, .95); p.c = '#ffffff'; break;
+      case 'heart': p.vy = -rnd(22, 52); p.s = rnd(5, 11); p.sw = rnd(10, 26); p.a = rnd(.3, .65); p.vr = rnd(-.5, .5); break;
+      case 'petal': p.vy = rnd(24, 56); p.s = rnd(4, 8); p.sw = rnd(18, 40); p.vr = rnd(-2, 2); p.a = rnd(.5, .85); break;
+      case 'rain': p.vy = rnd(520, 820); p.vx = -rnd(70, 130); p.s = rnd(9, 18); p.a = rnd(.18, .4); break;
+      case 'pollen': p.s = rnd(1.6, 3.6); p.vx = rnd(-12, 12); p.vy = rnd(-12, 12); p.a = rnd(.4, .9); break;
+      case 'bubble': p.vy = -rnd(18, 55); p.s = rnd(4, 13); p.sw = rnd(6, 18); p.a = rnd(.3, .6); break;
+      case 'leaf': p.vy = rnd(28, 62); p.s = rnd(6, 11); p.sw = rnd(20, 46); p.vr = rnd(-2.2, 2.2); p.a = rnd(.55, .9); break;
+      case 'ember': p.vy = -rnd(28, 85); p.s = rnd(1, 2.8); p.sw = rnd(10, 26); p.a = rnd(.5, .95); break;
+      case 'spark': p.vy = -rnd(10, 40); p.s = rnd(2, 5); p.sw = rnd(4, 12); break;
+      case 'star': p.s = rnd(3, 8); p.vx = rnd(-3, 3); p.vy = rnd(-3, 3); break;
+      case 'firefly': p.s = rnd(1.8, 3.4); p.vx = rnd(-14, 14); p.vy = rnd(-14, 14); break;
+      case 'bat': p.s = rnd(7, 12); p.vx = rnd(60, 120) * (Math.random() < .5 ? 1 : -1); p.base = rnd(.08, .6) * H; p.y = p.base; p.sf = rnd(8, 12); break;
+    }
+    return p;
+  }
+  function build() {
+    ps = []; const k = W < 640 ? .6 : 1;
+    cfg.fx.forEach(([kind, n]) => { if (kind !== 'firework') for (let i = 0; i < Math.round((n || 0) * k); i++) ps.push(make(kind)); });
+  }
+  const heart = (s) => { ctx.beginPath(); ctx.moveTo(0, s * .35); ctx.bezierCurveTo(-s, -s * .2, -s * .5, -s, 0, -s * .45); ctx.bezierCurveTo(s * .5, -s, s, -s * .2, 0, s * .35); ctx.fill(); };
+  const star4 = (s) => { ctx.beginPath(); ctx.moveTo(0, -s); ctx.quadraticCurveTo(0, 0, s, 0); ctx.quadraticCurveTo(0, 0, 0, s); ctx.quadraticCurveTo(0, 0, -s, 0); ctx.quadraticCurveTo(0, 0, 0, -s); ctx.fill(); };
+  const glow = (p, m) => { ctx.fillStyle = p.c; ctx.globalAlpha = p.a * .18; ctx.beginPath(); ctx.arc(0, 0, p.s * m, 0, 6.283); ctx.fill(); ctx.globalAlpha = p.a; ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.283); ctx.fill(); };
+  function step(p, dt) {
+    p.t += dt * p.sf;
+    switch (p.k) {
+      case 'pollen': case 'firefly': case 'star':
+        p.vx += rnd(-1, 1) * 18 * dt; p.vy += rnd(-1, 1) * 18 * dt; p.vx = Math.max(-16, Math.min(16, p.vx)); p.vy = Math.max(-16, Math.min(16, p.vy));
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10; if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10; return;
+      case 'bat':
+        p.x += p.vx * dt; p.y = p.base + Math.sin(p.t * .6) * 26;
+        if (p.vx > 0 && p.x > W + 40) { p.x = -40; p.base = rnd(.08, .6) * H; } if (p.vx < 0 && p.x < -40) { p.x = W + 40; p.base = rnd(.08, .6) * H; } return;
+    }
+    p.x += (p.vx + Math.sin(p.t) * p.sw) * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+    if (p.vy > 0 && p.y > H + 20) { p.y = -20; p.x = rnd(0, W); }
+    if (p.vy < 0 && p.y < -20) { p.y = H + 20; p.x = rnd(0, W); }
+    if (p.x < -30) p.x = W + 30; if (p.x > W + 30) p.x = -30;
+  }
+  function draw(p) {
+    ctx.save(); ctx.translate(p.x, p.y); ctx.fillStyle = p.c; ctx.strokeStyle = p.c; ctx.globalAlpha = p.a;
+    switch (p.k) {
+      case 'snow': ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.283); ctx.fill(); break;
+      case 'heart': ctx.rotate(Math.sin(p.t) * .3); heart(p.s); break;
+      case 'petal': ctx.rotate(p.r); ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .55, 0, 0, 6.283); ctx.fill(); break;
+      case 'rain': ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(p.vx * .02, -p.s); ctx.stroke(); break;
+      case 'pollen': case 'firefly': ctx.globalAlpha = p.a * (.4 + .6 * Math.abs(Math.sin(p.t))); glow(p, p.k === 'firefly' ? 4.5 : 3); break;
+      case 'ember': glow(p, 3.2); break;
+      case 'bubble': ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 6.283); ctx.stroke(); ctx.globalAlpha = p.a * .8; ctx.beginPath(); ctx.arc(-p.s * .35, -p.s * .35, p.s * .22, 0, 6.283); ctx.fill(); break;
+      case 'leaf': ctx.rotate(p.r); ctx.beginPath(); ctx.moveTo(0, -p.s); ctx.quadraticCurveTo(p.s * .8, -p.s * .2, 0, p.s); ctx.quadraticCurveTo(-p.s * .8, -p.s * .2, 0, -p.s); ctx.fill();
+        ctx.globalAlpha = p.a * .5; ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = .8; ctx.beginPath(); ctx.moveTo(0, -p.s); ctx.lineTo(0, p.s); ctx.stroke(); break;
+      case 'spark': case 'star': ctx.globalAlpha = p.a * (.25 + .75 * Math.abs(Math.sin(p.t * 1.4))); ctx.rotate(p.k === 'star' ? .2 : 0); star4(p.s * (p.k === 'star' ? 1 : 1.2)); break;
+      case 'bat': { const f = Math.sin(p.t * 1.6), s = p.s; ctx.scale(p.vx < 0 ? -1 : 1, 1); ctx.globalAlpha = .6;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(s * .6, -s * (.9 + f * .7), s * 1.7, -s * (.2 + f * .5)); ctx.quadraticCurveTo(s * 1.1, s * .1, s * .7, s * .15); ctx.quadraticCurveTo(s * .4, s * .5, 0, s * .2);
+        ctx.quadraticCurveTo(-s * .4, s * .5, -s * .7, s * .15); ctx.quadraticCurveTo(-s * 1.1, s * .1, -s * 1.7, -s * (.2 + f * .5)); ctx.quadraticCurveTo(-s * .6, -s * (.9 + f * .7), 0, 0); ctx.fill(); break; }
+    }
+    ctx.restore();
+  }
+  function fire() {
+    const x = rnd(.15, .85) * W, y = rnd(.12, .42) * H, n = 28, c = pick(cfg.cols);
+    for (let i = 0; i < n; i++) { const a = i / n * 6.283 + rnd(-.1, .1), v = rnd(60, 150); bs.push({x, y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, g:70, life:0, max:rnd(1.1, 1.7), c:Math.random() < .3 ? pick(cfg.cols) : c, s:rnd(1.3, 2.4), shape:'dot'}); }
+  }
+  function burst(x, y, cols) {
+    if (!on || rm.matches) return;
+    for (let i = 0; i < 44; i++) { const a = rnd(-3.14, 0), v = rnd(140, 420); bs.push({x, y, vx:Math.cos(a) * v * .8, vy:Math.sin(a) * v, g:620, life:0, max:rnd(.9, 1.5), c:pick(cols), s:rnd(3, 6), shape:'rect', r:rnd(0, 6), vr:rnd(-9, 9)}); }
+    kick();
+  }
+  function frame(ts) {
+    raf = 0; if (!on || document.hidden) return;
+    const dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts; ctx.clearRect(0, 0, W, H);
+    if (cfg.fx.some(f => f[0] === 'firework')) { fwT -= dt; if (fwT <= 0) { fire(); fwT = rnd(1.4, 3); } }
+    for (const p of ps) { step(p, dt); draw(p); }
+    for (let i = bs.length - 1; i >= 0; i--) { const b = bs[i]; b.life += dt; if (b.life > b.max) { bs.splice(i, 1); continue; }
+      b.vy += b.g * dt; b.vx *= .985; b.x += b.vx * dt; b.y += b.vy * dt; const al = 1 - b.life / b.max;
+      ctx.save(); ctx.translate(b.x, b.y); ctx.globalAlpha = Math.max(0, al); ctx.fillStyle = b.c;
+      if (b.shape === 'rect') { b.r += b.vr * dt; ctx.rotate(b.r); ctx.fillRect(-b.s, -b.s * .5, b.s * 2, b.s); } else { ctx.beginPath(); ctx.arc(0, 0, b.s, 0, 6.283); ctx.fill(); }
+      ctx.restore(); }
+    if (ps.length || bs.length || cfg.fx.length) raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && on && !rm.matches && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function enable(v) { on = !!v; if (!on) { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, W, H); } else kick(); }
+  function set(c) { cfg = c; bs = []; fwT = .6; build(); ctx.clearRect(0, 0, W, H); kick(); }
+  window.addEventListener('resize', () => { size(); build(); });
+  document.addEventListener('visibilitychange', kick);
+  size();
+  return {set, enable, burst};
+})();
+
+/* ---------- apply a theme ---------- */
+let appliedIdx = -1;
+function applyTheme(i, anim) {
+  const t = TH[i], h = document.documentElement;
+  if (anim) { h.classList.add('theme-anim'); setTimeout(() => h.classList.remove('theme-anim'), 800); }
+  h.setAttribute('data-theme', t.id); if (t.dark) h.setAttribute('data-mode', 'dark'); else h.removeAttribute('data-mode');
+  const mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = getComputedStyle(h).getPropertyValue('--b9').trim() || mc.content;
+  const b = $('#themeBtn'); if (b) { b.innerHTML = `<span class="the">${t.emoji}</span><span class="thn">${t.name.slice(0, 3).toUpperCase()}</span>`; b.setAttribute('aria-label', 'Theme: ' + t.name + ' — ' + t.theme); b.title = t.name + ' · ' + t.theme; }
+  let m = $('#themeMark'); if (!m) { m = document.createElement('div'); m.id = 'themeMark'; m.setAttribute('aria-hidden', 'true'); document.body.appendChild(m); }
+  m.textContent = t.name; appliedIdx = i;
+  FX.set({fx:t.fx, cols:t.cols}); FX.enable(TS.fx);
+}
+
+/* ---------- picker panel ---------- */
+let thPanel = null;
+function closeThemePanel() { if (!thPanel) return; const p = thPanel; thPanel = null; p.classList.remove('in'); setTimeout(() => p.remove(), 160); document.removeEventListener('pointerdown', thOutside, true); }
+function thOutside(e) { if (thPanel && !thPanel.contains(e.target) && !e.target.closest('#themeBtn')) closeThemePanel(); }
+function openThemePanel(btn) {
+  closeThemePanel(); const cur = activeIdx(), today = curMonth(), p = document.createElement('div');
+  p.className = 'thp'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Choose a theme');
+  p.innerHTML = `<div class="thp-h"><b>Choose your theme</b><span>12 months · 12 moods</span></div><div class="thp-l">${TH.map((t, i) =>
+    `<button class="thp-i${i === cur ? ' on' : ''}" data-i="${i}" style="animation-delay:${i * 22}ms"><span class="thp-n">${t.emoji}</span><span class="thp-t"><b>${t.name}${i === today ? '<em>This month</em>' : ''}</b><small>${t.theme} · ${t.mood}</small></span><span class="thp-sw">${t.sw.map(c => `<i style="background:${c}"></i>`).join('')}</span><span class="thp-ck">${I('check')}</span></button>`).join('')}</div>
+    <div class="thp-f"><div>Match the month automatically<small>Switches by itself every new month</small></div><button class="tg${TS.auto ? ' on' : ''}" data-t="auto" role="switch" aria-checked="${!!TS.auto}" aria-label="Match the month automatically"></button></div>
+    <div class="thp-f" style="border:0;margin-top:0"><div>Magic effects<small>Snow, petals, sparks and more</small></div><button class="tg${TS.fx ? ' on' : ''}" data-t="fx" role="switch" aria-checked="${!!TS.fx}" aria-label="Magic effects"></button></div>`;
+  document.body.appendChild(p);
+  const r = btn.getBoundingClientRect(), w = p.offsetWidth, left = Math.max(10, Math.min(innerWidth - w - 10, r.left + r.width / 2 - w / 2));
+  p.style.left = left + 'px'; p.style.top = (r.bottom + 14) + 'px'; p.style.setProperty('--ox', (r.left + r.width / 2 - left) + 'px');
+  requestAnimationFrame(() => p.classList.add('in'));
+  p.addEventListener('click', e => {
+    const tg = e.target.closest('[data-t]'), it = e.target.closest('[data-i]');
+    if (tg) {
+      const k = tg.dataset.t; TS[k] = !TS[k]; tg.classList.toggle('on', TS[k]); tg.setAttribute('aria-checked', !!TS[k]);
+      if (k === 'fx') FX.enable(TS.fx);
+      if (k === 'auto') { if (TS.auto) { applyTheme(curMonth(), true); } else { TS.id = TH[appliedIdx].id; } $$('.thp-i', p).forEach(x => x.classList.toggle('on', +x.dataset.i === activeIdx())); }
+      saveTS(); return;
+    }
+    if (it) {
+      const i = +it.dataset.i; TS.id = TH[i].id; TS.auto = false; saveTS(); applyTheme(i, true);
+      const r2 = btn.getBoundingClientRect(); FX.burst(r2.left + r2.width / 2, r2.top + r2.height / 2, TH[i].cols);
+      toast(TH[i].emoji + '  ' + TH[i].name + ' · ' + TH[i].theme);
+      setTimeout(closeThemePanel, 260);
+    }
+  });
+  thPanel = p; document.addEventListener('pointerdown', thOutside, true);
+}
+A.retryset = () => { delete SET.__loaded; delete SET.__err; render(); };
+A.theme = el => { const b = $('#themeBtn'); b.classList.remove('hint'); TS.seen = 1; saveTS(); thPanel ? closeThemePanel() : openThemePanel(el); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeThemePanel(); });
+window.addEventListener('resize', closeThemePanel);
+$('#view').addEventListener('scroll', closeThemePanel, {passive:true});
+/* follow the calendar when "match the month" is on */
+const themeTick = () => { if (TS.auto && appliedIdx !== curMonth()) applyTheme(curMonth(), true); };
+setInterval(themeTick, 3600000); document.addEventListener('visibilitychange', () => { if (!document.hidden) themeTick(); });
+applyTheme(activeIdx(), false);
+if (!TS.seen) $('#themeBtn').classList.add('hint');
+
+const tick = () => { const d = new Date(); $('#clk').textContent = d.toLocaleTimeString('en-GB'); $('#clkd').textContent = d.toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}); };
+tick(); setInterval(tick, 1000);
+
+</script>
+<script src="cms-rooms.js"></script>
+</body>
+</html>

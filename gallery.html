@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>window.nmBlocked=function(){try{if(localStorage.getItem('nm_age_blocked')==='yes')return true}catch(e){}try{if(sessionStorage.getItem('nm_age_blocked')==='yes')return true}catch(e){}return /(?:^|;\s*)nm_age_blocked=yes/.test(document.cookie)};window.nmBlock=function(){try{localStorage.setItem('nm_age_blocked','yes');localStorage.removeItem('nm_age_confirmed')}catch(e){}try{sessionStorage.setItem('nm_age_blocked','yes');sessionStorage.removeItem('nm_age_confirmed')}catch(e){}try{document.cookie='nm_age_blocked=yes; max-age=31536000; path=/; SameSite=Lax';document.cookie='nm_age_confirmed=; max-age=0; path=/'}catch(e){}};if(window.nmBlocked()&&!/exit(\.html)?$/.test(location.pathname)){location.replace('exit.html')}addEventListener('pageshow',function(e){if(e.persisted&&window.nmBlocked())location.replace('exit.html')});window.nmAgeOk=function(){if(window.nmBlocked())return false;try{if(localStorage.getItem('nm_age_confirmed')==='yes')return true}catch(e){}try{if(sessionStorage.getItem('nm_age_confirmed')==='yes')return true}catch(e){}return /(?:^|;\s*)nm_age_confirmed=yes/.test(document.cookie)};window.nmAgeSet=function(){if(window.nmBlocked())return;try{localStorage.setItem('nm_age_confirmed','yes')}catch(e){}try{sessionStorage.setItem('nm_age_confirmed','yes')}catch(e){}try{document.cookie='nm_age_confirmed=yes; max-age=31536000; path=/; SameSite=Lax'}catch(e){}};window.nmNext=function(){return"index.html"};window.nmGate=function(){if(window.nmAgeOk())return;var c=location.pathname.split('/').pop()||'index.html';location.replace('consent.html'+(/^consent/.test(c)?'':'?next='+encodeURIComponent(c+location.search)))};
+(function(){
+ var MAP={home:'index.html',gallery:'gallery.html',stories:'stories.html',consent:'consent.html',login:'login.html',register:'signup.html',terms:'app.html?start=terms',privacy:'app.html?start=privacy'};
+ window.nav=function(p){location.href=MAP[p]||'index.html';};
+ window.nmGate();
+})();
+</script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#0c050e"/>
+<title>The Gallery | Natural Meli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="sub.css?v=2"/>
+<link rel="stylesheet" href="gallery-lock.css"/>
+<style>
+.g-grid{columns:2;column-gap:12px;max-width:1100px;margin:0 auto;padding:0 14px}
+@media(min-width:720px){.g-grid{columns:3;column-gap:16px}}
+@media(min-width:1000px){.g-grid{columns:4}}
+.g-tile{display:block;position:relative;margin:0 0 12px;break-inside:avoid;border-radius:14px;overflow:hidden;border:1px solid rgba(200,123,226,.3);background:#190a1e;cursor:zoom-in;box-shadow:0 12px 28px rgba(0,0,0,.35);padding:0;width:100%;transition:transform .25s,border-color .25s}
+@media(min-width:720px){.g-tile{margin-bottom:16px}}
+.g-tile img{display:block;width:100%;height:auto;filter:saturate(.85) brightness(.86)}
+.g-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,5,14,.6),transparent 45%);pointer-events:none}
+.g-tile:hover{transform:translateY(-3px);border-color:#c87be2}
+.g-tile .g-cap{position:absolute;z-index:2;left:12px;right:12px;bottom:10px;font:italic 13px 'Playfair Display',Georgia,serif;color:#eddbf3;text-align:left}
+.g-note{text-align:center;color:#b98cc8;font:700 10.5px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin:6px 0 30px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,3,9,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.lb[hidden]{display:none}
+.lb img{max-width:94vw;max-height:84vh;border-radius:12px;box-shadow:0 20px 60px #000;user-select:none;-webkit-user-drag:none}
+.lb button{position:absolute;border:1px solid rgba(223,167,242,.45);background:rgba(30,12,36,.8);color:#fff;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .p{left:12px;top:50%;margin-top:-22px}.lb .n{right:12px;top:50%;margin-top:-22px}
+.lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#e3cfe9;font:italic 15px 'Playfair Display',Georgia,serif;padding:0 60px}
+</style>
+<style>iframe.skiptranslate,.goog-te-banner-frame,.goog-te-balloon-frame,#goog-gt-tt,.goog-tooltip{display:none!important}body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:none!important}</style>
+<style>.nm-head-actions{display:flex;align-items:center;gap:6px;justify-self:end;margin-left:auto}header .nm-head-actions .nm-lang-pill{position:static}.nm-head-actions button{white-space:nowrap}.nm-lang-pop{top:68px!important}@media(max-width:420px){header .nm-lang-pill .lp-f,header .nm-lang-pill svg{display:none}}</style>
+<style>/* larger tap targets */
+.sub-foot a{display:inline-block}
+.sub-brand,.sub-foot a{padding-top:7px!important;padding-bottom:7px!important;margin-top:-7px!important;margin-bottom:-7px!important}</style>
+<link rel="icon" href="/images/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/images/icon-favicon-96.png"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><script src="/pwa.js" defer></script><link rel="stylesheet" href="/final.css?v=3">
+</head>
+<body>
+<header class="sub-head"><div class="sub-head-in">
+  <a class="sub-back" href="index.html">&larr; Home</a>
+  <a class="sub-brand" href="index.html" aria-label="Natural MELI home"><svg viewBox="0 0 64 72" fill="none" aria-hidden="true"><path d="M32 3 59 19v34L32 69 5 53V19L32 3Z" stroke="currentColor" stroke-width="3.5"/><path d="M32 13 50 24v24L32 59 14 48V24l18-11Z" stroke="currentColor" stroke-width="2.4" opacity=".75"/></svg><b>MELI</b></a>
+  <div class="nm-head-actions"><button class="nm-lang-pill notranslate" id="nmLangPill" type="button" translate="no" aria-haspopup="true" aria-expanded="false" aria-label="Translate, current language English"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="lp-c">ENG</span><span class="lp-f">🇺🇸</span></button><button class="sub-login" type="button" onclick="nav('login')">Log in</button></div>
+</div></header>
+<div class="nm-lang-pop notranslate" id="nmLangPop" translate="no" hidden><input id="nmLq" type="text" placeholder="Search language" aria-label="Search language" autocomplete="off"><div id="nmLlist"></div></div>
+<button id="nmMenuTrigger" type="button" hidden aria-hidden="true" tabindex="-1"></button><div id="nmMenuDropdown" hidden></div>
+
+<main>
+  <section class="mast">
+    <div class="issue">NATURAL MELI COLLECTIONS</div>
+    <h1 id="gTitle">The Gallery</h1>
+    <p id="gDesc">A glimpse into the photo collections.</p>
+    <div class="orn" aria-hidden="true">&#10022; &#10084; &#10022;</div>
+  </section>
+  <p class="g-note" style="margin-top:26px">Tap a photo to view &middot; locked photos need a plan</p>
+  <div class="g-grid" id="gGrid"></div>
+  <div class="cta">
+    <h2>See the full collections</h2>
+    <p>Members unlock every set, plus new photos as they are added.</p>
+    <button type="button" onclick="nav('register')">Join now &rarr;</button>
+  </div>
+</main>
+
+<footer class="sub-foot">&#9817; 18+ Only. Private &amp; Confidential. <a href="#" onclick="nav('terms');return false;">Terms</a> &amp; <a href="#" onclick="nav('privacy');return false;">Privacy</a>.<br><span style="display:block;margin-top:8px">&copy; <span id="y"></span> Natural Meli. All rights reserved.</span></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" id="lbX" aria-label="Close">&#10005;</button>
+  <button class="p" id="lbP" aria-label="Previous">&#682f7b99;</button>
+  <img id="lbI" alt=""/>
+  <button class="n" id="lbN" aria-label="Next">&#682f7b00;</button>
+  <div class="cap" id="lbC"></div>
+</div>
+
+<script src="gallery-lock.js"></script>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+/* Photos: from the CMS (gallery.images) when available; otherwise the built-in set. Add your own photos to images/ and list them here, or upload them in the CMS. */
+var FALLBACK=[{image:'images/welcome-background.webp',thumb:'images/gallery-1.webp',tier:'Regular'},{image:'images/gallery-2.webp',thumb:'images/gallery-2.webp',tier:'Regular'},{image:'images/gallery-3.webp',thumb:'images/gallery-3.webp',tier:'Premium'},{image:'images/gallery-4.webp',thumb:'images/gallery-4.webp',tier:'VIP'},{image:'images/gallery-5.webp',thumb:'images/gallery-5.webp',tier:'Premium'},{image:'images/gallery-6.webp',thumb:'images/gallery-6.webp',tier:'VIP'},{image:'images/gallery-7.webp',thumb:'images/gallery-7.webp',tier:'Premium'}];  /* used only until the CMS answers; the CMS decides every photo's tier */
+var items=[],cur=0,grid=document.getElementById('gGrid');
+function safe(u){u=String(u||'').trim();if(!u||/^(javascript|vbscript):/i.test(u))return'';if(/^data:/i.test(u)&&!/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(u))return'';return u;}
+function draw(list){
+  items=(list||[]).filter(function(x){return x&&x.visible!==false&&safe(x.image||x);}).map(function(x){return{src:safe(x.image||x),thumb:safe(x.thumb||x.preview),cap:String(x.caption||''),tier:NM_GATE.tierOf(x)};});
+  if(!items.length)items=FALLBACK.map(function(x){return{src:x.image,thumb:x.thumb,cap:'',tier:NM_GATE.tierOf(x)};});
+  var frag=document.createDocumentFragment();
+  items.forEach(function(it,i){
+    var b=document.createElement('button');b.type='button';b.className='g-tile';b.setAttribute('aria-label',it.cap||'Open photo '+(i+1));
+    var im=new Image();im.src=it.thumb||it.src;im.alt=it.cap||'';im.decoding='async';
+    if(i<4){im.fetchPriority='high';}else{im.loading='lazy';}
+    b.appendChild(im);
+    if(it.cap){var s=document.createElement('span');s.className='g-cap';s.textContent=it.cap;b.appendChild(s);}
+    NM_GATE.decorate(b,it.tier,false);
+    b.addEventListener('click',function(){
+      if(NM_GATE.locked(it.tier)){NM_GATE.prompt(it.tier);return;}   /* locked: ask them to subscribe instead of opening the photo */
+      open(i);
+    });
+    frag.appendChild(b);
+  });
+  grid.innerHTML='';grid.appendChild(frag);
+}
+function applyData(d){
+  window.NM_MEMBER_TIER=(d&&d.viewer)||'';
+  var g=d&&d.gallery;if(!g)return;
+  if(g.title)document.getElementById('gTitle').textContent=g.title;
+  if(g.description)document.getElementById('gDesc').textContent=g.description;
+  if(Array.isArray(d.memberships))NM_GATE.setPlans(d.memberships);
+  if(Array.isArray(g.images))draw(g.images);
+}
+draw(null);
+try{var c=JSON.parse(localStorage.getItem('natural_meli_public_content_v1')||'null');if(c&&c.data)applyData(c.data);}catch(e){}
+(function(){
+  var ep=(window.NATURAL_MELI_CMS&&window.NATURAL_MELI_CMS.endpoint)||'https://api.melinatural.com/api/public/site-content';
+  fetch(ep,{headers:(function(){var h={Accept:'application/json'};try{var t=sessionStorage.getItem('nm_api_token');if(t)h.Authorization='Bearer '+t;}catch(e){}return h;}()),cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(p){
+    if(p)applyData(p.content||p.data||p);}).catch(function(){});
+})();
+
+/* lightbox */
+var lb=document.getElementById('lb'),lbI=document.getElementById('lbI'),lbC=document.getElementById('lbC');
+function show(){var it=items[cur];lbI.src=it.src;lbI.alt=it.cap;lbC.textContent=it.cap;
+  var many=items.filter(function(x){return!NM_GATE.locked(x.tier);}).length>1;document.getElementById('lbP').style.display=document.getElementById('lbN').style.display=many?'':'none';}
+function open(i){if(NM_GATE.locked(items[i].tier))return NM_GATE.prompt(items[i].tier);cur=i;show();lb.hidden=false;document.body.style.overflow='hidden';}
+function close(){lb.hidden=true;lbI.src='';document.body.style.overflow='';}
+function step(d){var n=items.length,k=0;do{cur=(cur+d+n)%n;k++;}while(NM_GATE.locked(items[cur].tier)&&k<n);show();
+  var nx=items[(cur+d+n)%n];if(nx&&!NM_GATE.locked(nx.tier)){var pre=new Image();pre.src=nx.src;}}
+document.getElementById('lbX').onclick=close;
+document.getElementById('lbP').onclick=function(){step(-1);};
+document.getElementById('lbN').onclick=function(){step(1);};
+lb.addEventListener('click',function(e){if(e.target===lb)close();});
+document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+var tx=null;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener('touchend',function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50)step(dx<0?1:-1);},{passive:true});
+</script>
+<script src="translator.js"></script>
+<script src="idle.js"></script>
+<script src="brand.js"></script>
+</body>
+</html>

@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Natural MELI | Home</title>
+<script>window.nmBlocked=function(){try{if(localStorage.getItem("nm_age_blocked")==="yes")return!0}catch{}try{if(sessionStorage.getItem("nm_age_blocked")==="yes")return!0}catch{}return/(?:^|;\s*)nm_age_blocked=yes/.test(document.cookie)},window.nmBlock=function(){try{localStorage.setItem("nm_age_blocked","yes"),localStorage.removeItem("nm_age_confirmed")}catch{}try{sessionStorage.setItem("nm_age_blocked","yes"),sessionStorage.removeItem("nm_age_confirmed")}catch{}try{document.cookie="nm_age_blocked=yes; max-age=31536000; path=/; SameSite=Lax",document.cookie="nm_age_confirmed=; max-age=0; path=/"}catch{}},addEventListener("pageshow",function(e){e.persisted&&window.nmBlocked()&&location.reload()}),window.nmAgeOk=function(){if(window.nmBlocked())return!1;try{if(localStorage.getItem("nm_age_confirmed")==="yes")return!0}catch{}try{if(sessionStorage.getItem("nm_age_confirmed")==="yes")return!0}catch{}return/(?:^|;\s*)nm_age_confirmed=yes/.test(document.cookie)},window.nmAgeSet=function(){if(!window.nmBlocked()){try{localStorage.setItem("nm_age_confirmed","yes")}catch{}try{sessionStorage.setItem("nm_age_confirmed","yes")}catch{}try{document.cookie="nm_age_confirmed=yes; max-age=31536000; path=/; SameSite=Lax"}catch{}}},window.nmNext=function(){return"index.html"},window.nmGate=function(){if(!window.nmAgeOk()){var e=location.pathname.split("/").pop()||"index.html";location.replace("consent.html")}};
+window.nmGate=function(){};
+document.documentElement.className=window.nmBlocked()?"is-blocked":window.nmAgeOk()?"":"need-age";</script>
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/images/x-f3d86f2d66.ico">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0710;--panel:#170e1e;--gold:#e6bf86;--orchid:#b466cc;--ink:#f1e8ef;--mute:#b3a3b6;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.logo{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.05;color:var(--gold)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(12,7,16,.95);display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 2.5vw;border-bottom:1px solid #2c1d36}
+.logo{font-size:clamp(16px,4.5vw,28px);font-weight:700;white-space:nowrap}
+nav{display:flex;gap:clamp(6px,2vw,28px);font-size:clamp(10px,2.6vw,15px)}
+nav a{padding:6px 0;border-bottom:2px solid transparent}
+nav a.on{border-color:var(--orchid);color:var(--gold)}
+.me{flex:none;width:clamp(26px,7vw,38px);aspect-ratio:1;border:1px solid var(--gold);border-radius:50%;padding:4px;color:var(--gold)}
+.me svg{display:block;width:100%;height:100%}
+.hero{position:relative;overflow:hidden;min-height:min(150vw,680px);display:flex;align-items:flex-end;padding:40px 5vw}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:saturate(.9) brightness(.85)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%,rgba(12,7,16,.75) 30%,transparent 60%),linear-gradient(120deg,rgba(90,36,112,.45),transparent 60%)}
+.hero div{position:relative;z-index:1;max-width:520px;text-shadow:0 2px 14px #000}
+h1{font-size:clamp(46px,8vw,92px);margin-bottom:14px}
+@media(min-width:760px){.hero{min-height:760px;align-items:center}.hero img{left:auto;width:50%;object-position:50% 15%}
+.hero::after{background:linear-gradient(to right,var(--bg) 50%,rgba(90,36,112,.3) 68%,transparent),linear-gradient(to top,var(--bg),transparent 25%)}}
+.btn{display:inline-block;margin-top:24px;padding:12px 28px;border:1px solid var(--orchid);border-radius:8px;font-weight:700;text-align:center}
+.btn:hover,.btn.fill{background:#8b3fa6;color:#fff}
+section{padding:48px 5vw}
+h2{font-size:40px}
+.sub{color:var(--mute);margin-bottom:22px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;cursor:grab;padding-bottom:12px;scrollbar-width:none;user-select:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.card{flex:0 0 min(74vw,290px);scroll-snap-align:start;background:var(--panel);border:1px solid #4a3154;border-radius:140px 140px 14px 14px;overflow:hidden}
+.card svg{display:block;width:100%;height:280px}
+.card div{padding:16px}
+.card h3{font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.tag{display:inline-block;margin-top:12px;font-size:13px;border:1px solid var(--gold);border-radius:20px;padding:3px 12px;color:var(--gold)}
+ .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,20px);max-width:900px;margin:30px auto 0}
+.plan{position:relative;border:1px solid #4a3154;border-radius:10px;padding:22px clamp(5px,1.5vw,20px) 10px;display:flex;flex-direction:column;text-align:center;font-size:clamp(10px,2.5vw,15px);background:#120b17}
+.plan.hot{border-color:var(--orchid);background:#210f2c}
+.plan h3{font-size:clamp(20px,5vw,34px)}
+.icon{font-size:clamp(30px,7vw,46px);line-height:1.2;color:var(--gold)}
+.ribbon{position:absolute;top:-11px;left:8%;right:8%;background:#8b3fa6;font-size:clamp(8px,2.2vw,13px);font-weight:700;padding:2px}
+.pill{border:1px solid #6b4a78;border-radius:20px;padding:3px;margin:6px 0;font-size:.85em;min-height:3.6em;display:grid;place-content:center}
+.price{font:600 clamp(22px,5.5vw,38px) 'Cormorant Garamond',serif;color:var(--gold)}
+.price small{font:400 .45em 'DM Sans',sans-serif}
+.plan ul{list-style:none;padding:0;margin:8px 0;flex:1;text-align:left}
+.plan li{position:relative;padding-left:1.4em;margin-bottom:5px;line-height:1.35}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--orchid);font-weight:700}
+.plan .btn{margin-top:8px;padding:8px 2px}
+#membership{text-align:center;padding-left:2.5vw;padding-right:2.5vw}
+.tabs{display:flex;gap:8px;margin:20px 0}
+.tabs a{flex:1;text-align:center;padding:11px;border:1px solid #4a3154;border-radius:10px}
+.tabs a.on{background:var(--gold);color:#1b0f08;font-weight:700}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 34px}
+.slot{aspect-ratio:4/3;border:1px dashed #5d406a;border-radius:12px;display:grid;place-content:center;text-align:center;padding:10px;color:var(--mute)}
+.slot b{color:var(--ink);display:block}
+footer{text-align:center;color:var(--mute);padding:28px 5vw;border-top:1px solid #2c1d36;font-size:14px}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.rail{-webkit-overflow-scrolling:touch}
+@media(max-width:339px){header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-between}}
+@media(max-width:359px){.plans{grid-template-columns:1fr}.plan{font-size:14px}}
+@media(min-width:760px){section,.hero{padding-left:max(5vw,calc((100% - 1200px)/2));padding-right:max(5vw,calc((100% - 1200px)/2))}#membership{padding-left:5vw;padding-right:5vw}.card{flex-basis:300px}}
+@media(orientation:landscape) and (max-height:500px){.hero{min-height:420px;align-items:center}.hero img{left:auto;width:45%}.hero::after{background:linear-gradient(to right,var(--bg) 55%,transparent 80%)}h1{font-size:44px}}
+.card{flex:0 0 232px;position:relative;border:0;border-radius:14px;background:#220c17;display:flex;flex-direction:column}
+.card.t0{--top:#512438}.card.t1{--top:#62235a}.card.t2{--top:#5c3c1c}
+.card .badge{position:absolute;top:10px;left:10px;background:#1b0a12;border-radius:20px;padding:2px 10px;font-size:11px;color:var(--gold)}
+.card .book{position:relative;padding:36px 0 0;width:auto;background:linear-gradient(var(--top) 72%,#220c17 72%);display:flex;justify-content:center}
+.card .book svg{width:64%;height:auto;aspect-ratio:2/3;border-radius:3px 8px 8px 3px;border-right:4px solid #cbbdb4;border-bottom:4px solid #9d8f88;box-shadow:-5px 10px 18px #000a}
+.book b{position:absolute;bottom:20px;left:22%;right:22%;text-align:center;font:700 24px/1 'Cormorant Garamond',serif;text-shadow:0 2px 8px #000}
+.card .info{padding:12px 14px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.info small{font-size:10px;color:var(--mute)}.card .info h3{font-size:22px;color:var(--ink)}
+.info u{color:var(--gold);font-size:12px}.info p{font-size:13px;color:var(--mute);margin:8px 0;flex:1}
+.card .rate{padding:0;width:100%;display:flex;justify-content:space-between;align-items:flex-end;color:#f5a623}
+.rate i{color:#6b5058;font-style:normal}.rate em{display:block;font:11px 'DM Sans',sans-serif;color:var(--mute)}
+.save{background:none;border:0;color:var(--gold);font-size:22px;cursor:pointer}
+.grid .card{flex:none}
+.plan h3,.card .info h3,.book b{font-family:'Playfair Display',Georgia,serif}
+.plan h3{font-style:italic;color:var(--ink);font-size:clamp(17px,4.5vw,30px)}
+.plan{background:linear-gradient(160deg,#4a2335,#1a0911 60%);border-color:#7d4a60;box-shadow:inset 0 1px #fff3}
+.plan.p1{background:linear-gradient(160deg,#8a1f55,#260a19 65%);border-color:#e0609a;box-shadow:0 0 28px #d6336c44}
+.plan.p2{background:linear-gradient(160deg,#5c4020,#1d0d0c 60%);border-color:#c9a35f;outline:1px solid #c9a35f55;outline-offset:-6px}
+.plan li{border-bottom:1px solid #ffffff14;padding-bottom:5px}
+.plan.p1 .btn{background:linear-gradient(90deg,#e8528d,#b5104a);border-color:#ff8ab8}
+.card .book .cover{position:relative;width:66%;aspect-ratio:2/3;overflow:hidden;border-radius:3px 9px 9px 3px;border-right:5px solid #d8cbbd;border-bottom:4px solid #a8978c;box-shadow:-7px 12px 20px #000b;transform:perspective(700px) rotateY(-9deg);transition:transform .3s}
+.card:hover .cover{transform:none}
+.card .cover svg,.card .cover img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border:0;border-radius:0;box-shadow:none;display:block}
+.cover::before{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:12px;background:linear-gradient(90deg,#000a,#fff5 60%,transparent)}
+.cover::after{content:"";position:absolute;inset:8px 7px 8px 16px;border:1px solid #e6bf8699;box-shadow:inset 0 0 0 3px #0003,inset 0 0 0 4px #e6bf8644}
+.card .cover b{left:18px;right:10px;bottom:16px;font-size:19px;line-height:1.1;color:#f0d29c;z-index:1}
+.cover b span{display:block;font-size:13px;color:#e8749f}
+.more{float:right;color:#f08cb4;font-weight:700;font-size:14px;margin-top:12px}
+.auth{display:flex;gap:5px;flex:none;font-size:clamp(9px,2.4vw,13px);font-weight:700}
+.auth a{border:1px solid #6b4a78;border-radius:7px;padding:5px clamp(5px,1.5vw,14px);white-space:nowrap}
+.auth .up{background:#8b3fa6;border-color:#b466cc}
+.eyebrow{display:block;color:#d58ae8;font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;margin-bottom:10px}
+.hero .box{border:1px solid #6b4a78;border-radius:10px;padding:10px 14px;background:#0c0710b3;max-width:330px}
+#membership{background:#09060b;border-block:1px solid #2c1d36}
+#membership h2{font:700 clamp(15px,3.8vw,24px) 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c77ad8}
+#membership h2::before{content:"❦";display:block;font-size:30px}
+.plan,.plan.p0,.plan.p1,.plan.p2{background:linear-gradient(#17101b,#0e0a11);border:1px solid #3d2b45;box-shadow:none;outline:0}
+.plan.p1{border-color:#9a4fb0;background:linear-gradient(#251030,#120a17)}
+.plan.p2{border-color:#6e5633}
+.plan h3{font:600 clamp(19px,5vw,32px) 'Cormorant Garamond',serif;color:var(--gold)}
+.icon{color:#d58ae8}.p2 .icon{color:var(--gold)}
+.pill{text-transform:uppercase;font-weight:700;font-size:.75em}.p2 .pill{border-color:#8a6c3c}
+.plan li{border:0;padding-left:1.7em}
+.plan li::before{width:1.25em;height:1.25em;border-radius:50%;background:#8b3fa6;color:#fff;font-size:.9em;display:grid;place-content:center;top:.15em}
+.ribbon{clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%)}
+.plan .btn,.plan.p1 .btn{border-color:#8a6c3c;background:none}
+.plan.p1 .btn{background:#8b3fa6;border-color:#b466cc}
+.login{max-width:360px;display:grid;gap:14px}
+.login input{display:block;width:100%;margin-top:4px;padding:12px;border-radius:8px;border:1px solid #4a3154;background:var(--panel)}
+.login button{background:none;color:var(--mute);font:700 16px 'DM Sans',sans-serif}
+@media(max-width:480px){header{gap:4px}.logo{font-size:clamp(14px,4.2vw,20px)}nav{gap:1.6vw;font-size:clamp(9.5px,2.6vw,12px)}.me{width:26px}}
+.rule{display:flex;align-items:center;gap:8px;max-width:270px;color:var(--gold);margin-bottom:14px}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:#e6bf8688}
+.hero p em{font-style:normal;color:#d58ae8}
+.hero p{max-width:300px}
+@media(max-width:759px) and (orientation:portrait){.hero{min-height:max(480px,120vw);align-items:center;padding:30px 4vw}.hero img{left:auto;width:72%;object-position:50% 20%}.hero::after{background:linear-gradient(to right,var(--bg) 30%,rgba(12,7,16,.7) 52%,transparent 80%),linear-gradient(to top,var(--bg),transparent 18%)}.hero div{max-width:66%}.hero .rule{max-width:100%}h1{font-size:clamp(36px,11vw,72px)}.hero p{font-size:clamp(12px,3.5vw,16px)}.eyebrow{font-size:clamp(8px,2.5vw,12px);letter-spacing:.14em}}
+.icon svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;vertical-align:middle}
+.shead{text-align:center;margin-bottom:20px}
+.shead svg{width:40px;fill:none;stroke:#c77ad8;stroke-width:2.5}
+.shead h2{font:700 clamp(15px,3.8vw,24px) 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c77ad8}
+.shead .sub{margin:4px 0}
+.shead .more{float:none;display:block;text-align:right;margin:6px 0 0}
+.hero img{filter:brightness(.82) contrast(1.08) sepia(.15);-webkit-mask-image:radial-gradient(ellipse 68% 72% at 54% 40%,#000 52%,transparent 98%);mask-image:radial-gradient(ellipse 68% 72% at 54% 40%,#000 52%,transparent 98%)}
+.hero .flora{position:absolute;z-index:1;top:0;bottom:0;left:24%;width:32%;pointer-events:none;mix-blend-mode:screen;opacity:.7;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent);mask-image:radial-gradient(closest-side,#000 40%,transparent)}
+.hero .flora svg{position:static;width:100%;height:100%}
+.hero>div:not(.x){z-index:2}
+@media(min-width:760px){.hero .flora{left:38%;width:24%}}
+@media(max-width:600px){
+header{flex-wrap:wrap;gap:10px;padding:16px 5vw 8px}
+.logo{font-size:30px}.me{width:44px;padding:9px}
+nav{order:3;width:100%;justify-content:space-between;gap:6px;font-size:clamp(13px,4vw,16px)}
+html{scroll-padding-top:110px}
+.hero{min-height:clamp(580px,155vw,760px);align-items:center;padding:40px 5vw;background:#24113f}
+.hero img{left:auto;width:80%;height:100%;object-position:50% 15%;filter:brightness(.92);-webkit-mask-image:linear-gradient(to right,transparent,#000 35%);mask-image:linear-gradient(to right,transparent,#000 35%)}
+.hero::after{background:linear-gradient(to top,rgba(36,17,63,.8),transparent 35%),linear-gradient(to right,rgba(42,18,72,.85) 20%,rgba(70,32,120,.25) 65%,rgba(70,32,120,.15))}
+.hero>div:not(.x){max-width:72%}
+h1{font-size:clamp(38px,11.5vw,60px);font-weight:500}
+.eyebrow{font-size:clamp(10px,2.9vw,13px);letter-spacing:.28em;color:var(--ink);white-space:nowrap}
+.hero p{font-size:clamp(15px,4.3vw,18px);line-height:1.75;max-width:none}
+.hero .rule{max-width:100%;justify-content:center;margin:8px 0 22px}.rule::before,.rule::after{display:none}
+.hero .btn{padding:15px 34px;background:#1a0b2a99}
+.hero .flora{display:none}
+.hero::before{content:"";position:absolute;z-index:1;left:-10px;bottom:-25px;width:170px;height:200px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120' fill='none' stroke='%23f3e6f0' stroke-width='3'%3E%3Ccircle cx='50' cy='42' r='9'/%3E%3Ccircle cx='50' cy='21' r='13'/%3E%3Ccircle cx='70' cy='36' r='13'/%3E%3Ccircle cx='62' cy='60' r='13'/%3E%3Ccircle cx='38' cy='60' r='13'/%3E%3Ccircle cx='30' cy='36' r='13'/%3E%3Cpath d='M50 74v46M50 105q8-28 40-24q-6 28-40 24'/%3E%3C/svg%3E") no-repeat;background-size:contain}
+}
+@media(max-width:600px){
+.hero{background:radial-gradient(circle at 15% 45%,#321457,#140a20 55%)}
+.hero img{left:38%;width:62%;object-position:50% 50%;filter:brightness(.95);-webkit-mask-image:none;mask-image:none}
+.hero::after{left:38%;background:linear-gradient(to top,rgba(52,24,94,.92),transparent 45%),linear-gradient(to right,rgba(58,26,104,.62),rgba(80,40,140,.18) 60%,rgba(70,32,120,.3))}
+.hero::before{left:0;bottom:0;width:39vw;height:41vw;max-width:170px;max-height:180px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 105'%3E%3Cpath d='M46 55Q52 82 46 105' fill='none' stroke='%23e6bf86' stroke-width='3'/%3E%3Cpath d='M48 90Q62 66 92 70Q80 96 48 90' fill='%235b2a78' stroke='%23e6bf86' stroke-width='1.5'/%3E%3Cg fill='%23a85cc4' stroke='%23e6bf86' stroke-width='1.5' transform='translate(46 40)'%3E%3Cellipse cy='-20' rx='15' ry='21'/%3E%3Cellipse cy='-20' rx='15' ry='21' transform='rotate(72)'/%3E%3Cellipse cy='-20' rx='15' ry='21' transform='rotate(144)'/%3E%3Cellipse cy='-20' rx='15' ry='21' transform='rotate(216)'/%3E%3Cellipse cy='-20' rx='15' ry='21' transform='rotate(288)'/%3E%3Ccircle r='9' fill='%23e6bf86'/%3E%3C/g%3E%3C/svg%3E") left bottom/contain no-repeat}
+}
+.lr{width:1.15em;height:1.15em;vertical-align:-.25em}
+.hero::before{content:"";position:absolute;z-index:1;pointer-events:none;left:38%;bottom:-30px;width:320px;height:320px;background:url("/images/x-d123d1a124.webp") left bottom/contain no-repeat;opacity:.92}
+@media(max-width:759px){.hero::before{left:-24px;bottom:-22px;width:56vw;height:56vw;max-width:300px;max-height:300px}}
+
+html.need-age body,html.is-blocked body{overflow:hidden}
+html:not(.need-age) #ageView,html:not(.is-blocked) #exitView{display:none!important}
+html.need-age #ageView{display:block;position:fixed;inset:0;z-index:100000;overflow:hidden;background:#0c0710;color:#fff;font-family:'DM Sans',system-ui,sans-serif}
+html.is-blocked #exitView{display:flex;z-index:100001}
+html.need-age #nm-get-app,html.is-blocked #nm-get-app{display:none!important}
+#nm-get-app{background:#170e1e!important;border-color:#b466cc!important}#nm-get-app button:not(.x){background:#8b3fa6!important}
+#ageView h1,#ageView h2,#exitView p{line-height:normal}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.nm-brand-mark{display:inline-block;vertical-align:middle;margin-right:4px}
+.lang{display:flex;align-items:center;gap:4px;border:1px solid #6b4a78;border-radius:20px;background:none;color:var(--ink);font:700 11px 'DM Sans',sans-serif;padding:6px 9px;cursor:pointer}
+@media(max-width:370px){.lang .lp-f{display:none}}
+#nmLangPop{position:fixed;z-index:90;top:66px;right:10px;width:min(280px,92vw);max-height:65vh;overflow:auto;background:var(--panel);border:1px solid var(--orchid);border-radius:16px;padding:10px;box-shadow:0 12px 34px #000a}
+#nmLq{width:100%;padding:9px;border:1px solid #4a3154;border-radius:10px;background:var(--bg);color:var(--ink)}
+#nmLlist .it{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;padding:8px 4px;color:var(--ink);cursor:pointer}#nmLlist small{display:block;opacity:.6}
+#nmGtBox{position:absolute;left:-9999px}.goog-te-banner-frame,body>.skiptranslate{display:none!important}
+.cms-hidden{display:none!important}
+.ad-slot-wrap{max-width:1000px;margin:14px auto;padding:0 14px;text-align:center}.ad-label{display:block;font-size:10px;letter-spacing:.2em;color:var(--mute);margin-bottom:4px}
+.nm-ad-stack img,.nm-ad-frame{max-width:100%;width:100%;border:0;border-radius:10px}
+#social{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px}#social .av{position:static;width:32px;height:32px;border-radius:50%;object-fit:cover;-webkit-mask-image:none;mask-image:none;filter:none}
+.soc{display:flex;justify-content:center;gap:16px;margin-bottom:12px}.soc a:not([href]){display:none}.soc a{color:var(--gold)}
+.flinks{margin-top:10px}.flinks a{text-decoration:underline;margin:0 6px}
+.shot{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:12px;border:1px solid #4a3154;cursor:pointer}
+.card .book,.card .info h3{cursor:pointer}
+#authView section{max-width:460px;margin:0 auto;min-height:70vh}
+#authView h1{font-size:44px;text-align:center}#authView .sub{text-align:center}
+.form{display:grid;gap:12px;background:var(--panel);border:1px solid #4a3154;border-radius:48px 48px 18px 18px;padding:28px 18px 20px}
+.form label{display:block;font-size:13px;color:var(--mute)}
+.form input:not([type=checkbox]),.form select{display:block;width:100%;margin-top:4px;padding:12px;border-radius:8px;border:1px solid #4a3154;background:var(--bg);color:var(--ink);font:16px 'DM Sans',sans-serif}
+.form :focus{border-color:var(--orchid)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}@media(max-width:420px){.two{grid-template-columns:1fr}}
+.pw{position:relative;display:block}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-40%);background:none;border:0;color:var(--gold);font:700 11px 'DM Sans',sans-serif;cursor:pointer;padding:6px}
+.form .check{display:flex;gap:9px;align-items:flex-start}.check input{margin-top:3px;accent-color:var(--orchid);flex:none}
+.form a{color:var(--gold);text-decoration:underline}
+.form .go{margin:4px 0 0;width:100%;cursor:pointer;font:700 16px 'DM Sans',sans-serif;background:#8b3fa6;color:#fff}
+.form .go:disabled{opacity:.6}
+.err{color:#ff9fb4;font-size:14px;text-align:center;min-height:1.2em}.note{color:var(--gold);text-align:center;font-size:14px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px}.or::before,.or::after{content:"";flex:1;height:1px;background:#4a3154}
+.gbtn{display:flex;justify-content:center;min-height:44px;align-items:center;color:var(--mute);font-size:13px;text-align:center}
+.alt{text-align:center;font-size:14px;color:var(--mute)}
+#nmCaptcha{display:flex;justify-content:center}@media(max-width:380px){#nmCaptcha{transform:scale(.86);transform-origin:center}}
+.form [hidden]{display:none}
+/* Natural MELI — locked photos + "subscribe to view" popup (shared by gallery.html and the home slider) */
+.nm-locked{cursor:pointer!important}
+.nm-locked.nm-locked img,.nm-locked.nm-locked .nm-bg{filter:blur(14px) saturate(.8) brightness(.7);transform:scale(1.1)}
+.nm-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}
+.nm-lock-chip{position:absolute;z-index:3;top:10px;left:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;font:700 10px Arial,sans-serif;letter-spacing:.16em;color:#fff;background:rgba(12,7,16,.72);border:1px solid rgba(190,120,214,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nm-lock-chip[data-tier=vip]{color:#f4dcae;border-color:rgba(220,184,120,.8)}
+.nm-lock-mid{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.nm-lock-mid i{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;background:rgba(12,7,16,.62);border:1px solid rgba(190,120,214,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.nm-lock-mid i[data-tier=vip]{border-color:rgba(220,184,120,.85)}
+/* popup */
+.nm-gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,2,6,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nm-gate[hidden]{display:none}
+.nm-gate-card{position:relative;width:min(400px,100%);padding:30px 24px 22px;text-align:center;border-radius:22px;border:1px solid rgba(180,102,204,.5);background:linear-gradient(160deg,rgba(37,16,48,.98),rgba(12,7,16,.99));box-shadow:0 24px 70px rgba(0,0,0,.65);animation:nmGateIn .22s ease-out}
+.nm-gate-card[data-tier=vip]{border-color:rgba(220,184,120,.65)}
+@keyframes nmGateIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.nm-gate-ico{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(180,102,204,.14);border:1px solid rgba(190,120,214,.55)}
+.nm-gate-card[data-tier=vip] .nm-gate-ico{background:rgba(220,184,120,.12);border-color:rgba(220,184,120,.7)}
+.nm-gate h3{margin:0;font:500 25px 'Playfair Display',Georgia,serif;color:#f1e8ef}
+.nm-gate p{margin:10px 0 0;color:#b3a3b6;font:15px/1.55 'DM Sans',Arial,sans-serif}
+.nm-gate-price{margin-top:12px;color:#d9a6e6;font:700 13px Arial,sans-serif;letter-spacing:.08em}
+.nm-gate-go{display:block;width:100%;margin-top:20px;padding:13px;border-radius:12px;border:1px solid #b466cc;background:linear-gradient(135deg,#b466cc,#8b3fa6 60%,#5a2470);color:#fff;font:700 14px Arial,sans-serif;cursor:pointer}
+.nm-gate-card[data-tier=vip] .nm-gate-go{background:linear-gradient(135deg,#f7e3b4,#c9a064);border-color:#dcb878;color:#2a0a18}
+.nm-gate-login{display:block;width:100%;margin-top:10px;padding:11px;border:0;background:none;color:#e9b6dc;font:600 13px Arial,sans-serif;cursor:pointer}
+.nm-gate-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(190,120,214,.4);background:rgba(255,255,255,.05);color:#fff;font-size:16px;cursor:pointer}
+#ageView *{box-sizing:border-box}
+#ageView,#ageView{margin:0;width:100%;height:100%;background:#0c0710}
+#ageView{position:relative;height:100dvh;overflow:hidden;overscroll-behavior:none;font-family:'DM Sans',system-ui,sans-serif;color:#fff}
+#ageView button{font:inherit}
+#ageView .x-photo{position:fixed;inset:0;background:#0c0710 url(/images/x-339c6e68a8.webp) 100% 0/cover no-repeat;filter:saturate(1.1) brightness(1)}
+#ageView .x-aurora{position:fixed;inset:0;pointer-events:none;opacity:.55;background:radial-gradient(520px 420px at 8% 4%,rgba(150,70,190,.45),transparent 65%),radial-gradient(560px 460px at 100% 30%,rgba(150,70,255,.35),transparent 65%),radial-gradient(640px 480px at 100% 100%,rgba(139,63,166,.45),transparent 65%);mix-blend-mode:screen}
+#ageView .x-scrim{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,7,16,.55) 0%,rgba(12,7,16,.10) 22%,rgba(12,7,16,.05) 40%,rgba(12,7,16,.38) 62%,rgba(12,7,16,.78) 100%)}
+#ageView .x-wrap{position:relative;z-index:2;height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6vh,16px);padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}
+#ageView .x-leaf{position:relative;top:-18px;width:54px;height:62px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.8))}
+#ageView .x-brand{font-family:'Cinzel',serif;font-weight:500;font-size:clamp(32px,9.6vw,42px);letter-spacing:.1em;margin:0;position:relative;top:-14px;line-height:1;white-space:nowrap;color:#f3d9b3;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 26px rgba(160,80,200,.45)}
+#ageView .x-brand span{color:#d9a6e6}
+#ageView .x-sub{position:relative;top:-14px;display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.34em;color:#ecdcf1;text-shadow:0 1px 8px rgba(0,0,0,.9);font-weight:500}
+#ageView .x-sub:before,#ageView .x-sub:after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,#e9b88a)}
+#ageView .x-sub:after{transform:scaleX(-1)}
+#ageView .x-badge{position:relative;width:clamp(180px,52vw,220px);aspect-ratio:1;transform:translateX(6vw);border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 50% 30%,rgba(180,102,204,.22),rgba(40,16,58,.18) 75%);
+ border:1.5px solid rgba(205,160,220,.75);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);box-shadow:0 0 0 6px rgba(180,102,204,.10),0 0 30px rgba(150,70,190,.45),inset 0 0 24px rgba(180,102,204,.25)}
+#ageView .x-badge:before{content:"";position:absolute;inset:11px;border-radius:50%;border:1.5px solid rgba(218,184,232,.6)}
+#ageView .x-badge .x-t{position:relative;text-align:center;line-height:1}
+#ageView .x-badge b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(72px,22vw,92px);letter-spacing:-2px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7),0 0 18px rgba(160,80,200,.7)}
+#ageView .x-badge small{display:block;margin-top:4px;font-size:12px;text-shadow:0 1px 8px rgba(0,0,0,.9);letter-spacing:.34em;font-weight:600;color:#f1e8ef;padding-left:.34em}
+#ageView .x-card{width:min(100%,390px);padding:20px 18px 16px;border-radius:26px;text-align:center;
+ background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(28,12,42,.22));
+ border:1.5px solid rgba(205,160,220,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+ box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+#ageView .x-card h1{margin:0;display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Cinzel',serif;font-weight:500;font-size:clamp(20px,6vw,25px);letter-spacing:.1em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+#ageView .x-card h1 svg{width:24px;height:24px;flex:none;color:#c47ada}
+#ageView .x-l1{margin:10px 0 0;font-size:14px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.7)}
+#ageView .x-div{display:flex;align-items:center;gap:10px;margin:12px 0}
+#ageView .x-div:before,#ageView .x-div:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(205,160,220,.7))}
+#ageView .x-div:after{transform:scaleX(-1)}
+#ageView .x-div i{color:#d9a6e6;font-style:normal;font-size:13px}
+#ageView .x-l2{margin:0;font-size:14.5px;color:#fff;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.7)}
+#ageView .x-l3{margin:5px 0 0;font-size:14px;color:#d9a6e6;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.7)}
+#ageView .x-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+#ageView .x-b{display:flex;align-items:center;justify-content:center;gap:7px;min-height:54px;padding:0 8px;border-radius:30px;cursor:pointer;font-weight:700;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:#fff;line-height:1.15}
+#ageView .x-b svg{width:21px;height:21px;flex:none}
+#ageView .x-yes{background:linear-gradient(135deg,#c47ada,#8b3fa6 55%,#5a2470);border:1px solid rgba(225,195,238,.7);box-shadow:0 0 26px rgba(150,70,190,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+#ageView .x-no{background:rgba(0,0,0,.25);border:1.5px solid rgba(255,255,255,.55)}
+#ageView .x-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(205,160,220,.25)}
+#ageView .x-trust span{text-shadow:0 1px 4px rgba(0,0,0,.95);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:8.5px;line-height:1.25;letter-spacing:.06em;text-transform:uppercase;color:#ecdcf1}
+#ageView .x-trust svg{width:14px;height:14px;color:#c99ad8;flex:none}
+#ageView .x-foot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;width:min(100%,390px);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:#e6d5ec;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+#ageView .x-foot i{width:70px;height:1px;background:linear-gradient(90deg,transparent,rgba(205,160,220,.7),transparent)}
+@media(max-height:800px){#ageView .x-leaf{width:42px;height:48px}
+#ageView .x-brand{font-size:clamp(28px,8.4vw,36px);top:-8px}
+#ageView .x-badge{width:150px}
+#ageView .x-badge b{font-size:60px}
+#ageView .x-badge small{font-size:10px}
+#ageView .x-card{padding:14px 14px 10px}
+#ageView .x-l1{margin-top:6px;font-size:13px}
+#ageView .x-div{margin:8px 0}
+#ageView .x-l2,#ageView .x-l3{font-size:13px}
+#ageView .x-btns{margin-top:10px}
+#ageView .x-b{min-height:46px}
+#ageView .x-trust{margin-top:10px;padding-top:8px}
+#ageView .x-card h1{font-size:20px}}
+@media(max-height:680px){#ageView .x-leaf{display:none}
+#ageView .x-badge{width:124px}
+#ageView .x-badge b{font-size:50px}
+#ageView .x-badge small{font-size:9px}
+#ageView .x-foot{display:none}
+#ageView .x-trust{display:none}
+#ageView .x-l1{display:none}
+#ageView .x-div{margin:6px 0}}
+@media(max-height:560px){#ageView .x-sub{display:none}
+#ageView .x-badge{width:100px}
+#ageView .x-badge b{font-size:40px}
+#ageView .x-card{padding:10px 12px}
+#ageView .x-card h1{font-size:17px}
+#ageView .x-btns{margin-top:8px}
+#ageView .x-b{min-height:40px;font-size:10.5px}}
+#ageView .x-badge{border-width:2.5px;border-color:rgba(225,195,238,.95);box-shadow:0 0 0 6px rgba(180,102,204,.16),0 0 38px rgba(150,70,190,.6),inset 0 0 26px rgba(180,102,204,.3)}
+#ageView .x-badge:before{border-width:2px}
+#ageView .x-badge b{font-family:'Cinzel','Cormorant Garamond',serif;font-weight:700;color:#fff;text-shadow:0 0 2px #000,0 2px 4px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85),0 0 24px rgba(160,80,200,.85)}
+#ageView .x-badge small{font-weight:800;color:#fff;text-shadow:0 0 2px #000,0 1px 6px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.8)}
+#ageView .x-card h1,#ageView .x-l2{font-weight:700}
+#ageView .x-l1{font-weight:500}
+#ageView .x-b{font-weight:800}
+#ageView .x-b.x-no{text-shadow:0 1px 4px rgba(0,0,0,.9)}
+@media(min-width:900px) and (min-height:700px){#ageView .x-badge{transform:none;width:270px}
+#ageView .x-badge b{font-size:132px;letter-spacing:-3px}
+#ageView .x-badge small{font-size:15px;margin-top:6px}
+#ageView .x-leaf{width:60px;height:70px;top:-10px}
+#ageView .x-brand{font-size:60px;top:-8px;font-weight:600;letter-spacing:.12em}
+#ageView .x-sub{font-size:14px;font-weight:700;top:-8px}
+#ageView .x-sub:before,#ageView .x-sub:after{width:60px}
+#ageView .x-card{width:min(100%,560px);padding:28px 30px 22px;border-width:2px}
+#ageView .x-card h1{font-size:32px}
+#ageView .x-card h1 svg{width:30px;height:30px}
+#ageView .x-l1{font-size:18px;margin-top:14px}
+#ageView .x-l2{font-size:19px}
+#ageView .x-l3{font-size:17px;margin-top:8px}
+#ageView .x-btns{gap:16px;margin-top:22px}
+#ageView .x-b{min-height:66px;font-size:14px;border-radius:36px}
+#ageView .x-b svg{width:26px;height:26px}
+#ageView .x-trust{margin-top:20px;padding-top:16px;gap:10px}
+#ageView .x-trust span{font-size:11.5px;font-weight:600}
+#ageView .x-trust svg{width:19px;height:19px}
+#ageView .x-foot{width:min(100%,560px);font-size:11.5px;font-weight:600;gap:6px}}
+@media(min-width:900px) and (max-height:820px){#ageView .x-badge{width:210px}
+#ageView .x-badge b{font-size:100px}
+#ageView .x-brand{font-size:48px}
+#ageView .x-card{padding:20px 26px 16px}
+#ageView .x-l1{font-size:16px;margin-top:8px}
+#ageView .x-b{min-height:56px}
+#ageView .x-foot{display:none}}#exitView *{box-sizing:border-box}
+#exitView,#exitView{margin:0;background:#0c0710;font-family:'Cormorant Garamond',Georgia,serif;color:#e6c48a}
+#exitView{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vh,32px);padding:16px;text-align:center;background:radial-gradient(ellipse at 50% 45%,#24103a,#0c0710 70%) fixed}
+#exitView .x-leaf{width:clamp(34px,7vh,48px);height:auto;display:block;margin:0 auto 8px}
+#exitView .x-brand{font-size:clamp(22px,6.4vw,28px);letter-spacing:.2em;margin:0;font-weight:500}
+#exitView .x-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font-size:12px}
+#exitView .x-rule:before,#exitView .x-rule:after{content:"";width:92px;height:1px;background:#a8825a}
+#exitView .x-card{width:min(100%,390px);padding:clamp(20px,4.5vh,40px) 22px;border:1px solid rgba(230,196,138,.45);border-radius:18px;background:rgba(255,255,255,.035);outline:1px solid rgba(230,196,138,.4);outline-offset:-9px;box-shadow:0 20px 50px rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center}
+#exitView .x-ico{width:clamp(130px,26vh,190px);aspect-ratio:1;margin-bottom:clamp(14px,3vh,30px)}
+#exitView .x-msg{margin:0;font-size:clamp(20px,5.8vw,25px);line-height:1.35}
+#exitView .x-msg span{display:block;margin-top:12px;font-size:.82em}
+#exitView .x-msg em{display:block;margin-top:24px;font-style:normal;font-size:.92em}
+#exitView .x-btn{display:flex;align-items:center;justify-content:center;gap:16px;min-height:60px;width:100%;max-width:290px;margin-top:clamp(18px,3.5vh,30px);border:1px solid #e6c48a;border-radius:22px;background:transparent;color:#e6c48a;font:600 17px 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;cursor:pointer}
+#exitView .x-btn:hover{background:rgba(230,196,138,.1)}
+#exitView .x-btn:focus-visible{outline:3px solid #fff4df;outline-offset:4px}
+#exitView .x-foot{font-size:13px;letter-spacing:.26em}
+#exitView,#exitView{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
+#exitView{position:fixed;inset:0;min-height:0;gap:clamp(8px,2.4vh,28px);padding:max(10px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom));background:radial-gradient(260px 260px at 12% 26%,rgba(150,70,190,.55),transparent 70%),radial-gradient(300px 300px at 92% 72%,rgba(150,70,255,.45),transparent 70%),radial-gradient(240px 240px at 80% 18%,rgba(217,174,108,.28),transparent 70%),#0c0710}
+#exitView .x-card{background:linear-gradient(150deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 45%,rgba(180,102,204,.10));-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.28);border-radius:28px;outline:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 30px rgba(255,255,255,.05),0 24px 60px rgba(0,0,0,.45)}
+#exitView .x-btn{background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+@media(max-height:780px){#exitView .x-leaf{width:30px}
+#exitView .x-brand{font-size:21px}
+#exitView .x-card{padding:16px 18px}
+#exitView .x-ico{width:110px;margin-bottom:10px}
+#exitView .x-msg{font-size:18px}
+#exitView .x-msg span{margin-top:6px}
+#exitView .x-msg em{margin-top:10px}
+#exitView .x-btn{min-height:48px;margin-top:14px}}
+@media(max-height:540px){#exitView .x-eh .x-leaf,#exitView .x-foot{display:none}
+#exitView .x-ico{width:74px}
+#exitView .x-msg{font-size:15px}
+#exitView .x-btn{min-height:42px;margin-top:10px}
+#exitView .x-card{padding:12px}}
+</style>
+<link rel="stylesheet" href="/final.css?v=3">
+</head>
+<body>
+<header><a class="logo nm-brand" href="#home"><span class="nm-brand-mark"><img class="lr" src="/images/x-ded065f2f5.webp" alt=""></span><span class="nm-name">Natural Meli</span></a>
+<nav><a href="#home">Home</a><a href="#gallery">Gallery</a><a href="#videos">Videos</a><a href="#stories">Stories</a><a href="#lives">Lives</a><a href="#account">Account</a></nav>
+<div class="tools"><button class="lang notranslate" id="nmLangPill" type="button" translate="no" aria-haspopup="true" aria-expanded="false" aria-label="Translate"><span class="lp-c">ENG</span><span class="lp-f">🇺🇸</span></button><a class="me" href="#login" aria-label="Log in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-10 16-10 16 0"/></svg></a></div></header>
+<i id="nmMenuDropdown" hidden></i><i id="nmMenuTrigger" hidden></i><div class="notranslate" id="nmLangPop" translate="no" hidden><input id="nmLq" type="text" placeholder="Search language" aria-label="Search language" autocomplete="off"><div id="nmLlist"></div></div>
+
+<main id="homeView">
+<div aria-label="Advertisement" class="ad-slot-wrap cms-hidden" data-ad-slot="top" id="adTop"><div class="ad-slot-inner"></div></div>
+<div class="hero" id="hero"><img id="heroPic" src="/images/x-c734f01ea9.jpg" alt="Natural Meli model"><div>
+<span class="eyebrow">Exclusive. Intimate. Real.</span><h1 data-k="title">Welcome to Natural Meli</h1>
+<div class="rule">♡</div><p>A private sanctuary for <em>exclusive intimate content</em>, sensual stories and real connections.</p>
+<a class="btn" href="#signup" id="join" data-k="joinButtonText">Join Now →</a><div id="social"></div><p data-k="badge" hidden></p></div></div>
+<div aria-label="Advertisement" class="ad-slot-wrap cms-hidden" data-ad-slot="afterHero" id="adAfterHero"><div class="ad-slot-inner"></div></div>
+<section id="membership"><div id="plans"><h2>Choose your membership</h2><p class="sub">Unlock deeper access. Create stronger connections.</p><div class="plans" id="planList"></div></div></section>
+<section id="stories"><div class="shead"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M24 8C18 2 10 2 4 5v26c6-3 14-3 20 2 6-5 14-5 20-2V5c-6-3-14-3-20 3v25"/></svg><h2>Flirty book stories</h2><p class="sub">Seductive stories for your private moments.</p><a class="more" href="#stories">Explore All Stories →</a></div><div class="rail" id="homeRail"></div></section>
+</main>
+
+<main id="dashView" hidden><section>
+<h1 id="dashTitle"></h1><p class="sub" id="dashSub"></p>
+<div class="tabs"><a href="#regular">Regular</a><a href="#premium">Premium</a><a href="#vip">VIP</a></div>
+<h2>Flirty books</h2><p class="sub">Swipe to browse.</p><div class="rail" id="dashRail"></div>
+<div id="media"></div>
+</section></main>
+
+<main id="pageView" hidden><section><h1 id="pageTitle"></h1><p class="sub" id="pageText"></p><div id="pageBody"></div></section></main>
+
+
+<main id="authView" hidden><section>
+<div id="loginBox"><h1>Log in</h1><p class="sub">Welcome back to Natural Meli.</p>
+<form class="form" id="loginForm" novalidate>
+<p class="note" id="lnote" hidden></p>
+<div class="gbtn"></div><div class="or">or continue with email</div>
+<label>Email or username<input id="lid" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+<label>Password<span class="pw"><input id="lpw" type="password" autocomplete="current-password"><button type="button" data-eye>SHOW</button></span></label>
+<div class="err" id="lerr" role="alert"></div>
+<button class="btn go">Log in</button>
+<p class="alt">New here? <a href="#signup">Create an account</a></p></form></div>
+
+<div id="signupBox"><h1>Sign up</h1><p class="sub">Join Natural Meli. Adults 18+ only.</p>
+<form class="form" id="signupForm" novalidate>
+<div class="gbtn"></div>
+<p class="alt">By continuing with Google you confirm you are 18 or older and accept the <a href="app.html?start=terms" target="_blank">community rules and Terms</a>.</p>
+<div class="or">or continue with email</div>
+<div class="two"><label>Full name<input id="rn" autocomplete="name"></label><label>Username<input id="ru" autocomplete="username" autocapitalize="none"></label></div>
+<label>Email<input id="re" type="email" autocomplete="email"></label>
+<div class="two"><label>Date of birth<input id="rd" type="date"></label><label>Country<select id="rc" autocomplete="country-name"></select></label></div>
+<div class="two"><label>State (optional)<input id="rs" autocomplete="address-level1"></label><label>Phone<input id="rp" type="tel" autocomplete="tel"></label></div>
+<div class="two"><label>Password<span class="pw"><input id="rw" type="password" autocomplete="new-password"><button type="button" data-eye>SHOW</button></span></label><label>Confirm password<span class="pw"><input id="rw2" type="password" autocomplete="new-password"><button type="button" data-eye>SHOW</button></span></label></div>
+<label class="check"><input type="checkbox" id="ra">I confirm that I am 18 years or older.</label>
+<label class="check"><input type="checkbox" id="rr"><span>I accept the <a href="app.html?start=terms" target="_blank">community rules and Terms &amp; Conditions</a>. Breaking them can lead to a warning, restrictions, suspension or deletion of my account.</span></label>
+<div id="nmCaptcha"></div>
+<div class="err" id="rerr" role="alert"></div>
+<button class="btn go">Create account</button>
+<p class="alt">Already a member? <a href="#login">Log in</a></p></form></div>
+
+<div id="verifyBox"><h1>Verify your email</h1><p class="sub" id="vto"></p>
+<form class="form" id="verifyForm" novalidate>
+<label>Six-digit code<input id="vcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+<div class="err" id="verr" role="alert"></div>
+<button class="btn go">Verify email</button><p class="alt"><a href="#login">Back to log in</a></p></form></div>
+</section></main>
+
+<footer><div class="soc"><a id="s-instagram" target="_blank" rel="noopener">Instagram</a><a id="s-tiktok" target="_blank" rel="noopener">Tiktok</a><a id="s-pinterest" target="_blank" rel="noopener">Pinterest</a><a id="s-youtube" target="_blank" rel="noopener">Youtube</a></div>♥ Real desires. Beautifully written. Always Natural Meli.<br>18+ only. Private and confidential.<div class="flinks"><a href="app.html?start=terms">Terms</a><a href="app.html?start=privacy">Privacy</a><a href="page.html?p=about">About</a></div></footer>
+<div id="ageView">
+<div class="x-photo" aria-hidden="true"></div><div class="x-aurora" aria-hidden="true"></div><div class="x-scrim" aria-hidden="true"></div>
+<div class="x-wrap">
+ <svg class="x-leaf" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 59 19v34L32 69 5 53V19L32 3Z" fill="none" stroke="#b466cc" stroke-width="3.5"/><path d="M32 13 50 24v24L32 59 14 48V24l18-11Z" fill="none" stroke="#b466cc" stroke-width="2.4" opacity=".75"/><path d="M32 25c-7 8-10 13-10 18a10 10 0 0 0 20 0c0-5-3-10-10-18Z" fill="#b466cc"/></svg>
+ <h2 class="x-brand notranslate" style="margin:0">NATURAL <span>MELI</span></h2>
+ <div class="x-sub">DESIRE, UNFILTERED</div>
+ <div class="x-badge" aria-hidden="true"><div class="x-t"><b>18+</b><small>ADULT ONLY</small></div></div>
+ <div class="x-card" role="dialog" aria-modal="true" aria-labelledby="t">
+  <h1 id="t"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9zm3 4a1.8 1.8 0 0 1 1 3.3V19h-2v-1.7A1.8 1.8 0 0 1 12 14z"/></svg>AGE VERIFICATION</h1>
+  <p class="x-l1">This website is intended for adults 18 years or older.</p>
+  <div class="x-div"><i>✦</i></div>
+  <p class="x-l2">Please confirm your age to continue.</p>
+  <p class="x-l3">By continuing, you agree that you are 18+ years of age.</p>
+  <div class="x-btns">
+   <button class="x-b x-yes" type="button" onclick="nmConfirm()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Yes, I am 18 or older</button>
+   <button class="x-b x-no" type="button" onclick="nmLeave()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke-linecap="round"/></svg>No, I am under 18</button>
+  </div>
+  <div class="x-trust">
+   <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg>Privacy respected</span>
+   <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure &amp; encrypted</span>
+   <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l8-8" stroke-linecap="round" stroke-linejoin="round"/></svg>Adults only</span>
+  </div>
+ </div>
+ <div class="x-foot"><span>Natural pleasure. Refined experience.</span><i></i><span>Consent &bull; Respect &bull; Discretion</span></div>
+</div>
+</div>
+<div id="exitView">
+<div class="x-eh">
+ <svg class="x-leaf" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 59 19v34L32 69 5 53V19L32 3Z" fill="none" stroke="#b466cc" stroke-width="3.5"/><path d="M32 13 50 24v24L32 59 14 48V24l18-11Z" fill="none" stroke="#b466cc" stroke-width="2.4" opacity=".75"/><path d="M32 25c-7 8-10 13-10 18a10 10 0 0 0 20 0c0-5-3-10-10-18Z" fill="#b466cc"/></svg>
+ <p class="x-brand notranslate">NATURAL MELI</p>
+ <div class="x-rule" aria-hidden="true">✦</div>
+</div>
+<div class="x-card" aria-label="Natural MELI exit notice">
+ <svg class="x-ico" viewBox="0 0 200 200" role="img" aria-label="Under 18 not allowed">
+  <circle cx="100" cy="100" r="96" fill="#3a1650" stroke="#d9ae6c" stroke-width="4"/>
+  <text x="96" y="131" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-size="100" font-weight="500" fill="#d9ae6c">-18</text>
+  <path d="M32 32L168 168" stroke="#d9ae6c" stroke-width="7"/>
+ </svg>
+ <p class="x-msg">You have chosen not to enter<br>Natural MELI.<span>We respect your decision.</span><em>This website is for<br>adults 18+ only.</em></p>
+ <button class="x-btn" id="leave" type="button"><svg width="28" height="32" viewBox="0 0 28 32" aria-hidden="true"><path d="M5 26C3 12 11 4 26 2c1 15-7 25-21 24z" fill="#d9ae6c"/><path d="M1 31L20 9" stroke="#2a0815" stroke-width="1.6"/><path d="M1 31l5-6" stroke="#d9ae6c" stroke-width="2"/></svg>LEAVE WEBSITE</button>
+</div>
+<div><div class="x-foot">THANK YOU · NATURAL MELI</div><div class="x-rule" aria-hidden="true">✦</div></div>
+</div>
+
+<script>(function(){var P=window.NM_PAGE;function r(){var h=location.hash.slice(1);
+if(!P){if(h==='login'||h==='signup')location.replace(h+'.html'+location.search)}
+else if(h==='login'||h==='signup'){if(h!==P)location.href=h+'.html'}
+else if(h!=='verify')location.href='index.html'+location.hash}
+addEventListener('hashchange',r);r()})();</script>
+<script>
+window.nmSignedIn=()=>{try{return !!(sessionStorage.getItem("nm_fan")&&sessionStorage.getItem("nm_api_token"))}catch{return false}};
+/* Natural MELI — photo access by plan.
+   Nothing is hard-coded per photo: every photo's plan comes from the CMS item (item.tier).
+   Accepted values (any case): Regular / Free, Premium, VIP. Missing = Regular (open to all).
+   Optional: item.thumb (small preview image) is used in grids/sliders so full-size files aren't downloaded up front.
+   Optional: window.NM_MEMBER_TIER = 'regular' | 'premium' | 'vip' set after login, so eligible members can open locked photos. */
+(function(){
+"use strict";
+var RANK={regular:0,premium:1,vip:2},LABEL={regular:"Regular",premium:"Premium",vip:"VIP"},ICON={premium:"\u2756",vip:"\u265B"};
+var plans=[];
+function tierOf(it){
+  if(!it||typeof it!=="object")return"regular";
+  var s=[it.tier,it.plan,it.access,it.accessLabel].join(" ");
+  return /vip/i.test(s)?"vip":/prem/i.test(s)?"premium":"regular";
+}
+function memberRank(){var t=String(window.NM_MEMBER_TIER||"").toLowerCase();return RANK[t]!=null?RANK[t]:-1;}
+function locked(tier){return RANK[tier]>0&&memberRank()<RANK[tier];}
+function setPlans(list){plans=Array.isArray(list)?list:[];}
+function planInfo(tier){
+  for(var i=0;i<plans.length;i++){var p=plans[i];if(p&&p.visible!==false&&tierOf({tier:p.name})===tier&&tier!=="regular")return p;}
+  return null;
+}
+function go(p){if(typeof window.nav==="function")window.nav(p);else location.href=p==="login"?"login.html":"signup.html";}
+
+/* popup (built once, on demand) */
+var gate,lastFocus;
+function build(){
+  gate=document.createElement("div");gate.className="nm-gate";gate.hidden=true;
+  gate.setAttribute("role","dialog");gate.setAttribute("aria-modal","true");gate.setAttribute("aria-labelledby","nmGateT");
+  gate.innerHTML='<div class="nm-gate-card"><button type="button" class="nm-gate-x" aria-label="Close">\u2715</button>'+
+    '<div class="nm-gate-ico" aria-hidden="true"></div><h3 id="nmGateT"></h3><p class="nm-gate-msg"></p><div class="nm-gate-price"></div>'+
+    '<button type="button" class="nm-gate-go"></button><button type="button" class="nm-gate-login">Already a member? Log in</button></div>';
+  document.body.appendChild(gate);
+  gate.addEventListener("click",function(e){if(e.target===gate)close();});
+  gate.querySelector(".nm-gate-x").onclick=close;
+  gate.querySelector(".nm-gate-go").onclick=function(){go("register");};
+  gate.querySelector(".nm-gate-login").onclick=function(){go("login");};
+  document.addEventListener("keydown",function(e){if(!gate.hidden&&e.key==="Escape")close();});
+}
+function prompt(tier){
+  if(!gate)build();
+  var L=LABEL[tier]||"Premium",p=planInfo(tier),card=gate.firstChild;
+  card.setAttribute("data-tier",tier);
+  gate.querySelector(".nm-gate-ico").textContent="\uD83D\uDD12";
+  gate.querySelector("h3").textContent=L+" members only";
+  gate.querySelector(".nm-gate-msg").textContent="This photo is part of the "+L+" collection. Subscribe to a "+L+(tier==="premium"?" (or VIP)":"")+" plan to be eligible to view it.";
+  var pr=gate.querySelector(".nm-gate-price");
+  pr.textContent=p&&p.price!=null&&p.price!==""?(p.currency||"$")+p.price+" / "+(p.period||"month"):"";
+  pr.style.display=pr.textContent?"":"none";
+  gate.querySelector(".nm-gate-go").textContent="Join "+L+" \u2192";
+  lastFocus=document.activeElement;gate.hidden=false;document.body.style.overflow="hidden";
+  gate.querySelector(".nm-gate-go").focus();
+}
+function close(){if(!gate||gate.hidden)return;gate.hidden=true;document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+
+/* add lock look to a tile element */
+function decorate(el,tier,isBg){
+  el.setAttribute("data-tier",tier);
+  if(!locked(tier))return false;
+  el.classList.add("nm-locked");if(isBg)el.classList.add("nm-bgtile");
+  var chip=document.createElement("span");chip.className="nm-lock-chip";chip.setAttribute("data-tier",tier);chip.textContent=(ICON[tier]||"")+" "+LABEL[tier].toUpperCase();
+  var mid=document.createElement("span");mid.className="nm-lock-mid";mid.innerHTML='<i data-tier="'+tier+'" aria-hidden="true">\uD83D\uDD12</i>';
+  el.appendChild(chip);el.appendChild(mid);
+  var cap=(el.getAttribute("aria-label")||"Photo")+" \u2014 "+LABEL[tier]+" members only";el.setAttribute("aria-label",cap);
+  return true;
+}
+window.NM_GATE={tierOf:tierOf,locked:locked,decorate:decorate,prompt:prompt,setPlans:setPlans,close:close};
+})();
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let n=0;
+function art(kind,w=300,h=280){
+const g='g'+(n++);
+const shapes={
+night:'<circle cx="150" cy="92" r="52" fill="#f3dcc0"/><circle cx="173" cy="76" r="48" fill="#2a1240"/>'+[[70,40],[105,120],[225,55],[240,140],[65,160],[205,25]].map(([x,y])=>`<path d="M${x} ${y-7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#e6bf86"/>`).join('')+'<path d="M0 200Q70 165 140 195T300 180V280H0Z" fill="#12071a"/>',
+rose:'<path d="M150 150Q140 210 158 280" stroke="#4d6b45" stroke-width="6" fill="none"/><path d="M148 200Q105 170 90 195Q115 228 148 200" fill="#4d6b45"/><circle cx="150" cy="105" r="58" fill="#8c1c3c"/><g fill="none" stroke="#e8749f" stroke-width="4"><path d="M105 100Q150 170 196 98M118 85Q150 135 182 84M132 80Q152 50 172 82Q158 112 140 96Q140 82 156 86"/></g>',
+moon:'<circle cx="190" cy="90" r="46" fill="#f3dcc0"/><path d="M0 210Q80 180 150 208T300 200V280H0Z" fill="#1a0b24"/><path d="M120 225h140M150 245h90" stroke="#e6bf86" opacity=".5"/>',
+mask:'<path d="M55 115Q150 70 245 115Q240 185 190 180Q165 176 150 155Q135 176 110 180Q60 185 55 115Z" fill="#e6bf86"/><ellipse cx="108" cy="130" rx="24" ry="12" fill="#1a0b24"/><ellipse cx="192" cy="130" rx="24" ry="12" fill="#1a0b24"/>',
+key:'<g fill="none" stroke="#e6bf86" stroke-width="10"><circle cx="150" cy="90" r="34"/><path d="M150 124V225M150 190h30M150 218h22"/></g>',
+letter:'<g transform="rotate(-8 150 140)"><rect x="70" y="85" width="160" height="115" rx="4" fill="#efe0cc"/><path d="M70 85l80 65 80-65" fill="none" stroke="#9a7650"/><circle cx="150" cy="150" r="17" fill="#8b3fa6"/></g>',
+candle:'<circle cx="150" cy="105" r="65" fill="#e6a45c" opacity=".22"/><path d="M150 65q26 42 0 62q-26-20 0-62" fill="#ffd58a"/><rect x="128" y="132" width="44" height="100" rx="5" fill="#d9c2a4"/>',
+bloom:[0,60,120,180,240,300].map(a=>`<ellipse cx="150" cy="90" rx="25" ry="52" fill="#b466cc" opacity=".7" transform="rotate(${a} 150 140)"/>`).join('')+'<circle cx="150" cy="140" r="16" fill="#e6bf86"/>'};
+return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="${g}"><stop stop-color="#5a2470"/><stop offset="1" stop-color="#0c0710"/></radialGradient></defs><rect width="${w}" height="${h}" fill="url(#${g})"/>${shapes[kind]}</svg>`}
+
+
+// title, teaser, art, level (0 free, 1 premium, 2 VIP)
+const stories=[
+['Midnight Whispers','Some desires are only spoken in the dark.','night',0],
+['Behind the Mask','A night of candlelight. A secret waiting to unfold.','candle',2],
+['Touch of Temptation','One journey. One night. A moment that lingers.','bloom',2],
+['Masked Desires','A masquerade, a stranger, a secret kept.','mask',1],
+['Forbidden Flirts','Some rules were made to be bent.','rose',0],
+['Whispers in the Dark','A rainy night. One touch. Endless possibilities.','moon',0],
+['Letters to a Lover','Words he never sent. Until now.','letter',0],
+['Scent of Surrender','When desire speaks, boundaries fade.','candle',1],
+['Slow Surrender','He doesn’t rush. He seduces.','bloom',1],
+['Unspoken Promises','Some promises are made to be broken beautifully.','key',2],
+['After Hours','What happens after dark stays between us.','moon',2]];
+const names=['Regular','Premium','VIP'];
+
+const COVERS={night:'/images/x-0e63d0ba49.webp',moon:'/images/x-c943cc2bd3.webp',mask:'/images/x-568ac06047.webp',rose:'/images/x-c9b77b4e63.webp',bloom:'/images/x-1ad624b297.webp',candle:'/images/x-40ef37ded8.webp',letter:'/images/x-d88896c74c.webp',key:'/images/x-0376fbb75e.webp'};
+function coverArt(s){return `<img src="${esc(s[4]||COVERS[s[2]])}" alt="">`}
+function cards(level){return stories.map((s,i)=>{const t=s[3],stars=i%3==0?4:5,open=level!==null&&t<=level;
+const note=level===null?(s[0]==='Touch of Temptation'?'Exclusive':t?'Full story':'Free teaser'):open?'Unlocked, coming soon':'🔒 '+names[t]+' only';
+return `<article class="card t${t}"><span class="badge">${['✿','♛','◇'][t]} ${names[t]}</span><div class="book"><div class="cover">${coverArt(s)}<b>${esc(s[0])}<span>♥</span></b></div></div><div class="info"><small>Ebook · ${note}</small><h3>${esc(s[0])}</h3><u>Natural Meli</u><p>“${esc(s[1])}”</p><div class="rate"><span aria-label="${stars} out of 5 stars">${'★'.repeat(stars)}<i>${'★'.repeat(5-stars)}</i><em>${stars}/5</em></span><button class="save" aria-label="Save ${esc(s[0])}" aria-pressed="false">♡</button></div></div></article>`}).join('')}
+$('homeRail').innerHTML=cards(null);
+
+ const plans=[
+['Regular','$0','<svg viewBox="0 0 48 48">'+[0,72,144,216,288].map(a=>'<path d="M24 21C13 17 14 4 24 4s11 13 0 17" transform="rotate('+a+' 24 24)"/>').join('')+'<circle cx="24" cy="24" r="3"/></svg>','Affordable & accessible',['Access to public photos','Standard gallery & videos','Stories archive']],
+['Premium','$14.90','<svg viewBox="0 0 48 48"><path d="M10 36L6 14l11 9 7-14 7 14 11-9-4 22zM10 42h28"/><circle cx="6" cy="11" r="2.5"/><circle cx="24" cy="6" r="2.5"/><circle cx="42" cy="11" r="2.5"/></svg>','More intimacy. More you',['All Regular features','Full HD videos & photos','Early access to new content','Live interactive sessions','Priority support']],
+['VIP','$24.90','<svg viewBox="0 0 48 48"><path d="M13 8h22l9 12-20 22L4 20zM4 20h40M13 8l5 12 6 22 6-22 5-12M18 20l6-12 6 12"/></svg>','The ultimate experience',['All Premium features','Private 1-on-1 sessions','Custom content requests','Exclusive VIP access','Direct messaging']]];
+$('planList').innerHTML=plans.map((p,i)=>`<div class="plan p${i}${i==1?' hot':''}">${i==1?'<span class="ribbon">Most popular</span>':''}<span class="icon">${p[2]}</span><h3>${p[0]}</h3><span class="pill">${p[3]}</span><div class="price">${p[1]}<small> /month</small></div><ul>${p[4].map(f=>`<li>${f}</li>`).join('')}</ul><a class="btn${i==1?' fill':''}" href="#signup">Join ${p[0]}</a></div>`).join('');
+
+function slots(title,need,level){return `<h2>${title}</h2><div class="slots">${[1,2,3].map(()=>`<div class="slot">${level>=need?'<b>Coming soon</b>New uploads will appear here':'<b>🔒 Locked</b>'+names[need]+' members'}</div>`).join('')}</div>`}
+
+function route(){
+const h=location.hash.slice(1),authing=['login','signup','verify'].indexOf(h)>-1;
+if((authing||h==='account')&&window.nmSignedIn()){location.href='app.html';return}
+const level=['regular','premium','vip'].indexOf(h);
+const shelf=(t,who)=>`<h2>${t}</h2><div class="slots">${[1,2,3].map(()=>`<div class="slot"><b>${who?'🔒 '+who:'Coming soon'}</b>${who?'members':'New uploads will appear here'}</div>`).join('')}</div>`;
+const pages={
+gallery:['Gallery','Photo sets for every membership.',''],
+videos:['Videos','Full-length videos made for members.',shelf('Previews')+shelf('Full HD videos','Premium')+shelf('VIP videos','VIP')],
+stories:['Stories','Seductive stories for your private moments.',`<div class="grid">${cards(null)}</div>`],
+lives:['Lives','Live sessions with members.',shelf('Live interactive sessions','Premium')+shelf('Private 1-on-1','VIP')],
+account:['Account','Log in, create an account, or preview a membership dashboard.','<p><a class="btn fill" href="#login">Log in</a> <a class="btn" href="#signup">Sign up</a></p><div class="tabs"><a href="#regular">Regular</a><a href="#premium">Premium</a><a href="#vip">VIP</a></div>']},page=pages[h];
+$('pageView').hidden=!page;if(page){$('pageTitle').textContent=page[0];$('pageText').textContent=page[1];$('pageBody').innerHTML=page[2]}
+scrollTo({top:0,behavior:'instant'});
+if(h==='gallery')window.nmGallery();
+window.nmAuthView(authing?h:'');
+$('homeView').hidden=level>=0||!!page||authing;$('dashView').hidden=level<0;
+document.querySelectorAll('nav a,.tabs a').forEach(a=>a.classList.toggle('on',a.hash==='#'+(h||'home')));
+if(level>=0){
+$('dashTitle').textContent=names[level]+' dashboard';
+$('dashSub').textContent='Here’s what’s waiting for you.';
+$('dashRail').innerHTML=cards(level);$('dashRail').scrollLeft=0;
+$('media').innerHTML=slots('Photos',0,level)+slots('Full videos',1,level)+slots('VIP moments',2,level);
+scrollTo({top:0,behavior:'instant'})}}
+window.nmStories=items=>{stories.splice(11);const have=stories.map(s=>s[0].toLowerCase());(items||[]).forEach(it=>{const t=String(it&&it.title||'').trim(),img=String(it&&it.image||'');if(!t||it.visible===false||!/^(https:|\/|images\/|data:image\/)/i.test(img)||have.includes(t.toLowerCase()))return;have.push(t.toLowerCase());stories.push([t,String(it.text||it.description||'').replace(/\n/g,' '),'night',/vip/i.test(it.tier)?2:/prem/i.test(it.tier)?1:0,img])});$('homeRail').innerHTML=cards(null);route()};
+addEventListener('hashchange',route);
+
+// mouse drag; touch swipes natively
+document.querySelectorAll('.rail').forEach(r=>{let x,s,down=false;
+r.onpointerdown=e=>{if(e.pointerType!=='mouse')return;down=true;x=e.clientX;s=r.scrollLeft};
+r.onpointermove=e=>{if(!down)return;if(Math.abs(e.clientX-x)>5&&!r.classList.contains('drag')){r.classList.add('drag');r.setPointerCapture(e.pointerId)}r.scrollLeft=s-(e.clientX-x)};
+r.onpointerleave=r.onpointerup=r.onpointercancel=()=>{down=false;r.classList.remove('drag')}});
+
+document.addEventListener('click',e=>{const b=e.target.closest('.save');if(!b)return;const on=b.textContent==='♡';b.textContent=on?'♥':'♡';b.setAttribute('aria-pressed',on)});
+// dragging must not capture presses on the save button
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.save'))e.stopPropagation()},true);
+let pause=0;['pointerdown','touchstart','wheel'].forEach(v=>$('homeRail').addEventListener(v,()=>pause=Date.now()+8000,{passive:true}));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{const r=$('homeRail');if($('homeView').hidden||Date.now()<pause)return;
+r.scrollTo({left:r.scrollLeft+r.clientWidth>=r.scrollWidth-5?0:r.scrollLeft+248,behavior:'smooth'})},3000);
+</script>
+<script>
+/* Natural MELI translator: Google Translate engine with the dashboard-style language picker.
+   The visitor's language is saved (nm_lang + googtrans cookie) and re-applied on every visit. */
+(function(){
+"use strict";
+const CODES='en es fr de it pt ru zh-CN zh-TW ja ko ar hi af sq am hy as ay az bm eu be bn bho bs bg ca ceb ny co hr cs da dv doi nl eo et ee tl fi fy gl ka el gn gu ht ha haw iw hmn hu is ig ilo id ga jw kn kk km rw gom kri ku ckb ky lo la lv ln lt lg lb mk mai mg ms ml mt mi mr mni-Mtei lus mn my ne no or om ps fa pl pa qu ro sm sa gd nso sr st sn sd si sk sl so su sw sv tg ta tt te th ti ts tr tk ak uk ur ug uz vi cy xh yi yo zu'.split(' ');
+const LNAME={'zh-CN':'Chinese (Simplified)','zh-TW':'Chinese (Traditional)',iw:'Hebrew',jw:'Javanese',gom:'Konkani',kri:'Krio','mni-Mtei':'Meiteilon (Manipuri)',hmn:'Hmong',tl:'Filipino'};
+const MORE=[["ab","Abkhaz"],["ace","Acehnese","id"],["ach","Acholi","ug"],["aa","Afar","et"],["alz","Alur","ug"],["av","Avar","ru"],["awa","Awadhi","in"],["ban","Balinese","id"],["bal","Baluchi","pk"],["bci","Baoulé","ci"],["ba","Bashkir","ru"],["btx","Batak Karo","id"],["bts","Batak Simalungun","id"],["bbc","Batak Toba","id"],["bem","Bemba","zm"],["bew","Betawi","id"],["bik","Bikol","ph"],["br","Breton","fr"],["bua","Buryat","ru"],["yue","Cantonese","hk"],["ch","Chamorro","gu"],["ce","Chechen","ru"],["chk","Chuukese","fm"],["cv","Chuvash","ru"],["crh","Crimean Tatar","ua"],["fa-AF","Dari","af"],["din","Dinka","ss"],["dov","Dombe","zw"],["dyu","Dyula","ci"],["dz","Dzongkha","bt"],["fo","Faroese","fo"],["fj","Fijian","fj"],["fon","Fon","bj"],["fr-CA","French (Canada)","ca"],["fur","Friulian","it"],["ff","Fulani","sn"],["gaa","Ga","gh"],["cnh","Hakha Chin","mm"],["hil","Hiligaynon","ph"],["hrx","Hunsrik","br"],["iba","Iban","my"],["jam","Jamaican Patois","jm"],["kac","Jingpo","mm"],["kl","Kalaallisut","gl"],["kr","Kanuri","ng"],["pam","Kapampangan","ph"],["kha","Khasi","in"],["cgg","Kiga","ug"],["kg","Kikongo","cg"],["ktu","Kituba","cd"],["trp","Kokborok","in"],["kv","Komi","ru"],["ltg","Latgalian","lv"],["lij","Ligurian","it"],["li","Limburgish","nl"],["lmo","Lombard","it"],["luo","Luo","ke"],["mad","Madurese","id"],["mak","Makassar","id"],["ms-Arab","Malay (Jawi)","my"],["mam","Mam","gt"],["gv","Manx","im"],["mh","Marshallese","mh"],["mwr","Marwadi","in"],["mfe","Mauritian Creole","mu"],["chm","Meadow Mari","ru"],["min","Minang","id"],["nhe","Nahuatl (Eastern Huasteca)","mx"],["ndc-ZW","Ndau","zw"],["nr","Ndebele (South)","za"],["new","Nepalbhasa (Newari)","np"],["bm-Nkoo","NKo","gn"],["nus","Nuer","ss"],["oc","Occitan","fr"],["os","Ossetian","ge"],["pag","Pangasinan","ph"],["pap","Papiamento","cw"],["pt-PT","Portuguese (Portugal)","pt"],["pa-Arab","Punjabi (Shahmukhi)","pk"],["kek","Qʼeqchiʼ","gt"],["rom","Romani","ro"],["rn","Rundi","bi"],["se","Sami (North)","no"],["sg","Sango","cf"],["sat-Latn","Santali (Latin)","in"],["sat","Santali","in"],["crs","Seychellois Creole","sc"],["shn","Shan","mm"],["scn","Sicilian","it"],["szl","Silesian","pl"],["sus","Susu","gn"],["ss","Swati","sz"],["ty","Tahitian","pf"],["ber-Latn","Tamazight","ma"],["ber","Tamazight (Tifinagh)","ma"],["tet","Tetum","tl"],["bo","Tibetan"],["tiv","Tiv","ng"],["tpi","Tok Pisin","pg"],["to","Tongan","to"],["tn","Tswana","bw"],["tcy","Tulu","in"],["tum","Tumbuka","mw"],["tyv","Tuvan","ru"],["udm","Udmurt","ru"],["vec","Venetian","it"],["war","Waray","ph"],["wo","Wolof","sn"],["sah","Yakut","ru"],["yua","Yucatec Maya","mx"],["zap","Zapotec","mx"],["za","Zhuang","cn"]];
+MORE.forEach(([c,n,k])=>{ CODES.push(c); LNAME[c]=n; });
+const ALIAS={iw:'he',jw:'jv',tl:'fil'};
+const ABBR=Object.fromEntries('en:ENG es:SPA fr:FRA de:DEU it:ITA pt:POR ru:RUS zh-CN:CHN zh-TW:CHT ja:JPN ko:KOR ar:ARA hi:HIN ml:MAL ms:MSA mt:MLT mg:MLG mn:MON mr:MAR mi:MRI mai:MAI mk:MKD sk:SLK sl:SLV sm:SMO sv:SWE sw:SWA su:SUN sr:SRP st:SOT sn:SNA sd:SND si:SIN so:SOM sa:SAN nl:NLD fa:FAS ro:RON cs:CES el:ELL cy:CYM eu:EUS is:ISL hy:HYE ka:KAT my:MYA sq:SQI iw:HEB jw:JAV'.split(' ').map(x=>x.split(':')));
+const FLAG=Object.fromEntries('en:us es:es fr:fr de:de it:it pt:pt ru:ru zh-CN:cn zh-TW:tw ja:jp ko:kr ar:sa hi:in af:za sq:al am:et hy:am as:in ay:bo az:az bm:ml be:by bn:bd bho:in bs:ba bg:bg ca:ad ceb:ph ny:mw co:fr hr:hr cs:cz da:dk dv:mv doi:in nl:nl et:ee ee:gh tl:ph fi:fi fy:nl gl:es ka:ge el:gr gn:py gu:in ht:ht ha:ng haw:us iw:il hmn:cn hu:hu is:is ig:ng ilo:ph id:id ga:ie jw:id kn:in kk:kz km:kh rw:rw gom:in kri:sl ku:tr ckb:iq ky:kg lo:la la:va lv:lv ln:cd lt:lt lg:ug lb:lu mk:mk mai:in mg:mg ms:my ml:in mt:mt mi:nz mr:in mni-Mtei:in lus:in mn:mn my:mm ne:np no:no or:in om:et ps:af fa:ir pl:pl pa:in qu:pe ro:ro sm:ws sa:in gd:gb nso:za sr:rs st:ls sn:zw sd:pk si:lk sk:sk sl:si so:so su:id sw:ke sv:se tg:tj ta:in tt:ru te:in th:th ti:er ts:za tr:tr tk:tm ak:gh uk:ua ur:pk uz:uz vi:vn cy:gb xh:za yo:ng zu:za'.split(' ').map(x=>x.split(':')));
+MORE.forEach(([c,n,k])=>{ if(k) FLAG[c]=k; });
+const emojiFlag=k=>String.fromCodePoint(...[...k.toUpperCase()].map(ch=>127397+ch.charCodeAt(0)));
+
+/* ---------- engine + picker (same look as the member dashboard) ---------- */
+const abbr=c=>ABBR[c]||(c.length===3?c:langName(c).slice(0,3)).toUpperCase();
+const BLOCK=new Set(["ha", "ig", "kr", "tiv", "yo"]);
+const extra={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const flag=c=>{const k=FLAG[c];return k?emojiFlag(k):'';};
+function langName(c){ if(LNAME[c]) return LNAME[c]; try{const n=new Intl.DisplayNames(['en'],{type:'language'}).of(c); if(n&&n!==c) return n;}catch(e){} return extra[c]||c; }
+function nativeName(c){ try{const n=new Intl.DisplayNames([c],{type:'language'}).of(c); return n&&n!==c&&n!==langName(c)?n:'';}catch(e){return '';} }
+const unavailable=c=>{ const k=Object.keys(extra); return k.length>50&&c!=='en'&&!extra[c]&&!extra[ALIAS[c]]; };
+
+/* remembered choice: localStorage + cookie (shared with the member dashboard) */
+const OK=v=>/^[A-Za-z-]{2,10}$/.test(v||'');
+function getLang(){
+  try{const v=localStorage.getItem('nm_lang'); if(OK(v)) return v;}catch(e){}
+  const m=document.cookie.match(/(?:^|; )nm_lang=([^;]*)/); if(m&&OK(decodeURIComponent(m[1]))) return decodeURIComponent(m[1]);
+  return 'en';
+}
+function saveLang(c){
+  try{localStorage.setItem('nm_lang',c);}catch(e){}
+  document.cookie='nm_lang='+encodeURIComponent(c)+';max-age=31536000;path=/;SameSite=Lax';
+}
+/* Google reads this cookie on load, so a returning visitor is translated straight away */
+function googCookie(c){
+  const h=location.hostname, doms=[''].concat(h&&h.includes('.')?[';domain=.'+h.split('.').slice(-2).join('.'),';domain='+h]:[]);
+  doms.forEach(d=>{ document.cookie=c==='en'?'googtrans=;max-age=0;path=/'+d:'googtrans=/en/'+c+';max-age=31536000;path=/'+d; });
+}
+const translated=()=>/translated-(ltr|rtl)/.test(document.documentElement.className);
+
+/* Google's own widget lives off-screen; we only drive it */
+function loadWidget(){
+  if(window.__nmGT) return; window.__nmGT=1;
+  if(!$('#nmGtBox')){ const b=document.createElement('div'); b.id='nmGtBox'; b.setAttribute('aria-hidden','true'); b.className='notranslate'; document.body.appendChild(b); }
+  window.googleTranslateElementInit=function(){ try{ new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'nmGtBox'); }catch(e){} };
+  const s=document.createElement('script'); s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'; s.async=true;
+  s.onerror=()=>{ window.__nmGT=0; }; document.head.appendChild(s);
+}
+function whenCombo(cb,n){ n=n||0; const c=document.querySelector('.goog-te-combo');
+  if(c&&c.options.length>1) return cb(c); if(n>300) return cb(null); setTimeout(()=>whenCombo(cb,n+1),60); }
+function learn(){ document.querySelectorAll('.goog-te-combo option').forEach(o=>{ if(o.value) extra[o.value]=o.textContent; }); if(!pop.hidden) draw($('#nmLq').value); }
+function reloadOnce(){ try{ if(sessionStorage.getItem('nm_tr_once')==='1'){ sessionStorage.removeItem('nm_tr_once'); return; } sessionStorage.setItem('nm_tr_once','1'); }catch(e){} location.reload(); }
+
+function applyCombo(c){
+  whenCombo(combo=>{
+    if(!combo){ reloadOnce(); return; }
+    learn();
+    const opt=[...combo.options].find(o=>o.value&&(o.value===c||o.value===(ALIAS[c]||c)));
+    if(!opt){ reloadOnce(); return; }
+    combo.value=opt.value; combo.dispatchEvent(new Event('change',{bubbles:true}));
+    const t0=Date.now(), chk=setInterval(()=>{
+      if(translated()){ clearInterval(chk); try{sessionStorage.removeItem('nm_tr_once')}catch(e){} }
+      else if(Date.now()-t0>9000){ clearInterval(chk); if(!translated()) reloadOnce(); }
+    },80);
+  });
+}
+function setLang(c){
+  saveLang(c); googCookie(c); label(c); closePop();
+  if(c==='en'){ if(translated()) location.reload(); return; }
+  loadWidget(); applyCombo(c);
+}
+
+/* ---------- UI ---------- */
+const pill=$('#nmLangPill'), pop=$('#nmLangPop'), list=$('#nmLlist');
+function label(c){
+  pill.querySelector('.lp-c').textContent=abbr(c);
+  pill.querySelector('.lp-f').textContent=flag(c);
+  pill.setAttribute('aria-label','Translate, current language '+langName(c));
+}
+const TOP=['en','es','fr','de','pt','ar','zh-CN','hi','ru','it','ja','ko'];
+function draw(q){
+  q=(q||'').toLowerCase(); const now=getLang();
+  const ids=[...new Set([...CODES,...Object.keys(extra).filter(c=>!Object.values(ALIAS).includes(c))])];
+  list.innerHTML=ids.filter(c=>!BLOCK.has(c)&&!unavailable(c))
+    .sort((a,b)=>{const ra=TOP.indexOf(a),rb=TOP.indexOf(b);return (ra<0?99:ra)-(rb<0?99:rb)||langName(a).localeCompare(langName(b));})
+    .filter(c=>(langName(c)+' '+nativeName(c)+' '+c).toLowerCase().includes(q))
+    .map(c=>'<button type="button" class="it" data-c="'+esc(c)+'" aria-pressed="'+(c===now)+'"><span class="fl">'+flag(c)+'</span><span class="nm">'+esc(langName(c))+'<small>'+esc(nativeName(c))+'</small></span></button>').join('')
+    ||'<p class="none">No language found</p>';
+}
+function openPop(){ document.getElementById('nmMenuDropdown').hidden=true; pop.hidden=false; pill.setAttribute('aria-expanded','true'); loadWidget(); $('#nmLq').value=''; draw(''); whenCombo(c=>{ if(c) learn(); }); }
+function closePop(){ pop.hidden=true; pill.setAttribute('aria-expanded','false'); }
+pill.addEventListener('click',e=>{ e.stopPropagation(); pop.hidden?openPop():closePop(); });
+list.addEventListener('click',e=>{ const b=e.target.closest('button[data-c]'); if(b) setLang(b.dataset.c); });
+$('#nmLq').addEventListener('input',e=>draw(e.target.value));
+document.addEventListener('click',e=>{ if(!e.target.closest('#nmLangPop,#nmLangPill')) closePop(); });
+document.getElementById('nmMenuTrigger').addEventListener('click',closePop);
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closePop(); });
+
+/* ---------- first load: remember the visitor's language ---------- */
+const saved=getLang(); label(saved);
+if(saved!=='en'){
+  googCookie(saved); loadWidget();
+  whenCombo(combo=>{ if(!combo){ return; } learn(); setTimeout(()=>{ if(!translated()) applyCombo(saved); else { try{sessionStorage.removeItem('nm_tr_once')}catch(e){} } },1200); });
+}
+
+})();
+
+</script><script>
+/* Natural MELI: a member idle for 15+ minutes on a public page is signed out
+   and sent to the home page. */
+(function(){
+"use strict";
+var LIMIT=900000,KEY='nm_last_active',saved=0,gone=false;
+function get(k){try{return sessionStorage.getItem(k);}catch(e){return null;}}
+function check(){
+  if(gone||!get('nm_fan'))return false;
+  var last=Number(get(KEY)||0);
+  if(!last||Date.now()-last<=LIMIT)return false;
+  if([].some.call(document.querySelectorAll('video,audio'),function(v){return !v.paused&&!v.ended;})){touch(true);return false;}
+  gone=true;
+  try{var t=get('nm_api_token');if(t)fetch(String(window.NM_API_BASE||'https://api.melinatural.com').replace(/\/+$/,'')+'/api/auth/logout',{method:'POST',headers:{Authorization:'Bearer '+t},keepalive:true}).catch(function(){});
+  sessionStorage.removeItem('nm_fan');sessionStorage.removeItem('nm_api_token');sessionStorage.setItem('nm_idle_out','1');}catch(e){}
+  location.replace('index.html');return true;
+}
+function touch(force){
+  if(gone||!get('nm_fan'))return;
+  if(force!==true&&(check()||Date.now()-saved<1000))return;
+  saved=Date.now();try{sessionStorage.setItem(KEY,String(saved));}catch(e){}
+}
+['pointerdown','keydown','touchstart','touchmove','wheel','scroll','mousemove'].forEach(function(ev){window.addEventListener(ev,function(){touch();},{capture:true,passive:true});});
+document.addEventListener('visibilitychange',check);
+window.addEventListener('pageshow',check);
+setInterval(check,5000);
+check();
+})();
+
+</script>
+<script>
+(function(){
+"use strict";
+const API=String(window.NM_API_BASE||'https://api.melinatural.com').replace(/\/+$/,'');
+const GID='235634259612-pdfqa2m3hv4r4m14856n5854aig4r2ok.apps.googleusercontent.com',SITEKEY='6LeX_EQuAAAAACZlSoZxU8fGJkoLwoNknGSFlRQK';
+const DIAL = Object.fromEntries(
+    "AF:93,AL:355,DZ:213,AD:376,AO:244,AG:1,AR:54,AM:374,AU:61,AT:43,AZ:994,BS:1,BH:973,BD:880,BB:1,BY:375,BE:32,BZ:501,BJ:229,BT:975,BO:591,BA:387,BW:267,BR:55,BN:673,BG:359,BF:226,BI:257,KH:855,CM:237,CA:1,CV:238,CF:236,TD:235,CL:56,CN:86,CO:57,KM:269,CG:242,CD:243,CR:506,CI:225,HR:385,CU:53,CY:357,CZ:420,DK:45,DJ:253,DM:1,DO:1,EC:593,EG:20,SV:503,GQ:240,ER:291,EE:372,SZ:268,ET:251,FJ:679,FI:358,FR:33,GA:241,GM:220,GE:995,DE:49,GH:233,GR:30,GD:1,GT:502,GN:224,GW:245,GY:592,HT:509,HN:504,HK:852,HU:36,IS:354,IN:91,ID:62,IR:98,IQ:964,IE:353,IL:972,IT:39,JM:1,JP:81,JO:962,KZ:7,KE:254,KI:686,KW:965,KG:996,LA:856,LV:371,LB:961,LS:266,LR:231,LY:218,LI:423,LT:370,LU:352,MO:853,MG:261,MW:265,MY:60,MV:960,ML:223,MT:356,MH:692,MR:222,MU:230,MX:52,FM:691,MD:373,MC:377,MN:976,ME:382,MA:212,MZ:258,MM:95,NA:264,NR:674,NP:977,NL:31,NZ:64,NI:505,NE:227,NG:234,KP:850,MK:389,NO:47,OM:968,PK:92,PW:680,PS:970,PA:507,PG:675,PY:595,PE:51,PH:63,PL:48,PT:351,PR:1,QA:974,RO:40,RU:7,RW:250,KN:1,LC:1,VC:1,WS:685,SM:378,ST:239,SA:966,SN:221,RS:381,SC:248,SL:232,SG:65,SK:421,SI:386,SB:677,SO:252,ZA:27,KR:82,SS:211,ES:34,LK:94,SD:249,SR:597,SE:46,CH:41,SY:963,TW:886,TJ:992,TZ:255,TH:66,TL:670,TG:228,TO:676,TT:1,TN:216,TR:90,TM:993,TV:688,UG:256,UA:380,AE:971,GB:44,US:1,UY:598,UZ:998,VU:678,VA:39,VE:58,VN:84,YE:967,ZM:260,ZW:263,XK:383"
+      .split(",")
+      .map((e) => e.split(":")),
+  ),
+  COUNTRY_FIX = { XK: "Kosovo", PS: "Palestine", HK: "Hong Kong", MO: "Macao", TW: "Taiwan" },
+  cname = (e) => {
+    if (COUNTRY_FIX[e]) return COUNTRY_FIX[e];
+    try {
+      return new Intl.DisplayNames(["en"], { type: "region" }).of(e) || e;
+    } catch {
+      return e;
+    }
+  },
+  COUNTRIES = Object.keys(DIAL)
+    .map((e) => [e, cname(e)])
+    .sort((e, t) => e[1].localeCompare(t[1])),
+  guessCountry = () => {
+    try {
+      const e = (navigator.language || "").split("-")[1];
+      if (e && DIAL[e.toUpperCase()]) return e.toUpperCase();
+    } catch {}
+    return "US";
+  },
+  countryOpts = (e) =>
+    COUNTRIES.map(
+      ([t, a]) =>
+        `<option value="${t}" ${t === e ? "selected" : ""}>${esc(a)}  (+${DIAL[t]})</option>`,
+    ).join("");
+function fmtPhone(e, t) {
+  const a = String(e || "").trim(),
+    s = DIAL[t] || "";
+  let n = a.replace(/\D/g, "");
+  if (!n) return null;
+  if (a.startsWith("+") || n.startsWith("00"))
+    return (
+      n.startsWith("00") && (n = n.slice(2)),
+      n.length >= 8 && n.length <= 15 ? "+" + n : null
+    );
+  if (s === "1")
+    return (
+      n.length === 11 && n[0] === "1" && (n = n.slice(1)),
+      n.length === 10 ? "+1 (" + n.slice(0, 3) + ") " + n.slice(3, 6) + "-" + n.slice(6) : null
+    );
+  n = n.replace(/^0+/, "");
+  const i = s + n;
+  return i.length >= 8 && i.length <= 15 ? "+" + s + " " + n : null;
+}
+const STATES = [
+  "Alabama",
+  "Alaska",
+  "Arizona",
+  "Arkansas",
+  "California",
+  "Colorado",
+  "Connecticut",
+  "Delaware",
+  "District of Columbia",
+  "Florida",
+  "Georgia",
+  "Hawaii",
+  "Idaho",
+  "Illinois",
+  "Indiana",
+  "Iowa",
+  "Kansas",
+  "Kentucky",
+  "Louisiana",
+  "Maine",
+  "Maryland",
+  "Massachusetts",
+  "Michigan",
+  "Minnesota",
+  "Mississippi",
+  "Missouri",
+  "Montana",
+  "Nebraska",
+  "Nevada",
+  "New Hampshire",
+  "New Jersey",
+  "New Mexico",
+  "New York",
+  "North Carolina",
+  "North Dakota",
+  "Ohio",
+  "Oklahoma",
+  "Oregon",
+  "Pennsylvania",
+  "Rhode Island",
+  "South Carolina",
+  "South Dakota",
+  "Tennessee",
+  "Texas",
+  "Utah",
+  "Vermont",
+  "Virginia",
+  "Washington",
+  "West Virginia",
+  "Wisconsin",
+  "Wyoming",
+];
+
+const val=id=>$(id).value.trim();
+let pendingEmail='';try{pendingEmail=sessionStorage.getItem('nm_pending_email')||''}catch{}
+
+async function api(path,body){
+  let r;try{r=await fetch(API+path,{method:'POST',cache:'no-store',headers:{Accept:'application/json','Content-Type':'application/json'},body:JSON.stringify(body)})}catch{throw new Error('Could not reach the server. Check your connection and try again.')}
+  let j=null;try{j=await r.json()}catch{}
+  if(!r.ok||(j&&j.success===false))throw new Error((j&&j.message)||'Request failed ('+r.status+').');
+  return j||{};
+}
+/* same session keys the dashboards read */
+function enter(j){
+  if(!j.token||!j.member)throw new Error('Sign-in failed. Please try again.');
+  try{sessionStorage.setItem('nm_api_token',j.token);sessionStorage.setItem('nm_fan',String(j.member.id));sessionStorage.setItem('nm_last_active',String(Date.now()))}catch{throw new Error('Your browser is blocking storage, so we cannot sign you in.')}
+  location.href='app.html';
+}
+function busy(form,fn,out){
+  form.addEventListener('submit',async e=>{e.preventDefault();const b=form.querySelector('.go');$(out).textContent='';b.disabled=true;
+    try{const m=await fn();if(m)$(out).textContent=m}catch(x){$(out).textContent=x.message}finally{b.disabled=false}});
+}
+busy($('loginForm'),async()=>{
+  if(!val('lid')||!$('lpw').value)return 'Enter your email and password.';
+  enter(await api('/api/auth/login',{email:val('lid').toLowerCase(),password:$('lpw').value}));
+},'lerr');
+
+busy($('signupForm'),async()=>{
+  const name=val('rn'),username=val('ru'),email=val('re'),country=$('rc').value,dob=$('rd').value,pw=$('rw').value;
+  if(name.length<2)return 'Enter your full name.';
+  if(!/^[a-z0-9_]{3,20}$/i.test(username))return 'Username: 3–20 letters, numbers or underscore.';
+  if(!/^\S+@\S+\.\S+$/.test(email))return 'Enter a valid email address.';
+  if(!DIAL[country])return 'Choose your country.';
+  const phone=fmtPhone(val('rp'),country);
+  if(!phone)return 'Enter a valid phone number for '+cname(country)+'.';
+  const age=(Date.now()-new Date(dob).getTime())/315576e5;
+  if(!dob||isNaN(age)||age<18)return 'You must be 18 or older to join.';
+  if(pw.length<10)return 'Password must be at least 10 characters.';
+  if(pw!==$('rw2').value)return 'Passwords do not match.';
+  if(!$('ra').checked||!$('rr').checked)return 'Please confirm you are 18+ and accept the community rules.';
+  const token=capToken();
+  if(!token)return 'Please tick “I’m not a robot”.';
+  try{await api('/api/auth/register',{full_name:name,username,email,password:pw,phone,country:cname(country),state:val('rs'),date_of_birth:dob,captcha_token:token})}
+  catch(x){try{if(capId!==null)grecaptcha.reset(capId)}catch{}throw x}
+  pendingEmail=email;try{sessionStorage.setItem('nm_pending_email',email)}catch{}
+  location.hash='verify';
+},'rerr');
+
+busy($('verifyForm'),async()=>{
+  const code=$('vcode').value.replace(/\D/g,'');
+  if(code.length!==6)return 'Enter the 6-digit code from your email.';
+  if(!pendingEmail)return 'Please sign up again so we know which email to verify.';
+  await api('/api/auth/verify-email',{email:pendingEmail,code});
+  $('lnote').textContent='Email verified. You can log in now.';$('lnote').hidden=false;location.hash='login';
+},'verr');
+
+/* reCAPTCHA, loaded only on the sign-up view */
+let capId=null,capFail=false,capAsked=false;
+function capToken(){if(capFail)return 'local';try{if(capId!==null)return grecaptcha.getResponse(capId)||''}catch{}return ''}
+function captcha(){
+  if(capAsked)return;capAsked=true;
+  window.nmCapReady=()=>{try{capId=grecaptcha.render($('nmCaptcha'),{sitekey:SITEKEY,theme:'dark'})}catch{capFail=true}};
+  const s=document.createElement('script');s.src='https://www.google.com/recaptcha/api.js?onload=nmCapReady&render=explicit';s.async=true;s.onerror=()=>capFail=true;document.head.appendChild(s);
+  setTimeout(()=>{if(capId===null)capFail=true},15000);
+}
+/* Google sign-in */
+let gsiAsked=false;
+function gsi(box,err){
+  const draw=()=>{if(box.dataset.done||!(window.google&&google.accounts))return;box.dataset.done='1';
+    google.accounts.id.initialize({client_id:GID,callback:async c=>{try{enter(await api('/api/auth/google',{credential:c.credential,age_confirmed:true,rules_accepted:true}))}catch(x){$(location.hash==='#signup'?'rerr':'lerr').textContent=x.message}}});
+    google.accounts.id.renderButton(box,{type:'standard',theme:'filled_black',size:'large',text:'continue_with',shape:'pill',width:Math.min(360,Math.max(220,box.clientWidth||300))})};
+  if(window.google&&google.accounts)return draw();
+  if(!gsiAsked){gsiAsked=true;const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;document.head.appendChild(s)}
+  let n=0;const t=setInterval(()=>{if(window.google&&google.accounts){clearInterval(t);draw()}else if(++n>50){clearInterval(t);box.textContent='Google sign-in could not load. Use email below.'}},200);
+}
+window.nmAuthView=view=>{
+  $('authView').hidden=!view;if(!view)return;
+  $('loginBox').hidden=view!=='login';$('signupBox').hidden=view!=='signup';$('verifyBox').hidden=view!=='verify';
+  if(view==='verify')$('vto').textContent='Enter the six-digit code sent to '+(pendingEmail||'your email')+'.';
+  if(view==='signup'){captcha();gsi($('signupForm').querySelector('.gbtn'))}
+  if(view==='login')gsi($('loginForm').querySelector('.gbtn'));
+};
+$('rc').innerHTML=countryOpts(guessCountry());
+$('rd').max=new Date().toISOString().slice(0,10);
+document.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'HIDE':'SHOW'});
+try{if(sessionStorage.getItem('nm_idle_out')){sessionStorage.removeItem('nm_idle_out');$('lnote').textContent='You were signed out after 15 minutes of inactivity. Please log in again.';$('lnote').hidden=false}}catch{}
+
+/* ---------- links, age gate, CMS content ---------- */
+window.nav=p=>{location.href=p==='register'?'signup.html':'login.html'};
+const q=new URLSearchParams(location.search);
+const start=q.get('start');if(!location.hash&&(start==='login'||start==='register'))location.hash=start==='register'?'signup':'login';
+window.nmConfirm=()=>{window.nmAgeSet();document.documentElement.classList.remove('need-age');
+  const next=q.get('next');if(next&&/^(app|gallery|stories|page)(\.html)?(\?[\w=&-]*)?$/.test(next))location.href=next};
+function blockedView(){
+  document.documentElement.classList.remove('need-age');document.documentElement.classList.add('is-blocked');
+  const away=()=>location.replace('https://www.google.com/');
+  $('leave').addEventListener('click',away);
+}
+window.nmLeave=()=>{window.nmBlock();blockedView()};
+if(window.nmBlocked())blockedView();
+
+/* a tap on a book opens sign-in (or the member area) */
+let downX=0,downY=0;
+addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY},true);
+document.addEventListener('click',e=>{
+  if(e.target.closest('.save')||!e.target.closest('.card .book,.card .info h3')||Math.hypot(e.clientX-downX,e.clientY-downY)>6)return;
+  if(window.nmSignedIn())location.href='app.html';else location.hash='login';
+});
+
+/* gallery: CMS photos, locked by plan */
+const GALLERY=['/images/x-0558c044dc.webp','/images/x-e202ee3bf3.webp','/images/x-b37a21ac3a.webp','/images/x-3d498648e1.webp','/images/x-4f99d3e417.webp','/images/x-e8bcd5faab.webp','/images/x-eee3159b4f.webp'];
+const TIERS=['regular','regular','regular','regular','regular','premium','vip'];
+let photos=TIERS.map((tier,i)=>({image:GALLERY[i],tier})),freeCount=5;
+const safe=u=>/^(https:|data:image\/|\/(?!\/)|images\/)/i.test(u=String(u||'').trim())?u:'';
+window.nmGallery=()=>{
+  if(location.hash!=='#gallery')return;
+  const body=$('pageBody');body.innerHTML='';let n=0;
+  [['regular','Regular'],['premium','Premium'],['vip','VIP']].forEach(([key,label])=>{
+    const h=document.createElement('h2');h.textContent=label;const grid=document.createElement('div');grid.className='slots';grid.dataset.t=key;body.append(h,grid)});
+  photos.forEach(x=>{
+    const u=safe(x.thumb||x.image);if(!u)return;let tier=NM_GATE.tierOf(x);if(n++>=freeCount&&tier==='regular')tier='premium';
+    const a=document.createElement('div');a.className='shot';a.tabIndex=0;a.setAttribute('aria-label',x.caption||'Photo');
+    const i=document.createElement('span');i.className='nm-bg';i.style.backgroundImage='url("'+encodeURI(u)+'")';a.appendChild(i);
+    if(NM_GATE.decorate(a,tier,true))a.onclick=()=>NM_GATE.prompt(tier);
+    body.querySelector('[data-t="'+tier+'"]').appendChild(a)});
+  body.querySelectorAll('.slots').forEach(g=>{if(!g.children.length)g.innerHTML='<div class="slot"><b>Coming soon</b>New uploads will appear here</div>'});
+};
+const shown=a=>(Array.isArray(a)?a:[]).filter(x=>x&&x.visible!==false);
+fetch(API+'/api/public/site-content',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  const c=j.content||j.data||j,site=c.site||{},hero=site.hero||{},g=c.gallery||{},st=c.stories||{};
+  document.querySelectorAll('[data-k]').forEach(el=>{const v=hero[el.dataset.k];if(v){el.textContent=v;el.hidden=false}});
+  const hp=safe(hero.image);if(hp){const p=new Image;p.onload=()=>$('heroPic').src=hp;p.src=hp}
+  const avatars=[1,2,3,4].map(i=>safe(hero['avatar'+i])).filter(Boolean).map(u=>'<img class="av" alt="" src="'+esc(u)+'">').join('');
+  const text=[hero.rating,hero.members].filter(Boolean).map(esc).join('<br>');$('social').innerHTML=avatars+(text?'<span>'+text+'</span>':'');
+  window.NM_MEMBER_TIER=c.viewer||'';NM_GATE.setPlans(c.memberships);if(site.galleryFree>0)freeCount=Number(site.galleryFree);
+  if(shown(g.images).length)photos=shown(g.images);
+  if(Array.isArray(st.items))window.nmStories(st.items);else window.nmGallery();
+  cmsPlans(shown(c.memberships));
+  const links=c.links||{};['instagram','tiktok','pinterest','youtube'].forEach(k=>{const u=String(links[k+'_url']||(site.social||{})[k]||'');if(/^https:/i.test(u))$('s-'+k).href=u});
+  const sec=c.sections||{};['hero','gallery','membership','stories'].forEach(k=>{if(sec[k]&&sec[k].visible===false){if(k==='gallery')document.querySelectorAll('nav a[href="#gallery"]').forEach(a=>a.hidden=true);else $(k).hidden=true}});
+}).catch(()=>{});
+/* plan cards from CMS > Memberships, drawn in the same style as the built-in ones */
+function cmsPlans(list){
+  if(!list.length)return;
+  if(!list.some(p=>/reg|free/i.test(p.name)))list.unshift({name:'Regular',price:0,features:['Access to public photos','Stories archive']});
+  const icons=[...document.querySelectorAll('#planList .plan .icon')].map(e=>e.innerHTML);
+  $('planList').innerHTML=list.map(p=>{
+    const name=String(p.name||''),i=/vip/i.test(name)?2:/prem/i.test(name)?1:0,free=Number(p.price)===0||/reg|free/i.test(name);
+    const features=Array.isArray(p.features)?p.features:String(p.features||'').split('\n').filter(Boolean);
+    const period=p.period||(p.duration_months>1?p.duration_months+' months':'month');
+    return '<div class="plan p'+i+(i===1?' hot':'')+'">'+(i===1?'<span class="ribbon">Most popular</span>':'')+'<span class="icon">'+(icons[i]||'')+'</span><h3>'+esc(name)+'</h3><span class="pill">'+esc(p.description||['Affordable & accessible','More intimacy. More you','The ultimate experience'][i])+'</span><div class="price">'+esc((p.currency||'$')+(free?0:p.price))+'<small> /'+esc(period)+'</small></div><ul>'+features.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul><a class="btn'+(i===1?' fill':'')+'" href="#signup">Join '+esc(name)+'</a></div>'}).join('');
+}
+})();
+
+route();
+</script>
+<script>(function(){"use strict";window.NM_ADS_ACTIVE=!0;var u=String(window.NATURAL_MELI_API||"https://api.melinatural.com").replace(/\/+$/,""),m={homepage_top:"#adTop",homepage_after_hero:"#adHeroStatic",homepage_middle:"#adAfterHero",homepage_bottom:"#adBottomStatic"},o="";try{o=sessionStorage.getItem("nm_vid")||"",o||(o="nm-"+Math.random().toString(36).slice(2)+Date.now().toString(36),sessionStorage.setItem("nm_vid",o))}catch{o="nm-"+Date.now().toString(36)}var d={};function p(e,t){try{fetch(u+"/api/ads/"+encodeURIComponent(e)+"/event",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({event_type:t,visitor_id:o}),keepalive:!0}).catch(function(){})}catch{}}function b(e,t){if(d[t])return;function r(){d[t]||(d[t]=1,p(t,"impression"))}if("IntersectionObserver"in window){var n=new IntersectionObserver(function(a){a.forEach(function(l){l.isIntersecting&&(r(),n.disconnect())})},{threshold:.4});n.observe(e)}else r()}function f(e){return e=String(e??"").trim(),/^https?:\/\//i.test(e)||/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(e)?e:""}function y(e){for(var t=[e.ad_code,e.image_url,e.title],r=0;r<t.length;r++){var n=String(t[r]||"").trim();if(/^&lt;/i.test(n)&&(n=n.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#0?39;/g,"'").replace(/&amp;/g,"&")),/<\/?(script|iframe|ins|div|a|img)\b|<\!--/i.test(n))return n.replace(/[\u201C\u201D]/g,'"').replace(/[\u2018\u2019]/g,"'")}return""}function A(e,t){return'<!doctype html><html><head><meta charset="utf-8"><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}body{display:flex;justify-content:center}</style><style>#hero img#heroImage.nm-ph{object-fit:contain!important;object-position:center!important;padding:56px!important;box-sizing:border-box;filter:none!important;-webkit-mask-image:none!important;mask-image:none!important}</style></head><body>'+e+'<script>(function(){function s(){var h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);try{parent.postMessage({nmHomeAd:"'+t+'",h:h},"*")}catch(e){}}addEventListener("load",s);setTimeout(s,700);setTimeout(s,2500);setTimeout(s,6000);})();<\/script></body></html>'}function w(e){var t=String(e.id||"").replace(/[^a-zA-Z0-9-]/g,""),r=y(e),n=document.createElement("div");n.className="nm-ad-stack",n.setAttribute("data-nm-ad",t);var a=document.createElement("span");if(a.className="ad-label",a.textContent="ADVERTISEMENT",r){var l=Math.min(900,Math.max(50,parseInt(e.ad_height,10)||100)),i=document.createElement("iframe");return i.className="nm-ad-frame",i.title="Advertisement",i.setAttribute("data-nm-frame",t),i.setAttribute("sandbox","allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"),i.setAttribute("referrerpolicy","no-referrer"),i.style.height=l+"px",i.srcdoc=A(r,t),n.appendChild(a),n.appendChild(i),n}var g=f(e.image_url);if(!g)return null;var c=document.createElement("img");c.src=g,c.alt=String(e.title||"Advertisement"),c.loading="lazy",c.decoding="async";var v=f(e.destination_url).replace(/^data:.*/,"");if(v){var s=document.createElement("a");s.href=v,s.target="_blank",s.rel="noopener noreferrer sponsored",s.setAttribute("data-nm-click",t),s.appendChild(c),n.appendChild(a),n.appendChild(s)}else n.appendChild(a),n.appendChild(c);return n}function S(e,t){var r=document.querySelector(e);if(r){var n=t?w(t):null;if(!n){r.classList.add("cms-hidden");return}var a=r.querySelector(".ad-slot-inner")||r.querySelector(".ad-slot");if(!a){r.classList.add("cms-hidden");return}a.className="ad-slot-inner has-ad",a.innerHTML="",a.appendChild(n),r.classList.remove("cms-hidden"),b(n,String(t.id||"").replace(/[^a-zA-Z0-9-]/g,""))}}function E(e){var t={};(e||[]).forEach(function(r){var n=String(r.placement||"").toLowerCase();(t[n]=t[n]||[]).push(r)}),Object.keys(m).forEach(function(r){var n=t[r]||[];S(m[r],n.length?n[0]:null)})}window.addEventListener("message",function(e){var t=e.data;if(!(!t||typeof t!="object"||!t.nmHomeAd)){var r=[].slice.call(document.querySelectorAll("iframe.nm-ad-frame")).filter(function(a){return a.contentWindow===e.source})[0];if(r){var n=Math.round(Number(t.h));n>=30&&(r.style.height=Math.min(900,n)+"px")}}}),document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target.closest("a[data-nm-click]"):null;t&&p(t.getAttribute("data-nm-click"),"click")},!0);function h(){fetch(u+"/api/ads",{method:"GET",headers:{Accept:"application/json"},cache:"no-store"}).then(function(e){if(!e.ok)throw new Error("ads "+e.status);return e.json()}).then(function(e){E(Array.isArray(e.items)?e.items:[]),document.documentElement.setAttribute("data-ads-status","connected")}).catch(function(e){document.documentElement.setAttribute("data-ads-status","offline"),console.info("Natural Meli ads could not be loaded; keeping the existing spaces.",e)})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",h):h()})();</script><script>
+/* Natural MELI: makes the site installable and shows a small "get the app" card. */
+(function(){
+"use strict";
+if('serviceWorker' in navigator) window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});
+var KEY='nm_install_later',WEEK=6048e5,deferred=null,box=null;
+var ua=navigator.userAgent;
+var ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+function installed(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
+function snoozed(){try{return Date.now()-Number(localStorage.getItem(KEY)||0)<WEEK;}catch(e){return false;}}
+function hide(remember){if(box){box.remove();box=null;}if(remember){try{localStorage.setItem(KEY,String(Date.now()));}catch(e){}}}
+function help(){
+  if(ios)return 'Tap the Share button, then \u201cAdd to Home Screen\u201d.';
+  if(/android/i.test(ua))return 'Open the browser menu, then tap \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.';
+  if(/Macintosh/.test(ua)&&!/Chrome|Edg/.test(ua))return 'In Safari, choose File, then \u201cAdd to Dock\u201d.';
+  return 'Open the browser menu and look for \u201cInstall\u201d. Chrome and Edge support it.';
+}
+function show(){
+  if(box||installed()||snoozed()||!document.body)return;
+  box=document.createElement('div');box.id='nm-get-app';box.setAttribute('role','dialog');box.setAttribute('aria-label','Install the app');
+  box.innerHTML='<style>#nm-get-app{position:fixed;z-index:2147483000;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:360px;margin-left:auto;display:flex;gap:10px;align-items:center;padding:12px;border-radius:16px;background:#210713;color:#fff;border:1px solid #f36aa5;box-shadow:0 10px 30px rgba(0,0,0,.5);font:13px/1.4 system-ui,sans-serif}#nm-get-app img{width:40px;height:40px;border-radius:10px}#nm-get-app p{margin:0;flex:1}#nm-get-app b{display:block}#nm-get-app button{border:0;border-radius:10px;min-height:40px;padding:0 12px;font:700 13px system-ui,sans-serif;cursor:pointer;background:#e0306a;color:#fff}#nm-get-app button.x{background:transparent;padding:0 6px;font-size:20px}</style>'+
+    '<img src="/images/x-15b9d8b38d.png" alt=""><p><b>Get the Natural MELI app</b><span>Add it to your device for quick access.</span></p><button type="button" class="go">Install</button><button type="button" class="x" aria-label="Not now">\u00d7</button>';
+  box.querySelector('.x').onclick=function(){hide(true);};
+  box.querySelector('.go').onclick=function(){
+    if(deferred){var d=deferred;deferred=null;d.prompt();d.userChoice.then(function(){hide(true);});return;}
+    box.querySelector('span').textContent=help();this.remove();
+  };
+  document.body.appendChild(box);
+}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;});
+window.addEventListener('appinstalled',function(){hide(true);});
+window.addEventListener('load',function(){setTimeout(show,2500);});
+})();
+
+</script><script>
+/* Logo, icon, site name and tagline from CMS > Site Settings. */
+(function(){
+"use strict";
+var API=String(window.NATURAL_MELI_API||"https://api.melinatural.com").replace(/\/+$/,"");
+function ok(u){return /^https:\/\//i.test(String(u||""));}
+function icon(rel,href){var l=document.querySelector('link[rel="'+rel+'"]');if(!l){l=document.createElement("link");l.rel=rel;document.head.appendChild(l);}l.removeAttribute("type");l.href=href;}
+function apply(b){
+  if(!b)return;
+  if(ok(b.favicon)){icon("icon",b.favicon);icon("apple-touch-icon",b.favicon);}
+  var head=document.querySelector("header");
+  var link=head&&(head.querySelector(".nm-brand")||head.querySelector('a[href^="index.html"],a[href="#home"]'));
+  if(link&&ok(b.logo)){
+    var img=new Image();img.alt=b.name||"Logo";img.style.cssText="height:34px;max-width:150px;object-fit:contain;vertical-align:middle;margin-right:8px";
+    img.onload=function(){var m=link.querySelector(".nm-brand-mark,svg");if(m)m.replaceWith(img);else link.prepend(img);};
+    img.src=b.logo;
+  }
+  if(link&&b.name){var n=link.querySelector(".nm-brand-mark ~ span, img ~ span");if(n)n.textContent=b.name;}
+  var foot=document.querySelector("footer");
+  if(foot&&b.tagline&&!foot.querySelector(".nm-tagline")){var p=document.createElement("p");p.className="nm-tagline";p.textContent=b.tagline;foot.prepend(p);}
+}
+function extras(c){
+  var m=c.meta||{},l=c.links||{},f=c.flags||{},foot=document.querySelector("footer");
+  if(m.title)document.title=m.title;
+  if(m.description){var d=document.querySelector('meta[name="description"]');if(!d){d=document.createElement("meta");d.name="description";document.head.appendChild(d);}d.content=m.description;}
+  if(m.announce){var bar=document.createElement("div");bar.textContent=m.announce;bar.style.cssText="padding:8px 14px;text-align:center;background:#c9a66b;color:#160d12;font-size:14px";document.body.prepend(bar);}
+  if(foot){
+    var row=document.createElement("p");row.style.cssText="display:flex;flex-wrap:wrap;gap:12px;justify-content:center";
+    [["whatsapp_url","WhatsApp"],["telegram_url","Telegram"],["instagram_url","Instagram"],["facebook_url","Facebook"],["x_url","X"],["tiktok_url","TikTok"],["youtube_url","YouTube"],["telegram_channel_url","Telegram channel"],["contact_email","Email"]].forEach(function(k){
+      var v=l[k[0]];if(!v)return;var href=k[0]==="contact_email"?"mailto:"+v:v;if(!/^(https:|mailto:)/i.test(href))return;
+      var x=document.createElement("a");x.href=href;x.textContent=k[1];x.rel="noopener";x.style.color="inherit";row.appendChild(x);});
+    if(l.contact_hours){var h=document.createElement("span");h.textContent=l.contact_hours;row.appendChild(h);}
+    if(row.children.length)foot.appendChild(row);
+  }
+  if(f.ageGate===false){var g=document.getElementById("ageGate");if(g)g.style.display="none";}
+  if(/^G-[A-Z0-9]{4,20}$/i.test(m.analytics||"")){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+m.analytics;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];var gt=function(){window.dataLayer.push(arguments);};gt("js",new Date());gt("config",m.analytics);}
+  if(f.maintenance){var w=document.createElement("div");w.textContent="We will be back shortly.";w.style.cssText="position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#160d12;color:#fff;font-size:20px";document.body.appendChild(w);}
+}
+function start(){
+  fetch(API+"/api/public/site-content",{headers:{Accept:"application/json"},cache:"no-store"})
+    .then(function(r){return r.ok?r.json():null;}).then(function(j){if(j&&j.content){apply(j.content.brand);extras(j.content);}}).catch(function(){});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+/* Natural MELI — book covers: shared by index.html (drag carousel) and stories.html (library page) */
+.nm-books{display:flex;flex-wrap:nowrap;gap:14px;overflow-x:auto;overflow-y:hidden;padding:18px max(20px,calc((100% - 1100px)/2)) 30px;
+  scroll-snap-type:x proximity;scroll-padding-inline:max(20px,calc((100% - 1100px)/2));-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y}
+.nm-books::-webkit-scrollbar{display:none}
+.nm-books.dragging{cursor:grabbing;scroll-snap-type:none}
+.nm-books>.nm-book{flex:0 0 auto;width:clamp(168px,46vw,214px);scroll-snap-align:start}
+/* a single book: ebook card with the cover standing on a tinted panel */
+.nm-book{position:relative;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none;cursor:pointer;
+  background:#180a1d;border:1px solid rgba(228,181,244,.18);border-radius:12px;overflow:hidden;box-shadow:0 14px 28px -14px rgba(0,0,0,.8);
+  --tint:#3f1d4a;transition:transform .35s cubic-bezier(.22,.61,.36,1),border-color .25s}
+.nm-book.t-premium{--tint:#4a1c5a}
+.nm-book.t-vip{--tint:#55391f}
+.nm-book-stage{position:relative;padding:36px 0 14px;background:linear-gradient(180deg,var(--tint) 0 66%,transparent 66%)}
+.nm-book-cover{position:relative;width:66%;margin:0 auto;aspect-ratio:2/3;overflow:hidden;isolation:isolate;container-type:inline-size;border-radius:2px 6px 6px 2px;background:#100614;
+  box-shadow:1px 1px 0 #e9dccb,2px 2px 0 #8d7f74,3px 3px 0 #d8cabb,0 16px 22px -8px rgba(0,0,0,.8)}
+.nm-book-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+/* spine crease */
+.nm-book-cover:before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.5) 0,rgba(255,255,255,.16) 4%,rgba(0,0,0,.18) 7%,transparent 12%)}
+.nm-book.photo .nm-book-cover img{filter:saturate(.85) brightness(.85) sepia(.1)}
+.nm-book.photo .nm-grade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 45%,rgba(9,3,11,.94) 100%)}
+.nm-book.photo .nm-title{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:0 7% 8%;text-align:center}
+.nm-title h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:13px;font-size:11cqw;line-height:1.1;letter-spacing:.06em;color:#f0d6a6;text-shadow:0 2px 8px #000}
+.nm-title .rule{display:block;margin-top:4cqw;font-size:8cqw;line-height:1;color:#d4a6e3}
+
+/* tier chip */
+.nm-chip{position:absolute;z-index:4;top:9px;left:9px;padding:4px 8px;border-radius:99px;font:700 8px Arial,sans-serif;letter-spacing:.14em;
+  color:#e7cc9a;background:rgba(12,4,14,.72);border:1px solid rgba(225,194,142,.5)}
+.nm-chip.premium{color:#dfbfea;border-color:rgba(211,153,230,.55)}
+.nm-chip.vip{color:#f7d9a2;border-color:rgba(247,200,120,.7)}
+
+/* details under the cover */
+.nm-cap{display:flex;flex:1;flex-direction:column;padding:0 12px 10px;text-align:left}
+.nm-cap .kind{font:600 9.5px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b09ab8}
+.nm-cap b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:5px;font:600 16px/1.3 'Playfair Display',Georgia,serif;color:#f8edfc}
+.nm-cap .author{margin-top:3px;font-size:12px;color:#e0b58c;text-decoration:underline;text-underline-offset:3px}
+.nm-cap small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:7px;font-size:11.5px;font-style:italic;line-height:1.45;color:#c0a8c8}
+.nm-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin-top:auto;padding-top:8px}
+.nm-stars i{display:block;position:relative;width:max-content;font-style:normal;font-size:15px;line-height:1;letter-spacing:2px;color:rgba(255,200,120,.25)}
+.nm-stars em{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;font-style:normal;color:#f2a93b}
+.nm-stars>span{display:block;margin-top:4px;font-size:11px;color:#c0a8c8}
+.nm-save{margin-left:auto;padding:6px;border:0;background:none;color:#d0b6d9;cursor:pointer;line-height:0}
+.nm-save svg{fill:none}
+.nm-save[aria-pressed="true"]{color:#d281ed}
+.nm-save[aria-pressed="true"] svg{fill:currentColor}
+
+.nm-book.pressed{transform:scale(.975)}
+.nm-book:focus-visible{outline:2px solid #c87be2;outline-offset:2px}
+@media(hover:hover){.nm-book:not(.pressed):hover{transform:translateY(-4px);border-color:rgba(210,129,237,.6)}}
+@media(prefers-reduced-motion:reduce){.nm-book{transition:none}}
+
+/* ===== Library page grid ===== */
+.nm-lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px;max-width:1100px;margin:0 auto;padding:0 20px}
+@media(min-width:720px){.nm-lib{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px}}
+@media(min-width:1000px){.nm-lib{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.nm-lib>.nm-book.hide{display:none}
+
+/* readability: book labels */
+.nm-book .nm-cap .kind{color:#eadcf0!important;opacity:1!important}

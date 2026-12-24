@@ -1,0 +1,24 @@
+/* Natural MELI — locked photos + "subscribe to view" popup (shared by gallery.html and the home slider) */
+.nm-locked{cursor:pointer!important}
+.nm-locked.nm-locked img,.nm-locked.nm-locked .nm-bg{filter:blur(14px) saturate(.8) brightness(.7);transform:scale(1.1)}
+.nm-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat}
+.nm-lock-chip{position:absolute;z-index:3;top:10px;left:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;font:700 10px Arial,sans-serif;letter-spacing:.16em;color:#fff;background:rgba(12,5,14,.72);border:1px solid rgba(223,167,242,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nm-lock-chip[data-tier=vip]{color:#f4dcae;border-color:rgba(220,184,120,.8)}
+.nm-lock-mid{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.nm-lock-mid i{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;background:rgba(12,5,14,.62);border:1px solid rgba(223,167,242,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.nm-lock-mid i[data-tier=vip]{border-color:rgba(220,184,120,.85)}
+/* popup */
+.nm-gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,3,9,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nm-gate[hidden]{display:none}
+.nm-gate-card{position:relative;width:min(400px,100%);padding:30px 24px 22px;text-align:center;border-radius:22px;border:1px solid rgba(200,123,226,.5);background:linear-gradient(160deg,rgba(46,20,54,.98),rgba(15,6,18,.99));box-shadow:0 24px 70px rgba(0,0,0,.65);animation:nmGateIn .22s ease-out}
+.nm-gate-card[data-tier=vip]{border-color:rgba(220,184,120,.65)}
+@keyframes nmGateIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.nm-gate-ico{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:rgba(200,123,226,.14);border:1px solid rgba(223,167,242,.55)}
+.nm-gate-card[data-tier=vip] .nm-gate-ico{background:rgba(220,184,120,.12);border-color:rgba(220,184,120,.7)}
+.nm-gate h3{margin:0;font:500 25px 'Playfair Display',Georgia,serif;color:#f6e6fc}
+.nm-gate p{margin:10px 0 0;color:#d1b8d9;font:15px/1.55 'DM Sans',Arial,sans-serif}
+.nm-gate-price{margin-top:12px;color:#e8cef1;font:700 13px Arial,sans-serif;letter-spacing:.08em}
+.nm-gate-go{display:block;width:100%;margin-top:20px;padding:13px;border-radius:12px;border:1px solid #dfa7f2;background:linear-gradient(135deg,#c87be2,#8d24b0 60%,#67207e);color:#fff;font:700 14px Arial,sans-serif;cursor:pointer}
+.nm-gate-card[data-tier=vip] .nm-gate-go{background:linear-gradient(135deg,#f7e3b4,#c9a064);border-color:#dcb878;color:#200e26}
+.nm-gate-login{display:block;width:100%;margin-top:10px;padding:11px;border:0;background:none;color:#dcb6e9;font:600 13px Arial,sans-serif;cursor:pointer}
+.nm-gate-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(223,167,242,.4);background:rgba(255,255,255,.05);color:#fff;font-size:16px;cursor:pointer}

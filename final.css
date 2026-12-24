@@ -1,0 +1,22 @@
+/* Final readability and fit layer */
+img,video,iframe{max-width:100%}
+html,body{overflow-x:clip}
+body{overflow-wrap:break-word}
+html[data-plan] body,html[data-plan] #app main,html[data-plan] #app :is(.vd,.vd-wrap,main>.wrap){background-image:none!important;animation:none!important}
+html[data-plan] #app :is(.card,.dsh-sec,.dsh-tabs,.vd-block,.vd-stage){background:var(--s1)!important;backdrop-filter:none!important}
+:is(.toast,#toast,#nm-toast,[role=status],[role=alert]):not(:empty){background-color:#fff!important;background-image:none!important;color:#160a22!important;-webkit-text-fill-color:#160a22!important;border:2px solid #7a32d6!important;text-shadow:none!important;opacity:1;font-weight:600}
+:is(.toast,#toast,#nm-toast,[role=status],[role=alert]) *{color:#160a22!important;-webkit-text-fill-color:#160a22!important}
+html[data-plan] #app .notif,html[data-plan] .notif{background:var(--s1)!important;border:1px solid var(--line)!important;color:var(--tx)!important;opacity:1!important}
+html[data-plan] .notif *{color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important;text-shadow:none!important;opacity:1!important}
+/* no frosted blur over controls */
+html *,html *::before,html *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html button,html .btn{filter:none!important;text-shadow:none!important}
+/* pop-up notices: same high contrast in every plan and mode */
+html:not(#a):not(#b) body #toast{background:#111!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:2px solid #fff!important;border-radius:12px!important;padding:14px 18px!important;font-size:16px!important;line-height:1.4!important;width:max-content!important;max-width:calc(100vw - 32px)!important;box-shadow:0 8px 30px rgba(0,0,0,.5)!important}
+html:not(#a):not(#b) body #toast:not(.show){visibility:hidden}
+/* auto fit */
+html:not(#a) body .nav{left:0!important;right:0!important;width:auto!important;max-width:100%!important;padding-bottom:env(safe-area-inset-bottom)!important}
+html:not(#a) body .nav .wrap{display:flex!important;width:100%!important;max-width:760px!important;margin:0 auto!important;padding-inline:4px!important}
+html:not(#a) body .nav button{flex:1 1 0!important;min-width:0!important;min-height:52px;padding-inline:2px!important;font-size:clamp(10px,2.8vw,14px)!important;overflow:hidden;text-overflow:ellipsis;opacity:1!important}
+input,select,textarea{max-width:100%;font-size:max(16px,1em)}
+table{display:block;max-width:100%;overflow-x:auto}
