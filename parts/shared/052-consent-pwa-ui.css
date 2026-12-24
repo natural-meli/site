@@ -1,0 +1,169 @@
+#gtbox {
+  position: fixed !important;
+  left: -10000px !important;
+  top: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.goog-te-banner-frame,
+.goog-te-gadget-icon {
+  display: none !important;
+}
+html,
+body {
+  top: 0 !important;
+}
+#app .top .hbtn.main[data-go="login"] {
+  min-height: 34px !important;
+  padding: 0 8px !important;
+  gap: 4px !important;
+  font-size: 11.5px !important;
+  letter-spacing: -0.1px;
+}
+#app .top .hbtn.main[data-go="login"] .i {
+  font-size: 15px !important;
+}
+#app .top button[data-act="langmenu"] {
+  min-height: 30px !important;
+  height: 30px !important;
+  min-width: 38px !important;
+  padding: 0 5px !important;
+  gap: 3px !important;
+  font-size: 10px !important;
+  border-radius: 8px !important;
+}
+#app .top button[data-act="langmenu"] .i {
+  font-size: 13px !important;
+}
+#app .top button[data-act="langmenu"] .flg {
+  width: 15px !important;
+  height: 11px !important;
+}
+#nm-install-prompt {
+  position: fixed;
+  z-index: 30010;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  width: min(340px, calc(100vw - 24px));
+  padding: 13px 14px;
+  border: 1px solid color-mix(in srgb, var(--gold) 65%, var(--line));
+  border-radius: 17px;
+  background: color-mix(in srgb, var(--s1) 96%, #000);
+  color: var(--tx);
+  box-shadow: 0 18px 50px #0009;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font: 500 13px/1.4 var(--sans);
+}
+#nm-install-prompt[hidden] {
+  display: none !important;
+}
+#nm-install-prompt .nm-app-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--gold);
+}
+#nm-install-prompt .nm-app-copy {
+  min-width: 0;
+  flex: 1;
+}
+#nm-install-prompt .nm-app-copy b {
+  display: block;
+  font-size: 13px;
+  color: var(--tx);
+  margin-bottom: 2px;
+}
+#nm-install-prompt .nm-app-copy span {
+  display: block;
+  color: var(--mu);
+  font-size: 11px;
+}
+#nm-install-prompt .nm-install-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+#nm-install-prompt button {
+  border: 0;
+  cursor: pointer;
+  font: 700 11px var(--sans);
+  border-radius: 9px;
+  padding: 8px 9px;
+  white-space: nowrap;
+}
+#nm-install-now {
+  background: linear-gradient(135deg, var(--a1), var(--a2));
+  color: var(--on);
+}
+#nm-install-dismiss {
+  background: transparent;
+  color: var(--mu);
+  padding: 7px 5px;
+}
+#nm-install-help {
+  position: fixed;
+  z-index: 30011;
+  inset: 0;
+  background: #050308c9;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+#nm-install-help[hidden] {
+  display: none !important;
+}
+#nm-install-help .nm-help-card {
+  width: min(420px, 100%);
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  background: var(--s1);
+  color: var(--tx);
+  padding: 20px;
+  box-shadow: 0 24px 70px #000b;
+}
+#nm-install-help h3 {
+  font: 700 22px var(--serif);
+  margin-bottom: 8px;
+}
+#nm-install-help p,
+#nm-install-help li {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--mu);
+}
+#nm-install-help ol {
+  padding-left: 20px;
+  margin: 12px 0;
+}
+#nm-install-help .nm-help-close {
+  margin-top: 12px;
+  background: linear-gradient(135deg, var(--a1), var(--a2));
+  color: var(--on);
+  padding: 10px 16px;
+}
+@media (max-width: 520px) {
+  #nm-install-prompt {
+    right: 10px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    width: min(330px, calc(100vw - 20px));
+    padding: 11px;
+  }
+  #nm-install-prompt .nm-app-icon {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+}
+@media (min-width: 900px) {
+  #nm-install-prompt {
+    bottom: 22px;
+  }
+}

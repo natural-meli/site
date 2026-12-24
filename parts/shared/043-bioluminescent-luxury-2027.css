@@ -1,0 +1,7 @@
+html:not(#x):not(#y) .top .logo {
+  letter-spacing: 0.035em;
+  text-shadow: 0 0 18px var(--meli-halo);
+}
+html:not(#x):not(#y) .top .logo b {
+  text-shadow: 0 0 16px var(--meli-glow);
+}

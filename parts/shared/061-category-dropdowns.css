@@ -1,0 +1,187 @@
+.meli-cat small {
+  display: none !important;
+}
+.meli-cat {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 10px 16px !important;
+}
+.meli-cat.mc-has:after {
+  content: "";
+  display: inline-block;
+  margin-left: 8px;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  border-bottom: 0;
+  opacity: 0.85;
+}
+.meli-cat.mc-has.open:after {
+  transform: rotate(180deg);
+}
+.meli-drop {
+  position: fixed;
+  z-index: 1800;
+  box-sizing: border-box;
+  width: min(270px, calc(100vw - 16px));
+  max-height: 60vh;
+  overflow: auto;
+  padding: 8px;
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(var(--ov, 26, 10, 10), 0.97),
+    rgba(var(--ov, 26, 10, 10), 0.9)
+  );
+  border: 1px solid color-mix(in srgb, var(--acct, #ffb27a) 55%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow:
+    0 18px 40px #0000008c,
+    inset 0 1px #ffffff2e;
+  color: var(--tx, #fff);
+}
+.meli-drop .md-h {
+  padding: 6px 10px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acct, #ffb27a);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  margin-bottom: 4px;
+}
+.md-o,
+.mcp-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  color: var(--tx, #fff);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.md-o:hover,
+.md-o:focus-visible,
+.mcp-row:hover,
+.mcp-row:focus-visible {
+  background: #ffffff1a;
+  outline: 0;
+}
+.md-t {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bT, #2a1d00);
+  background: linear-gradient(135deg, var(--bA, #f5ce6b), var(--bB, #b98a12));
+}
+.md-d {
+  opacity: 0.6;
+}
+.md-n {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mcp {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: var(--bg, #0c0303);
+  color: var(--tx, #fff);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.mcp-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px
+    max(14px, env(safe-area-inset-left));
+  background: var(--bg, #0c0303);
+  border-bottom: 1px solid var(--line, #5a1a1a);
+}
+.mcp-back {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  line-height: 1;
+  padding: 0 0 4px;
+  cursor: pointer;
+  color: var(--tx, #fff);
+  background: linear-gradient(145deg, #ffffff29, #ffffff0d);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.mcp-ttl {
+  min-width: 0;
+}
+.mcp-ttl h2 {
+  margin: 0;
+  font-size: clamp(20px, 5vw, 28px);
+  line-height: 1.1;
+}
+.mcp-ttl small {
+  display: block !important;
+  font-size: 12px;
+  opacity: 0.75;
+}
+.mcp-body {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px max(16px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 900px) {
+  .mcp-body {
+    max-width: 1040px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+.mcp-sec {
+  padding: 14px 12px 10px;
+  border-radius: 20px;
+  background: var(--s1, #1a0707);
+  border: 1px solid var(--line, #5a1a1a);
+  min-width: 0;
+}
+.mcp-sec h3 {
+  margin: 0 0 8px;
+  padding: 0 6px;
+  font-size: clamp(16px, 4.2vw, 20px);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--acct, #ffb27a) !important;
+}
+.mcp-list {
+  display: grid;
+  gap: 2px;
+}
+.mcp-row {
+  font-size: 15px;
+}
+html.meli-cat-open #cw {
+  display: none;
+}

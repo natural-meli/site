@@ -1,0 +1,32 @@
+:root {
+  --meli-glass: color-mix(in srgb, var(--s1) 72%, transparent);
+  --meli-edge: color-mix(in srgb, var(--acct) 42%, var(--line));
+  --meli-glow: color-mix(in srgb, var(--acct) 58%, transparent);
+  --meli-halo: color-mix(in srgb, var(--a1) 34%, transparent);
+}
+body {
+  background:
+    radial-gradient(
+      58rem 34rem at 8% 5%,
+      color-mix(in srgb, var(--a1) 12%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      48rem 32rem at 96% 34%,
+      color-mix(in srgb, var(--acct) 10%, transparent),
+      transparent 70%
+    ),
+    var(--bg);
+}
+body:after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.34;
+  background:
+    radial-gradient(ellipse at 24% 42%, var(--amb1), transparent 42%),
+    radial-gradient(ellipse at 76% 62%, var(--amb2), transparent 45%);
+  filter: blur(42px);
+}
