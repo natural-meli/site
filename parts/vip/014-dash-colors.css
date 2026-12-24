@@ -1,8 +1,0 @@
-html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan="vip"]
-  #app
-  header.top
-  .idc
-  :is(.ib.bell, .ib.mail) {
-  background: #06222a !important;
-  color: #f5d283 !important;
-}
