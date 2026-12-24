@@ -1,5 +1,11 @@
 /* Natural MELI PWA shell. API requests and private/member data are never cached. */
-const CACHE_NAME = 'natural-meli-shell-v62';
+const CACHE_NAME = 'natural-meli-shell-v64';
+/* A browser refuses a redirected response for a page load (ERR_FAILED), and hosts redirect /x.html to /x. */
+async function clean(r) {
+  if (!r || !r.redirected) return r;
+  return new Response(await r.blob(), { status: r.status, statusText: r.statusText, headers: r.headers });
+}
+
 const CORE_ASSETS = [
   '/',
   '/index.html', '/login.html', '/signup.html', '/final.css',
@@ -16,7 +22,7 @@ self.addEventListener('install', event => {
   /* Cache each file on its own: one missing file must never stop the app from installing. */
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => Promise.all(CORE_ASSETS.map(url => cache.add(url).catch(() => null))))
+      .then(cache => Promise.all(CORE_ASSETS.map(url => fetch(url, { cache: 'no-cache' }).then(async r => { if (r.ok) await cache.put(url, await clean(r)); }).catch(() => null))))
       .then(() => self.skipWaiting())
   );
 });
@@ -48,7 +54,7 @@ self.addEventListener('fetch', event => {
           }
           return response;
         })
-        .catch(async () => (await caches.match(request, { ignoreSearch: true })) || (await caches.match('/index.html')) || (await caches.match('/')) || Response.error())
+        .catch(async () => (await clean((await caches.match(request, { ignoreSearch: true })) || (await caches.match('/index.html')) || (await caches.match('/')))) || Response.error())
     );
     return;
   }
