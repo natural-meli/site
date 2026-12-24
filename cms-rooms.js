@@ -6,16 +6,17 @@
   const lines = r => r.messages.map(m => `<div style="display:flex;gap:8px;padding:3px 0"><span style="flex:1;overflow-wrap:anywhere"><b>${esc(m.name)}${m.from === 'host' ? ' (you)' : ''}</b> ${esc(m.text)}</span><button type="button" class="btn ghost sm" data-rm="del" data-room="${r.id}" data-id="${m.id}">✕</button></div>`).join('') || '<p class="mut sm">No messages yet.</p>';
   const card = r => `<div class="card" style="margin-bottom:16px" data-card="${r.id}">
     <div class="sec-h"><h3>${esc(r.title)} <span data-state>${state(r)}</span></h3><span class="mut sm">${esc(r.access)} · <span data-viewers>${r.viewers}</span> watching</span></div>
-    <label class="fl"><span>Your name in chat</span><input data-f="host" value="${esc(r.host)}" maxlength="30"></label>
+    <div ${r.chat ? 'hidden' : ''}><label class="fl"><span>Your name in chat</span><input data-f="host" value="${esc(r.host)}" maxlength="30"></label>
     <label class="fl"><span>Live stream link from your streaming service (https)</span><input data-f="stream" type="url" value="${esc(r.stream_url || '')}"></label>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0">
       <button type="button" class="btn pri sm" data-rm="live" data-room="${r.id}">Go live</button>
       <label class="btn sm">Upload video and play<input type="file" accept="video/mp4,video/webm,video/quicktime,.m4v" data-upload="${r.id}" hidden></label>
       ${r.video_url ? `<button type="button" class="btn sm" data-rm="replay" data-room="${r.id}">Play last video</button>` : ''}
       <button type="button" class="btn ghost sm" data-rm="off" data-room="${r.id}">Stop</button>
-      <button type="button" class="btn ghost sm" data-rm="clear" data-room="${r.id}">Clear chat</button>
+      
     </div>
-    <p class="mut sm">Members see the video as a Premiere (Replay after it ends). While you are chatting they also see “live in chat”.</p>
+    </div>
+    <button type="button" class="btn ghost sm" data-rm="clear" data-room="${r.id}">Clear chat</button>
     <div data-feed style="max-height:220px;overflow:auto;margin:8px 0">${lines(r)}</div>
     <div style="display:flex;gap:8px"><input data-f="msg" placeholder="Reply to the room as yourself" maxlength="500" style="flex:1"><button type="button" class="btn pri sm" data-rm="say" data-room="${r.id}">Send</button></div>
   </div>`;

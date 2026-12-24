@@ -22,7 +22,7 @@ function extras(c){
   var m=c.meta||{},l=c.links||{},f=c.flags||{},foot=document.querySelector("footer");
   if(m.title)document.title=m.title;
   if(m.description){var d=document.querySelector('meta[name="description"]');if(!d){d=document.createElement("meta");d.name="description";document.head.appendChild(d);}d.content=m.description;}
-  if(m.announce){var bar=document.createElement("div");bar.textContent=m.announce;bar.style.cssText="padding:8px 14px;text-align:center;background:#c9a66b;color:#160d12;font-size:14px";document.body.prepend(bar);}
+  if(m.announce){var bar=document.createElement("div");bar.textContent=m.announce;bar.style.cssText="padding:8px 14px;text-align:center;background:#c9a66b;color:#140d16;font-size:14px";document.body.prepend(bar);}
   if(foot){
     var row=document.createElement("p");row.style.cssText="display:flex;flex-wrap:wrap;gap:12px;justify-content:center";
     [["whatsapp_url","WhatsApp"],["telegram_url","Telegram"],["instagram_url","Instagram"],["facebook_url","Facebook"],["x_url","X"],["tiktok_url","TikTok"],["youtube_url","YouTube"],["telegram_channel_url","Telegram channel"],["contact_email","Email"]].forEach(function(k){
@@ -33,7 +33,7 @@ function extras(c){
   }
   if(f.ageGate===false){var g=document.getElementById("ageGate");if(g)g.style.display="none";}
   if(/^G-[A-Z0-9]{4,20}$/i.test(m.analytics||"")){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+m.analytics;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];var gt=function(){window.dataLayer.push(arguments);};gt("js",new Date());gt("config",m.analytics);}
-  if(f.maintenance){var w=document.createElement("div");w.textContent="We will be back shortly.";w.style.cssText="position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#160d12;color:#fff;font-size:20px";document.body.appendChild(w);}
+  if(f.maintenance){var w=document.createElement("div");w.textContent="We will be back shortly.";w.style.cssText="position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#140d16;color:#fff;font-size:20px";document.body.appendChild(w);}
 }
 function start(){
   fetch(API+"/api/public/site-content",{headers:{Accept:"application/json"},cache:"no-store"})

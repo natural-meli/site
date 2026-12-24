@@ -10,7 +10,7 @@
 </script>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<meta name="theme-color" content="#10030a"/>
+<meta name="theme-color" content="#0c050e"/>
 <title>The Gallery | Natural Meli</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet"/>
@@ -20,20 +20,20 @@
 .g-grid{columns:2;column-gap:12px;max-width:1100px;margin:0 auto;padding:0 14px}
 @media(min-width:720px){.g-grid{columns:3;column-gap:16px}}
 @media(min-width:1000px){.g-grid{columns:4}}
-.g-tile{display:block;position:relative;margin:0 0 12px;break-inside:avoid;border-radius:14px;overflow:hidden;border:1px solid rgba(243,106,165,.3);background:#210713;cursor:zoom-in;box-shadow:0 12px 28px rgba(0,0,0,.35);padding:0;width:100%;transition:transform .25s,border-color .25s}
+.g-tile{display:block;position:relative;margin:0 0 12px;break-inside:avoid;border-radius:14px;overflow:hidden;border:1px solid rgba(200,123,226,.3);background:#190a1e;cursor:zoom-in;box-shadow:0 12px 28px rgba(0,0,0,.35);padding:0;width:100%;transition:transform .25s,border-color .25s}
 @media(min-width:720px){.g-tile{margin-bottom:16px}}
 .g-tile img{display:block;width:100%;height:auto;filter:saturate(.85) brightness(.86)}
-.g-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,3,10,.6),transparent 45%);pointer-events:none}
-.g-tile:hover{transform:translateY(-3px);border-color:#f36aa5}
-.g-tile .g-cap{position:absolute;z-index:2;left:12px;right:12px;bottom:10px;font:italic 13px 'Playfair Display',Georgia,serif;color:#f3dbe6;text-align:left}
-.g-note{text-align:center;color:#c88cba;font:700 10.5px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin:6px 0 30px}
+.g-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,5,14,.6),transparent 45%);pointer-events:none}
+.g-tile:hover{transform:translateY(-3px);border-color:#c87be2}
+.g-tile .g-cap{position:absolute;z-index:2;left:12px;right:12px;bottom:10px;font:italic 13px 'Playfair Display',Georgia,serif;color:#eddbf3;text-align:left}
+.g-note{text-align:center;color:#b98cc8;font:700 10.5px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin:6px 0 30px}
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:100;background:rgba(10,2,6,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,3,9,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;touch-action:pan-y}
 .lb[hidden]{display:none}
 .lb img{max-width:94vw;max-height:84vh;border-radius:12px;box-shadow:0 20px 60px #000;user-select:none;-webkit-user-drag:none}
-.lb button{position:absolute;border:1px solid rgba(255,154,194,.45);background:rgba(40,8,24,.8);color:#fff;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
+.lb button{position:absolute;border:1px solid rgba(223,167,242,.45);background:rgba(30,12,36,.8);color:#fff;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
 .lb .x{top:14px;right:14px}.lb .p{left:12px;top:50%;margin-top:-22px}.lb .n{right:12px;top:50%;margin-top:-22px}
-.lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#e9cfdb;font:italic 15px 'Playfair Display',Georgia,serif;padding:0 60px}
+.lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#e3cfe9;font:italic 15px 'Playfair Display',Georgia,serif;padding:0 60px}
 </style>
 <style>iframe.skiptranslate,.goog-te-banner-frame,.goog-te-balloon-frame,#goog-gt-tt,.goog-tooltip{display:none!important}body{top:0!important}.goog-text-highlight{background:none!important;box-shadow:none!important}</style>
 <style>.nm-head-actions{display:flex;align-items:center;gap:6px;justify-self:end;margin-left:auto}header .nm-head-actions .nm-lang-pill{position:static}.nm-head-actions button{white-space:nowrap}.nm-lang-pop{top:68px!important}@media(max-width:420px){header .nm-lang-pill .lp-f,header .nm-lang-pill svg{display:none}}</style>
@@ -70,9 +70,9 @@
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
   <button class="x" id="lbX" aria-label="Close">&#10005;</button>
-  <button class="p" id="lbP" aria-label="Previous">&#8249;</button>
+  <button class="p" id="lbP" aria-label="Previous">&#682f7b99;</button>
   <img id="lbI" alt=""/>
-  <button class="n" id="lbN" aria-label="Next">&#8250;</button>
+  <button class="n" id="lbN" aria-label="Next">&#682f7b00;</button>
   <div class="cap" id="lbC"></div>
 </div>
 

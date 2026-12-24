@@ -1,5 +1,5 @@
 /* Natural MELI PWA shell. API requests and private/member data are never cached. */
-const CACHE_NAME = 'natural-meli-shell-v52';
+const CACHE_NAME = 'natural-meli-shell-v59';
 const CORE_ASSETS = [
   '/',
   '/index.html',
