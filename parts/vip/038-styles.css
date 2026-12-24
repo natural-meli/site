@@ -1,0 +1,8 @@
+html:not(#x):not(#y) :is(.h-sec h2, .authbox h2, .rank-hero h2, .c9-hero h1, .room-detail h2) {
+  background: linear-gradient(90deg, var(--tx), var(--acct), var(--tx), var(--acct)) 0 0/250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c2) 28%, transparent));
+}

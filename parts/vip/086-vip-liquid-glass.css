@@ -1,0 +1,10 @@
+html:not(#x):not(#y):not(#z)[data-tier="vip"] .nav {
+  background:
+    radial-gradient(120% 120% at 15% 0%, #ffffff0f, #fff0 50%),
+    color-mix(in srgb, color-mix(in srgb, var(--s1) 70%, #000) 84%, transparent) !important;
+  border-color: #ffffff24 !important;
+  box-shadow:
+    inset 0 1px 1px #ffffff47,
+    inset 0 -8px 16px color-mix(in srgb, var(--gold) 6%, transparent),
+    0 12px 30px #00000080 !important;
+}
