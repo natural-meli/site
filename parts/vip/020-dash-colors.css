@@ -1,0 +1,7 @@
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan="vip"] .nav button.on,
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan="vip"]
+  .nav
+  button.on
+  * {
+  color: #f5d283 !important;
+}

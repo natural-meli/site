@@ -1,0 +1,26 @@
+html:not(#x):not(#y):not(#z)[data-tier="vip"] .nm-drops {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+  z-index: 2;
+}
+html:not(#x):not(#y):not(#z)[data-tier="vip"] .nm-drops i {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 32% 26%,
+    #fffffff2 0,
+    #ffffff8c 13%,
+    #ffffff1f 42%,
+    #ffffff05 72%
+  );
+  box-shadow:
+    inset -1px -1.5px 2px #0000003d,
+    inset 1px 1px 2px #ffffff80,
+    0 1.5px 3px #00000057;
+  animation: nmDrip var(--t, 6s) ease-in-out infinite var(--d, 0s);
+}
