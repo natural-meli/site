@@ -1,0 +1,280 @@
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="satan"][data-mode="day"] {
+  --bg: #fff4ee !important;
+  --s1: #ffffff !important;
+  --s2: color-mix(in srgb, #a32a0c 7%, #ffffff) !important;
+  --s3: color-mix(in srgb, #a32a0c 13%, #ffffff) !important;
+  --line: color-mix(in srgb, #a32a0c 40%, #fff4ee) !important;
+  --tx: #1a1418 !important;
+  --mu: #4d434a !important;
+  --gold: #a32a0c !important;
+  --gold2: #a32a0c !important;
+  --acct: #a32a0c !important;
+  --a1: #a32a0c !important;
+  --a2: #a32a0c !important;
+  --c1: #a32a0c !important;
+  --c2: #a32a0c !important;
+  --c3: #a32a0c !important;
+  --bA: #a32a0c !important;
+  --bB: #a32a0c !important;
+  --bC: #a32a0c !important;
+  --rose: #a32a0c !important;
+  --on: #ffffff !important;
+  --tab: linear-gradient(90deg, #a32a0c, #a32a0c) !important;
+  --hero: linear-gradient(105deg, #ffffff, color-mix(in srgb, #a32a0c 7%, #ffffff)) !important;
+  --htx: #1a1418 !important;
+  color-scheme: light !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="satan"][data-mode="day"]
+  body {
+  background: #fff4ee !important;
+  color: #1a1418 !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="satan"][data-mode="night"] {
+  --bg: #140605 !important;
+  --s1: #22100d !important;
+  --s2: color-mix(in srgb, #ff9a6b 7%, #22100d) !important;
+  --s3: color-mix(in srgb, #ff9a6b 13%, #22100d) !important;
+  --line: color-mix(in srgb, #ff9a6b 40%, #140605) !important;
+  --tx: #fbf7f9 !important;
+  --mu: #d3cad1 !important;
+  --gold: #ff9a6b !important;
+  --gold2: #ff9a6b !important;
+  --acct: #ff9a6b !important;
+  --a1: #ff9a6b !important;
+  --a2: #ff9a6b !important;
+  --c1: #ff9a6b !important;
+  --c2: #ff9a6b !important;
+  --c3: #ff9a6b !important;
+  --bA: #ff9a6b !important;
+  --bB: #ff9a6b !important;
+  --bC: #ff9a6b !important;
+  --rose: #ff9a6b !important;
+  --on: #14090f !important;
+  --tab: linear-gradient(90deg, #ff9a6b, #ff9a6b) !important;
+  --hero: linear-gradient(105deg, #22100d, color-mix(in srgb, #ff9a6b 7%, #22100d)) !important;
+  --htx: #fbf7f9 !important;
+  color-scheme: dark !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="satan"][data-mode="night"]
+  body {
+  background: #140605 !important;
+  color: #fbf7f9 !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="glory"][data-mode="day"] {
+  --bg: #fff9ec !important;
+  --s1: #ffffff !important;
+  --s2: color-mix(in srgb, #7d5200 7%, #ffffff) !important;
+  --s3: color-mix(in srgb, #7d5200 13%, #ffffff) !important;
+  --line: color-mix(in srgb, #7d5200 40%, #fff9ec) !important;
+  --tx: #1a1418 !important;
+  --mu: #4d434a !important;
+  --gold: #7d5200 !important;
+  --gold2: #7d5200 !important;
+  --acct: #7d5200 !important;
+  --a1: #7d5200 !important;
+  --a2: #7d5200 !important;
+  --c1: #7d5200 !important;
+  --c2: #7d5200 !important;
+  --c3: #7d5200 !important;
+  --bA: #7d5200 !important;
+  --bB: #7d5200 !important;
+  --bC: #7d5200 !important;
+  --rose: #7d5200 !important;
+  --on: #ffffff !important;
+  --tab: linear-gradient(90deg, #7d5200, #7d5200) !important;
+  --hero: linear-gradient(105deg, #ffffff, color-mix(in srgb, #7d5200 7%, #ffffff)) !important;
+  --htx: #1a1418 !important;
+  color-scheme: light !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="glory"][data-mode="day"]
+  body {
+  background: #fff9ec !important;
+  color: #1a1418 !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="glory"][data-mode="night"] {
+  --bg: #171106 !important;
+  --s1: #261d0c !important;
+  --s2: color-mix(in srgb, #ffd36e 7%, #261d0c) !important;
+  --s3: color-mix(in srgb, #ffd36e 13%, #261d0c) !important;
+  --line: color-mix(in srgb, #ffd36e 40%, #171106) !important;
+  --tx: #fbf7f9 !important;
+  --mu: #d3cad1 !important;
+  --gold: #ffd36e !important;
+  --gold2: #ffd36e !important;
+  --acct: #ffd36e !important;
+  --a1: #ffd36e !important;
+  --a2: #ffd36e !important;
+  --c1: #ffd36e !important;
+  --c2: #ffd36e !important;
+  --c3: #ffd36e !important;
+  --bA: #ffd36e !important;
+  --bB: #ffd36e !important;
+  --bC: #ffd36e !important;
+  --rose: #ffd36e !important;
+  --on: #14090f !important;
+  --tab: linear-gradient(90deg, #ffd36e, #ffd36e) !important;
+  --hero: linear-gradient(105deg, #261d0c, color-mix(in srgb, #ffd36e 7%, #261d0c)) !important;
+  --htx: #fbf7f9 !important;
+  color-scheme: dark !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="glory"][data-mode="night"]
+  body {
+  background: #171106 !important;
+  color: #fbf7f9 !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="lust"][data-mode="day"] {
+  --bg: #fff1f6 !important;
+  --s1: #ffffff !important;
+  --s2: color-mix(in srgb, #a80f4f 7%, #ffffff) !important;
+  --s3: color-mix(in srgb, #a80f4f 13%, #ffffff) !important;
+  --line: color-mix(in srgb, #a80f4f 40%, #fff1f6) !important;
+  --tx: #1a1418 !important;
+  --mu: #4d434a !important;
+  --gold: #a80f4f !important;
+  --gold2: #a80f4f !important;
+  --acct: #a80f4f !important;
+  --a1: #a80f4f !important;
+  --a2: #a80f4f !important;
+  --c1: #a80f4f !important;
+  --c2: #a80f4f !important;
+  --c3: #a80f4f !important;
+  --bA: #a80f4f !important;
+  --bB: #a80f4f !important;
+  --bC: #a80f4f !important;
+  --rose: #a80f4f !important;
+  --on: #ffffff !important;
+  --tab: linear-gradient(90deg, #a80f4f, #a80f4f) !important;
+  --hero: linear-gradient(105deg, #ffffff, color-mix(in srgb, #a80f4f 7%, #ffffff)) !important;
+  --htx: #1a1418 !important;
+  color-scheme: light !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="lust"][data-mode="day"]
+  body {
+  background: #fff1f6 !important;
+  color: #1a1418 !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="lust"][data-mode="night"] {
+  --bg: #17050e !important;
+  --s1: #270c1a !important;
+  --s2: color-mix(in srgb, #ff8fb8 7%, #270c1a) !important;
+  --s3: color-mix(in srgb, #ff8fb8 13%, #270c1a) !important;
+  --line: color-mix(in srgb, #ff8fb8 40%, #17050e) !important;
+  --tx: #fbf7f9 !important;
+  --mu: #d3cad1 !important;
+  --gold: #ff8fb8 !important;
+  --gold2: #ff8fb8 !important;
+  --acct: #ff8fb8 !important;
+  --a1: #ff8fb8 !important;
+  --a2: #ff8fb8 !important;
+  --c1: #ff8fb8 !important;
+  --c2: #ff8fb8 !important;
+  --c3: #ff8fb8 !important;
+  --bA: #ff8fb8 !important;
+  --bB: #ff8fb8 !important;
+  --bC: #ff8fb8 !important;
+  --rose: #ff8fb8 !important;
+  --on: #14090f !important;
+  --tab: linear-gradient(90deg, #ff8fb8, #ff8fb8) !important;
+  --hero: linear-gradient(105deg, #270c1a, color-mix(in srgb, #ff8fb8 7%, #270c1a)) !important;
+  --htx: #fbf7f9 !important;
+  color-scheme: dark !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="lust"][data-mode="night"]
+  body {
+  background: #17050e !important;
+  color: #fbf7f9 !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="romantic"][data-mode="day"] {
+  --bg: #f9f2fd !important;
+  --s1: #ffffff !important;
+  --s2: color-mix(in srgb, #6d2a8c 7%, #ffffff) !important;
+  --s3: color-mix(in srgb, #6d2a8c 13%, #ffffff) !important;
+  --line: color-mix(in srgb, #6d2a8c 40%, #f9f2fd) !important;
+  --tx: #1a1418 !important;
+  --mu: #4d434a !important;
+  --gold: #6d2a8c !important;
+  --gold2: #6d2a8c !important;
+  --acct: #6d2a8c !important;
+  --a1: #6d2a8c !important;
+  --a2: #6d2a8c !important;
+  --c1: #6d2a8c !important;
+  --c2: #6d2a8c !important;
+  --c3: #6d2a8c !important;
+  --bA: #6d2a8c !important;
+  --bB: #6d2a8c !important;
+  --bC: #6d2a8c !important;
+  --rose: #6d2a8c !important;
+  --on: #ffffff !important;
+  --tab: linear-gradient(90deg, #6d2a8c, #6d2a8c) !important;
+  --hero: linear-gradient(105deg, #ffffff, color-mix(in srgb, #6d2a8c 7%, #ffffff)) !important;
+  --htx: #1a1418 !important;
+  color-scheme: light !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="romantic"][data-mode="day"]
+  body {
+  background: #f9f2fd !important;
+  color: #1a1418 !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="romantic"][data-mode="night"] {
+  --bg: #140a18 !important;
+  --s1: #221329 !important;
+  --s2: color-mix(in srgb, #e6b3ff 7%, #221329) !important;
+  --s3: color-mix(in srgb, #e6b3ff 13%, #221329) !important;
+  --line: color-mix(in srgb, #e6b3ff 40%, #140a18) !important;
+  --tx: #fbf7f9 !important;
+  --mu: #d3cad1 !important;
+  --gold: #e6b3ff !important;
+  --gold2: #e6b3ff !important;
+  --acct: #e6b3ff !important;
+  --a1: #e6b3ff !important;
+  --a2: #e6b3ff !important;
+  --c1: #e6b3ff !important;
+  --c2: #e6b3ff !important;
+  --c3: #e6b3ff !important;
+  --bA: #e6b3ff !important;
+  --bB: #e6b3ff !important;
+  --bC: #e6b3ff !important;
+  --rose: #e6b3ff !important;
+  --on: #14090f !important;
+  --tab: linear-gradient(90deg, #e6b3ff, #e6b3ff) !important;
+  --hero: linear-gradient(105deg, #221329, color-mix(in srgb, #e6b3ff 7%, #221329)) !important;
+  --htx: #fbf7f9 !important;
+  color-scheme: dark !important;
+}
+html:not(#y0):not(#y1):not(#y2):not(#y3):not(#y4):not(#y5):not(#y6):not(#y7):not(#y8):not(
+    #y9
+  )[data-plan="free"][data-mood="romantic"][data-mode="night"]
+  body {
+  background: #140a18 !important;
+  color: #fbf7f9 !important;
+}
