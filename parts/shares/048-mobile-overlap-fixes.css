@@ -1,0 +1,120 @@
+#pop {
+  z-index: 12000 !important;
+  position: fixed !important;
+  isolation: isolate;
+  max-width: calc(100vw - 20px) !important;
+}
+header.top.member-pinned {
+  z-index: 1000 !important;
+  isolation: auto !important;
+}
+header.top.member-pinned .idc {
+  z-index: 0;
+}
+header.top.member-pinned .wrap {
+  position: relative;
+  z-index: auto;
+}
+#app .nav {
+  z-index: 1100 !important;
+}
+#app .nav .wrap {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: clamp(1px, 0.7vw, 5px) !important;
+  width: 100%;
+  min-width: 0;
+}
+#app .nav button {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  padding: 7px 1px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  text-align: center !important;
+  line-height: 1.08 !important;
+  font-size: clamp(8px, 2.55vw, 11px) !important;
+  letter-spacing: clamp(0px, 0.16vw, 0.65px) !important;
+}
+#app .nav button svg,
+#app .nav button .i {
+  flex: 0 0 auto;
+  width: clamp(17px, 5vw, 23px) !important;
+  height: clamp(17px, 5vw, 23px) !important;
+  max-width: 100%;
+}
+#app .nav button .dot {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+}
+#app .nav button {
+  position: relative;
+}
+@media (max-width: 600px) {
+  #app {
+    font-size: 15px;
+  }
+  #app :is(h1, h2, h3, p, a, button, label, small, strong, b, span, li) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  #app .top .wrap {
+    max-width: 100%;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  #app .top .idc {
+    gap: 8px !important;
+    padding: 9px !important;
+  }
+  #app .top .idc h2 {
+    font-size: clamp(18px, 5.2vw, 23px) !important;
+  }
+  #app .top .idc .mut {
+    font-size: 11px !important;
+  }
+  #app .top .idc .ib {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+  }
+  #app .top .hbtn {
+    font-size: 12px !important;
+    max-width: 48vw;
+    white-space: normal !important;
+  }
+}
+#app:has(> .nav) > main {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important;
+}
+#app:has(> .nav) > main .foot {
+  margin-bottom: 0 !important;
+  padding-bottom: 12px !important;
+}
+@media (min-width: 700px) {
+  #app:has(> .nav) > main {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important;
+  }
+  #app:has(> .nav) > main .foot {
+    padding-bottom: 16px !important;
+  }
+}
+html,
+body,
+#app {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+#app :is(.wrap, .stack, .grid, .row, .card, .tile, .panel, .foot) {
+  min-width: 0;
+  max-width: 100%;
+}

@@ -1,0 +1,51 @@
+html:not(#x):not(#y) .h-sec h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: clamp(20px, 5.4vw, 28px);
+}
+html:not(#x):not(#y) .h-sec h2:after {
+  -webkit-text-fill-color: initial;
+}
+html:not(#x):not(#y) .top .logo {
+  letter-spacing: 0.07em;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--c2) 55%, transparent);
+}
+html:not(#x):not(#y) .top .logo b {
+  text-shadow:
+    0 0 12px color-mix(in srgb, var(--c2) 85%, transparent),
+    0 0 2px color-mix(in srgb, var(--c2) 70%, transparent);
+}
+html:not(#x):not(#y)
+  :is(.gc-m, .stats .gc b, .price, .rank-price, .token-option b, .cdv, .show .dt b, .tier .pr) {
+  text-shadow: 0 0 14px color-mix(in srgb, var(--c2) 45%, transparent);
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+}
+html:not(#x):not(#y) .eyebrow:after {
+  content: "▍";
+  margin-left: 5px;
+  color: var(--c2);
+}
+html:not(#x):not(#y) .btn {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 800;
+  font-size: 13px;
+}
+html:not(#x):not(#y) .btn.sm {
+  font-size: 11.5px;
+}
+html:not(#x):not(#y) .nav button {
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 9.5px;
+}
+html:not(#x):not(#y) .badge18 {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+html:not(#x):not(#y) :is(.tile, .post, .show, .stp):hover :is(b, h3) {
+  letter-spacing: 0.05em;
+  color: var(--acct);
+}

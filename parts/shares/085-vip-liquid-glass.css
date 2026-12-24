@@ -1,0 +1,23 @@
+html:not(#x):not(#y) .av-wrap.tier-vip {
+  --e1: color-mix(in srgb, var(--gold) 55%, #fff);
+  --e2: var(--gold2, var(--gold));
+  --r1: var(--gold);
+  --r2: var(--gold2, var(--gold));
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--acct, var(--gold)) 60%, transparent));
+}
+html:not(#x):not(#y) .tier-vip .tw-ring {
+  background: conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--gold) 40%, #fff),
+    var(--gold),
+    var(--gold2, var(--gold)),
+    color-mix(in srgb, var(--gold) 75%, #fff),
+    color-mix(in srgb, var(--gold) 40%, #fff)
+  );
+}
+html:not(#x):not(#y) .tier-vip:before {
+  border-color: color-mix(in srgb, var(--acct, var(--gold)) 75%, transparent);
+}
+html:not(#x):not(#y) .tier-vip.av-wrap .profile-rank {
+  box-shadow: 0 0 10px color-mix(in srgb, var(--acct, var(--gold)) 60%, transparent);
+}
