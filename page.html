@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Natural MELI</title>
-<style>body{margin:0;background:#14030c;color:#fff0f5;font:16px/1.7 system-ui,sans-serif}main{max-width:70ch;margin:auto;padding:24px 18px}a{color:#ffb3cc}h1{color:#f3d9b3;font-family:Georgia,serif}img{max-width:100%}iframe{width:100%;border:0;min-height:70vh}</style><link rel="icon" href="/images/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/images/icon-favicon-96.png"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png"></head>
+<style>body{margin:0;background:#fdf5ea;color:#173f3a;font:16px/1.7 system-ui,sans-serif}main{max-width:70ch;margin:auto;padding:24px 18px}a{color:#0f766e}h1{color:#173f3a;font-family:Georgia,serif}img{max-width:100%}iframe{width:100%;border:0;min-height:70vh}</style><link rel="icon" href="/images/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/images/icon-favicon-96.png"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png"></head>
 <body><main><a href="index.html">&larr; Home</a><h1 id="t">Loading…</h1><div id="c"></div></main>
 <script>
 (function(){
@@ -10,7 +10,7 @@
   document.getElementById('t').textContent=j.page.title; document.title=j.page.title+' | Natural MELI';
   /* sealed frame: page HTML can never run scripts on the site */
   var f=document.createElement('iframe'); f.setAttribute('sandbox','allow-same-origin allow-popups'); f.title=j.page.title;
-  f.srcdoc='<base target="_blank"><style>body{margin:0;background:#14030c;color:#fff0f5;font:16px/1.7 system-ui,sans-serif;white-space:pre-wrap}a{color:#ffb3cc}img{max-width:100%}</style>'+(j.page.content||'');
+  f.srcdoc='<base target="_blank"><style>body{margin:0;background:#fdf5ea;color:#173f3a;font:16px/1.7 system-ui,sans-serif;white-space:pre-wrap}a{color:#0f766e}img{max-width:100%}</style>'+(j.page.content||'');
   f.onload=function(){f.style.height=f.contentDocument.documentElement.scrollHeight+'px';};
   document.getElementById('c').appendChild(f);
  }).catch(function(e){document.getElementById('t').textContent=e.message;});

@@ -56,3 +56,18 @@ html[data-theme="heaven"][data-mood="glory"] #nmLq{color:#30201a;background-colo
 html[data-theme="heaven"][data-mood="glory"] #nmLlist small{color:#7a5a3c}
 @media(max-width:520px){.nm-lang-pill{top:76px}.nm-lang-pop{top:110px}}
 
+
+/* match the cream and teal home theme */
+html body{background:#fdf5ea;color:#173f3a}
+html body .sub-head{background:#fdf5eaf2;border-bottom:1px solid #c99a4555}
+html body :is(.sub-back,.nm-lang-pill,.chips button){background:#fff;color:#173f3a;border-color:#c99a4588;box-shadow:none}
+html body .nm-lang-pill svg{color:#0f766e}
+html body :is(.sub-brand,.sub-brand b){color:#173f3a}html body .sub-brand svg{color:#0f766e}
+html body :is(.sub-login,.cta button,.chips button[aria-pressed=true]){background:#173f3a;color:#fff;border-color:#173f3a}
+html body :is(.mast h1,.cta h2,.mast p,.cta p){color:#173f3a}
+html body .mast .issue,html body .g-note{color:#0f766e}
+html body .cta{background:#fffaf1;border-color:#c99a4566}
+html body .sub-foot{color:#4f6d70}html body .sub-foot a{color:#0f766e}
+html body .nm-lib .nm-book{background:linear-gradient(175deg,#12807f,#07494c 75%)!important;border-color:#e8bd62!important}
+html body .nm-lock-chip{background:#083f46!important;color:#fff;border-color:#c99a45!important}
+html body .nm-lock-mid i{background:#083f46b0;border-color:#f3d38f}
