@@ -41,9 +41,8 @@
   .rm-chatting{position:absolute;left:10px;bottom:10px;z-index:2;padding:5px 10px;border-radius:99px;background:#dc2626;font-size:11px;font-weight:800}.rm-chatting[hidden]{display:none}
   .rm-sound{position:absolute;right:10px;top:8px;z-index:2;border:0;border-radius:99px;padding:6px 12px;background:#000a;color:#fff;font-weight:700}
   .rm-off{padding:16px;opacity:.85}
-  #rm-open{position:fixed;z-index:1500;right:12px;top:42%;border:1px solid #fff5;border-radius:99px;padding:12px 18px;font:800 14px system-ui,sans-serif;color:#fff;background:linear-gradient(110deg,#db2777,#7c3aed);box-shadow:0 8px 24px #0008}
   #rm-panel{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:#0b0d1a;color:#eef2ff;font:14px system-ui,sans-serif}
-  #rm-panel[hidden],#rm-open[hidden]{display:none}
+  #rm-panel[hidden]{display:none}
   #rm-panel button{cursor:pointer;color:inherit;font:inherit}
   .rm-head{display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid #ffffff1c}
   .rm-head b{font-size:15px}.rm-head small{opacity:.65}.rm-head button{margin-left:auto;border:0;background:#ffffff14;border-radius:99px;padding:7px 12px}
@@ -53,6 +52,7 @@
   .rm-feed{flex:1;min-height:0;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
   .rm-msg b{color:#7dd3fc;margin-right:6px}.rm-msg.host{background:#7c3aed33;border:1px solid #a78bfa66;border-radius:12px;padding:7px 10px}
   .rm-msg.host b{color:#f9a8d4}.rm-msg.gift,.rm-msg.tip{color:#fde68a}
+  .rm-live{display:flex;flex-direction:column;gap:6px;margin-top:6px;overflow-wrap:anywhere}.rm-live p{margin:0}
   .rm-tray{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;flex:none}
   .rm-tray button{flex:none;border:1px solid #ffffff2a;background:#ffffff0d;border-radius:12px;padding:6px 10px}
   .rm-form{display:flex;gap:6px;padding:8px 12px max(10px,env(safe-area-inset-bottom));flex:none}
@@ -120,8 +120,8 @@
   form.append(priv, button('', '🎁', () => drawTray('gift')), button('', '🪙', () => drawTray('tip')), input, send);
   chat.append(feed, note, tray, form); inner.append(stage, chat); panel.append(head, inner);
   setSecret(false);
-  const opener = button('', '💬 Chat', () => open(true)); opener.id = 'rm-open';
-  document.body.append(opener, panel);
+  
+  document.body.append(panel);
 
   const say = text => { note.textContent = text; clearTimeout(say.t); say.t = setTimeout(() => { note.textContent = ''; }, 4000); };
   async function pay(what) {
@@ -148,7 +148,7 @@
     } catch (err) { input.value = text; say(err.message); }
   };
 
-  let lastFeed = '';
+  let lastFeed = null;
   function drawFeed(list) {
     const sig = list.map(m => m.id).join();
     if (sig === lastFeed) return;
@@ -161,6 +161,28 @@
     }) : [el('div', 'rm-msg', 'No messages yet. Say hello.')]));
     if (atEnd) feed.scrollTop = feed.scrollHeight;
   }
+  // The same messages in the page's own chat box, so they show without opening the panel.
+  const NATIVE = { 'chat-and-chill': 'chatFeed', 'members-night': 'chat', 'vip-lounge': 'feed', 'vip-hour': 'chatMessages' }[ROOM];
+  let mirrored = null, mirrorSig = '', clearedAt = 0, newest = 0;
+  function mirror(list) {
+    const box = document.getElementById(NATIVE);
+    if (!box) return;
+    // "Clear my chat view" removes our block: from then on show only newer messages.
+    if (mirrored && !mirrored.isConnected) { clearedAt = newest; mirrored = null; }
+    const shown = list.filter(m => m.id > clearedAt), sig = shown.map(m => m.id).join();
+    if (mirrored && sig === mirrorSig) return;
+    const atEnd = !mirrored || box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+    if (!mirrored) { mirrored = el('div', 'rm-live'); box.append(mirrored); }
+    mirrorSig = sig; newest = list.reduce((n, m) => Math.max(n, m.id), newest);
+    mirrored.replaceChildren(...shown.map(m => {
+      const name = m.name + (m.from === 'host' ? ' · host' : '');
+      // members-night already styles <p><b>name</b> text</p> as chat bubbles
+      const row = ROOM === 'members-night' ? el('p') : el('div', `rm-msg ${m.from} ${m.kind}`);
+      row.append(el('b', '', name + ' '), document.createTextNode(m.text));
+      return row;
+    }));
+    if (atEnd) box.scrollTop = box.scrollHeight;
+  }
   function setText(ids, value) { for (const id of ids) { const n = document.getElementById(id); if (n) n.textContent = value; } }
   function setBalance(n) { balance = n; wallet.textContent = '🪙 ' + n + ' tk'; setText(['balance', 'walletBalance'], n); if (window.NM && window.NM.setWallet) window.NM.setWallet(n); }
 
@@ -172,7 +194,7 @@
     if (!panel.hidden) { if (screen.parentNode !== stage) { stage.append(screen); video && video.play().catch(() => {}); } }
     else if (native && screen.previousSibling !== native) { native.after(screen); native.style.display = 'none'; video && video.play().catch(() => {}); }
   }
-  function open(yes) { panel.hidden = !yes; opener.hidden = yes; place(); if (yes) feed.scrollTop = feed.scrollHeight; }
+  function open(yes) { panel.hidden = !yes; place(); if (yes) feed.scrollTop = feed.scrollHeight; }
 
   let polling = false;
   async function poll() {
@@ -180,7 +202,7 @@
     try {
       const d = await api('');
       gifts = d.gifts; title.textContent = d.title; count.textContent = '👥 ' + d.viewers; setText(['viewers', 'viewerCount', 'viewersCount', 'onlineCount'], d.viewers);
-      setBalance(d.balance); show(d); drawFeed(d.messages); place();
+      setBalance(d.balance); show(d); drawFeed(d.messages); mirror(d.messages); place();
     } catch (e) { if (!panel.hidden) say(e.message); }
     polling = false;
   }
