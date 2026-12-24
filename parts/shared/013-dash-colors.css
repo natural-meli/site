@@ -1,0 +1,58 @@
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] #app header.top {
+  background: var(--bg) !important;
+  box-shadow: none !important;
+  border-color: var(--line) !important;
+}
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan]
+  #app
+  header.top
+  .logo,
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan]
+  #app
+  header.top
+  .logo
+  * {
+  color: var(--acct) !important;
+  -webkit-text-fill-color: var(--acct) !important;
+  text-shadow: none !important;
+  background: none !important;
+  filter: none !important;
+}
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan]
+  #app
+  header.top
+  :is(.hbtn, .hbtn.main, .hbtn.sm) {
+  background: var(--s1) !important;
+  color: var(--tx) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan]
+  #app
+  header.top
+  .idc {
+  background: var(--hero) !important;
+  border: 1.5px solid var(--line) !important;
+  box-shadow: 0 8px 20px #0002 !important;
+  border-radius: 18px !important;
+}
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan]
+  #app
+  header.top
+  .idc
+  *:not(.ib):not(.ib *):not(.tw-rib):not(.av):not(.av *):not(.dot) {
+  color: var(--htx) !important;
+  -webkit-text-fill-color: var(--htx) !important;
+  text-shadow: none !important;
+}
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan]
+  #app
+  header.top
+  .idc
+  :is(.ib.bell, .ib.mail) {
+  background: #fffaf1 !important;
+  color: #3d124b !important;
+  border: 1px solid #c99a45 !important;
+  box-shadow: none !important;
+}

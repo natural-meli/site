@@ -1,0 +1,14 @@
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan],
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] body,
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] #app,
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] main,
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] .wrap {
+  background-color: var(--bg) !important;
+  color: var(--tx) !important;
+}
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] main,
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] .vd,
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] .pd,
+html:not(#z0):not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6)[data-plan] .dsh {
+  background-image: none !important;
+}
