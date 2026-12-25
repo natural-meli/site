@@ -1,0 +1,16 @@
+/* Rounded section boxes on every plan */
+html .dsh-sec,html .pd-sec,html .vd-block .dsh-sec,html .vd-block .room-section{border-radius:26px!important;overflow:hidden}
+html .dsh-all{border-radius:999px!important;outline-offset:2px;-webkit-tap-highlight-color:transparent}
+.ac{display:grid;gap:14px;padding-bottom:40px}.ac>*{min-width:0}
+.ac h1{font:600 32px var(--serif);margin:0}
+.ac-nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.ac-nav button{flex:none;display:flex;gap:8px;align-items:center;padding:10px 14px;border-radius:14px;border:1px solid #8885;background:none;color:inherit;font:inherit;cursor:pointer}
+.ac-nav button[aria-current]{border-color:var(--acct);color:var(--acct)}
+.ac-box{border:1px solid #8884;border-radius:22px;padding:18px;background:#ffffff08}
+.ac-me{display:flex;gap:14px;align-items:center}.ac-me h2{margin:0;font:600 24px var(--serif);overflow-wrap:anywhere}
+.ac-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px}
+.ac-stats button{background:none;border:0;border-left:1px solid #8884;color:inherit;font:inherit;cursor:pointer;padding:4px}
+.ac-stats button:first-child{border-left:0}.ac-stats b{display:block;font-size:22px}
+.ac-row{display:flex;justify-content:space-between;gap:12px;width:100%;padding:12px 0;border:0;border-bottom:1px solid #8883;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ac-row:last-child{border-bottom:0}
+@media(min-width:900px){.ac{grid-template-columns:200px 1fr 1fr;align-items:start}.ac h1,.ac-full{grid-column:2/-1}.ac-nav{grid-column:1;grid-row:1/span 6;flex-direction:column}}
