@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager / Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NQJF5X2R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
@@ -778,7 +786,7 @@ function editMember(r) {
 /* ---------- navigation ---------- */
 const NAV = [
   ['', [['dashboard','Overview','home']]],
-  ['Content', [['content','Content Studio','file']]],
+  ['Content', [['content','Content Studio','file'],['ebook-workshop','E-book Workshop','file']]],
   ['Site', [['sitesettings','Site Settings','settings'],['homepage','Home Page','brush'],['advertisements','Advertisements','megaphone'],['pages','Pages','scroll'],['live-shows','Live Shows','live'],['live-rooms','Live Rooms','live'],['cloud9-keys','Cloud9 Room','cloud'],['inbox','Messages','inbox']]],
   ['Members', [['members','Members','users'],['gift','Gift Tokens','gift'],['plans','Membership Plans','layers'],['comments','Comments','chat'],['appeals','Appeals','shield']]],
   ['Payments', [['checkout','Payment Options','card'],['paygate','Paygate','wallet'],['payment-methods','Payment Methods','card'],['payment-requests','Payment Requests','receipt'],['token-packages','Token Packages','dollar'],['feature-prices','Feature Prices','tag'],['wallet-transactions','Wallet History','clock']]],
@@ -854,6 +862,19 @@ async function mSave(k, id, fd) {
 
 /* ---------- special screens ---------- */
 const views = {};
+views['ebook-workshop'] = () => {
+  const workshopUrl = 'ebook-workshop.html';
+  return head('E-book Workshop', 'Write, edit and organize your ebook manuscripts from the CMS.', 
+    `<a class="btn ghost" href="${workshopUrl}" target="_blank" rel="noopener">Open in new tab ↗</a>`) +
+    `<section class="card" style="padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)">
+        <div><b>E-book Workshop</b><div class="mut sm">Embedded editorial workspace</div></div>
+        <a class="btn ghost sm" href="${workshopUrl}" target="_blank" rel="noopener">Open separately ↗</a>
+      </div>
+      <iframe title="E-book Workshop" src="${workshopUrl}" loading="lazy"
+        style="display:block;width:100%;height:calc(100dvh - 230px);min-height:620px;border:0;background:#150b30"></iframe>
+    </section>`;
+};
 /* ---------- Gift tokens: credits go to the member's server wallet (database), never the browser ---------- */
 views.gift = () => {
   if (!D.members) { load('members'); return head('Gift Tokens', 'Give any member any amount of tokens.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }

@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager / Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NQJF5X2R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <script>window.nmBlocked=function(){try{if(localStorage.getItem('nm_age_blocked')==='yes')return true}catch(e){}try{if(sessionStorage.getItem('nm_age_blocked')==='yes')return true}catch(e){}return /(?:^|;\s*)nm_age_blocked=yes/.test(document.cookie)};window.nmBlock=function(){try{localStorage.setItem('nm_age_blocked','yes');localStorage.removeItem('nm_age_confirmed')}catch(e){}try{sessionStorage.setItem('nm_age_blocked','yes');sessionStorage.removeItem('nm_age_confirmed')}catch(e){}try{document.cookie='nm_age_blocked=yes; max-age=31536000; path=/; SameSite=Lax';document.cookie='nm_age_confirmed=; max-age=0; path=/'}catch(e){}};if(window.nmBlocked()&&!/exit(\.html)?$/.test(location.pathname)){location.replace('exit.html')}addEventListener('pageshow',function(e){if(e.persisted&&window.nmBlocked())location.replace('exit.html')});window.nmAgeOk=function(){if(window.nmBlocked())return false;try{if(localStorage.getItem('nm_age_confirmed')==='yes')return true}catch(e){}try{if(sessionStorage.getItem('nm_age_confirmed')==='yes')return true}catch(e){}return /(?:^|;\s*)nm_age_confirmed=yes/.test(document.cookie)};window.nmAgeSet=function(){if(window.nmBlocked())return;try{localStorage.setItem('nm_age_confirmed','yes')}catch(e){}try{sessionStorage.setItem('nm_age_confirmed','yes')}catch(e){}try{document.cookie='nm_age_confirmed=yes; max-age=31536000; path=/; SameSite=Lax'}catch(e){}};window.nmNext=function(){return"index.html"};window.nmGate=function(){if(window.nmAgeOk())return;var c=location.pathname.split('/').pop()||'index.html';location.replace('consent.html'+(/^consent/.test(c)?'':'?next='+encodeURIComponent(c+location.search)))};
 (function(){
  var MAP={home:'index.html',gallery:'gallery.html',stories:'stories.html',consent:'consent.html',login:'login.html',register:'signup.html',terms:'app.html?start=terms',privacy:'app.html?start=privacy'};

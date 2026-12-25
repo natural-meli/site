@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager / Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NQJF5X2R"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <meta name="robots" content="noindex">
 <script>window.NM_PAGE="signup";if(!/^#(login|signup|verify)$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search+"#signup")</script>
 <meta charset="utf-8">
@@ -396,7 +404,7 @@ html.need-age #nm-get-app,html.is-blocked #nm-get-app{display:none!important}
 <div aria-label="Advertisement" class="ad-slot-wrap cms-hidden" data-ad-slot="afterHero" id="adAfterHero"><div class="ad-slot-inner"></div></div>
 <section id="membership"><div id="plans"><h2>Choose your membership</h2><p class="sub">Unlock deeper access. Create stronger connections.</p><div class="plans" id="planList"></div></div></section>
 <div aria-label="Advertisement" class="ad-slot-wrap cms-hidden w-full mx-auto my-4 px-4" data-ad-slot="middle" id="adMiddle"><div class="ad-slot-inner"></div></div>
-<section id="stories"><div class="shead"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M24 8C18 2 10 2 4 5v26c6-3 14-3 20 2 6-5 14-5 20-2V5c-6-3-14-3-20 3v25"/></svg><h2>Flirty book stories</h2><p class="sub">Seductive stories for your private moments.</p><a class="more" href="#stories">Explore All Stories →</a></div><div class="rail" id="homeRail"></div></section>
+<section id="stories"><div class="shead"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M24 8C18 2 10 2 4 5v26c6-3 14-3 20 2 6-5 14-5 20-2V5c-6-3-14-3-20 3v25"/></svg><h2 data-nms="homeTitle">Flirty book stories</h2><p class="sub" data-nms="homeSub">Seductive stories for your private moments.</p><a class="more" href="stories.html">View all stories →</a></div><div class="rail" id="homeRail"></div></section>
 <div aria-label="Advertisement" class="ad-slot-wrap cms-hidden w-full mx-auto my-4 px-4" data-ad-slot="bottom" id="adBottom"><div class="ad-slot-inner"></div></div>
 </main>
 
@@ -565,6 +573,7 @@ function decorate(el,tier,isBg){
 window.NM_GATE={tierOf:tierOf,locked:locked,decorate:decorate,prompt:prompt,setPlans:setPlans,close:close};
 })();
 </script>
+<script src="cats.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -584,18 +593,7 @@ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-h
 
 
 // title, teaser, art, level (0 free, 1 premium, 2 VIP)
-const stories=[
-['Midnight Whispers','Some desires are only spoken in the dark.','night',0],
-['Behind the Mask','A night of candlelight. A secret waiting to unfold.','candle',2],
-['Touch of Temptation','One journey. One night. A moment that lingers.','bloom',2],
-['Masked Desires','A masquerade, a stranger, a secret kept.','mask',1],
-['Forbidden Flirts','Some rules were made to be bent.','rose',0],
-['Whispers in the Dark','A rainy night. One touch. Endless possibilities.','moon',0],
-['Letters to a Lover','Words he never sent. Until now.','letter',0],
-['Scent of Surrender','When desire speaks, boundaries fade.','candle',1],
-['Slow Surrender','He doesn’t rush. He seduces.','bloom',1],
-['Unspoken Promises','Some promises are made to be broken beautifully.','key',2],
-['After Hours','What happens after dark stays between us.','moon',2]];
+const stories=[];
 const names=['Regular','Premium','VIP'];
 const U={'Masked Desires':'book-masked-desires','Forbidden Flirts':'book-forbidden-flirts','After Hours':'cover-after-hours'};
 stories.forEach(s=>{if(U[s[0]])s[4]='/images/'+U[s[0]]+'.webp';if(s[0]==='Scent of Surrender')s[2]='rose';if(s[0]==='Slow Surrender')s[2]='mask'});
@@ -605,6 +603,7 @@ function coverArt(s){return `<img src="${esc(s[4]||COVERS[s[2]])}" alt="">`}
 function cards(level){return stories.map((s,i)=>{const t=s[3],stars=i%3==0?4:5,open=level!==null&&t<=level;
 const note=level===null?(s[0]==='Touch of Temptation'?'Exclusive':t?'Full story':'Free teaser'):open?'Unlocked, coming soon':'🔒 '+names[t]+' only';
 return `<article class="card t${t}"><span class="badge">${['✿','♛','◇'][t]} ${names[t]}</span><div class="book"><div class="cover">${coverArt(s)}<b>${esc(s[0])}<span>♥</span></b></div></div><div class="info"><small>Ebook · ${note}</small><h3>${esc(s[0])}</h3><u>Natural Meli</u><p>“${esc(s[1])}”</p><div class="rate"><span aria-label="${stars} out of 5 stars">${'★'.repeat(stars)}<i>${'★'.repeat(5-stars)}</i><em>${stars}/5</em></span><button class="save" aria-label="Save ${esc(s[0])}" aria-pressed="false">♡</button></div></div></article>`}).join('')}
+cards=function(){return nmCatCards(window.nmSignedIn&&nmSignedIn())};
 $('homeRail').innerHTML=cards(null);
 
  const plans=[
@@ -638,7 +637,7 @@ $('dashSub').textContent='Here’s what’s waiting for you.';
 $('dashRail').innerHTML=cards(level);$('dashRail').scrollLeft=0;
 $('media').innerHTML=slots('Photos',0,level)+slots('Full videos',1,level)+slots('VIP moments',2,level);
 scrollTo({top:0,behavior:'instant'})}}
-window.nmStories=items=>{stories.splice(11);const have=stories.map(s=>s[0].toLowerCase());(items||[]).forEach(it=>{const t=String(it&&it.title||'').trim(),img=String(it&&it.image||'');if(!t||it.visible===false||!/^(https:|\/|images\/|data:image\/)/i.test(img)||have.includes(t.toLowerCase()))return;have.push(t.toLowerCase());stories.push([t,String(it.text||it.description||'').replace(/\n/g,' '),'night',/vip/i.test(it.tier)?2:/prem/i.test(it.tier)?1:0,img])});$('homeRail').innerHTML=cards(null);route()};
+window.nmStories=items=>{stories.splice(0);const have=stories.map(s=>s[0].toLowerCase());(items||[]).forEach(it=>{const t=String(it&&it.title||'').trim(),img=String(it&&it.image||'');if(!t||it.visible===false||!/^(https:|\/|images\/|data:image\/)/i.test(img)||have.includes(t.toLowerCase()))return;have.push(t.toLowerCase());stories.push([t,String(it.text||it.description||'').replace(/\n/g,' '),'night',/vip/i.test(it.tier)?2:/prem/i.test(it.tier)?1:0,img])});$('homeRail').innerHTML=cards(null);route()};
 addEventListener('hashchange',route);
 
 // mouse drag; touch swipes natively
