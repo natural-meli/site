@@ -8,8 +8,6 @@ html[data-plan] #app :is(.card,.dsh-sec,.dsh-tabs,.vd-block,.vd-stage){backgroun
 :is(.toast,#toast,#nm-toast,[role=status],[role=alert]) *{color:#160a22!important;-webkit-text-fill-color:#160a22!important}
 html[data-plan] #app .notif,html[data-plan] .notif{background:var(--s1)!important;border:1px solid var(--line)!important;color:var(--tx)!important;opacity:1!important}
 html[data-plan] .notif *{color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important;text-shadow:none!important;opacity:1!important}
-/* no frosted blur over controls */
-html *,html *::before,html *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html button,html .btn{filter:none!important;text-shadow:none!important}
 /* pop-up notices: same high contrast in every plan and mode */
 html:not(#a):not(#b) body #toast{background:#111!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:2px solid #fff!important;border-radius:12px!important;padding:14px 18px!important;font-size:16px!important;line-height:1.4!important;width:max-content!important;max-width:calc(100vw - 32px)!important;box-shadow:0 8px 30px rgba(0,0,0,.5)!important}

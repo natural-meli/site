@@ -1,5 +1,5 @@
 /* Natural MELI PWA shell. API requests and private/member data are never cached. */
-const CACHE_NAME = 'natural-meli-shell-v64';
+const CACHE_NAME = 'natural-meli-shell-v65';
 /* A browser refuses a redirected response for a page load (ERR_FAILED), and hosts redirect /x.html to /x. */
 async function clean(r) {
   if (!r || !r.redirected) return r;
@@ -8,7 +8,7 @@ async function clean(r) {
 
 const CORE_ASSETS = [
   '/',
-  '/index.html', '/login.html', '/signup.html', '/final.css',
+  '/index.html', '/login.html', '/signup.html', '/final.css', '/ui.css', '/ui.js',
   '/pwa.js',
   '/images/favicon.ico',
   '/images/logo.svg',

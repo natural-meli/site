@@ -40,7 +40,8 @@
 <style>/* larger tap targets */
 .sub-foot a{display:inline-block}
 .sub-brand,.sub-foot a{padding-top:7px!important;padding-bottom:7px!important;margin-top:-7px!important;margin-bottom:-7px!important}</style>
-<link rel="icon" href="/images/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/images/icon-favicon-96.png"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><script src="/pwa.js" defer></script><link rel="stylesheet" href="/final.css?v=3">
+<link rel="icon" href="/images/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/images/icon-favicon-96.png"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><script src="/pwa.js" defer></script><link rel="stylesheet" href="/final.css?v=4">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script><script>tailwind.config={corePlugins:{preflight:false}}</script><link rel="stylesheet" href="/ui.css?v=1"><script src="/ui.js?v=1" defer></script>
 </head>
 <body>
 <header class="sub-head"><div class="sub-head-in">
@@ -81,12 +82,13 @@
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 /* Photos: from the CMS (gallery.images) when available; otherwise the built-in set. Add your own photos to images/ and list them here, or upload them in the CMS. */
-var FALLBACK=[{image:'images/welcome-background.webp',thumb:'images/gallery-1.webp',tier:'Regular'},{image:'images/gallery-2.webp',thumb:'images/gallery-2.webp',tier:'Regular'},{image:'images/gallery-3.webp',thumb:'images/gallery-3.webp',tier:'Premium'},{image:'images/gallery-4.webp',thumb:'images/gallery-4.webp',tier:'VIP'},{image:'images/gallery-5.webp',thumb:'images/gallery-5.webp',tier:'Premium'},{image:'images/gallery-6.webp',thumb:'images/gallery-6.webp',tier:'VIP'},{image:'images/gallery-7.webp',thumb:'images/gallery-7.webp',tier:'Premium'}];  /* used only until the CMS answers; the CMS decides every photo's tier */
+var FALLBACK=[{image:'images/welcome-background.webp',thumb:'images/gallery-1.webp',tier:'Regular'},{image:'images/gallery-2.webp',thumb:'images/gallery-2.webp',tier:'Regular'},{image:'images/gallery-3.webp',thumb:'images/gallery-3.webp',tier:'Premium'},{image:'images/gallery-4.webp',thumb:'images/gallery-4.webp',tier:'VIP'},{image:'images/gallery-5.webp',thumb:'images/gallery-5.webp',tier:'Premium'}];  /* used only until the CMS answers; the CMS decides every photo's tier */
 var items=[],cur=0,grid=document.getElementById('gGrid');
 function safe(u){u=String(u||'').trim();if(!u||/^(javascript|vbscript):/i.test(u))return'';if(/^data:/i.test(u)&&!/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(u))return'';return u;}
 function draw(list){
   items=(list||[]).filter(function(x){return x&&x.visible!==false&&safe(x.image||x);}).map(function(x){return{src:safe(x.image||x),thumb:safe(x.thumb||x.preview),cap:String(x.caption||''),tier:NM_GATE.tierOf(x)};});
   if(!items.length)items=FALLBACK.map(function(x){return{src:x.image,thumb:x.thumb,cap:'',tier:NM_GATE.tierOf(x)};});
+  var seen={};items=items.filter(function(x){return seen[x.src]?false:(seen[x.src]=true);});
   var frag=document.createDocumentFragment();
   items.forEach(function(it,i){
     var b=document.createElement('button');b.type='button';b.className='g-tile';b.setAttribute('aria-label',it.cap||'Open photo '+(i+1));

@@ -1,0 +1,30 @@
+/* Aurora background + liquid glass + swipe rows */
+html::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 20% 25%,#8b2fc9a6,transparent),radial-gradient(35% 40% at 80% 30%,#e0468a80,transparent),radial-gradient(45% 35% at 50% 80%,#2b7bd973,transparent);animation:nmAurora 18s ease-in-out infinite alternate}
+@keyframes nmAurora{to{transform:translate3d(6%,-5%,0) rotate(8deg) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){html::before{animation:none}}
+html body :is(.plan,.plan.p0,.plan.p1,.plan.p2,.card,.slot,.meli-drop,.form,.fglass,.ad-slot-inner.has-ad){background:linear-gradient(135deg,#ffffff24,#ffffff08 45%,#c87be21f),#1a0c2899!important;border:1px solid #ffffff38!important;border-radius:24px;-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 0 1px #ffffff55,0 16px 40px #0006}
+html body header{-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+/* swipe sideways instead of scrolling down */
+html body :is(.plans,.slots,#pageBody .grid){display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 4px;scrollbar-width:none;cursor:grab;max-width:100%}
+html body :is(.plans,.slots,#pageBody .grid)>*{flex:0 0 min(82%,320px)!important;scroll-snap-align:center}
+html body .meli-drop{left:8px!important;right:8px!important;width:auto!important;display:flex;gap:10px;overflow-x:auto!important;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;cursor:grab}
+html body .meli-drop[hidden]{display:none}
+html body .meli-drop>*{flex:0 0 auto!important;width:auto!important;white-space:nowrap;scroll-snap-align:start}
+html body .meli-drop .md-h{display:none}
+html body .nm-dragging{scroll-snap-type:none!important;cursor:grabbing;user-select:none}
+.cover:has([src*="book-"],[style*="book-"]) b{display:none}
+/* phones */
+@media(max-width:759px){
+ html body .plans .plan{font-size:15px!important}
+ html body section:not(#hero){padding-left:18px;padding-right:18px}
+ html body #hero{min-height:100vh!important;min-height:100svh!important;display:flex;align-items:flex-end!important;padding:0 20px calc(32px + env(safe-area-inset-bottom))!important}
+ html body #hero #heroPic{position:absolute;inset:0!important;left:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 20%!important;-webkit-mask-image:none!important;mask-image:none!important;filter:brightness(.95)!important}
+ html body #hero::before,html body #hero .flora{display:none!important}
+ html body #hero::after{left:0!important;background:linear-gradient(to top,#140a20f2 8%,#140a2099 35%,transparent 62%)!important}
+ html body #hero>div:not(.x){max-width:100%!important;width:100%;text-align:center}
+ html body #hero p{max-width:none;margin-inline:auto}
+}
+/* hero fills the screen below the header, button stays visible */
+@media(max-width:759px){html body #hero{min-height:calc(100vh - 116px)!important;min-height:calc(100svh - 116px)!important}html body #hero p{margin-block:6px 14px}html body #hero .rule{margin:4px 0 8px}}
+/* let the aurora show through page sections */
+html body :is(#homeView,#pageView,#authView,#membership,#stories){background:transparent!important}
