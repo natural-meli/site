@@ -607,142 +607,7 @@ const RANK_IX = { free: 0, premium: 1, vip: 2 },
     premium: { pill: "Premium", sub: "Full stories for Premium and VIP" },
     vip: { pill: "VIP Exclusive", sub: "Exclusive stories for VIP only" },
   },
-  STORIES = [
-    {
-      id: "s-midnight",
-      tier: "free",
-      ic: "key",
-      title: "Midnight Whispers",
-      tag: "Some desires are only spoken in the dark.",
-      teaser:
-        "The house was quiet except for the clock and her own pulse. At 11:58 his message lit the dark: four words, no punctuation. Are you still awake? She told herself to ignore it. Instead she turned the phone face-down on the pillow, smiled at the ceiling, and let the silence answer for her…",
-      rest: `
-
-He called instead of texting, which was so like him. His voice came low and unhurried, the way it did when he already knew her answer. “Tell me what you’re wearing,” he said, and she laughed, because it was such a cliché, and because her heart was doing something foolish anyway.
-
-“Your shirt,” she admitted. “The grey one you left here.”
-
-The line went quiet. She could hear him smiling. “Then I’m coming over,” he said. “Leave the porch light off.”
-
-She set the phone down and listened to the dark for the sound of his car, her whole body turned toward the door like a flower toward morning. Some desires are only ever spoken in the dark. Tonight, hers had finally found a voice.`,
-    },
-    {
-      id: "s-letters",
-      tier: "free",
-      ic: "letter",
-      title: "Letters to a Lover",
-      tag: "Words he never sent. Until now.",
-      teaser:
-        "Dear you, I have written this letter eleven times and burned ten of them. This is the one that survived, which means it is the one that is true. I am not good at saying what I feel across a table, so let me say it here, on paper, where my hands stay steady and my heart does not…",
-      rest: `
-
-I think about the way you tuck your hair behind your ear when you’re about to disagree with me. I think about the evening on the balcony when neither of us spoke for an hour and it felt like the most honest conversation we ever had. I think about your mouth more than I should admit in ink.
-
-If you are reading this, it means I was brave for exactly as long as it took to find a stamp. So here it is, plainly: I want you. Not for a night. Not for the thrill. I want the slow mornings and the late arguments and the way you look at me when you think I’m not watching.
-
-Come find me. I’ll leave the door unlocked and the kettle warm.
-
-Yours, always, and now finally in writing.`,
-    },
-    {
-      id: "s-mask",
-      tier: "premium",
-      ic: "mask",
-      title: "Behind the Mask",
-      tag: "He’s charming. Mysterious. And he wants you.",
-      teaser:
-        "The masquerade filled the old ballroom with candlelight and velvet. Everyone there was someone else for one night…",
-      rest: `
-
-Elena had chosen to be nobody at all: a plain black mask, a green dress, a glass of champagne she wasn’t drinking.
-
-He found her anyway. Gold mask, dark eyes, a voice like a held breath. “You’re the only one in this room who isn’t performing,” he said.
-
-“How would you know? I can’t see your face.”
-
-“I don’t need to see your face to know you’re lying about not wanting to dance.”
-
-She took his hand before she could think better of it. The waltz was slow, his palm warm at the small of her back, every turn bringing her a little closer than the music required. He never asked her name. He never offered his.
-
-At midnight the bells began to chime and he leaned in, lips almost at her ear. “When the mask comes off, I’ll still want you,” he murmured. “Will you still want me?”
-
-Elena didn’t answer. She simply reached up and, with trembling fingers, untied the ribbon of his mask.`,
-    },
-    {
-      id: "s-surrender",
-      tier: "premium",
-      ic: "flower",
-      title: "Slow Surrender",
-      tag: "He doesn’t rush. He seduces.",
-      teaser: "He never rushed. That was what undid her…",
-      rest: `
-
-Other men arrived like weather, loud and certain, wanting everything at once. Daniel arrived like evening: gradually, and then completely.
-
-It began with the smallest things. His fingertips brushing her wrist as he handed her a glass. His gaze lingering a heartbeat past polite. A low “Stay,” when she reached for her coat, not a request and not a command, just a door held open.
-
-She stayed.
-
-He took his time with the lamp, with the wine, with the buttons of her cuff, one patient inch at a time, as if she were a letter he meant to read slowly and savor line by line. Each pause asked a quiet question, and each time her breath answered yes.
-
-“Tell me when,” he whispered.
-
-She laughed, soft and shaky. “You’ve been making me wait all night.”
-
-“Good things,” he said against her skin, “are worth the wait.”
-
-And somewhere between one breath and the next, she stopped pretending she wanted to leave.`,
-    },
-    {
-      id: "s-touch",
-      tier: "vip",
-      ic: "heart",
-      title: "Touch of Temptation",
-      tag: "One touch. One night. No regrets.",
-      teaser: "One touch. That was the rule she set on the elevator ride up…",
-      rest: `
-
-One touch, one night, and then they would go back to being strangers who had shared a very good conversation at the hotel bar.
-
-His hand found her cheek at the door of the suite, thumb tracing the edge of her jaw. It was barely anything. It was everything.
-
-“That’s one,” he said, and his voice had gone rough.
-
-She stepped closer. “Then you’d better make it count.”
-
-The city glittered beyond the glass, forty floors of other people’s lives, and none of it mattered. His fingers slid into her hair; hers curled into his collar; the space between them, so carefully kept all evening, simply ceased to exist. Their kiss was unhurried at first, then not at all.
-
-Somewhere in the dark she lost count of the rules, and of the touches, and of every sensible reason she had ever given herself.
-
-In the morning there would be sunlight and consequences. Tonight there was only this, and she had never been less sorry for anything in her life.`,
-    },
-    {
-      id: "s-after",
-      tier: "vip",
-      ic: "moon",
-      title: "After Hours",
-      tag: "What happens after dark stays between us.",
-      teaser:
-        "The restaurant had emptied an hour ago, and Mara was still lingering over the last glass…",
-      rest: `
-
-Chairs upturned on tables, the kitchen humming its last, a bottle she’d claimed she didn’t want.
-
-“We’re closed,” Julian said from the doorway, though he made no move to send her away.
-
-“Then why are you still here?”
-
-He crossed the room slowly and took the seat across from her, sleeves rolled to the elbow, smelling of rosemary and smoke. For a long minute neither spoke. The city lights painted the window in gold and violet, and the moon hung low over the water as if it, too, were waiting to see what they’d do.
-
-“I’ve watched you every Friday for months,” he admitted. “I told myself it was the wine list that kept you coming back.”
-
-“And what do you tell yourself now?”
-
-He reached across the table and laced his fingers through hers. “That what happens after dark stays between us.”
-
-She turned off the last lamp herself.`,
-    },
-  ];
+  STORIES = [];
 (STORIES.forEach((e) => {
   e.body = e.teaser + e.rest;
 }),
@@ -784,19 +649,10 @@ function storyCard(e, t, a) {
    </div>`;
 }
 function storySection(e) {
-  const t = storyList(),
-    a = `<div class="stc stc-all sm"><button type="button" class="stc-hit" data-act="all" data-k="stories" aria-label="View all stories"></button><span class="stc-art">${I("book", 30)}</span><div class="stc-b"><h3>All stories</h3></div><div class="stc-f"><span class="stc-pill">${I("chev", 13)}View all</span></div></div>`;
-  return dshSec(
-    "book",
-    "Flirty book stories",
-    "Short, sensual stories to read &amp; feel.",
-    "stories",
-    t.length
-      ? `<div class="stsl" aria-label="Stories – swipe sideways">${t.map((s) => storyCard(s, e, !0)).join("")}${a}</div>`
-      : dshEmpty("No stories yet."),
-  );
+  return `<section class="dsh-sec"><div class="dsh-hd"><span class="dsh-hi">${I("book", 20)}</span><div><h2 data-nms="homeTitle">${esc(window.NM_SET?.homeTitle||"Flirty book stories")}</h2><p data-nms="homeSub">${esc(window.NM_SET?.homeSub||"Swipe to pick a category.")}</p></div><a class="dsh-all" href="stories.html">View all</a></div><div class="nmc-row">${nmCatCards(true)}</div></section>`;
 }
 function viewStories(e) {
+  return `<main class="dsh"><div class="wrap"><div class="nmc-grid">${nmCatCards(true)}</div></div></main>`;
   const t = storyList(),
     a = S.storyTier || "all",
     s = [
