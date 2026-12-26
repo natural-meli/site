@@ -441,6 +441,11 @@ const NM_CONTENT_ROUTES = [
   "/api/public/gallery",
 ];
 let NM_CT_AT = 0;
+const NM_NOFILE =
+  "data:image/svg+xml," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><rect width="16" height="9" fill="#2a1420"/></svg>',
+  );
 function nmMapContent(e) {
   const t = String(e.visibility || e.tier || e.access || "regular").toLowerCase(),
     a =
@@ -455,7 +460,7 @@ function nmMapContent(e) {
     n = String(e.type || e.content_type || "photo").toLowerCase() === "video" ? "video" : "photo",
     i = String(e.media_url || e.video_url || e.image_url || e.cover_image_url || "").trim(),
     o = String(e.thumbnail_url || e.cover_image_url || (n === "photo" ? i : "") || "").trim(),
-    r = n === "photo" ? i || o : o || i,
+    r = (n === "photo" ? i || o : o || i) || (e.locked ? NM_NOFILE : ""),
     l = String(e.body || e.description || "");
   return {
     id: "cms-media-" + e.id,
@@ -464,6 +469,7 @@ function nmMapContent(e) {
     body: l,
     thumb: r,
     tn: o || r,
+    srvLocked: !!e.locked && !i && !o,
     blur: "",
     video: n === "video" ? i : "",
     type: n,
@@ -509,7 +515,7 @@ async function nmLoadContent() {
               d.id != null &&
               !/^(draft|archived|inactive|hidden)$/i.test(String(d.status || "")) &&
               !(d.is_published === !1 || d.is_published === 0 || d.is_published === "0") &&
-              (d.media_url || d.thumbnail_url || d.cover_image_url || d.image_url || d.video_url),
+              (d.locked || d.media_url || d.thumbnail_url || d.cover_image_url || d.image_url || d.video_url),
           )
           .map(nmMapContent),
         l = window.NM_SRV_SIG || "",
@@ -761,12 +767,21 @@ function adCodeOf(e) {
   }
   return String(e.ad_code || "").trim();
 }
+/* Use the ad's own page only when it is on a different origin from the website: that keeps it away from sign-ins. */
+function adOwnPage(e) {
+  try {
+    const u = new URL(e.frame_url);
+    return /^https?:$/.test(u.protocol) && u.origin !== location.origin ? u.href : "";
+  } catch {
+    return "";
+  }
+}
 function adCard(e) {
   const t = adCodeOf(e);
   if (t) {
     e = Object.assign({}, e, { ad_code: t });
     const s = Math.min(900, Math.max(50, parseInt(e.ad_height, 10) || 250));
-    return `<div class="adslot" data-ad-id="${esc(e.id)}"><small class="adlbl">ADVERTISEMENT</small><iframe class="adframe" data-adframe="${esc(String(e.id).replace(/[^a-zA-Z0-9-]/g, ""))}" title="Advertisement" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms" style="height:${s}px" srcdoc="${esc(adFrameDoc(e))}"></iframe></div>`;
+    return `<div class="adslot" data-ad-id="${esc(e.id)}"><small class="adlbl">ADVERTISEMENT</small><iframe class="adframe" data-adframe="${esc(String(e.id).replace(/[^a-zA-Z0-9-]/g, ""))}" title="Advertisement" loading="lazy" ${adOwnPage(e) ? `referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-same-origin allow-top-navigation-by-user-activation" style="height:${s}px" src="${esc(adOwnPage(e))}"` : `referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms" style="height:${s}px" srcdoc="${esc(adFrameDoc(e))}"`}></iframe></div>`;
   }
   if (!e.image_url && !e.title) return "";
   const a = `<div class="adslot" data-ad-id="${esc(e.id)}"><small class="adlbl">SPONSORED</small>${e.image_url ? `<img decoding="async" src="${esc(e.image_url)}" alt="${esc(e.title || "Sponsored")}" loading="lazy" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:6px">` : ""}${e.title && !e.image_url ? `<div><b>${esc(e.title)}</b></div>` : ""}</div>`;

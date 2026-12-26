@@ -2180,7 +2180,7 @@ const PAGE_TITLES = {
   cloud9inside: "Cloud9",
 };
 function standaloneBar(e) {
-  return `<div class="sbar"><div class="wrap"><button type="button" class="btn line sm" data-act="pageback" aria-label="Go back">${I("back", 14)} Back</button><b class="sbt">${esc((S.page === "all" && S.list === "stories" ? "Stories" : PAGE_TITLES[S.page]) || "")}</b><button type="button" class="btn gold sm" data-go="home" aria-label="Go to dashboard">${I("home", 14)} Dashboard</button></div></div>`;
+  return `<div class="sbar"><div class="wrap"><button type="button" class="btn line sm" data-act="pageback" aria-label="Go back">${I("back", 14)} Back</button><b class="sbt">${esc((S.page === "all" && { stories: "Stories", photos: "Gallery", videos: "Videos" }[S.list]) || PAGE_TITLES[S.page] || "")}</b><button type="button" class="btn gold sm" data-go="home" aria-label="Go to dashboard">${I("home", 14)} Dashboard</button></div></div>`;
 }
 function topMember(e) {
   const t = RANKS[e.rank] || RANKS.free,
