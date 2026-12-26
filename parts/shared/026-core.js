@@ -731,7 +731,22 @@ async function nmLoadNotes() {
   ));
 const AD_SEEN = new Set();
 let adFlushT = 0;
+/* Use the ad server's page only if it really returns a web page; otherwise show the saved ad code. */
+function adLoadFrames() {
+  document.querySelectorAll("iframe.adframe[data-own]").forEach(async (f) => {
+    const url = f.getAttribute("data-own");
+    f.removeAttribute("data-own");
+    try {
+      const r = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(5000) });
+      if (r.ok && /text\/html/i.test(r.headers.get("content-type") || "")) return void (f.src = url);
+    } catch {}
+    f.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms");
+    f.setAttribute("referrerpolicy", "no-referrer");
+    f.srcdoc = f.getAttribute("data-fallback");
+  });
+}
 function adFlush() {
+  setTimeout(adLoadFrames, 0);
   (clearTimeout(adFlushT),
     (adFlushT = setTimeout(() => {
       $$("[data-ad-id]").forEach((e) => {
@@ -743,11 +758,9 @@ function adFlush() {
 function adFrameDoc(e) {
   const t = String(e.id).replace(/[^a-zA-Z0-9-]/g, "");
   return (
-    '<!doctype html><html><head><meta charset="utf-8"><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}body{display:flex;justify-content:center}</style></head><body>' +
+    '<!doctype html><html><head><meta charset="utf-8"><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}body{display:flow-root;text-align:center}body>*{margin-left:auto;margin-right:auto}img{max-width:100%;height:auto}</style></head><body>' +
     String(e.ad_code || "") +
-    '<script>(function(){function s(){var h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);try{parent.postMessage({nmAd:"' +
-    t +
-    '",h:h},"*")}catch(e){}}addEventListener("load",s);setTimeout(s,700);setTimeout(s,2500);setTimeout(s,6000);})();<\/script></body></html>'
+    '<script>(function(){function s(){var b=document.body,w=innerWidth,m;b.style.zoom=1;m=b.scrollWidth;if(w&&m>w)b.style.zoom=w/m;try{parent.postMessage({nmAd:"'+t+'",h:Math.ceil(b.getBoundingClientRect().height)},"*")}catch(e){}}addEventListener("load",s);addEventListener("resize",s);setTimeout(s,700);setTimeout(s,2500);setTimeout(s,6000);})();<\/script></body></html>'
   );
 }
 function adCodeOf(e) {
@@ -781,10 +794,10 @@ function adCard(e) {
   if (t) {
     e = Object.assign({}, e, { ad_code: t });
     const s = Math.min(900, Math.max(50, parseInt(e.ad_height, 10) || 250));
-    return `<div class="adslot" data-ad-id="${esc(e.id)}"><small class="adlbl">ADVERTISEMENT</small><iframe class="adframe" data-adframe="${esc(String(e.id).replace(/[^a-zA-Z0-9-]/g, ""))}" title="Advertisement" loading="lazy" ${adOwnPage(e) ? `referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-same-origin allow-top-navigation-by-user-activation" style="height:${s}px" src="${esc(adOwnPage(e))}"` : `referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms" style="height:${s}px" srcdoc="${esc(adFrameDoc(e))}"`}></iframe></div>`;
+    return `<div class="adslot" data-ad-id="${esc(e.id)}"><small class="adlbl">ADVERTISEMENT</small><iframe class="adframe" data-adframe="${esc(String(e.id).replace(/[^a-zA-Z0-9-]/g, ""))}" title="Advertisement" loading="lazy" ${adOwnPage(e) ? `referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-same-origin allow-top-navigation-by-user-activation" style="height:${s}px" data-own="${esc(adOwnPage(e))}" data-fallback="${esc(adFrameDoc(e))}"` : `referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms" style="height:${s}px" srcdoc="${esc(adFrameDoc(e))}"`}></iframe></div>`;
   }
   if (!e.image_url && !e.title) return "";
-  const a = `<div class="adslot" data-ad-id="${esc(e.id)}"><small class="adlbl">SPONSORED</small>${e.image_url ? `<img decoding="async" src="${esc(e.image_url)}" alt="${esc(e.title || "Sponsored")}" loading="lazy" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:6px">` : ""}${e.title && !e.image_url ? `<div><b>${esc(e.title)}</b></div>` : ""}</div>`;
+  const a = `<div class="adslot" data-ad-id="${esc(e.id)}"><small class="adlbl">SPONSORED</small>${e.image_url ? `<img decoding="async" src="${esc(e.image_url)}" alt="${esc(e.title || "Sponsored")}" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;margin-top:6px">` : ""}${e.title && !e.image_url ? `<div><b>${esc(e.title)}</b></div>` : ""}</div>`;
   return e.destination_url
     ? `<a href="${esc(e.destination_url)}" target="_blank" rel="noopener noreferrer sponsored" data-ad-click="${esc(e.id)}" style="display:block;text-decoration:none;color:inherit">${a}</a>`
     : a;

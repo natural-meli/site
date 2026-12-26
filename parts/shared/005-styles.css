@@ -451,10 +451,13 @@ html.nm-standalone main {
 .adspace {
   display: grid;
   gap: 12px;
-  margin: 14px 0;
-  max-width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 1000px;
+  margin: 14px auto;
 }
 .adslot {
+  min-width: 0;
   position: relative;
   border: 1px solid var(--line);
   background: color-mix(in srgb, var(--s1) 85%, transparent);
