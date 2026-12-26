@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager / Google tag -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NQJF5X2R"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NQJF5X2R');</script>
+<!-- End Google Tag Manager -->
 
 <script>window.nmBlocked=function(){try{if(localStorage.getItem('nm_age_blocked')==='yes')return true}catch(e){}try{if(sessionStorage.getItem('nm_age_blocked')==='yes')return true}catch(e){}return /(?:^|;\s*)nm_age_blocked=yes/.test(document.cookie)};window.nmBlock=function(){try{localStorage.setItem('nm_age_blocked','yes');localStorage.removeItem('nm_age_confirmed')}catch(e){}try{sessionStorage.setItem('nm_age_blocked','yes');sessionStorage.removeItem('nm_age_confirmed')}catch(e){}try{document.cookie='nm_age_blocked=yes; max-age=31536000; path=/; SameSite=Lax';document.cookie='nm_age_confirmed=; max-age=0; path=/'}catch(e){}};if(window.nmBlocked()&&!/exit(\.html)?$/.test(location.pathname)){location.replace('exit.html')}addEventListener('pageshow',function(e){if(e.persisted&&window.nmBlocked())location.replace('exit.html')});window.nmAgeOk=function(){if(window.nmBlocked())return false;try{if(localStorage.getItem('nm_age_confirmed')==='yes')return true}catch(e){}try{if(sessionStorage.getItem('nm_age_confirmed')==='yes')return true}catch(e){}return /(?:^|;\s*)nm_age_confirmed=yes/.test(document.cookie)};window.nmAgeSet=function(){if(window.nmBlocked())return;try{localStorage.setItem('nm_age_confirmed','yes')}catch(e){}try{sessionStorage.setItem('nm_age_confirmed','yes')}catch(e){}try{document.cookie='nm_age_confirmed=yes; max-age=31536000; path=/; SameSite=Lax'}catch(e){}};window.nmNext=function(){return"index.html"};window.nmGate=function(){if(window.nmAgeOk())return;var c=location.pathname.split('/').pop()||'index.html';location.replace('consent.html'+(/^consent/.test(c)?'':'?next='+encodeURIComponent(c+location.search)))};
 (function(){
@@ -24,6 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="sub.css?v=2"/>
 <link rel="stylesheet" href="gallery-lock.css"/>
+<link rel="stylesheet" href="gallery-videos.css?v=2"/>
 <style>
 .g-grid{columns:2;column-gap:12px;max-width:1100px;margin:0 auto;padding:0 14px}
 @media(min-width:720px){.g-grid{columns:3;column-gap:16px}}
@@ -52,6 +53,10 @@
 <script src="https://cdn.tailwindcss.com/3.4.17"></script><script>tailwind.config={corePlugins:{preflight:false}}</script><link rel="stylesheet" href="/ui.css?v=1"><script src="/ui.js?v=1" defer></script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQJF5X2R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <header class="sub-head"><div class="sub-head-in">
   <a class="sub-back" href="index.html">&larr; Home</a>
   <a class="sub-brand" href="index.html" aria-label="Natural MELI home"><svg viewBox="0 0 64 72" fill="none" aria-hidden="true"><path d="M32 3 59 19v34L32 69 5 53V19L32 3Z" stroke="currentColor" stroke-width="3.5"/><path d="M32 13 50 24v24L32 59 14 48V24l18-11Z" stroke="currentColor" stroke-width="2.4" opacity=".75"/></svg><b>MELI</b></a>
@@ -67,8 +72,10 @@
     <p id="gDesc">A glimpse into the photo collections.</p>
     <div class="orn" aria-hidden="true">&#10022; &#10084; &#10022;</div>
   </section>
-  <p class="g-note" style="margin-top:26px">Tap a photo to view &middot; locked photos need a plan</p>
-  <div class="g-grid" id="gGrid"></div>
+  <div class="gx" style="margin-top:18px">
+    <div class="gx-tabs" id="gTabs" role="group" aria-label="Filter photos"><button type="button" class="gx-tab on" data-f="all">All</button><button type="button" class="gx-tab" data-f="premium">Premium</button><button type="button" class="gx-tab" data-f="vip">VIP</button><button type="button" class="gx-tab" data-f="regular">Free</button></div>
+    <div class="gx-grid" id="gGrid"></div>
+  </div>
   <div class="cta">
     <h2>See the full collections</h2>
     <p>Members unlock every set, plus new photos as they are added.</p>
@@ -97,22 +104,35 @@ function draw(list){
   items=(list||[]).filter(function(x){return x&&x.visible!==false&&safe(x.image||x);}).map(function(x){return{src:safe(x.image||x),thumb:safe(x.thumb||x.preview),cap:String(x.caption||''),tier:NM_GATE.tierOf(x)};});
   if(!items.length)items=FALLBACK.map(function(x){return{src:x.image,thumb:x.thumb,cap:'',tier:NM_GATE.tierOf(x)};});
   var seen={};items=items.filter(function(x){return seen[x.src]?false:(seen[x.src]=true);});
-  var frag=document.createDocumentFragment();
+  render();
+}
+var filter='all';
+var SVG={lock:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  open:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></svg>'};
+var NAMES={regular:['Free','Free Preview','free'],premium:['Premium','Premium Photo','premium'],vip:['VIP','VIP Exclusive','vip']};
+function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html)n.innerHTML=html;return n;}
+function render(){
+  var frag=document.createDocumentFragment(),shown=0;
   items.forEach(function(it,i){
-    var b=document.createElement('button');b.type='button';b.className='g-tile';b.setAttribute('aria-label',it.cap||'Open photo '+(i+1));
-    var im=new Image();im.src=it.thumb||it.src;im.alt=it.cap||'';im.decoding='async';
-    if(i<4){im.fetchPriority='high';}else{im.loading='lazy';}
-    b.appendChild(im);
-    if(it.cap){var s=document.createElement('span');s.className='g-cap';s.textContent=it.cap;b.appendChild(s);}
-    NM_GATE.decorate(b,it.tier,false);
-    b.addEventListener('click',function(){
-      if(NM_GATE.locked(it.tier)){NM_GATE.prompt(it.tier);return;}   /* locked: ask them to subscribe instead of opening the photo */
-      open(i);
-    });
-    frag.appendChild(b);
+    if(filter!=='all'&&it.tier!==filter)return;
+    var locked=NM_GATE.locked(it.tier),n=NAMES[it.tier]||NAMES.regular,title=it.cap||n[0]+' collection';
+    var card=el('article','gx-card'+(locked?' gx-lk':'')),b=el('button','gx-hit');b.type='button';b.setAttribute('aria-label',title+(locked?', '+n[0]+' members only':''));
+    var box=el('span','gx-img'),im=new Image();im.alt='';im.decoding='async';if(shown>=3)im.loading='lazy';im.src=it.thumb||it.src;box.appendChild(im);
+    box.appendChild(el('span','gx-badge '+n[2],n[0]));
+    if(locked)box.appendChild(el('span','gx-pill','<i>'+SVG.lock+'</i>'+(it.tier==='vip'?'VIP Exclusive':'Premium Content')));
+    var foot=el('span','gx-foot'),txt=el('span','gx-txt'),h=el('b'),k=el('small');h.textContent=title;k.textContent=n[1];txt.appendChild(h);txt.appendChild(k);
+    foot.appendChild(txt);foot.appendChild(el('span','gx-round',locked?SVG.lock:SVG.open));
+    b.appendChild(box);b.appendChild(foot);card.appendChild(b);
+    b.addEventListener('click',function(){if(NM_GATE.locked(it.tier)){NM_GATE.prompt(it.tier);return;}open(i);});
+    frag.appendChild(card);shown++;
   });
+  if(!shown)frag.appendChild(el('div','gx-empty','No photos in this collection yet.'));
   grid.innerHTML='';grid.appendChild(frag);
 }
+document.getElementById('gTabs').addEventListener('click',function(e){
+  var t=e.target.closest('[data-f]');if(!t)return;filter=t.getAttribute('data-f');
+  [].forEach.call(this.children,function(x){x.classList.toggle('on',x===t);});render();
+});
 function applyData(d){
   window.NM_MEMBER_TIER=(d&&d.viewer)||'';
   var g=d&&d.gallery;if(!g)return;

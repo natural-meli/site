@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager / Google tag -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NQJF5X2R"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NQJF5X2R');</script>
+<!-- End Google Tag Manager -->
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -345,6 +345,10 @@ td select{width:auto;padding:6px 10px;font-size:13px}
 </style>
 <link rel="icon" href="/images/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/images/icon-favicon-96.png"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png"></head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQJF5X2R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <!-- ===== Login ===== -->
 <div id="login">
@@ -640,6 +644,9 @@ async function loadAdStats(rows) {
 }
 const AD_SANDBOX = 'allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms';
 function adPreview(r) {
+  const today = new Date().toISOString().slice(0, 10), live = r.status === 'active' && !(r.start_date && String(r.start_date).slice(0, 10) > today) && !(r.end_date && String(r.end_date).slice(0, 10) < today);
+  // A live ad is previewed from the same page the website uses.
+  if (r.ad_code && live && new URL(API).origin !== location.origin) return `<iframe sandbox="${AD_SANDBOX} allow-same-origin" title="Ad preview" style="width:100%;height:${Math.min(900, Math.max(60, Number(r.ad_height) || 250))}px;border:1px dashed var(--line,#999);border-radius:10px;background:#fff" src="${esc(API + '/api/ads/' + encodeURIComponent(r.id) + '/frame')}"></iframe>`;
   if (r.ad_code) return `<iframe sandbox="${AD_SANDBOX}" referrerpolicy="no-referrer" title="Ad preview" style="width:100%;height:${Math.min(900, Math.max(60, Number(r.ad_height) || 250))}px;border:1px dashed var(--line,#999);border-radius:10px;background:#fff" srcdoc="${esc('<!doctype html><meta charset="utf-8"><body style="margin:0;display:flex;justify-content:center">' + r.ad_code)}"></iframe>`;
   if (r.image_url) return `<img src="${esc(r.image_url)}" alt="" style="max-width:100%;border-radius:10px">`;
   return '<p class="mut">This ad has no code or banner image yet.</p>';
@@ -865,11 +872,11 @@ const views = {};
 views['ebook-workshop'] = () => {
   const workshopUrl = 'ebook-workshop.html';
   return head('E-book Workshop', 'Write, edit and organize your ebook manuscripts from the CMS.', 
-    `<a class="btn ghost" href="${workshopUrl}" target="_blank" rel="noopener">Open in new tab ↗</a>`) +
+    `<a class="btn ghost" href="${workshopUrl}" target="_blank" rel="opener">Open in new tab ↗</a>`) +
     `<section class="card" style="padding:0;overflow:hidden">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)">
         <div><b>E-book Workshop</b><div class="mut sm">Embedded editorial workspace</div></div>
-        <a class="btn ghost sm" href="${workshopUrl}" target="_blank" rel="noopener">Open separately ↗</a>
+        <a class="btn ghost sm" href="${workshopUrl}" target="_blank" rel="opener">Open separately ↗</a>
       </div>
       <iframe title="E-book Workshop" src="${workshopUrl}" loading="lazy"
         style="display:block;width:100%;height:calc(100dvh - 230px);min-height:620px;border:0;background:#150b30"></iframe>
@@ -1202,6 +1209,8 @@ document.getElementById('view').addEventListener('scroll', () => { if (!authed |
 window.addEventListener('pagehide', () => { if (authed) saveSession(); });
 function checkIdle() { if (authed && Date.now() - lastActive > IDLE_MINUTES * 60000) signOut('Signed out after ' + IDLE_MINUTES + ' minutes of inactivity.'); }
 setInterval(checkIdle, 5000);
+/* Activity inside the E-book Workshop (embedded or in its own tab) keeps this session alive. */
+try { new BroadcastChannel('nm-cms').onmessage = () => { if (authed) { lastActive = Date.now(); saveSession(); } }; } catch (e) {}
 document.addEventListener('visibilitychange', checkIdle);
 
 /* Restore the session after a refresh (if still within the idle limit and the server accepts the token) */
