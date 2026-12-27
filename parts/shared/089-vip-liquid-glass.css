@@ -1,9 +1,0 @@
-@keyframes nmSheen {
-  0%,
-  55% {
-    background-position: 120% 0;
-  }
-  to {
-    background-position: -60% 0;
-  }
-}

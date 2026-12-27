@@ -1,4 +1,0 @@
-#gate .nmc-btn{border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px #ffffff73,inset 0 -2px #00000047,0 8px 18px #0006;text-shadow:0 1px 1px rgba(0,0,0,.35);touch-action:manipulation}
-#gate .nmc-btn:active,#gate .nmc-leave:active{transform:translateY(2px);box-shadow:inset 0 3px 8px #00000080}
-#gate .nmc-leave{background:linear-gradient(180deg,#ffffff1a,#ffffff05);box-shadow:inset 0 1px #ffffff2e,0 4px 10px #0000004d;touch-action:manipulation}
-html:not(#x):not(#y):not(#z) main.auth-solo>.authbox.login-card{--tx:#FFF4EE;--mu:#D9C9C1;color:#fff4ee;background:linear-gradient(150deg,#261412a8,#0c0707cc)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 22px 60px #0000008c,inset 0 1px #ffffff4d!important;-webkit-backdrop-filter:blur(24px) saturate(160%)!important;backdrop-filter:blur(24px) saturate(160%)!important}

@@ -1,7 +1,0 @@
-html:not(#x):not(#y):not(#z)
-  :is(.h-sec h2, .authbox h2, .rank-hero h2, .c9-hero h1, .room-detail h2) {
-  background: none !important;
-  -webkit-text-fill-color: currentColor !important;
-  color: var(--tx) !important;
-  filter: none !important;
-}
