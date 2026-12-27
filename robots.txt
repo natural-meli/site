@@ -1,5 +1,5 @@
 User-agent: *
 Disallow: /cms.html
-Disallow: /app.html
+Disallow: /cms-site.js
 Disallow: /ebook-workshop.html
 Disallow: /live/
