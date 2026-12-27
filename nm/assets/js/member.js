@@ -87,7 +87,7 @@ shelf.books.forEach(function(b){var a=el('article'),im=el('img'),soon=b.status!=
 im.src=b.cover||shelf.settings.defaultCover||'';im.alt='';im.loading='lazy';
 var go=btn(soon?'Coming soon':locked?'Unlock with '+b.tier:'Read',function(){window.nmRead(b)});go.disabled=soon;
 a.append(im,el('h3','',b.title),el('p','',b.hook||''),go);list.append(a)})}
-fetch(API+'/api/books',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j.books)return;shelf=j;books();
+fetch(API+'/api/books',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!j.books)return;shelf=j;books();var dup=document.getElementById('stories-c');if(dup&&j.books.length)dup.classList.add('nm-dup');
 window.nmAlbums(function(D){if(!(j.categories||[]).length)return;D.stories=j.categories.map(function(cat){
 var items=j.books.filter(function(b){return b.status==='published'&&(b.cats||[]).indexOf(cat.id)>-1}).map(function(b){return{id:b.id,title:b.title,tier:b.tier,cover:b.cover}});
 return{name:cat.name,tier:RANK[cat.tier]?cat.tier:'Regular',cover:cat.cover,items:items}})})}).catch(function(){});
@@ -99,14 +99,15 @@ var n=++asked;
 get('/api/content?limit=100').then(function(j){if(n!==asked)return;window.nmAlbums(function(D,mk){
 ['photos','videos'].forEach(function(kind){
 D[kind]=D[kind].filter(function(a){return !a.extra});
-D[kind].forEach(function(a){if(!a.base)a.base=a.items.slice();a.items=a.base.slice();a.cover=''});
+D[kind].forEach(function(a){if(!a.base)a.base=a.items.slice();a.base=[];a.items=[];a.cover=''});
 (j.items||[]).forEach(function(p){
 if((/video/i.test(p.content_type)?'videos':'photos')!==kind||p.locked||!p.media_url)return;
 var v=String(p.visibility||'public').toLowerCase(),tier=v==='vip'||v==='vvip'?'VIP':v==='premium'||v==='subscribers'?'Premium':'Regular';
 var cat=String(p.category||'').trim().toLowerCase(),a=D[kind].filter(function(x){return x.name.toLowerCase()===cat})[0];
 if(!a){var name=p.category||('Latest '+(kind==='videos'?'Videos':'Photos'));a=D[kind].filter(function(x){return x.extra&&x.name===name&&x.tier===tier})[0];
 if(!a){a={name:name,tier:tier,items:[],base:[],extra:true};D[kind].unshift(a)}}
-a.items.unshift(p.media_url);if(p.thumbnail_url)a.cover=p.thumbnail_url})})})}).catch(function(){})}
+a.items.unshift(p.media_url);if(p.thumbnail_url)a.cover=p.thumbnail_url});
+D[kind]=D[kind].filter(function(a){return a.items.length});var sec=document.getElementById(kind==='photos'?'gallery-c':'videos-c');if(sec)sec.hidden=!D[kind].length})})}).catch(function(){})}
 if(window.nmApi)media();
 
 /* ---------- wallet ---------- */
@@ -144,7 +145,7 @@ var plans=(r[0].plans||[]).filter(function(p){return Number(p.price)>0}),packs=r
 ['premium','vip'].forEach(function(k){var m=plans.filter(function(p){return p.name.toLowerCase().indexOf(k)>-1}).sort(function(a,b){return a.price-b.price})[0];if(m)price[k]=money(m)});
 var root=document.getElementById('root');if(root){prices();new MutationObserver(prices).observe(root,{childList:true,subtree:true,characterData:true})}
 if(!list)return;list.textContent='';
-plans.concat(packs).forEach(function(x,k){var a=el('article');a.append(el('h3','',x.name),el('p','',money(x)),btn('Buy',function(){window.nmCheckout(x.name,k>=plans.length)}));list.append(a)});
+packs.forEach(function(x){var a=el('article');a.append(el('h3','',x.name),el('p','',money(x)),btn('Buy',function(){window.nmCheckout(x.name,true)}));list.append(a)});
 sec.hidden=!list.children.length}).catch(function(){});
 document.addEventListener('click',function(e){var b=e.target.closest('#root button');if(!b)return;var t=b.textContent.trim().toUpperCase();
 var name=t==='SUBSCRIBE NOW'?'Premium':t==='BECOME VIP'?'VIP':t==='START FREE'?'':null;if(name===null)return;
