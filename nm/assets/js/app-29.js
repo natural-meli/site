@@ -16,6 +16,7 @@ var R=[
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function tokens(){return +get('nmTokens')||0}
 function paintT(){document.querySelectorAll('.tk').forEach(function(t){t.textContent=tokens()+' tokens'})}
+window.nmRoomCovers=COVER;window.nmRoomDefaults=Object.assign({},COVER);
 var sec=el('section','col');sec.id='rooms-c';sec.innerHTML='<div class="w"><div class="top"><h2>Rooms</h2></div><p class="hint">Swipe or drag to explore the rooms</p><div class="doors"></div><div class="dots" aria-hidden="true"></div></div>';
 document.getElementById('videos-c').after(sec);
 var track=sec.querySelector('.doors'),dots=sec.querySelector('.dots'),sx=null,sl=0,moved=false;
@@ -28,7 +29,7 @@ addEventListener('pointerup',function(){sx=null;track.classList.remove('drag')})
 track.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
 function doors(){R.forEach(function(r){if(r.u)r.u.innerHTML=lock(HAVE>=r.need)+(r.need===1?'Public':TIER[r.need])})}
 var room=el('div');room.id='room';room.hidden=true;document.body.appendChild(room);
-R.forEach(function(r){r.need=NEED[r.id];r.c=COL[r.need];var b=el('button','door');b.type='button';b.style.setProperty('--c',r.c);var im=el('img');im.src=COVER[r.id];im.alt='';im.draggable=false;var u=el('u');r.u=u;var t=el('span');t.append(el('b','notranslate',r.n),el('small','',r.s));b.append(im,u,t);b.onclick=function(){if(get('nmSession')!=='1')return window.nmAuth('login');open(r)};sec.querySelector('.doors').appendChild(b)});
+R.forEach(function(r){r.need=NEED[r.id];r.c=COL[r.need];var b=el('button','door');b.type='button';b.dataset.room=r.id;b.style.setProperty('--c',r.c);var im=el('img');im.src=COVER[r.id];im.alt='';im.draggable=false;var u=el('u');r.u=u;var t=el('span');t.append(el('b','notranslate',r.n),el('small','',r.s));b.append(im,u,t);b.onclick=function(){if(get('nmSession')!=='1')return window.nmAuth('login');open(r)};sec.querySelector('.doors').appendChild(b)});
 function open(r){
 room.style.setProperty('--c',r.c);delete room.dataset.room;room.innerHTML='';room.hidden=false;
 var h=el('header'),back=el('button','','\u2039'),t=el('div');back.setAttribute('aria-label','Back to rooms');back.onclick=function(){room.hidden=true;};

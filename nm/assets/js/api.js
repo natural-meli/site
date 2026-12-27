@@ -58,20 +58,11 @@ var box=document.createElement('div');box.className='nmfab';
 [['✉','Messages',function(){window.nmMessages()}],['🔔','Notifications',function(){window.nmNotifications()}]].forEach(function(a){var b=document.createElement('button');b.type='button';b.textContent=a[0];b.setAttribute('aria-label','Member '+a[1]);b.onclick=a[2];box.appendChild(b)});
 document.body.appendChild(box);
 })();
-/* CMS content: plan access, gallery pictures and ads */
+/* CMS adverts */
 (function(){
-var BASE='https://api.melinatural.com',rank=1,pics=[];
+var BASE='https://api.melinatural.com';
 function get(p){return fetch(BASE+p,{cache:'no-store'}).then(function(r){return r.json()})}
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
-var sec=el('section','col'),w=el('div','w'),hd=el('div','hd'),row=el('div','row bk');sec.id='cms-gallery';sec.hidden=true;hd.appendChild(el('h2','','Latest pictures'));w.append(hd,row);sec.appendChild(w);
-var at=document.getElementById('gallery-c');if(at)at.before(sec);
-var need={Regular:1,Premium:2,VIP:3};
-function draw(){row.textContent='';pics.forEach(function(x){var tier=need[x.tier]?x.tier:'VIP',a=el('article'),open=!!window.nmToken&&rank>=need[tier],b=el('button','',open?'View':window.nmToken?'Unlock with '+tier:'Sign up to view');b.type='button';
-if(open||tier==='Regular'){var i=el('img');i.src=x.image;i.alt=x.caption||'';i.loading='lazy';a.appendChild(i)}
-a.append(el('p','',(x.caption||'Picture')+' · '+tier),b);
-b.onclick=function(){if(!window.nmToken)return window.nmAuth('signup');if(!open)return window.nmGo('plans');var d=el('dialog','nmd'),c=el('button','','Close'),i=el('img');c.onclick=function(){d.remove()};i.src=x.image;i.alt=x.caption||'';i.style.width='100%';d.append(c,i);document.body.appendChild(d);d.showModal()};row.appendChild(a)});sec.hidden=!pics.length}
-addEventListener('nmplan',function(){rank=window.nmRank;draw()});
-get('/api/public/site-content').then(function(j){var c=j.content||j.data||j.sections||j;pics=((c.gallery&&c.gallery.images)||[]).filter(function(x){return x.image&&x.visible!==false});draw()}).catch(function(){});
+function el(t){return document.createElement(t)}
 var AD={top:['top','homepage_top','dashboard_top'],afterHero:['afterHero','homepage_after_hero','dashboard_mid'],middle:['middle','homepage_middle','content'],bottom:['bottom','homepage_bottom','footer']};
 addEventListener('message',function(e){var d=e.data;if(e.origin!==BASE||!d||!d.nmHomeAd)return;var h=parseInt(d.h,10);if(!(h>0))return;document.querySelectorAll('[data-ad-slot] iframe').forEach(function(f){if(f.contentWindow===e.source)f.style.height=Math.min(h,1200)+'px'})});
 get('/api/ads').then(function(j){document.querySelectorAll('[data-ad-slot]').forEach(function(s){var list=(j.items||[]).filter(function(a){return (AD[s.dataset.adSlot]||[]).indexOf(a.placement)>-1});if(!list.length){s.hidden=true;return}s.textContent='';

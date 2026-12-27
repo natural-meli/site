@@ -16,7 +16,9 @@ peek.querySelector('span').textContent=list.length?list[0].n+': '+list[0].t:'No 
 new MutationObserver(sync).observe(msgs,{childList:true});
 new MutationObserver(sync).observe(r.querySelector('.now-t'),{childList:true});
 function place(){var h=nm.offsetHeight;r.style.setProperty('--nmh',h+'px');r.style.setProperty('--cbt',h+pin.offsetHeight+'px');
-if(chat.classList.contains('open')){var v=window.visualViewport;chat.style.top=Math.max(0,pin.getBoundingClientRect().bottom)+'px';chat.style.bottom=(v?Math.max(0,innerHeight-v.height-v.offsetTop):0)+'px'}}
+if(chat.classList.contains('open')){var v=window.visualViewport;var t=pin.getBoundingClientRect().bottom;
+if(innerWidth>=900)t=Math.min(t,innerHeight-420);
+chat.style.top=Math.max(0,t)+'px';chat.style.bottom=(v?Math.max(0,innerHeight-v.height-v.offsetTop):0)+'px'}}
 function toggle(on){if(on===chat.classList.contains('open'))return;chat.classList.toggle('open',on);document.documentElement.style.overflow=on?'hidden':'';peek.firstChild.setAttribute('aria-expanded',on);place()}
 peek.onclick=function(){toggle(true)};
 chat.querySelector('.x').onclick=function(){toggle(false)};
