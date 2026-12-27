@@ -1,10 +1,10 @@
 
 (function(){
 /* Replace this wording with your own, and add your social page links. */
-var TEXT={Terms:'Natural Meli is for adults aged 18 and over. Your account is for your own use. Please do not copy, record or share content from this site.',
+var TEXT=window.nmText={Terms:'Natural Meli is for adults aged 18 and over. Your account is for your own use. Please do not copy, record or share content from this site.',
 Privacy:'The details you give when you sign up are used for your account. Please do not share your password with anyone.',
 About:'Natural Meli is a private home for exclusive intimate content, sensual stories and adult drama series.'};
-var LINKS={Telegram:'https://t.me/+w0ImB4T7uUJjNDg6',Instagram:'',Facebook:'',TikTok:'',LinkedIn:''};
+var LINKS=window.nmLinks={Telegram:'https://t.me/+w0ImB4T7uUJjNDg6',Instagram:'',Facebook:'',TikTok:'',LinkedIn:''};
 var box=document.getElementById('nm-info');
 box.addEventListener('click',function(e){if(e.target===box||e.target.closest('button'))box.hidden=true});
 document.addEventListener('click',function(e){

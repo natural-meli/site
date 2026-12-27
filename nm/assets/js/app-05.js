@@ -66,6 +66,16 @@ function night(k){return Date.UTC(2026,11,29,20,0)+(Math.floor(k/3)*7+[0,2,5][k%
 var PLAN={1:'Open to everyone',2:'Premium and VIP',3:'VIP only'};
 var ALL=[];DRAMAS.forEach(function(d){d.eps.forEach(function(x,i){var at=new Date(night(i)+d.slot*36e5);ALL.push({drama:d.title,d:d,n:i+1,name:x[0],text:x[1],title:d.title+', Episode '+(i+1),src:d.videos[i]||'',at:at,need:d.need,who:PLAN[d.need]})})});
 ALL.sort(function(a,b){return a.at-b.at});window.nmALL=ALL;
+/* TV text, episodes and adverts saved in the CMS (setting newsite_extra) replace the defaults above. */
+window.nmSetTv=function(d){
+var swap={};(d.dramas||[]).forEach(function(n,i){var s=DRAMAS[i];if(!s)return;['tag','hook','about'].forEach(function(k){if(n[k]&&n[k]!==s[k]){swap[s[k]]=n[k];s[k]=n[k]}});
+if(n.eps&&n.eps.length){s.eps=n.eps.map(function(e){return[e[0],e[1]||'']});s.videos=n.eps.map(function(e){return e[2]||''})}});
+NIGHTS=Math.max.apply(null,DRAMAS.map(function(x){return x.eps.length}));ALL.length=0;
+DRAMAS.forEach(function(s){s.eps.forEach(function(x,i){var at=new Date(night(i)+s.slot*36e5);ALL.push({drama:s.title,d:s,n:i+1,name:x[0],text:x[1],title:s.title+', Episode '+(i+1),src:s.videos[i]||'',at:at,need:s.need,who:PLAN[s.need]})})});
+ALL.sort(function(a,b){return a.at-b.at});
+if(d.adverts&&d.adverts.length){ADS.length=0;d.adverts.forEach(function(a){ADS.push(a)})}
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),t;while((t=w.nextNode())){var k=t.nodeValue.trim();if(Object.prototype.hasOwnProperty.call(swap,k))t.nodeValue=t.nodeValue.replace(k,function(){return swap[k]})}
+shown='';lastKey=''};
 /* NATURAL MELI TV. A TV night in GMT: 19:30 live with banner and adverts, 20:00 Golden Hour,
    20:30 break, 21:00 After Dark, 21:30 break, 22:00 Panties on the Floor,
    22:30 next-night preview, 22:40 off air. Viewers see their own local time. */
