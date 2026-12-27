@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>TV, Links & Legal</title>
+<style>body{margin:0;padding:14px;font:15px system-ui;background:#140821;color:#fff}label{display:block;margin:10px 0 4px}input,textarea{width:100%;box-sizing:border-box;padding:9px;font:inherit}textarea{min-height:90px}button{padding:12px 20px;font:inherit;margin-top:14px}h2{margin:22px 0 4px}</style></head><body>
+<p id="msg" role="status">Connecting…</p><div id="f"></div><button id="save" hidden>Save changes</button>
+<iframe id="site" hidden></iframe>
+<script>
+(function(){
+var API='https://api.melinatural.com',token='',F={};
+function $(i){return document.getElementById(i)}
+function say(t){$('msg').textContent=t}
+function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;$('f').appendChild(e);return e}
+function field(id,label,val,big){el('label',label).htmlFor=id;var i=el(big?'textarea':'input');i.id=id;i.value=val||'';F[id]=i;return i}
+function val(id){return F[id].value.trim()}
+function build(w){
+var links=w.nmLinks,text=w.nmText,shows=w.nmShows;
+el('h2','Social links');Object.keys(links).forEach(function(k){field('l'+k,k+' (https://…)',links[k])});
+el('h2','Terms, privacy, about');Object.keys(text).forEach(function(k){field('t'+k,k,text[k],1)});
+shows.forEach(function(s,i){el('h2',s.title);field('g'+i,'Tag line',s.tag);field('h'+i,'Hook',s.hook);field('a'+i,'About',s.about,1);
+field('e'+i,'Episodes, one per line: name | description | video link',s.eps.map(function(e,n){return[e[0],e[1],s.videos[n]||''].join(' | ')}).join('\n'),1).style.minHeight='220px'});
+el('h2','TV adverts');field('ads','One per line: words | picture link (leave empty to keep the standard ones)',(w.nmSaved.adverts||[]).map(function(a){return a.text+' | '+(a.img||'')}).join('\n'),1);
+$('save').hidden=false;say('');
+$('save').onclick=function(){
+var d={links:{},text:{},dramas:[],adverts:[]};
+Object.keys(links).forEach(function(k){d.links[k]=val('l'+k)});
+Object.keys(text).forEach(function(k){d.text[k]=val('t'+k)});
+shows.forEach(function(s,i){d.dramas.push({tag:val('g'+i),hook:val('h'+i),about:val('a'+i),eps:val('e'+i).split('\n').filter(function(x){return x.trim()}).map(function(x){return x.split('|').map(function(p){return p.trim()})})})});
+d.adverts=val('ads').split('\n').filter(function(x){return x.trim()}).map(function(x){var p=x.split('|');return{text:p[0].trim(),img:(p[1]||'').trim()}});
+say('Saving…');
+fetch(API+'/api/admin/settings',{method:'PUT',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({settings:[{key:'newsite_extra',value:JSON.stringify(d),group:'site'}]})})
+.then(function(r){return r.json().then(function(j){if(!r.ok||j.success===false)throw new Error(j.message||'Could not save.');say('Saved. Reload the site to see it.');scrollTo(0,0)})}).catch(function(x){say(x.message);scrollTo(0,0)})}}
+/* Read what the site shows now, so the boxes start with the current words. */
+function load(){$('site').onload=function(){var w=$('site').contentWindow,n=0,t=setInterval(function(){
+if(w.nmExtraLoaded){clearInterval(t);fetch(API+'/api/settings',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){try{w.nmSaved=JSON.parse(j.settings.newsite_extra||'{}')}catch(e){w.nmSaved={}}build(w)})}
+else if(++n>60){clearInterval(t);say('Could not load the site content. Reload and try again.')}},250)};$('site').src='index.html'}
+addEventListener('message',function(e){if(e.origin!==location.origin||e.source!==parent||!e.data||e.data.type!=='NM_DRAMA_AUTH'||token)return;token=e.data.token;load()});
+if(parent!==window)parent.postMessage({type:'NM_DRAMA_AUTH_REQUEST'},location.origin);else say('Open this from the CMS menu.');
+})();
+</script></body></html>
