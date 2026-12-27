@@ -7,10 +7,9 @@
 .nmd::backdrop{background:#000c}.nmd>button:first-child{float:right}.nmd input{display:block;width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px}
 #f-login .nmf{background:none;border:0;color:#e8c28a;cursor:pointer;margin-top:10px}
 .nml{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:24px 16px 96px}.nml button{background:none;border:0;color:#c4b5fd;text-decoration:underline;padding:8px;cursor:pointer}.nmx{text-align:center;color:#fff}.nmx button{padding:12px 24px;border-radius:99px;border:0;background:#5b1f8a;color:#fff}.nmg{display:block;width:100%;margin-top:10px;padding:11px;border-radius:99px;border:1px solid #a855f7;background:#fff;color:#1a0e22;cursor:pointer}
-#nm button[aria-label="Messages"],#nm button[aria-label="Notifications"]{display:inline-flex!important;visibility:visible!important;align-items:center;justify-content:center}
-.nmfab{display:none;position:fixed;right:12px;bottom:80px;z-index:80;gap:8px}body.member .nmfab{display:flex}.nmfab button{width:48px;height:48px;border-radius:50%;border:1px solid #a855f7;background:#140821;color:#fff;font-size:20px}
+#nm button[aria-label="Messages"],#nm button[aria-label="Notifications"]{display:none}body.member #nm button[aria-label="Messages"],body.member #nm button[aria-label="Notifications"]{display:inline-flex;align-items:center;justify-content:center}
+.nmfab{display:none;position:fixed;right:12px;bottom:80px;z-index:80;gap:8px}body.member:not([data-page=home]):not([data-page=lives]) .nmfab{display:flex}.nmfab button{width:48px;height:48px;border-radius:50%;border:1px solid #a855f7;background:#140821;color:#fff;font-size:20px}
 
 body:has(#room:not([hidden])) #nm-get-app,body:has(#acct:not([hidden])) #nm-get-app{display:none}
 
-body[data-page=home] #stories-c.nm-dup{display:none}
-#buy-c[hidden],#photos-c[hidden],#gallery-c[hidden],#videos-c[hidden]{display:none!important}
+#photos-c[hidden],#gallery-c[hidden],#videos-c[hidden]{display:none!important}

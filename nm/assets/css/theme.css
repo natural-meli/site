@@ -2784,3 +2784,27 @@ html.day body #rooms-c{background:radial-gradient(60% 45% at 8% 4%,#c9a8ff55,tra
 #room[data-room=vault] .rule{text-align:left;padding:4px 16px}
 #room[data-room=vault] .foot{padding-bottom:10px}
 #room[data-room=vault] .log{flex-basis:90px}
+
+/* desktop TV: as wide as possible while the whole screen stays in view */
+@media(min-width:900px) and (min-height:450px){
+body[data-page=lives] #live-c{max-width:min(100vw - 40px,(100vh - var(--nmh,61px) - 52px)*16/9)}
+body[data-page=lives] #live-c .pin,body[data-page=lives] #peek{position:static!important}
+body[data-page=lives] #dbar{max-width:min(100vw - 40px,(100vh - var(--nmh,61px) - 52px)*16/9)}
+}
+@media(min-width:900px){#live-c .screen video{object-fit:contain}}
+#live-c .screen:fullscreen video{object-fit:contain}
+
+/* rooms: wide, low cards in a swipe / drag row */
+#rooms-c .doors{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;cursor:grab;padding:8px 2px 16px}
+#rooms-c .doors.drag{cursor:grabbing;scroll-snap-type:none}
+#rooms-c .dots{display:flex}
+#rooms-c .door,#rooms-c .door:nth-child(n){flex:0 0 min(84%,520px);aspect-ratio:2/1;margin:0;border-radius:18px;scroll-snap-align:start}
+#rooms-c .door img,#rooms-c .door:nth-child(1) img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+#rooms-c .door>span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;border:0;background:linear-gradient(transparent,#000d);color:#fff}
+html.day #rooms-c .door small,#rooms-c .door small{color:#e6dfee}
+
+/* story categories: roomier, larger cards */
+#stories-c .row{gap:22px;padding-bottom:14px}
+#stories-c .row>.card{flex:0 0 clamp(220px,22vw,270px);width:auto;aspect-ratio:3/4;height:auto}
+#stories-c .row>.card b{font-size:18px}
+@media(max-width:600px){#stories-c .row{gap:14px}#stories-c .row>.card{flex-basis:72vw}}
