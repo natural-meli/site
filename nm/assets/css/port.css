@@ -11,3 +11,6 @@
 .nmfab{display:none;position:fixed;right:12px;bottom:80px;z-index:80;gap:8px}body.member .nmfab{display:flex}.nmfab button{width:48px;height:48px;border-radius:50%;border:1px solid #a855f7;background:#140821;color:#fff;font-size:20px}
 
 body:has(#room:not([hidden])) #nm-get-app,body:has(#acct:not([hidden])) #nm-get-app{display:none}
+
+body[data-page=home] #stories-c.nm-dup{display:none}
+#buy-c[hidden],#photos-c[hidden],#gallery-c[hidden],#videos-c[hidden]{display:none!important}
