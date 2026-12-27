@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
+<title>Drama Broadcast Studio</title>
+<meta name="claude:search" content="Control room for a drama TV channel. Set the channel live or off air, edit the programme grid, series, episodes and adverts, and moderate comments and messages. Dark green and gold broadcast dashboard.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{bg:'#07130d',panel:'#0c1e15',deep:'#08170f',raise:'#122b1e',gold:'#d4af37',goldb:'#e8c060',mint:'#8fd0aa',rose:'#f0b3bc'},fontFamily:{sans:['Inter','system-ui','sans-serif'],display:['"Space Grotesk"','system-ui','sans-serif']}}}}
+</script>
+<style type="text/tailwindcss">
+:root{color-scheme:dark}
+body{@apply bg-bg text-slate-50 font-sans antialiased;}
+@layer components{
+ .panel{@apply min-w-0 rounded-2xl border border-gold/40 bg-panel p-4 sm:p-6;}
+ .btn{@apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-gold/40 bg-raise px-4 py-2 text-[13px] font-bold hover:border-goldb disabled:opacity-50;}
+ .btn-gold{@apply btn border-goldb bg-gold text-bg hover:bg-goldb;}
+ .btn-red{@apply btn bg-[#2e1a1e] text-rose;}
+ .field{@apply mt-1 min-h-[48px] w-full min-w-0 rounded-xl border border-gold/40 bg-deep px-3 py-2 text-base text-white placeholder:text-mint/70 focus:border-goldb focus:outline-none sm:text-sm;}
+ .tag{@apply inline-flex items-center whitespace-nowrap rounded-full border border-gold/40 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider;}
+ .mut{@apply text-xs text-mint;}
+ .h2{@apply font-display text-lg font-bold;}
+}
+button:focus-visible,a:focus-visible{outline:2px solid #e8c060;outline-offset:2px}
+</style>
+
+<header class="sticky z-30 border-b border-gold/40 bg-[#081711]" style="top:env(safe-area-inset-top,0px)">
+ <div class="mx-auto flex max-w-[1920px] items-center justify-between gap-3 py-3" style="padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))">
+  <div class="flex min-w-0 items-center gap-3">
+   <div class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-gold/60 bg-raise text-gold"><i data-lucide="radio-tower"></i></div>
+   <div class="min-w-0"><div class="truncate font-display text-sm font-bold tracking-wide sm:text-xl">DRAMA BROADCAST STUDIO</div><div class="truncate text-[10px] tracking-[.18em] text-mint">NETWORK OPERATIONS CENTRE • v3</div></div>
+  </div>
+  <div class="flex shrink-0 items-center gap-4">
+   <div class="hidden text-right sm:block"><div class="text-[10px] tracking-widest text-mint">STUDIO CLOCK • GMT</div><div class="text-xl font-bold tabular-nums" data-clock></div></div>
+   <button class="btn" data-act="export" aria-label="Export backup"><i data-lucide="download" class="h-4 w-4"></i><span class="hidden lg:inline">Export</span></button>
+  </div>
+ </div>
+</header>
+
+<div class="mx-auto flex max-w-[1920px]" style="padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)">
+ <nav id="side" class="sticky top-[72px] hidden w-20 shrink-0 flex-col gap-1 self-start overflow-y-auto border-r border-gold/40 p-2 md:flex lg:w-64 lg:p-4" style="max-height:calc(100vh - 72px)" aria-label="Studio sections"></nav>
+ <main class="min-w-0 flex-1 p-4 pb-28 md:pb-8 lg:p-7">
+  <p id="notice" class="mb-4 rounded-xl border border-gold/40 bg-panel px-4 py-3 text-sm" role="status" hidden></p>
+  <div id="view"></div>
+ </main>
+</div>
+
+<nav id="bottom" class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-gold/40 bg-[#081711] md:hidden" style="padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px))" aria-label="Main sections"></nav>
+<div id="modal" class="fixed inset-0 z-40 overflow-y-auto bg-black/75 px-4 py-6" style="padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))" hidden></div>
+<div id="toast" class="pointer-events-none fixed right-4 z-50 max-w-[calc(100vw-2rem)] rounded-xl border border-gold/60 bg-panel px-4 py-3 text-sm shadow-xl" style="bottom:calc(84px + env(safe-area-inset-bottom,0px))" role="status" hidden></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+const KINDS=['series','episodes','slots','comments','messages','ads'];
+const ME={name:'Drama Broadcast Studio',offair:'We are currently off air. Stay tuned for our next programme.',state:'OFF AIR'};
+const sl=(id,start,end,type,title,series='',tier='All')=>({id,start,end,type,title,series,tier});
+const SEED={series:[
+ {id:'ser1',name:'Golden Hour',tier:'Regular',status:'Active',desc:'The opening drama of the nightly lineup.'},
+ {id:'ser2',name:'After Dark',tier:'Premium',status:'Active',desc:'A premium evening drama series.'},
+ {id:'ser3',name:'Panties on the Floor',tier:'VIP',status:'Active',desc:'The VIP late-night drama series.'}],
+ episodes:[],comments:[],messages:[],ads:[],slots:[
+ sl('sl1','19:40','20:30','PRE-SHOW','Channel opening, trailers & Golden Hour countdown'),
+ sl('sl2','20:30','21:00','SHOW','Golden Hour','ser1','Regular'),
+ sl('sl3','21:00','21:30','PROMO / AD BREAK','After Dark — coming up next, adverts & trailers'),
+ sl('sl4','21:30','22:00','SHOW','After Dark','ser2','Premium'),
+ sl('sl5','22:00','22:30','PROMO / AD BREAK','Panties on the Floor — coming up next, adverts & trailers'),
+ sl('sl6','22:30','23:00','SHOW','Panties on the Floor','ser3','VIP'),
+ sl('sl7','23:00','23:05','CLOSING',"Final adverts & tomorrow's schedule")]};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const S={data:Object.fromEntries(KINDS.map(k=>[k,[]])),settings:{...ME},tab:'dashboard',q:'',filter:'all',msg:null,playing:true,muted:false,big:false,draft:null};
+let db=null,dl=null;
+
+const $=s=>document.querySelector(s);
+const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(n,c='h-4 w-4')=>`<i data-lucide="${n}" class="${c} shrink-0"></i>`;
+const icons=()=>window.lucide&&lucide.createIcons();
+const t12=v=>{if(!v||!String(v).includes(':'))return e(v||'—');const [h,m]=String(v).split(':').map(Number);return `${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`};
+const hm=()=>new Date().toISOString().slice(11,16);
+const slots=()=>[...S.data.slots].sort((a,b)=>String(a.start).localeCompare(String(b.start)));
+const nextShow=()=>{const s=slots().filter(x=>x.type==='SHOW');return s.find(x=>x.end>hm())||s[0]};
+const seriesName=id=>S.data.series.find(s=>s.id===id)?.name||'—';
+const tag=(v,extra='')=>{const c=/LIVE|Flagged/.test(v)?'bg-[#3d2229] text-rose':/Active|Visible|Published|Ready|Regular|Premium|VIP|All/.test(v)?'bg-[#12301f] text-mint':'bg-[#2b2413] text-goldb';return `<span class="tag ${c} ${extra}">${e(v)}</span>`};
+
+/* ---------- Natural Meli Cloudflare D1 storage ---------- */
+let toastT, adminToken = '', refreshTimer = 0;
+const API = 'https://api.melinatural.com';
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)}
+function notice(m){const n=$('#notice');n.textContent=m||'';n.hidden=!m}
+async function apiRequest(path, method='GET', data){
+ const headers={Accept:'application/json',Authorization:'Bearer '+adminToken};
+ if(data!==undefined)headers['Content-Type']='application/json';
+ const response=await fetch(API+path,{method,headers,body:data===undefined?undefined:JSON.stringify(data),cache:'no-store'});
+ let result={};try{result=await response.json()}catch{}
+ if(!response.ok||result.success===false)throw new Error(result.message||`Request failed (${response.status})`);
+ return result;
+}
+function applySnapshot(result){
+ const incoming=result.data||{};
+ for(const k of KINDS)S.data[k]=Array.isArray(incoming[k])?incoming[k]:[];
+ S.settings={...ME,...(result.settings||{})};
+}
+async function loadStudio(showNotice=true){
+ if(showNotice)notice('Loading studio records from Natural Meli database…');
+ const result=await apiRequest('/api/admin/drama-broadcast');
+ applySnapshot(result);notice('');render();
+}
+async function put(kind,obj){
+ const id=String(obj.id||'');if(!id)throw new Error('A record ID is required.');
+ await apiRequest('/api/admin/drama-broadcast/'+encodeURIComponent(kind)+'/'+encodeURIComponent(id),'PUT',obj);
+ if(kind==='settings')S.settings={...obj};
+ else{const a=S.data[kind],i=a.findIndex(x=>x.id===id);i<0?a.push({...obj}):a[i]={...obj};}
+}
+async function del(kind,id){
+ await apiRequest('/api/admin/drama-broadcast/'+encodeURIComponent(kind)+'/'+encodeURIComponent(id),'DELETE');
+ S.data[kind]=S.data[kind].filter(x=>x.id!==id);
+}
+async function run(fn,ok){
+ try{await fn();if(ok)toast(ok);render();return true}
+ catch(err){toast(err?.message||'Database request failed. Please try again.');return false}
+}
+async function connectStudio(token){
+ if(!token||adminToken)return;
+ adminToken=token;
+ try{
+  await loadStudio();
+  clearInterval(refreshTimer);
+  refreshTimer=setInterval(()=>loadStudio(false).catch(err=>{if(/session|sign in|expired/i.test(err.message)){clearInterval(refreshTimer);adminToken='';notice('Your CMS session expired. Return to the CMS and sign in again.')} }),20000);
+ }catch(err){adminToken='';notice(err.message||'Could not connect to the Natural Meli database.');render()}
+}
+window.addEventListener('message',event=>{
+ if(event.origin!==location.origin||!['parent','opener'].some(k=>event.source===window[k]))return;
+ if(event.data?.type==='NM_DRAMA_AUTH'&&typeof event.data.token==='string')connectStudio(event.data.token);
+});
+function requestAdminSession(){
+ const host=window.parent!==window?window.parent:window.opener;
+ if(host){host.postMessage({type:'NM_DRAMA_AUTH_REQUEST'},location.origin);notice('Authenticating with Natural Meli CMS…')}
+ else notice('Open Drama Broadcast from the Natural Meli CMS to connect to the shared database.');
+}
+
+/* ---------- views ---------- */
+const NAV=[['dashboard','Dashboard','Home','layout-dashboard'],['broadcast','Broadcast desk','On air','radio'],['schedule','Programme grid','Grid','calendar-clock'],['series','Series library','Series','clapperboard'],['episodes','Episode manager','Episodes','film'],['comments','Audience comments','Comments','messages-square'],['messages','Messages','Messages','inbox'],['ads','Ad operations','Ads','megaphone'],['settings','Studio settings','Settings','settings-2']];
+const badge=k=>k==='comments'?S.data.comments.filter(c=>c.status!=='Visible').length:k==='messages'?S.data.messages.filter(m=>!m.read).length:0;
+const dot=n=>n?`<span class="rounded-full bg-[#3d2229] px-1.5 text-[10px] font-bold text-rose">${n}</span>`:'';
+function nav(){
+ $('#side').innerHTML=NAV.map(([k,l,s,i])=>`<button data-act="tab" data-id="${k}" ${S.tab===k?'aria-current="page"':''} class="flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-[10px] lg:flex-row lg:justify-start lg:gap-3 lg:px-3 lg:text-sm ${S.tab===k?'border-goldb bg-raise':'border-transparent hover:border-gold/40'}">${ic(i,'h-5 w-5 text-gold')}<span class="lg:hidden">${s}</span><span class="hidden flex-1 text-left lg:block">${l}</span>${dot(badge(k))}</button>`).join('');
+ const main=NAV.slice(0,4), more=!main.some(n=>n[0]===S.tab);
+ $('#bottom').innerHTML=[...main,['more','','More','menu']].map(([k,,s,i])=>`<button data-act="${k==='more'?'more':'tab'}" data-id="${k}" class="flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] ${S.tab===k||(k==='more'&&more)?'bg-raise text-goldb':''}">${ic(i,'h-5 w-5')}<span>${s}${k==='more'?' '+dot(badge('comments')+badge('messages')):''}</span></button>`).join('');
+}
+const head=(t,s,a='')=>`<div class="mb-6 flex flex-wrap items-end justify-between gap-3"><div class="min-w-0"><h1 class="font-display text-2xl font-bold sm:text-3xl lg:text-4xl">${t}</h1><p class="mt-1 text-sm text-mint">${s}</p></div>${a}</div>`;
+const add=(k,l)=>`<button class="btn-gold w-full sm:w-auto" data-act="new" data-kind="${k}">${ic('plus')}${l}</button>`;
+const acts=(k,r)=>`<div class="flex flex-wrap gap-2"><button class="btn" data-act="edit" data-kind="${k}" data-id="${e(r.id)}">Edit</button><button class="btn-red" data-act="del" data-kind="${k}" data-id="${e(r.id)}">Delete</button></div>`;
+/* cards on phones, table rows from large screens */
+function table(cols,rows,empty){
+ if(!rows.length)return `<div class="panel text-center text-sm text-mint">${empty}</div>`;
+ return `<div class="lg:overflow-hidden lg:rounded-2xl lg:border lg:border-gold/40 lg:bg-panel"><table class="block w-full lg:table"><thead class="hidden lg:table-header-group"><tr>${cols.map(c=>`<th class="p-4 text-left text-[11px] uppercase tracking-widest text-mint">${c}</th>`).join('')}</tr></thead><tbody class="grid gap-3 md:grid-cols-2 lg:table-row-group">${rows.map(r=>`<tr class="block rounded-2xl border border-gold/40 bg-panel p-4 lg:table-row lg:rounded-none lg:border-0 lg:border-t lg:bg-transparent lg:p-0">${r.map((v,i)=>`<td class="flex items-center justify-between gap-4 py-1.5 text-sm lg:table-cell lg:p-4"><span class="shrink-0 text-[10px] uppercase tracking-widest text-mint lg:hidden">${cols[i]}</span><div class="min-w-0 break-words text-right lg:text-left">${v}</div></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const link=u=>/^https?:\/\//i.test(u||'')?`<a class="break-all text-goldb underline" href="${e(u)}" target="_blank" rel="noopener">${e(u)}</a>`:e(u||'—');
+const stat=(c,n,s)=>`<div class="rounded-2xl border border-gold/40 bg-panel p-4"><div class="text-[11px] font-extrabold tracking-wider text-mint">${c}</div><div class="mt-2 font-display text-3xl font-bold tabular-nums">${n}</div><div class="mut">${s}</div></div>`;
+const active=()=>S.data.ads.find(a=>a.status==='Active');
+
+const VIEWS={
+dashboard(){const d=S.data,h=new Date().getUTCHours();
+ return head(`Good ${h<12?'morning':h<17?'afternoon':'evening'}, Operator.`,'Your broadcast operation at a glance.',`<button class="btn-gold w-full sm:w-auto" data-act="tab" data-id="broadcast">${ic('radio')}Open broadcast desk</button>`)+
+ `<div class="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4">${stat('ACTIVE SERIES',d.series.filter(s=>s.status==='Active').length,'In your library')}${stat('EPISODES',d.episodes.length,'Created')}${stat('TO REVIEW',badge('comments'),'Comments')}${stat('AD CAMPAIGNS',d.ads.filter(a=>a.status==='Active').length,'Active')}</div>
+ <div class="grid gap-5 xl:grid-cols-[1.4fr_1fr]"><div class="panel"><div class="mb-4 flex justify-between gap-2"><h2 class="h2">Broadcast timeline</h2>${tag('GMT')}</div>
+ ${slots().map(s=>`<div class="flex gap-3"><div class="w-16 shrink-0 pt-0.5 text-xs font-extrabold text-mint">${t12(s.start)}</div><div class="min-w-0 flex-1 border-l pb-4 pl-3 ${s.type==='SHOW'?'border-goldb':'border-gold/30'}"><div class="break-words text-sm font-bold">${e(s.title)}</div><div class="mut mt-1">${t12(s.start)} – ${t12(s.end)} · ${e(s.type)} · ${e(s.tier)}</div></div></div>`).join('')||'<p class="mut">No programme slots yet.</p>'}
+ <button class="btn mt-2 w-full" data-act="tab" data-id="schedule">Open programme grid</button></div>
+ <div class="grid min-w-0 content-start gap-5"><div class="panel"><h2 class="h2 mb-4">Audience pulse</h2><div class="grid grid-cols-2 gap-3">${stat('VISIBLE',d.comments.filter(c=>c.status==='Visible').length,'Comments')}${stat('UNREAD',badge('messages'),'Messages')}</div><button class="btn mt-4 w-full" data-act="tab" data-id="comments">Review comments</button></div>
+ <div class="panel"><h2 class="h2 mb-4">Quick launch</h2><div class="grid grid-cols-2 gap-3">${[['series','New series'],['episodes','New episode'],['slots','Schedule slot'],['ads','Ad campaign']].map(([k,l])=>`<button class="btn" data-act="new" data-kind="${k}">${ic('plus')}${l}</button>`).join('')}</div></div></div></div>`;},
+broadcast(){const c=S.settings,q=c.state,n=nextShow(),ad=active();
+ const big={LIVE:'LIVE BROADCAST','OFF AIR':'CHANNEL OFF AIR'}[q]||q;
+ const sub=q==='LIVE'?'Channel is marked live. Connect a stream source to show video.':q==='OFF AIR'?c.offair:n?`Coming up: ${n.title} · ${n.start} GMT`:'Next programme to be announced.';
+ const label={LIVE:'LIVE','COMING UP NEXT':'COMING UP NEXT','AD BREAK':'ADVERTISEMENT BREAK'}[q]||'OFF AIR';
+ const title=q==='AD BREAK'?ad?.name||'Advertisements':q==='OFF AIR'?c.name:n?.title||'Programme to be announced';
+ const info=q==='OFF AIR'?c.offair:q==='AD BREAK'?(ad?`${ad.place} · ${ad.duration} sec`:'We will be right back after the break.'):n?`${n.start} – ${n.end} GMT · ${n.tier}`:'';
+ const screen=(a,b,d,x='')=>`<div class="flex aspect-video w-full max-w-full flex-col items-center justify-center overflow-y-auto rounded-xl border border-goldb/70 bg-deep p-3 text-center sm:p-6"><div class="text-[10px] font-extrabold tracking-[.25em] text-mint">${e(a)}</div><div class="mt-2 break-words font-display text-lg font-bold sm:text-3xl">${e(b)}</div><div class="mut mt-2 max-w-sm">${e(d)}</div>${x}</div>`;
+ const ctl=(a,i,l)=>`<button class="btn !px-3" data-act="${a}" aria-label="${l}">${ic(i)}</button>`;
+ return head('Broadcast desk','Set what the public player shows.')+`<div class="grid gap-5 lg:grid-cols-2">
+ <div class="panel"><div class="mb-4 flex flex-wrap justify-between gap-2"><h2 class="h2">Channel output</h2>${tag(q)}</div>${screen(c.name.toUpperCase(),big,sub)}<p class="mut mt-3">Preview only. Public streaming needs a connected player.</p></div>
+ <div class="panel ${S.big?'lg:col-span-2 lg:row-start-1':''}"><div class="mb-4 flex flex-wrap justify-between gap-2"><h2 class="h2">Viewer TV</h2><span class="mut tabular-nums"><span data-clock></span> GMT</span></div>${screen(label,title,info,`${S.playing?'':'<div class="mt-2">'+tag('Paused in preview')+'</div>'}${S.muted?'<div class="mt-2">'+tag('Muted in preview')+'</div>':''}`)}
+ <div class="mt-3 flex items-center gap-2">${ctl('play',S.playing?'pause':'play',S.playing?'Pause preview':'Play preview')}<div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-raise"><div id="bar" class="h-full bg-gold" style="width:0"></div></div>${ctl('mute',S.muted?'volume-x':'volume-2',S.muted?'Unmute':'Mute')}<span class="hidden lg:block">${ctl('big',S.big?'minimize-2':'maximize-2','Resize viewer TV')}</span></div></div>
+ <div class="panel lg:col-span-2"><h2 class="h2 mb-4">Manual channel state</h2><div class="grid grid-cols-2 gap-3 xl:grid-cols-4">${[['LIVE','Go live'],['COMING UP NEXT','Coming up next'],['AD BREAK','Ad break'],['OFF AIR','Off air']].map(([v,l])=>`<button class="${q===v?'btn-gold':'btn'}" data-act="state" data-id="${v}" aria-pressed="${q===v}">${l}</button>`).join('')}</div>
+ <div class="mt-5 border-t border-gold/40 pt-4"><div class="mut tracking-wider">NEXT PROGRAMME</div><div class="mt-1 font-display text-xl font-bold">${e(n?.title||'No programme scheduled')}</div><div class="mut">${n?`${t12(n.start)} – ${t12(n.end)} · ${e(n.tier)}`:''}</div><button class="btn mt-4 w-full sm:w-auto" data-act="tab" data-id="schedule">Manage schedule</button></div></div></div>`;},
+schedule(){return head('Programme grid','All times are GMT. Use separate promo slots between episodes.',add('slots','Add slot'))+table(['Time','Type','Programme','Access','Controls'],slots().map(s=>[`<b>${t12(s.start)} – ${t12(s.end)}</b>`,e(s.type),`<b>${e(s.title)}</b>${s.series?`<div class="mut">${e(seriesName(s.series))}</div>`:''}`,tag(s.tier),acts('slots',s)]),'No programme slots. Add the first one.');},
+series(){return head('Series library','Your drama catalogue.',add('series','New series'))+table(['Series','Tier','Status','Episodes','Actions'],S.data.series.map(s=>[`<b>${e(s.name)}</b><div class="mut">${e(s.desc)}</div>`,tag(s.tier),tag(s.status),S.data.episodes.filter(x=>x.series===s.id).length,acts('series',s)]),'No series yet. Register the first one.');},
+episodes(){return head('Episode manager','Attach media links to a series and manage publishing.',add('episodes','Add episode'))+table(['Episode','Series','Duration','Media','Status','Actions'],S.data.episodes.map(x=>[`<b>${e(x.title)}</b><div class="mut">${e(x.number)}</div>`,e(seriesName(x.series)),e(x.duration||'—'),link(x.url),tag(x.status),acts('episodes',x)]),'No episodes yet. Add the first one.');},
+ads(){return head('Ad operations','Create campaigns and choose where adverts appear.',add('ads','New campaign'))+table(['Campaign','Creative','Placement','Duration','Status','Actions'],S.data.ads.map(a=>[`<b>${e(a.name)}</b>`,link(a.url),e(a.place),e(a.duration)+' sec',tag(a.status),acts('ads',a)]),'No campaigns yet. Create the first one.');},
+comments(){return head('Audience comments','Review, hide or remove comments.',add('comments','Add test comment'))+
+ `<div class="mb-4 flex flex-col gap-3 sm:flex-row"><input id="q" class="field" placeholder="Search comment or username" aria-label="Search comments" value="${e(S.q)}"><select id="filter" class="field sm:!w-48" aria-label="Filter">${['all','Visible','Hidden','Flagged'].map(v=>`<option value="${v}" ${S.filter===v?'selected':''}>${v==='all'?'All comments':v}</option>`).join('')}</select></div><div id="list" class="grid gap-3">${commentList()}</div>`;},
+messages(){const m=S.data.messages.find(x=>x.id===S.msg);
+ return head('Studio inbox','Messages from viewers and members.',add('messages','Add preview'))+`<div class="grid gap-5 lg:grid-cols-[.9fr_1.1fr]"><div class="panel grid content-start gap-3 ${m?'hidden lg:grid':''}">${S.data.messages.map(x=>`<button data-act="open" data-id="${e(x.id)}" class="min-w-0 break-words rounded-xl border p-4 text-left ${S.msg===x.id?'border-goldb bg-raise':'border-gold/40 bg-deep'}"><span class="flex justify-between gap-2"><b>${e(x.from)}</b>${x.read?'':tag('LIVE').replace('>LIVE<','>New<')}</span><span class="mt-1 block text-sm">${e(x.subject)}</span><span class="mut block truncate">${e(x.body)}</span></button>`).join('')||'<p class="mut">Your inbox is empty.</p>'}</div>
+ <div class="panel ${m?'':'hidden lg:block'}">${m?`<button class="btn mb-4 lg:hidden" data-act="back">Back to inbox</button><h2 class="break-words font-display text-2xl font-bold">${e(m.subject)}</h2><p class="mut mt-1">From ${e(m.from)} · ${e(m.date)}</p><p class="my-5 whitespace-pre-wrap break-words border-t border-gold/40 pt-4 text-sm leading-7">${e(m.body)}</p><button class="btn-red" data-act="del" data-kind="messages" data-id="${e(m.id)}">Delete</button>`:'<p class="mut py-16 text-center">Select a message to read it.</p>'}</div></div>`;},
+settings(){const d=S.draft||S.settings;return head('Studio settings','Channel identity and data management.')+`<div class="grid gap-5 xl:grid-cols-2"><div class="panel"><h2 class="h2 mb-4">Channel identity</h2><label class="mut block">Channel name<input class="field mb-4" id="set-name" value="${e(d.name)}"></label><label class="mut block">Off-air message<input class="field mb-4" id="set-offair" value="${e(d.offair)}"></label><button class="btn-gold w-full sm:w-auto" data-act="identity">Save identity</button></div>
+ <div class="panel"><h2 class="h2">Data management</h2><p class="mt-2 text-sm leading-6 text-mint">Export a JSON backup at any time, or reset to the starter lineup.</p><div class="mt-5 flex flex-col gap-3 sm:flex-row"><button class="btn" data-act="export">${ic('download')}Export backup</button><button class="btn-red" data-act="reset">Reset records</button></div></div></div>`;}
+};
+function commentList(){
+ const rows=S.data.comments.filter(c=>(S.filter==='all'||c.status===S.filter)&&`${c.user} ${c.text} ${c.show}`.toLowerCase().includes(S.q.toLowerCase()));
+ const b=(c,v,l)=>`<button class="btn" data-act="mod" data-id="${e(c.id)}" data-v="${v}">${l}</button>`;
+ return rows.map(c=>`<article class="panel"><div class="flex flex-wrap items-center gap-2"><b class="break-words">${e(c.user)}</b>${tag(c.status)}<span class="mut">${e(c.date)}</span></div><div class="mut mt-1">On: ${e(c.show)}</div><p class="my-3 break-words leading-7">${e(c.text)}</p><div class="flex flex-wrap gap-2">${c.status!=='Visible'?b(c,'Visible','Approve'):b(c,'Hidden','Hide')}${b(c,'Flagged','Flag')}${acts('comments',c)}</div></article>`).join('')||'<div class="panel text-center text-sm text-mint">No comments here.</div>';
+}
+function render(){
+ const f=document.activeElement, id=f&&$('#view').contains(f)?f.id:'', pos=id&&f.selectionStart;
+ nav();$('#view').innerHTML=VIEWS[S.tab]();icons();tick();
+ if(id){const n=document.getElementById(id);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch{}}}
+}
+function tick(){
+ const now=new Date().toISOString().slice(11,19);
+ document.querySelectorAll('[data-clock]').forEach(n=>n.textContent=now);
+ const b=$('#bar'),q=S.settings.state;
+ if(b&&S.playing)b.style.width=(q==='OFF AIR'?0:q==='AD BREAK'?45:Math.round(+now.slice(6)/60*100))+'%';
+}
+
+/* ---------- forms and dialogs ---------- */
+const sel=(label,name,list)=>({label,name,options:list.map(v=>[v,v])});
+function fields(k){
+ const linked={label:'Linked series',name:'series',options:[['','None'],...S.data.series.map(s=>[s.id,s.name])]};
+ return {
+ series:[{label:'Series name',name:'name',req:1},{label:'Description',name:'desc'},sel('Membership tier','tier',['Regular','Premium','VIP']),sel('Status','status',['Active','Completed','Archived'])],
+ episodes:[{label:'Episode title',name:'title',req:1},{label:'Episode / season number',name:'number'},linked,{label:'Video / stream URL',name:'url',type:'url'},{label:'Duration',name:'duration'},sel('Status','status',['Draft','Ready','Published','Archived'])],
+ slots:[{label:'Start time (GMT)',name:'start',type:'time',req:1},{label:'End time (GMT)',name:'end',type:'time',req:1},sel('Slot type','type',['SHOW','PRE-SHOW','PROMO / AD BREAK','AD BREAK','CLOSING','OFF AIR']),{label:'Display title',name:'title',req:1},linked,sel('Access','tier',['All','Regular','Premium','VIP'])],
+ ads:[{label:'Campaign name',name:'name',req:1},{label:'Creative URL',name:'url',type:'url'},sel('Placement','place',['Between programmes','Pre-show','Closing','All ad breaks']),{label:'Duration in seconds',name:'duration',type:'number'},sel('Status','status',['Active','Paused','Expired'])],
+ comments:[{label:'Viewer name',name:'user',req:1},{label:'Comment',name:'text',req:1,rows:3},{label:'Programme',name:'show'},sel('Status','status',['Visible','Flagged','Hidden'])],
+ messages:[{label:'Sender name',name:'from',req:1},{label:'Subject',name:'subject',req:1},{label:'Message',name:'body',req:1,rows:5}]}[k];
+}
+const DEF={episodes:{number:'Episode 1',duration:'30:00'},slots:{start:'20:30',end:'21:00'},ads:{duration:'30'},comments:{user:'Viewer',show:'General channel'},messages:{from:'Viewer'}};
+const NAMES={series:'series',episodes:'episode',slots:'programme slot',ads:'campaign',comments:'comment',messages:'message'};
+function modal(html){const m=$('#modal');m.hidden=!html;m.innerHTML=html?`<div class="flex min-h-full items-center justify-center"><div class="panel w-full max-w-xl" role="dialog" aria-modal="true">${html}</div></div>`:'';document.body.style.overflow=html?'hidden':'';icons()}
+function form(kind,row){
+ const v={...DEF[kind],...row};
+ modal(`<h2 class="mb-4 font-display text-xl font-bold">${row?'Edit':'Add'} ${NAMES[kind]}</h2><form id="form" data-kind="${kind}" data-id="${e(row?.id||'')}" class="grid gap-3">${fields(kind).map(f=>`<label class="mut block">${f.label}${f.options?`<select class="field" name="${f.name}">${f.options.map(([a,b])=>`<option value="${e(a)}" ${v[f.name]===a?'selected':''}>${e(b)}</option>`).join('')}</select>`:f.rows?`<textarea class="field" name="${f.name}" rows="${f.rows}" required>${e(v[f.name])}</textarea>`:`<input class="field" name="${f.name}" type="${f.type||'text'}" ${f.req?'required':''} value="${e(v[f.name])}">`}</label>`).join('')}<div class="mt-3 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><button type="button" class="btn" data-act="close">Cancel</button><button class="btn-gold">Save</button></div></form>`);
+}
+let pending;
+function ask(title,body,fn){pending=fn;modal(`<h2 class="font-display text-xl font-bold">${title}</h2><p class="mt-2 break-words text-sm leading-6 text-mint">${e(body)}</p><div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end"><button class="btn" data-act="close">Cancel</button><button class="btn-red" data-act="yes">Yes, continue</button></div>`)}
+const uid=()=>'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+async function backup(){
+ const data=JSON.stringify({settings:S.settings,...S.data},null,2),filename='drama-broadcast-studio-backup.json';
+ if(dl){try{await dl.save({filename,data});toast('Backup exported')}catch{toast('Backup was not saved')}return}
+ if(window.claude){toast('Downloads are not available in this view');return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=filename;a.click();URL.revokeObjectURL(a.href);toast('Backup exported');
+}
+
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-act]');if(!b)return;
+ const {act,id,kind,v}=b.dataset, row=kind&&S.data[kind].find(x=>x.id===id);
+ if(act==='tab'){S.tab=id;S.draft=null;S.msg=null;modal('');render();scrollTo(0,0)}
+ else if(act==='more')modal(`<h2 class="h2 mb-3">All sections</h2><div class="grid grid-cols-2 gap-2">${NAV.map(([k,l,,i])=>`<button class="btn !justify-start" data-act="tab" data-id="${k}">${ic(i)}<span class="text-left">${l}</span></button>`).join('')}</div><button class="btn mt-4 w-full" data-act="close">Close</button>`);
+ else if(act==='new')form(kind);
+ else if(act==='edit')row&&form(kind,row);
+ else if(act==='close')modal('');
+ else if(act==='del'&&row)ask('Delete this record?',kind==='series'?`"${row.name}" will be removed with its episodes and programme slots.`:'This record will be permanently removed.',()=>run(async()=>{
+  if(kind==='series')for(const k of ['episodes','slots'])for(const x of S.data[k].filter(x=>x.series===id))await del(k,x.id);
+  await del(kind,id);},'Record removed'));
+ else if(act==='yes'){const f=pending;modal('');f&&f()}
+ else if(act==='state')run(()=>put('settings',{...S.settings,id:'studio',state:id}),'Channel state: '+id);
+ else if(act==='identity'){const d=S.draft||S.settings;run(()=>put('settings',{...S.settings,name:d.name.trim()||ME.name,offair:d.offair.trim()||ME.offair,id:'studio'}),'Studio identity saved').then(ok=>{if(ok){S.draft=null;render()}})}
+ else if(act==='mod'){const c=S.data.comments.find(x=>x.id===id);c&&run(()=>put('comments',{...c,status:v}),'Comment status updated')}
+ else if(act==='open'){S.msg=id;const m=S.data.messages.find(x=>x.id===id);render();if(m&&!m.read)run(()=>put('messages',{...m,read:true}))}
+ else if(act==='back'){S.msg=null;render()}
+ else if(act==='play'){S.playing=!S.playing;render()}
+ else if(act==='mute'){S.muted=!S.muted;render()}
+ else if(act==='big'){S.big=!S.big;render()}
+ else if(act==='export')backup();
+ else if(act==='reset')ask('Reset studio records?','Everything will be replaced with the original starter lineup.',()=>run(async()=>{
+  for(const k of KINDS)for(const x of [...S.data[k]])await del(k,x.id);
+  for(const k of KINDS)for(const x of clone(SEED[k]))await put(k,x);
+  await put('settings',{...ME,id:'studio'});},'Studio records reset'));
+});
+document.addEventListener('submit',async ev=>{
+ ev.preventDefault();const f=ev.target,{kind,id}=f.dataset,vals=Object.fromEntries(new FormData(f));
+ if(kind==='slots'&&vals.end<=vals.start){toast('End time must be later than start time');return}
+ const old=S.data[kind].find(x=>x.id===id);
+ const row=old?{...old,...vals}:{...vals,id:uid(),date:new Date().toISOString().slice(0,16).replace('T',' ')+' GMT',read:false};
+ const btn=f.querySelector('button:not([type])');btn.disabled=true;
+ if(await run(()=>put(kind,row),'Record saved'))modal('');else btn.disabled=false;
+});
+document.addEventListener('input',ev=>{
+ const t=ev.target;
+ if(t.id==='q'){S.q=t.value;$('#list').innerHTML=commentList();icons()}
+ if(t.id==='filter'){S.filter=t.value;$('#list').innerHTML=commentList();icons()}
+ if(t.id==='set-name'||t.id==='set-offair'){S.draft={...(S.draft||S.settings),[t.id.slice(4)]:t.value}}
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')modal('')});
+setInterval(tick,1000);
+requestAdminSession();
+</script>
+
+</body>
+</html>

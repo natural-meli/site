@@ -1,5 +1,5 @@
 /* Natural MELI PWA shell. API requests and private/member data are never cached. */
-const CACHE_NAME = 'natural-meli-shell-v76';
+const CACHE_NAME = 'natural-meli-shell-v81';
 /* A browser refuses a redirected response for a page load (ERR_FAILED), and hosts redirect /x.html to /x. */
 async function clean(r) {
   if (!r || !r.redirected) return r;
@@ -8,7 +8,7 @@ async function clean(r) {
 
 const CORE_ASSETS = [
   '/',
-  '/index.html', '/login.html', '/signup.html', '/final.css', '/ui.css', '/ui.js',
+  '/index.html', '/nm/assets/css/theme.css', '/nm/assets/css/port.css',
   '/pwa.js',
   '/images/favicon.ico',
   '/images/logo.svg',
@@ -55,22 +55,6 @@ self.addEventListener('fetch', event => {
           return response;
         })
         .catch(async () => (await clean((await caches.match(request, { ignoreSearch: true })) || (await caches.match('/index.html')) || (await caches.match('/')))) || Response.error())
-    );
-    return;
-  }
-
-  /* Split app parts: network first, so an edited part shows on the next load. */
-  if (url.pathname.startsWith('/parts/')) {
-    event.respondWith(
-      fetch(request, { cache: 'no-cache' })
-        .then(response => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(async () => (await caches.match(request)) || Response.error())
     );
     return;
   }

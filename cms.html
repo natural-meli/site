@@ -579,6 +579,12 @@ async function readForm(fields, fd) {
 
 /* ---------- server connection (token kept in memory only) ---------- */
 let token = '', authed = false;
+// The embedded Drama Broadcast Studio receives the current CMS admin token only
+// through a same-origin postMessage handshake; the token is never put in its URL.
+window.addEventListener('message', event => {
+  if (event.origin !== location.origin || event.data?.type !== 'NM_DRAMA_AUTH_REQUEST' || !authed || !token) return;
+  event.source?.postMessage({type:'NM_DRAMA_AUTH', token}, location.origin);
+});
 async function api(path, method = 'GET', data, isForm) {
   const h = {Accept:'application/json'}; if (token) h.Authorization = 'Bearer ' + token;
   let body; if (data !== undefined) { if (isForm) body = data; else { h['Content-Type'] = 'application/json'; body = JSON.stringify(data); } }
@@ -793,7 +799,7 @@ function editMember(r) {
 /* ---------- navigation ---------- */
 const NAV = [
   ['', [['dashboard','Overview','home']]],
-  ['Content', [['content','Content Studio','file'],['ebook-workshop','E-book Workshop','file']]],
+  ['Content', [['content','Content Studio','file'],['ebook-workshop','E-book Workshop','file'],['drama-broadcast','Drama Broadcast','radio']]],
   ['Site', [['sitesettings','Site Settings','settings'],['homepage','Home Page','brush'],['advertisements','Advertisements','megaphone'],['pages','Pages','scroll'],['live-shows','Live Shows','live'],['live-rooms','Live Rooms','live'],['cloud9-keys','Cloud9 Room','cloud'],['inbox','Messages','inbox']]],
   ['Members', [['members','Members','users'],['gift','Gift Tokens','gift'],['plans','Membership Plans','layers'],['comments','Comments','chat'],['appeals','Appeals','shield']]],
   ['Payments', [['checkout','Payment Options','card'],['paygate','Paygate','wallet'],['payment-methods','Payment Methods','card'],['payment-requests','Payment Requests','receipt'],['token-packages','Token Packages','dollar'],['feature-prices','Feature Prices','tag'],['wallet-transactions','Wallet History','clock']]],
@@ -869,6 +875,23 @@ async function mSave(k, id, fd) {
 
 /* ---------- special screens ---------- */
 const views = {};
+views['drama-broadcast'] = () => {
+  const studioUrl = 'drama-broadcast-studio.html';
+  return head('Drama Broadcast', 'Manage the drama channel, programme schedule, series, episodes, audience comments, messages and ad operations.',
+    `<a class="btn ghost" href="${studioUrl}" target="_blank" rel="opener">Open in new tab ↗</a>`) +
+    `<section class="card" style="padding:0;overflow:hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line)">
+        <div><b>Drama Broadcast Studio</b><div class="mut sm">Embedded broadcast operations workspace</div></div>
+        <a class="btn ghost sm" href="${studioUrl}" target="_blank" rel="opener">Open separately ↗</a>
+      </div>
+      <div style="padding:10px 14px;background:var(--tile);border-bottom:1px solid var(--line);font-size:12px">
+        Connected to the Natural Meli Cloudflare database. Studio records are shared with authorized CMS administrators and saved centrally.
+      </div>
+      <iframe title="Drama Broadcast Studio" src="${studioUrl}" loading="lazy"
+        allow="fullscreen"
+        style="display:block;width:100%;height:calc(100dvh - 245px);min-height:680px;border:0;background:#07130d"></iframe>
+    </section>`;
+};
 views['ebook-workshop'] = () => {
   const workshopUrl = 'ebook-workshop.html';
   return head('E-book Workshop', 'Write, edit and organize your ebook manuscripts from the CMS.', 
@@ -908,7 +931,7 @@ views['payment-requests'] = () => {
   if (!D[k]) { load(k); return head('Payment Requests', 'Approve or decline what members submit.') + `<div class="card"><p class="mut">Loading from the server…</p></div>`; }
   const rows = D[k];
   const proof = o => { const p = o.latest_receipt; if (!p) return '—'; const u = String(p.receipt_file_url || '');
-    const pic = /^data:image\/(jpeg|png|webp);base64,/.test(u) ? `<details><summary class="lnk">View photo</summary><img src="${esc(u)}" alt="Proof" style="max-width:240px"></details>` : /^https:\/\//.test(u) ? `<a class="lnk" target="_blank" rel="noopener" href="${esc(u)}">View</a>` : '';
+    const pic = /^data:image\/(jpeg|png|webp);base64,/.test(u) ? `<details><summary class="lnk">View photo</summary><img src="${esc(u)}" alt="Proof" style="max-width:240px"></details>` : /^https:\/\//.test(u) ? `<a class="lnk" target="_blank" rel="opener" href="${esc(u)}">View</a>` : '';
     return pic + (p.transaction_reference ? `<div class="sm">Code: <b>${esc(p.transaction_reference)}</b></div>` : ''); };
   return head('Payment Requests', 'Approve or decline what members submit. Approving unlocks their purchase.', `<button class="btn ghost" data-a="mreload" data-k="${k}">${I('refresh')} Refresh</button>`) +
     `<div class="card">${rows.length ? table(['Member','For','Method','Amount','Proof','Status','Date',''], rows.map(o => {

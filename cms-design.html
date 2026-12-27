@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Natural Meli – Design editor</title>
+<style>body{margin:0;font:15px system-ui;background:#140821;color:#fff}form,#bar{padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}input,button{padding:9px;font:inherit}iframe{width:100%;height:75vh;border:0;background:#000}#secs label{margin-right:10px}[hidden]{display:none!important}</style></head><body>
+<form id="login"><input type="email" id="em" placeholder="Admin email" required><input type="password" id="pw" placeholder="Password" required><button>Sign in</button></form>
+<div id="ed" hidden><div id="bar"><label><input type="checkbox" id="mode"> Edit mode: tap words or a picture</label><button id="save" type="button">Save changes</button><button id="reset" type="button">Undo all my design edits</button><div id="secs"></div></div><iframe id="view" title="Preview"></iframe></div>
+<p id="msg" role="status" style="padding:0 10px"></p>
+<script>
+(function(){
+var API='https://api.melinatural.com',token='',data={text:{},img:{},hide:[]};
+function $(i){return document.getElementById(i)}
+function say(t){$('msg').textContent=t}
+function call(path,method,body){var h={'Content-Type':'application/json'};if(token)h.Authorization='Bearer '+token;return fetch(API+path,{method:method,headers:h,body:body&&JSON.stringify(body),cache:'no-store'}).then(function(r){return r.json().then(function(j){if(!r.ok||j.success===false)throw new Error(j.message||'Request failed');return j})})}
+function original(map,v){for(var k in map)if(map[k]===v)return k;return v}
+$('login').onsubmit=function(e){e.preventDefault();call('/api/admin/login','POST',{email:$('em').value,password:$('pw').value}).then(function(j){token=j.token;return call('/api/settings','GET')}).then(function(j){var v=j.settings&&j.settings.newsite_content;if(v)data=Object.assign(data,typeof v==='string'?JSON.parse(v):v);$('login').hidden=true;$('ed').hidden=false;say('');$('view').src='index.html'}).catch(function(x){say(x.message)})};
+$('view').onload=function(){var d=$('view').contentDocument;if(!d)return;
+$('secs').textContent='Show: ';d.querySelectorAll('section[id]').forEach(function(s){var l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=data.hide.indexOf(s.id)<0;c.onchange=function(){data.hide=data.hide.filter(function(x){return x!==s.id});if(!c.checked)data.hide.push(s.id);s.style.display=c.checked?'':'none'};var h=s.querySelector('h1,h2');l.append(c,' '+(h?h.textContent:s.id));$('secs').appendChild(l)});
+d.addEventListener('click',function(e){if(!$('mode').checked)return;e.preventDefault();e.stopImmediatePropagation();var t=e.target;
+if(t.tagName==='IMG'){var cur=t.getAttribute('src'),key=original(data.img,cur).split('/').pop(),u=prompt('New picture address (https://…, for example from your CMS uploads)',cur);if(u&&/^(https:\/\/|nm\/|images\/)/.test(u)){data.img[key]=u;t.src=u}else if(u)say('Use an https:// address.');return}
+var r=d.caretRangeFromPoint?d.caretRangeFromPoint(e.clientX,e.clientY):null,n=r&&r.startContainer;if(!n||n.nodeType!==3)n=[].find.call(t.childNodes,function(c){return c.nodeType===3&&c.nodeValue.trim()});if(!n){say('Tap directly on words or a picture.');return}
+var old=n.nodeValue.trim(),v=prompt('Change these words',old);if(v===null||!v.trim()||v===old)return;data.text[original(data.text,old)]=v;n.nodeValue=n.nodeValue.replace(old,function(){return v});say('Changed. Press Save changes.')},true)};
+function save(){return call('/api/admin/settings','PUT',{settings:[{key:'newsite_content',value:JSON.stringify(data),group:'site'}]})}
+$('save').onclick=function(){save().then(function(){say('Saved. Reload the site to see it.')},function(x){say(x.message)})};
+$('reset').onclick=function(){if(!confirm('Remove all design edits?'))return;data={text:{},img:{},hide:[]};save().then(function(){$('view').contentWindow.location.reload();say('Removed.')},function(x){say(x.message)})};
+})();
+</script></body></html>
