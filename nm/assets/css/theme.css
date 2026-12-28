@@ -2808,3 +2808,6 @@ html.day #rooms-c .door small,#rooms-c .door small{color:#e6dfee}
 #stories-c .row>.card{flex:0 0 clamp(220px,22vw,270px);width:auto;aspect-ratio:3/4;height:auto}
 #stories-c .row>.card b{font-size:18px}
 @media(max-width:600px){#stories-c .row{gap:14px}#stories-c .row>.card{flex-basis:72vw}}
+
+/* no picture uploaded yet: show the plain background, never a broken image */
+img:not([src]),img[src=""]{visibility:hidden}
