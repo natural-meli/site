@@ -1,0 +1,68 @@
+/* Natural Meli membership palettes — Regular / Premium / VIP.
+   These tokens intentionally adapt to the existing day/night switch. */
+:root{--nm-tier-bg:#10091c;--nm-tier-surface:#1c1030;--nm-tier-surface2:#281744;--nm-tier-accent:#9b72e8;--nm-tier-accent2:#c4a7ff;--nm-tier-border:#65439a;--nm-tier-ink:#f5f0ff;--nm-tier-muted:#c5b8d9;--nm-tier-glow:#65439a;--nm-tier-on:#160d25}
+:root[data-plan="Regular"]{--nm-tier-bg:#10091c;--nm-tier-surface:#1c1030;--nm-tier-surface2:#281744;--nm-tier-accent:#9b72e8;--nm-tier-accent2:#c4a7ff;--nm-tier-border:#65439a;--nm-tier-ink:#f5f0ff;--nm-tier-muted:#c5b8d9;--nm-tier-glow:#65439a;--nm-tier-on:#160d25}
+:root[data-plan="Premium"]{--nm-tier-bg:#061a12;--nm-tier-surface:#0b2a1c;--nm-tier-surface2:#123a28;--nm-tier-accent:#43ad72;--nm-tier-accent2:#a2e4ba;--nm-tier-border:#276b48;--nm-tier-ink:#eff9f2;--nm-tier-muted:#b8d2c0;--nm-tier-glow:#276b48;--nm-tier-on:#082216}
+:root[data-plan="VIP"]{--nm-tier-bg:#1b0710;--nm-tier-surface:#300d1a;--nm-tier-surface2:#451426;--nm-tier-accent:#c12c50;--nm-tier-accent2:#f1a0b2;--nm-tier-border:#8c2946;--nm-tier-ink:#fff1f4;--nm-tier-muted:#e0bdc7;--nm-tier-glow:#8c2946;--nm-tier-on:#280b16}
+
+/* Day palettes keep text dark and clear instead of carrying night-mode white text. */
+html.day[data-plan="Regular"]{--nm-tier-bg:#f5f1fb;--nm-tier-surface:#fff;--nm-tier-surface2:#eee7f8;--nm-tier-accent:#6841a5;--nm-tier-accent2:#8058bd;--nm-tier-border:#cbb9e4;--nm-tier-ink:#241632;--nm-tier-muted:#625475;--nm-tier-glow:#c5a9e8;--nm-tier-on:#fff}
+html.day[data-plan="Premium"]{--nm-tier-bg:#f0f7f2;--nm-tier-surface:#fff;--nm-tier-surface2:#e5f1e8;--nm-tier-accent:#17633d;--nm-tier-accent2:#287c50;--nm-tier-border:#b8d7c3;--nm-tier-ink:#173b29;--nm-tier-muted:#557362;--nm-tier-glow:#9cc9ac;--nm-tier-on:#fff}
+html.day[data-plan="VIP"]{--nm-tier-bg:#fbf0f2;--nm-tier-surface:#fff;--nm-tier-surface2:#f6e3e8;--nm-tier-accent:#941b3d;--nm-tier-accent2:#ad3154;--nm-tier-border:#e2b7c3;--nm-tier-ink:#3a1220;--nm-tier-muted:#76515d;--nm-tier-glow:#d99aaa;--nm-tier-on:#fff}
+
+/* Main page, member dashboard, navigation, cards and controls share one plan identity. */
+html[data-plan] body,html[data-plan] #ads-top,html[data-plan] #ads-bottom{background-color:var(--nm-tier-bg)!important;color:var(--nm-tier-ink)}
+html[data-plan] body[data-view],html[data-plan] body[data-view] #root section,html[data-plan] body[data-view] #tiers{--bg:var(--nm-tier-bg)!important;--glow:var(--nm-tier-glow)!important;--ink:var(--nm-tier-ink)!important;--muted:var(--nm-tier-muted)!important;background-color:var(--nm-tier-bg)!important;color:var(--nm-tier-ink)!important}
+html[data-plan] #nm{background:color-mix(in srgb,var(--nm-tier-surface) 94%,transparent)!important;border-bottom-color:var(--nm-tier-border)!important;color:var(--nm-tier-ink)!important}
+html[data-plan] #nm .logo,html[data-plan] #nm nav button.on,html[data-plan] #nm nav button:hover,html[data-plan] #nm .theme,html[data-plan] #nm .acc{color:var(--nm-tier-accent2)!important}
+html[data-plan] #nm nav button.on{border-color:var(--nm-tier-accent)!important}
+html[data-plan] #nm .theme,html[data-plan] #nm .acc{border-color:var(--nm-tier-border)!important}
+html[data-plan] #nm .lang{color:var(--nm-tier-ink)!important;border-color:var(--nm-tier-border)!important}
+html[data-plan] #hero{background:var(--nm-tier-bg)!important;color:var(--nm-tier-ink)!important}
+html[data-plan] #hero h1,html[data-plan] #hero i{color:var(--nm-tier-accent2)!important}
+html[data-plan] #hero em{color:var(--nm-tier-accent)!important}
+html[data-plan] #hero .shade{background:linear-gradient(to bottom,transparent 34%,color-mix(in srgb,var(--nm-tier-bg) 72%,transparent) 70%,var(--nm-tier-bg))!important}
+html[data-plan] #hero button{background:color-mix(in srgb,var(--nm-tier-accent) 24%,var(--nm-tier-surface))!important;border-color:var(--nm-tier-accent)!important;color:var(--nm-tier-ink)!important}
+html[data-plan] #dash{--a:var(--nm-tier-accent)!important;color:var(--nm-tier-ink)!important}
+html[data-plan] #dash .brand,html[data-plan] #dash .brand svg{color:var(--nm-tier-accent2)!important}
+html[data-plan] #dash .sq,html[data-plan] #dash-menu>div{background:var(--nm-tier-surface)!important;border-color:var(--nm-tier-border)!important;color:var(--nm-tier-ink)!important}
+html[data-plan] #dash .card2{background:linear-gradient(135deg,var(--nm-tier-surface),var(--nm-tier-surface2))!important;border-color:var(--nm-tier-accent)!important;color:var(--nm-tier-ink)!important}
+html[data-plan] #dash .pic{border-color:var(--nm-tier-accent)!important;background-color:var(--nm-tier-surface2)!important}
+html[data-plan] #dash .badge{background:var(--nm-tier-accent)!important;color:#fff!important}
+html[data-plan] #dash .bar2{background:var(--nm-tier-surface)!important;border-color:var(--nm-tier-border)!important}
+html[data-plan] #dash .bar2 i{background:var(--nm-tier-accent2)!important}
+html[data-plan] #dash .who small,html[data-plan] #dash-wait{color:var(--nm-tier-muted)!important}
+html[data-plan] #dash .round{border-color:var(--nm-tier-border)!important;color:var(--nm-tier-accent)!important}
+html[data-plan] #tiers button{border-color:var(--nm-tier-border)!important;color:var(--nm-tier-ink)!important;background:var(--nm-tier-surface)!important}
+html[data-plan] #tiers button[aria-pressed=true]{background:var(--nm-tier-accent)!important;border-color:var(--nm-tier-accent)!important;color:#fff!important}
+html[data-plan] .col,html[data-plan] #lib,html[data-plan] #plans{color:var(--nm-tier-ink)!important}
+html[data-plan] .col h2,html[data-plan] #lib h2,html[data-plan] #plans h2{color:var(--nm-tier-accent2)!important}
+html[data-plan] .bk article,html[data-plan] .nmd{background:var(--nm-tier-surface)!important;border-color:var(--nm-tier-border)!important;color:var(--nm-tier-ink)!important}
+html[data-plan] .bk button,html[data-plan] .nmd button,html[data-plan] .nmx button,html[data-plan] .nmg{background:linear-gradient(135deg,var(--nm-tier-accent),var(--nm-tier-accent2))!important;border-color:var(--nm-tier-accent)!important;color:#fff!important}
+html[data-plan] .nml button{color:var(--nm-tier-accent2)!important}
+html[data-plan] .nmfab button{background:var(--nm-tier-surface)!important;border-color:var(--nm-tier-border)!important;color:var(--nm-tier-accent2)!important}
+html[data-plan] #nmf{background:radial-gradient(ellipse at center,var(--nm-tier-glow),var(--nm-tier-bg) 75%)!important;color:var(--nm-tier-muted)!important;border-top-color:var(--nm-tier-border)!important}
+html[data-plan] #nmf-note{color:var(--nm-tier-accent2)!important}
+
+/* Day mode: readable ink on pale plan-tinted surfaces; image overlays remain dark for legibility. */
+html.day[data-plan] body,html.day[data-plan] #dash{color:var(--nm-tier-ink)!important}
+html.day[data-plan] #nm{background:rgba(255,255,255,.94)!important;color:var(--nm-tier-ink)!important}
+html.day[data-plan] #nm .logo,html.day[data-plan] #nm nav button.on,html.day[data-plan] #nm nav button:hover,html.day[data-plan] #nm .theme,html.day[data-plan] #nm .acc{color:var(--nm-tier-accent)!important}
+html.day[data-plan] #hero{color:#fff!important}
+html.day[data-plan] #hero h1,html.day[data-plan] #hero i{color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+html.day[data-plan] #hero p{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.75)}
+html.day[data-plan] #dash .card2{background:var(--nm-tier-surface)!important;color:var(--nm-tier-ink)!important}
+html.day[data-plan] #dash .brand b{color:var(--nm-tier-ink)!important}
+html.day[data-plan] #dash .who small,html.day[data-plan] #dash-wait{color:var(--nm-tier-muted)!important}
+html.day[data-plan] #dash .sq,html.day[data-plan] #dash-menu>div{background:var(--nm-tier-surface)!important;color:var(--nm-tier-ink)!important}
+html.day[data-plan] .col,html.day[data-plan] #lib,html.day[data-plan] #plans{color:var(--nm-tier-ink)!important}
+html.day[data-plan] .col h2,html.day[data-plan] #lib h2,html.day[data-plan] #plans h2{color:var(--nm-tier-accent)!important}
+html.day[data-plan] .bk article,html.day[data-plan] .nmd{background:var(--nm-tier-surface)!important;color:var(--nm-tier-ink)!important}
+html.day[data-plan] #nmf{color:var(--nm-tier-muted)!important}
+
+html[data-plan] #plans article,html[data-plan] #auth form,html[data-plan] #live-c .room,html[data-plan] #drama-c article{background:var(--nm-tier-surface)!important;border-color:var(--nm-tier-border)!important;color:var(--nm-tier-ink)!important}
+html[data-plan] #plans article button,html[data-plan] #auth .go,html[data-plan] #live-c button,html[data-plan] #drama-c button{background:linear-gradient(120deg,var(--nm-tier-accent),var(--nm-tier-accent2))!important;color:#fff!important;border-color:var(--nm-tier-accent)!important}
+html[data-plan] #drama-c h2,html[data-plan] #live-c h2,html[data-plan] #stories-c h2{color:var(--nm-tier-accent2)!important}
+html[data-plan] #drama-c .tier,html[data-plan] #live-c .tier{border-color:var(--nm-tier-border)!important;color:var(--nm-tier-accent2)!important}
+html.day[data-plan] #plans article,html.day[data-plan] #auth form,html.day[data-plan] #live-c .room,html.day[data-plan] #drama-c article{background:var(--nm-tier-surface)!important;color:var(--nm-tier-ink)!important}
+html.day[data-plan] #drama-c h2,html.day[data-plan] #live-c h2,html.day[data-plan] #stories-c h2{color:var(--nm-tier-accent)!important}
