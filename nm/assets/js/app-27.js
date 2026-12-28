@@ -28,11 +28,6 @@ else if(a==='lang')window.nmLang(b);
 else if(a==='star')window.nmGo('plans');
 else if(a==='cam')file.click();
 else if(a==='chat')window.nmGo('lives');
-else if(a==='bell'){
-var box=document.getElementById('nm-info'),next=(window.nmALL||[]).filter(function(s){return s.at.getTime()>Date.now()}).slice(0,3);
-box.querySelector('h2').textContent='Notifications';
-box.querySelector('p').textContent=next.length?'Coming up: '+next.map(function(s){return s.title+', '+s.at.toLocaleString([],{weekday:'short',hour:'2-digit',minute:'2-digit'})}).join('. ')+'.':'No new notifications.';
-box.hidden=false;}
 });
 file.onchange=function(){
 var f=file.files[0];if(!f)return;var img=new Image(),u=URL.createObjectURL(f);

@@ -11,6 +11,7 @@ if(left<=0||left>15)return;
 var step=left<=5?5:15,key=next+'-'+step;
 if(sent===key)return;sent=key;put('nmBellSent',key);
 var msg=name+' starts in '+Math.ceil(left)+' minutes';
+if(window.nmAddLocalNotification)window.nmAddLocalNotification({title:'TV series reminder',message:msg,notification_type:'tv_reminder',id:'tv-'+key});
 say(msg,15000);if(navigator.vibrate)navigator.vibrate([200,100,200]);
 if(window.Notification&&Notification.permission==='granted'){try{new Notification('Natural Meli',{body:msg})}catch(e){}}
 }
