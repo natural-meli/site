@@ -21,6 +21,7 @@ if(innerWidth>=900)t=Math.min(t,innerHeight-420);
 chat.style.top=Math.max(0,t)+'px';chat.style.bottom=(v?Math.max(0,innerHeight-v.height-v.offsetTop):0)+'px'}}
 function toggle(on){if(on===chat.classList.contains('open'))return;chat.classList.toggle('open',on);document.documentElement.style.overflow=on?'hidden':'';peek.firstChild.setAttribute('aria-expanded',on);place()}
 peek.onclick=function(){toggle(true)};
+window.nmCommentsOpen=function(){return chat.classList.contains('open')};window.nmCommentsClose=function(){toggle(false)};
 chat.querySelector('.x').onclick=function(){toggle(false)};
 nm.addEventListener('click',function(){toggle(false);setTimeout(place,0)});
 addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});

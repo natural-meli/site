@@ -80,6 +80,7 @@ tiers();
 addEventListener('nmplan',function(){ACCESS=window.nmRank;tiers();setView(Object.keys(RANK)[ACCESS-1])});
 window.nmAlbums=function(fn){fn(D,mk);secs.forEach(function(s){draw(s,view)})};
 setView(Object.keys(RANK)[ACCESS-1]);
+window.nmLibDepth=function(){return back?2:1};
 document.getElementById('back').onclick=function(){if(back){var b=back;back=null;b()}else shut()};
 big.onclick=function(){big.hidden=true};
 document.getElementById('nm').addEventListener('click',shut);
