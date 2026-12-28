@@ -164,3 +164,8 @@ body:has(#story:not([hidden])) #nm-get-app,body:has(#big:not([hidden])) #nm-get-
 #big img.main{height:calc(100% - 180px);object-fit:contain}
 @media(max-width:700px){#big img.main{width:100%;height:calc(100% - 200px)}}
 @media(min-width:900px){#story .st-ep .t i.same{display:none}}
+
+/* Unread notification count on the dashboard header bell. */
+#dash [data-d=bell][data-n]{position:relative}
+#dash [data-d=bell][data-n]::after{content:attr(data-n);position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 3px;box-sizing:border-box;border-radius:12px;background:#ef334f;color:#fff;border:2px solid #071b12;font:800 10px/14px system-ui,sans-serif;text-align:center;z-index:3}
+#dash [data-d=bell][aria-expanded=true]{outline:2px solid rgba(113,210,155,.55);outline-offset:2px}
