@@ -1,61 +1,31 @@
-/* Separate member TV access PIN. Unlock is deliberately cleared whenever the member leaves Lives. */
+/* Private Natural Meli TV PIN gate with dashboard-notification recovery. */
 (function(){
-  var page='', unlocked=false, busy=false, gate=null, serial=0;
+  var page='',unlocked=false,busy=false,gate=null,serial=0,recoveryCode='';
   function api(path,data,method){return window.nmApi(path,data,method||'POST')}
   function member(){return !!(window.nmHasToken&&window.nmHasToken())}
-  function rememberReturn(){
-    try{sessionStorage.setItem('nm_tv_return','1')}catch(e){}
-    location.replace('login.html#login');
-  }
-  var priorGo=window.nmGo;
-  window.nmGo=function(target){
-    if(target==='lives'&&!member()){rememberReturn();return}
-    return priorGo&&priorGo(target);
-  };
+  function rememberReturn(){try{sessionStorage.setItem('nm_tv_return','1')}catch(e){}location.replace('login.html#login')}
   function build(){
     if(gate&&gate.isConnected)return gate;
-    gate=document.createElement('div');
-    gate.id='nm-tv-pin-gate';
+    gate=document.createElement('div');gate.id='nm-tv-pin-gate';
     gate.style.cssText='position:fixed;inset:0;z-index:999999;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 80% 10%,#1b5b43 0,transparent 42%),linear-gradient(145deg,#06170f,#0c2b20 65%,#07140e);color:#f4f5ee;font-family:Inter,system-ui,sans-serif';
-    gate.innerHTML='<section style="width:min(100%,430px);padding:30px 24px;border:1px solid #d9bd69;border-radius:22px;background:rgba(9,30,21,.96);box-shadow:0 24px 80px #0009;text-align:center"><div style="font-size:30px;margin-bottom:8px">🔐</div><p style="margin:0 0 7px;color:#d9bd69;font-size:11px;letter-spacing:.2em;font-weight:800">NATURAL MELI TV</p><h1 style="margin:0 0 8px;font:700 30px Georgia,serif;color:#f7e8b3" id="nm-tv-pin-title">Private TV access</h1><p id="nm-tv-pin-note" style="margin:0 0 22px;color:#c4d4c9;font-size:14px;line-height:1.5">Enter your four-digit access PIN to continue.</p><form id="nm-tv-pin-form" style="display:grid;gap:12px"><input id="nm-tv-pin" type="password" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{4}" maxlength="4" minlength="4" placeholder="••••" aria-label="Four-digit TV access PIN" required style="width:100%;box-sizing:border-box;text-align:center;letter-spacing:.55em;font-size:26px;font-weight:800;padding:15px;border-radius:12px;border:1px solid #c9b15f;background:#10271d;color:#fff"><input id="nm-tv-pin-confirm" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" maxlength="4" minlength="4" placeholder="Confirm four-digit PIN" aria-label="Confirm four-digit TV access PIN" style="display:none;width:100%;box-sizing:border-box;text-align:center;letter-spacing:.45em;font-size:20px;padding:13px;border-radius:12px;border:1px solid #c9b15f;background:#10271d;color:#fff"><button id="nm-tv-pin-submit" type="submit" style="border:1px solid #e5cc79;border-radius:12px;padding:13px 18px;background:linear-gradient(135deg,#176344,#0b3827);color:#fff;font-weight:800;font-size:15px">Continue to TV</button><p id="nm-tv-pin-error" role="status" style="min-height:20px;margin:0;color:#ffb6a8;font-size:13px"></p></form><p style="margin:14px 0 0;color:#9eb7a7;font-size:11px">Your TV access PIN is separate from your sign-in password.</p></section>';
-    document.body.appendChild(gate);
-    return gate;
+    gate.innerHTML='<section style="width:min(100%,430px);padding:30px 24px;border:1px solid #d9bd69;border-radius:22px;background:rgba(9,30,21,.97);box-shadow:0 24px 80px #0009;text-align:center"><div style="font-size:30px;margin-bottom:8px">🔐</div><p style="margin:0 0 7px;color:#d9bd69;font-size:11px;letter-spacing:.2em;font-weight:800">NATURAL MELI TV</p><h1 id="nm-tv-pin-title" style="margin:0 0 8px;font:700 28px Georgia,serif;color:#f7e8b3">Private TV access</h1><p id="nm-tv-pin-note" style="margin:0 0 22px;color:#c4d4c9;font-size:14px;line-height:1.5"></p><form id="nm-tv-pin-form" style="display:grid;gap:12px"><input id="nm-tv-pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="5" placeholder="Enter code" aria-label="PIN or recovery code" required style="width:100%;box-sizing:border-box;text-align:center;letter-spacing:.4em;font-size:25px;font-weight:800;padding:15px;border-radius:12px;border:1px solid #c9b15f;background:#10271d;color:#fff"><input id="nm-tv-pin-confirm" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Confirm four-digit PIN" aria-label="Confirm four-digit TV access PIN" style="display:none;width:100%;box-sizing:border-box;text-align:center;letter-spacing:.4em;font-size:20px;padding:13px;border-radius:12px;border:1px solid #c9b15f;background:#10271d;color:#fff"><button id="nm-tv-pin-submit" type="submit" style="border:1px solid #e5cc79;border-radius:12px;padding:13px 18px;background:linear-gradient(135deg,#176344,#0b3827);color:#fff;font-weight:800;font-size:15px">Continue</button><button id="nm-tv-pin-secondary" type="button" style="display:none;border:1px solid #8da99a;border-radius:12px;padding:11px;background:transparent;color:#f7e8b3;font-weight:700">Create your four-digit PIN</button><p id="nm-tv-pin-error" role="status" style="min-height:20px;margin:0;color:#ffb6a8;font-size:13px"></p></form><p style="margin:14px 0 0;color:#9eb7a7;font-size:11px">Your TV access PIN is separate from your sign-in password.</p></section>';
+    document.body.appendChild(gate);return gate;
   }
-  function showSetup(){
-    var g=build(),title=g.querySelector('#nm-tv-pin-title'),note=g.querySelector('#nm-tv-pin-note'),form=g.querySelector('form'),confirm=g.querySelector('#nm-tv-pin-confirm'),submit=g.querySelector('button'),pin=g.querySelector('#nm-tv-pin'),err=g.querySelector('#nm-tv-pin-error');
-    title.textContent='Create your TV access PIN';note.textContent='Create a private four-digit PIN. You will use it each time you enter the TV page.';confirm.style.display='block';confirm.required=true;submit.textContent='Create PIN';pin.value='';confirm.value='';err.textContent='';
-    form.onsubmit=function(e){e.preventDefault();if(busy)return;var a=pin.value,b=confirm.value;if(!/^\d{4}$/.test(a)){err.textContent='Use exactly four digits.';return}if(a!==b){err.textContent='The two PIN entries do not match.';return}busy=true;submit.disabled=true;api('/api/member/tv-pin/setup',{pin:a}).then(function(){unlock()},function(x){err.textContent=x.message||'Could not create your PIN.'}).finally(function(){busy=false;submit.disabled=false})};
-  }
-  function showVerify(){
-    var g=build(),title=g.querySelector('#nm-tv-pin-title'),note=g.querySelector('#nm-tv-pin-note'),form=g.querySelector('form'),confirm=g.querySelector('#nm-tv-pin-confirm'),submit=g.querySelector('button'),pin=g.querySelector('#nm-tv-pin'),err=g.querySelector('#nm-tv-pin-error');
-    title.textContent='Enter your TV access PIN';note.textContent='Enter the four-digit PIN you created for Natural Meli TV.';confirm.style.display='none';confirm.required=false;submit.textContent='Unlock TV';pin.value='';err.textContent='';
-    form.onsubmit=function(e){e.preventDefault();if(busy)return;var a=pin.value;if(!/^\d{4}$/.test(a)){err.textContent='Enter exactly four digits.';return}busy=true;submit.disabled=true;api('/api/member/tv-pin/verify',{pin:a}).then(function(){unlock()},function(x){err.textContent=x.message||'PIN verification failed.'}).finally(function(){busy=false;submit.disabled=false})};
-  }
+  function fields(){var g=build();return {g:g,title:g.querySelector('#nm-tv-pin-title'),note:g.querySelector('#nm-tv-pin-note'),form:g.querySelector('form'),pin:g.querySelector('#nm-tv-pin'),confirm:g.querySelector('#nm-tv-pin-confirm'),submit:g.querySelector('#nm-tv-pin-submit'),secondary:g.querySelector('#nm-tv-pin-secondary'),err:g.querySelector('#nm-tv-pin-error')}}
+  function base(title,note,placeholder,max,button){var f=fields();f.title.textContent=title;f.note.textContent=note;f.pin.value='';f.pin.placeholder=placeholder;f.pin.maxLength=max;f.pin.setAttribute('pattern','[0-9]{'+max+'}');f.confirm.value='';f.confirm.style.display='none';f.confirm.required=false;f.submit.textContent=button;f.secondary.style.display='none';f.err.textContent='';return f}
+  function showSetup(){var f=base('Enter your four-digit PIN to continue','First time watching Natural Meli TV? Create your own four-digit PIN below.','Four-digit PIN',4,'Continue');f.secondary.style.display='block';f.secondary.textContent='Or create your four-digit PIN';f.secondary.onclick=showCreatePin;f.form.onsubmit=function(e){e.preventDefault();f.err.textContent='You have not created a TV PIN yet. Select “Or create your four-digit PIN” to set one up.'}}
+  function showCreatePin(){var f=base('Create your TV access PIN','Choose a private four-digit PIN, then confirm it. You will use it each time you enter Live TV.','New four-digit PIN',4,'Create PIN');f.confirm.style.display='block';f.confirm.required=true;f.confirm.placeholder='Confirm four-digit PIN';f.form.onsubmit=function(e){e.preventDefault();if(busy)return;var a=f.pin.value;if(!/^\d{4}$/.test(a)){f.err.textContent='Enter exactly four digits.';return}if(a!==f.confirm.value){f.err.textContent='The two PIN entries do not match.';return}run(f,api('/api/member/tv-pin/setup',{pin:a}).then(unlock))}}
+  function showVerify(){var f=base('Enter your TV access PIN','Enter your four-digit PIN to continue to Live TV.','Four-digit PIN',4,'Unlock TV');f.secondary.style.display='block';f.secondary.textContent='Forgot PIN? Reset PIN';f.secondary.onclick=requestRecovery;f.form.onsubmit=function(e){e.preventDefault();if(busy)return;var a=f.pin.value;if(!/^\d{4}$/.test(a)){f.err.textContent='Enter exactly four digits.';return}run(f,api('/api/member/tv-pin/verify',{pin:a}).then(unlock),function(x){f.err.textContent=x.message||'PIN verification failed.';if(x.status===429||/four times|too many attempts/i.test(x.message||''))showLocked()})}}
+  function showLocked(){var f=base('TV access temporarily locked','You have entered your PIN incorrectly four times. There have been too many attempts. Reset your PIN to continue.','',4,'Request PIN reset code');f.pin.style.display='none';f.form.onsubmit=function(e){e.preventDefault();requestRecovery()}}
+  function run(f,promise,onfail){busy=true;f.submit.disabled=true;promise.catch(function(x){if(onfail)onfail(x);else f.err.textContent=x.message||'Please try again.'}).finally(function(){busy=false;if(f.submit.isConnected)f.submit.disabled=false})}
+  function requestRecovery(){var f=base('Reset your TV PIN','We will send a five-digit reset code to the Notifications bell in your member dashboard. It is valid for 10 minutes.','',4,'Send reset code');f.pin.style.display='none';f.secondary.style.display='none';run(f,api('/api/member/tv-pin/recovery/request',{}).then(function(j){showCodeEntry(j.message)}),function(x){f.err.textContent=x.message||'Could not send the reset code.'})}
+  function showCodeEntry(message){var f=base('Check your dashboard notifications',message||'Open your member dashboard, tap the notification bell, open the TV PIN reset notification and copy the five-digit code.','Five-digit code',5,'Verify reset code');f.form.onsubmit=function(e){e.preventDefault();var code=f.pin.value;if(!/^\d{5}$/.test(code)){f.err.textContent='Enter the five-digit code.';return}recoveryCode=code;run(f,api('/api/member/tv-pin/recovery/verify',{code:code}).then(showNewPin),function(x){f.err.textContent=x.message||'The code is invalid or expired.'})}}
+  function showNewPin(){var f=base('Create a new TV PIN','Your reset code is verified. Create and confirm a new four-digit PIN.','New four-digit PIN',4,'Save new PIN');f.confirm.style.display='block';f.confirm.required=true;f.confirm.placeholder='Confirm new four-digit PIN';f.form.onsubmit=function(e){e.preventDefault();var pin=f.pin.value;if(!/^\d{4}$/.test(pin)){f.err.textContent='Enter exactly four digits.';return}if(pin!==f.confirm.value){f.err.textContent='The two PIN entries do not match.';return}run(f,api('/api/member/tv-pin/recovery/complete',{code:recoveryCode,pin:pin}).then(unlock),function(x){f.err.textContent=x.message||'Could not reset your PIN.'})}}
   function unlock(){unlocked=true;if(gate){gate.remove();gate=null}}
   function lock(){unlocked=false;if(gate){gate.remove();gate=null}}
-  function enter(){
-    if(unlocked||busy)return;
-    if(!member()){rememberReturn();return}
-    var n=++serial;
-    build();
-    api('/api/member/tv-pin',null,'GET').then(function(j){if(n!==serial||document.body.dataset.page!=='lives')return;if(j.configured)showVerify();else showSetup()},function(x){if(gate)gate.querySelector('#nm-tv-pin-error').textContent=x.message||'TV access could not be checked. Please try again.'});
-  }
-  function sync(){
-    var next=document.body.dataset.page||'home';
-    if(next!==page){if(page==='lives')lock();page=next}
-    if(page==='lives'&&!unlocked)enter();
-  }
-  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-page']});
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('[data-go="lives"]');
-    if(b){setTimeout(sync,0)}
-  },true);
-  addEventListener('pagehide',lock);
-  addEventListener('nmsession',function(){if(page==='lives'&&!unlocked)enter()});
-  var returnToTv=false;try{returnToTv=new URLSearchParams(location.search).get('tv')==='1'}catch(e){}
-  if(returnToTv){
-    var resume=function(){if(!member())return;removeEventListener('nmsession',resume);window.nmGo('lives')};
-    if(member())resume();else addEventListener('nmsession',resume);
-  }
-  sync();
+  function enter(){if(unlocked||busy)return;if(!member()){rememberReturn();return}var n=++serial;build();api('/api/member/tv-pin',null,'GET').then(function(j){if(n!==serial||document.body.dataset.page!=='lives')return;if(!j.configured)showSetup();else if(j.locked||j.failed_attempts>=4)showLocked();else showVerify()},function(x){if(gate)gate.querySelector('#nm-tv-pin-error').textContent=x.message||'TV access could not be checked. Please try again.'})}
+  function sync(){var next=document.body.dataset.page||'home';if(next!==page){if(page==='lives')lock();page=next}if(page==='lives'&&!unlocked)enter()}
+  var priorGo=window.nmGo;window.nmGo=function(target){if(target==='lives'&&!member()){rememberReturn();return}return priorGo&&priorGo(target)};
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['data-page']});document.addEventListener('click',function(e){if(e.target.closest('[data-go="lives"]'))setTimeout(sync,0)},true);addEventListener('pagehide',lock);addEventListener('nmsession',function(){if(page==='lives'&&!unlocked)enter()});
+  var returnToTv=false;try{returnToTv=new URLSearchParams(location.search).get('tv')==='1'}catch(e){}if(returnToTv){var resume=function(){if(!member())return;removeEventListener('nmsession',resume);window.nmGo('lives')};if(member())resume();else addEventListener('nmsession',resume)}sync();
 })();

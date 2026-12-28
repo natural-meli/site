@@ -76,4 +76,18 @@ fetch('https://api.melinatural.com/api/settings',{cache:'no-store'}).then(functi
 new MutationObserver(function(m){m.forEach(function(x){apply(x.type==='characterData'?x.target.parentNode:x.target)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}).catch(function(){});
 })();
 
-window.nmNotifications=function(){if(!window.nmToken)return window.nmAuth('signup');var d=document.createElement('dialog');d.className='nmd';var x=document.createElement('button');x.textContent='Close';x.onclick=function(){d.remove()};var h=document.createElement('h2');h.textContent='Notifications';d.append(x,h);var l=window.nmNotes||[];(l.length?l:['You have no notifications.']).forEach(function(t){var p=document.createElement('p');p.textContent=t;d.append(p)});document.body.appendChild(d);d.showModal();window.nmApi('/api/member/notifications/read').catch(function(){})};
+window.nmNotifications=function(){
+if(!window.nmToken)return window.nmAuth('signup');
+var d=document.createElement('dialog');d.className='nmd';d.style.cssText='width:min(92vw,560px);max-height:82vh;overflow:auto';
+var close=document.createElement('button');close.type='button';close.textContent='Close';close.onclick=function(){d.close();d.remove()};
+var h=document.createElement('h2');h.textContent='Notifications';var status=document.createElement('p');status.textContent='Loading your notifications…';status.setAttribute('role','status');
+d.append(close,h,status);document.body.appendChild(d);d.showModal();
+window.nmApi('/api/member/notifications',0,'GET').then(function(j){status.remove();var items=j.items||[];if(!items.length){var empty=document.createElement('p');empty.textContent='You have no notifications.';d.append(empty);return}
+items.forEach(function(n){var card=document.createElement('section');card.style.cssText='margin:12px 0;padding:13px;border:1px solid rgba(160,130,90,.35);border-radius:13px;background:rgba(120,100,80,.07)';
+var open=document.createElement('button');open.type='button';open.style.cssText='display:block;width:100%;text-align:left;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;padding:4px 0';open.textContent=(n.is_read?'':'● ')+(n.title||'Notification');
+var detail=document.createElement('div');detail.hidden=true;detail.style.cssText='padding-top:10px;white-space:pre-wrap;overflow-wrap:anywhere';var message=document.createElement('p');message.textContent=n.message||'';detail.append(message);
+var match=String(n.message||'').match(/(?:code is|code:|code\s+)(\d{5})/i);
+if((n.notification_type==='tv_pin_recovery'||/TV PIN reset code/i.test(n.title||''))&&match){var code=document.createElement('strong');code.textContent='Reset code: '+match[1];code.style.cssText='display:block;font-size:22px;letter-spacing:.18em;margin:10px 0';var copy=document.createElement('button');copy.type='button';copy.textContent='Copy five-digit code';copy.onclick=function(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(match[1]).then(function(){copy.textContent='Copied'}).catch(function(){copy.textContent='Select and copy: '+match[1]});else copy.textContent='Your code: '+match[1]};detail.append(code,copy)}
+open.onclick=function(){detail.hidden=!detail.hidden;if(n.id)window.nmApi('/api/member/notifications/read',{id:n.id}).catch(function(){});open.textContent=(detail.hidden?'':'▾ ')+(n.title||'Notification')};card.append(open,detail);d.append(card)});
+}).catch(function(e){status.textContent=e.message||'Could not load notifications.'});
+};
