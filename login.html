@@ -923,7 +923,7 @@ function enter(j){
   if(!j.token||!j.member)throw new Error('Sign-in failed. Please try again.');
   try{sessionStorage.setItem('nm_api_token',j.token);sessionStorage.setItem('nm_fan',String(j.member.id));sessionStorage.setItem('nm_last_active',String(Date.now()))}catch{throw new Error('Your browser is blocking storage, so we cannot sign you in.')}
   let next='';try{next=sessionStorage.getItem('nm_next')||'';sessionStorage.removeItem('nm_next')}catch{}
-  const st=/^stories\.html(#[\w\/%.-]*)?$/.test(next);if(st)try{sessionStorage.setItem('nm_via_login','1')}catch{}location.href=st?next:'app.html';
+  const st=/^stories\.html(#[\w\/%.-]*)?$/.test(next);if(st)try{sessionStorage.setItem('nm_via_login','1')}catch{}try{sessionStorage.setItem('nm_load','auth')}catch{}location.href=st?next:'app.html';
 }
 function busy(form,fn,out){
   form.addEventListener('submit',async e=>{e.preventDefault();const b=form.querySelector('.go');$(out).textContent='';b.disabled=true;
