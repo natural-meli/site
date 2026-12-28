@@ -10,7 +10,7 @@ videos:mk(P,T),
 stories:mk(['Slow Burn','Forbidden Flirt','Billionaire','Dark Romance','Midnight Romance','Teasing & Banter','Secret Crush','Enemies to Lovers','Office Romance','Masquerade'],['Regular','Premium','VIP','VIP','Regular','Premium','Regular','VIP','Premium','VIP'])};
 var TT={photos:'Photo Collections',videos:'Video Collections',stories:'Story Categories'};
 var IC={photos:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12M3 18l4-4 3 3 2-2 5 5"/></svg>',videos:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12M8 11l5 3-5 3z"/></svg>',stories:'<svg viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg>'};
-(function(G){Object.keys(G).forEach(function(t){var a=D.photos.filter(function(x){return x.tier===t});G[t].forEach(function(f,i){if(a.length)a[i%a.length].items.push(window.nmThemeUri+'/assets/img/'+f)})})})({"Regular": ["app-free-07.webp", "app-free-08.webp", "app-free-09.webp", "app-free-10.webp", "app-free-11.webp", "app-free-12.webp", "app-free-13.webp", "app-free-14.webp", "app-public-01.webp", "app-public-02.webp", "app-public-03.webp", "app-public-04.webp", "app-public-05.webp", "app-public-06.webp"], "Premium": ["app-premium-15-blurred.webp", "app-premium-16-blurred.webp", "app-premium-17-blurred.webp"], "VIP": ["app-vip-18-blurred.webp", "app-vip-19-blurred.webp", "app-vip-20-blurred.webp"]});
+
 window.nmDefaultAlbums=JSON.parse(JSON.stringify(D));
 var ACCESS=1; /* 1 = Regular, 2 = Premium, 3 = VIP */
 var RANK={Regular:1,Premium:2,VIP:3},view='Regular';

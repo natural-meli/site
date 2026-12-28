@@ -5,7 +5,7 @@ function put(k,v){try{window.nmStore.setItem(k,v)}catch(e){}}
 var PLAN=document.getElementById('dash').dataset.plan,passed={};
 var NEED={velvet:1,members:2,noir:3,mirage:3,after:3,vault:3},TIER=[,'Regular','Premium','VIP'],COL=[,'#b266c9','#b266c9','#b266c9'],HAVE=TIER.indexOf(PLAN);
 function lock(open){return '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="'+(open?'M8 11V7a4 4 0 0 1 7.5-2':'M8 11V7a4 4 0 0 1 8 0v4')+'"/></svg>'}
-var COVER={"members": (window.nmThemeUri+'/assets/img/img-71fa4376.jpg'), "velvet": (window.nmThemeUri+'/assets/img/img-72afefcd.jpg'), "noir": (window.nmThemeUri+'/assets/img/img-c65d40c6.jpg'), "mirage": (window.nmThemeUri+'/assets/img/img-71fa4376.jpg'), "after": (window.nmThemeUri+'/assets/img/img-00688648.jpg'), "vault": (window.nmThemeUri+'/assets/img/img-04be7660.jpg')};
+var COVER={"members": '', "velvet": '', "noir": '', "mirage": '', "after": '', "vault": ''};
 var R=[
 {id:'velvet',c:'#f2a97e',i:'\u2726',n:'Chat & Chill',s:'Public room',d:'Write to the creator. Everyone can read it.',a:'Free for members',rule:'Open to every member. Say hello and keep it respectful.',ph:'Add to the conversation\u2026',q:['Hello \u{1F44B}','\u{1F496}','\u{1F525}']},
 {id:'members',c:'#b266c9',i:'\u2726',n:'Members Night',s:'Premium and VIP',d:'Premium and VIP room.',a:'',rule:'Premium and VIP members chat together.',ph:'Join the conversation\u2026',q:['\u{1F44B}','\u{1F496}','\u{1F525}']},
@@ -29,12 +29,12 @@ addEventListener('pointerup',function(){sx=null;track.classList.remove('drag')})
 track.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
 function doors(){R.forEach(function(r){if(r.u)r.u.innerHTML=lock(HAVE>=r.need)+(r.need===1?'Public':TIER[r.need])})}
 var room=el('div');room.id='room';room.hidden=true;document.body.appendChild(room);
-R.forEach(function(r){r.need=NEED[r.id];r.c=COL[r.need];var b=el('button','door');b.type='button';b.dataset.room=r.id;b.style.setProperty('--c',r.c);var im=el('img');im.src=COVER[r.id];im.alt='';im.draggable=false;var u=el('u');r.u=u;var t=el('span');t.append(el('b','notranslate',r.n),el('small','',r.s));b.append(im,u,t);b.onclick=function(){if(get('nmSession')!=='1')return window.nmAuth('login');open(r)};sec.querySelector('.doors').appendChild(b)});
+R.forEach(function(r){r.need=NEED[r.id];r.c=COL[r.need];var b=el('button','door');b.type='button';b.dataset.room=r.id;b.style.setProperty('--c',r.c);var im=el('img');if(COVER[r.id])im.src=COVER[r.id];im.alt='';im.draggable=false;var u=el('u');r.u=u;var t=el('span');t.append(el('b','notranslate',r.n),el('small','',r.s));b.append(im,u,t);b.onclick=function(){if(get('nmSession')!=='1')return window.nmAuth('login');open(r)};sec.querySelector('.doors').appendChild(b)});
 function open(r){
 room.style.setProperty('--c',r.c);delete room.dataset.room;room.innerHTML='';room.hidden=false;
 var h=el('header'),back=el('button','','\u2039'),t=el('div');back.setAttribute('aria-label','Back to rooms');back.onclick=function(){room.hidden=true;};
 t.append(el('b','notranslate',r.i+' '+r.n),el('small','',r.s));h.append(back,t);room.append(h);
-if(HAVE>=r.need&&r.id!=='noir'&&r.id!=='after'){var st=el('div','stage');st.style.backgroundImage='linear-gradient(#0b0710aa,#0b0710aa),url('+COVER[r.id]+')';st.append(el('span','off','OFFLINE'),el('b','','No live show right now.'));
+if(HAVE>=r.need&&r.id!=='noir'&&r.id!=='after'){var st=el('div','stage');if(COVER[r.id])st.style.backgroundImage='linear-gradient(#0b0710aa,#0b0710aa),url('+COVER[r.id]+')';st.append(el('span','off','OFFLINE'),el('b','','No live show right now.'));
 var bar=el('div','acts'),like=el('button','','\u2661 0');like.setAttribute('aria-label','Like');like.onclick=function(){var on=like.classList.toggle('on');like.textContent=on?'\u2665 1':'\u2661 0'};bar.append(like);
 ['Send tip','Send a gift','Private'].forEach(function(x){var b=el('button','',x);b.onclick=function(){say('Coming soon')};bar.append(b)});room.append(st,bar)}
 room.append(el('div','rule',r.rule));

@@ -34,12 +34,8 @@ if(!items.length||!me.length){p.textContent='Nothing is available to buy right n
 brand.placeholder='Note (for gift cards, say which card)';f.append(it,me,brand,el('button','Continue'));p.textContent='';dlg.append(f);
 f.addEventListener('submit',function(e){e.preventDefault();e.stopPropagation();p.textContent='Please wait…';api('/api/member/checkout',{purchase_type:tok?'tokens':'subscription',purchase_reference:it.value,method:me.value,request_note:brand.value}).then(function(j){
 p.textContent='Request created. You can follow it in your Wallet.';if(j.url&&/^https:/.test(j.url)){var a=el('a','Open secure payment page');a.href=j.url;a.target='_blank';a.rel='noopener';p.append(' ',a)}},function(x){p.textContent=x.message})})}).catch(function(x){p.textContent=x.message})}
-/* private messages */
-function chat(){var p=show('Messages'),log=el('div'),f=el('form'),i=el('input');i.required=true;i.setAttribute('aria-label','Message');f.append(i,el('button','Send'));
-dlg.append(log,f,btn('Clear for me',function(){api('/api/member/chat/clear',{scope:'me'}).then(load,err)}));
-function err(x){p.textContent=x.message}
-function load(){return api('/api/member/chat',0,'GET').then(function(j){p.textContent=j.messages.length?'':'No messages yet.';log.textContent='';j.messages.forEach(function(m){log.append(el('p',(m.from==='fan'?'You: ':'Creator: ')+(m.text||'[attachment]')))});api('/api/member/chat/read').catch(function(){})},err)}
-f.addEventListener('submit',function(e){e.preventDefault();e.stopPropagation();api('/api/member/chat/messages',{message_body:i.value}).then(function(){i.value='';return load()},err)});load()}
+/* private messages: see chat.js */
+function chat(){window.nmChat()}
 function member(){return !!token}
 window.nmApi=api;window.nmHasToken=member;
 window.nmCheckout=function(n,t){if(member())checkout(n,t);else window.nmAuth('signup')};
