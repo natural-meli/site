@@ -11,13 +11,13 @@ new MutationObserver(function(list){if(!map)return;list.forEach(function(m){
 if(m.type==='attributes')return attrs(m.target);
 if(m.target.tagName==='STYLE')return text(m.target);
 m.addedNodes.forEach(walk)})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:ATTR});
-var links=[].slice.call(document.querySelectorAll('link[rel=stylesheet][href^="nm/"]'));
+var links=[].slice.call(document.querySelectorAll('link[rel=stylesheet][href^="nm/"]')).filter(function(l){return !/tier-colors\.css(?:\?|$)/.test(l.href)});
 function sheets(){return cssDone||(cssDone=Promise.all(links.map(function(l){return fetch(l.href).then(function(r){return r.text()})})))}
 function reset(){map=null;saved.forEach(function(o,n){Object.keys(o).forEach(function(k){if(k==='#text'){busy.delete(n);n.textContent=o[k]}else n.setAttribute(k,o[k])})});saved.clear();
 var t=document.getElementById('nm-tier-css');if(t)t.remove();links.forEach(function(l){l.disabled=false})}
 function apply(){
 var rank=window.nmRank||1,name=['Regular','Premium','VIP'][rank-1],av=document.querySelector('#yw .av');
-document.documentElement.dataset.plan=name;reset();if(av)av.textContent=['\u2B50','\uD83D\uDC51','\uD83D\uDC8E'][rank-1];
+document.documentElement.dataset.plan=name;if(document.body)document.body.dataset.view=name;reset();if(av)av.textContent=['\u2B50','\uD83D\uDC51','\uD83D\uDC8E'][rank-1];
 if(rank===1)return;
 sheets().then(function(css){
 if((window.nmRank||1)!==rank)return;reset();
@@ -25,4 +25,5 @@ map=window.nmTierMap[name];rx=new RegExp('(?<!\\\\)(?:'+Object.keys(map).sort(fu
 var s=document.createElement('style');s.id='nm-tier-css';s.textContent=paint(css.join('\n'));
 links[links.length-1].after(s);links.forEach(function(l){l.disabled=true});walk(document.documentElement)})}
 addEventListener('nmplan',apply);
+apply();
 })();

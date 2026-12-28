@@ -8,7 +8,7 @@ function member(){try{return window.nmStore.getItem('nmSession')==='1'}catch(e){
 function ask(then){next=then;open('signup');h.login.textContent='Log in to continue';h.signup.textContent='Sign up to continue'}
 window.nmAuth=function(n){next=null;h.login.textContent=was.login;h.signup.textContent=was.signup;open(n)};
 window.nmGo=function(g){if(g==='lives'&&!member())return ask(function(){go('lives')});go(g)};
-var LOCKED='.bk button,.col .card,.col button.lx,.col [data-all],#lib button:not(#back),#drama-c .ft button,#plans article button,#nm [data-go=lives],#bnav [data-to=lives]';
+var LOCKED='.bk button,.col .card,.col button.lx,.col [data-all],#lib button:not(#back),#drama-c .ft button,#plans article button';
 addEventListener('pointerdown',function(e){px=e.clientX;py=e.clientY},true);
 document.addEventListener('click',function(e){
 var t=e.target.closest(LOCKED);if(!t||member())return;
