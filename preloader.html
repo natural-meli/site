@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><title>Natural Meli</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;color:#fff;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{transition:opacity .5s}
+canvas,#flash{position:fixed;inset:0;width:100%;height:100%}
+#flash{pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 40%,#a3204a 0,#4a0418 45%,#120006)}
+#age{position:fixed;top:calc(env(safe-area-inset-top) + 14px);left:14px;width:68px;height:68px;border:4px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ff1f44;font-weight:900;font-size:25px}
+#exit{position:fixed;z-index:2;right:14px;bottom:calc(env(safe-area-inset-bottom) + 16px);padding:9px 22px;border-radius:99px;border:2px solid #fff;background:#c4102f;color:#fff;font:700 14px -apple-system,"Segoe UI",sans-serif;cursor:pointer}
+/* dark liquid glass */
+#age,#exit{background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 45%,rgba(90,8,32,.38));border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -5px 10px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.55)}
+#age{color:#d9395a}
+#exit{color:rgba(255,255,255,.88);padding:11px 26px}
+/* water droplets */
+#age::before,#age::after,#exit::before,#exit::after{content:"";position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,.12) 26%,rgba(0,0,0,.25) 62%,rgba(255,255,255,.45) 100%);box-shadow:0 2px 3px rgba(0,0,0,.6)}
+#age::before{width:10px;height:12px;top:9px;right:11px}
+#age::after{width:6px;height:6px;bottom:11px;left:13px}
+#exit::before{width:9px;height:10px;top:5px;left:11px}
+#exit::after{width:5px;height:6px;bottom:6px;right:13px}
+</style><link rel="prefetch" href="index.html" as="document"></head><body>
+<canvas id="c" role="img" aria-label="Natural Meli is loading. The website you are about to view contains adult content. You chose to enter through our consent page. We are not responsible for that choice."></canvas>
+<div id="age">18+</div><div id="flash"></div><button id="exit" type="button">Exit</button>
+<script>
+(()=>{
+const NEXT_URL='index.html'; // Natural Meli homepage
+const EXIT_URL='exit.html'; // Natural Meli exit page
+const COL=[[92,48,158],[12,108,74],[132,14,46]];
+const ITEMS=[['Photos &','videos'],['Live','chat'],['One-on-one','with models'],['Content','requests'],['Adult','stories'],['Drama','series']];
+const DROP=new Path2D('M0 -88 C30 -52 80 6 80 56 C80 101 44 136 0 136 C-44 136 -80 101 -80 56 C-80 6 -30 -52 0 -88Z');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+let W,H,D,t0,done=false;
+function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;
+  document.getElementById('age').style.cssText=`transform:scale(${fit()});transform-origin:top left`;
+  document.getElementById('exit').style.cssText=`transform:scale(${fit()});transform-origin:bottom right`;}
+// bigger screens enlarge the whole design; phones stay at 1
+function fit(){return Math.max(.72,Math.min(innerWidth/700,innerHeight/760,1.35));}
+const clamp=x=>Math.max(0,Math.min(1,x)),span=(s,a,b)=>clamp((s-a)/(b-a)),ease=x=>1-Math.pow(1-x,3);
+const rgb=(c,a=1)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+function hex(x,y,r){g.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/2;g.lineTo(x+r*Math.cos(a),y+r*Math.sin(a));}g.closePath();}
+function drop(x,y,k,c){g.save();g.translate(x,y);g.scale(k,k);g.translate(0,-24);g.shadowColor=rgb(c);g.shadowBlur=24*D;g.fillStyle=rgb(c);g.fill(DROP);g.restore();}
+// small line icons, drawn in a 40 x 40 box
+const ICONS=[
+ 'M-16 -12H16V12H-16Z M-4 -6L7 0L-4 6Z',
+ 'M-16 -13H16V7H-2L-10 15V7H-16Z M-8 -3h1 M0 -3h1 M8 -3h1',
+ 'M-8 -12a5 5 0 1 0 .1 0 M8 -12a5 5 0 1 0 .1 0 M-16 13c0-14 16-14 16 0 M0 13c0-14 16-14 16 0',
+ 'M0 -16L5 -5L16 -4L8 4L10 15L0 9L-10 15L-8 4L-16 -4L-5 -5Z',
+ 'M0 -9C-5 -14 -12 -13 -17 -11V12C-12 10 -5 10 0 14C5 10 12 10 17 12V-11C12 -13 5 -14 0 -9V14',
+ 'M-16 -8H16V14H-16Z M-8 -17L0 -8L8 -17'
+].map(d=>new Path2D(d));
+function draw(s){
+  const k=fit(),W=innerWidth/k,H=innerHeight/k;
+  const act=Math.min(2,Math.floor(s/4)),mix=span(s,act*4,act*4+.6);
+  const c=COL[act].map((v,i)=>act?Math.round(COL[act-1][i]+(v-COL[act-1][i])*mix):v);
+  g.setTransform(D*k,0,0,D*k,0,0);g.fillStyle='#000';g.fillRect(0,0,W,H);
+  // sideways phones: comb on the left, words on the right
+  const land=W>H&&H<560;
+  const R=land?Math.min((H-30)/6,W*.09,72):Math.max(24,Math.min(W*.17,(H-375)/5,84));
+  const cx=land?W*.3:W/2,cy=land?H/2+8:Math.max(H*.4,R*2.5+130),tx=land?W*.72:cx;
+  const glow=g.createRadialGradient(cx,cy,0,cx,cy,R*6);glow.addColorStop(0,rgb(c,.17));glow.addColorStop(1,rgb(c,0));
+  g.fillStyle=glow;g.fillRect(0,0,W,H);
+  // heartbeat: two soft beats, then a rest
+  const t=s%1.6,beat=calm?0:Math.exp(-Math.pow((t-.2)/.11,2))+.7*Math.exp(-Math.pow((t-.52)/.11,2));
+  const heat=g.createRadialGradient(cx,cy,0,cx,cy,R*4.5);heat.addColorStop(0,rgb(c,.1*beat));heat.addColorStop(1,rgb(c,0));
+  g.fillStyle=heat;g.fillRect(0,0,W,H);
+  // silk: slow folds of fine threads sliding across the lower and upper screen
+  const m=calm?0:s;g.lineWidth=1;
+  for(const [base,dir] of [[H*.82,1],[H*.14,-1]])for(let n=0;n<22;n++){
+    g.beginPath();
+    for(let x=0;x<=W+12;x+=12){
+      const y=base+Math.sin(x/W*4.2+m*.55*dir+n*.09)*H*.07+Math.sin(x/W*9-m*.8+n*.17)*H*.022+n*4;
+      x?g.lineTo(x,y):g.moveTo(x,y);}
+    g.strokeStyle=rgb(c,.08+.3*Math.sin(Math.PI*n/21));g.stroke();
+  }
+  // honey dripping slowly from the top edge
+  g.fillStyle=rgb(c,.65);
+  [[.62,56,0],[.74,34,.9],[.86,70,.4],[.95,28,1.4]].forEach(([px,len,d])=>{
+    const l=len*ease(span(s,d,d+5)),x=W*px;
+    g.fillRect(x-2,0,4,l);g.beginPath();g.arc(x,l,5,0,7);g.fill();});
+  // whispers above the comb, one for each colour
+  const q=Math.floor(Math.min(s,11.9)/4),u=Math.min(s,11.9)-q*4;
+  g.save();g.globalAlpha=Math.min(span(u,.3,1.2),q<2?1-span(u,3.4,4):1)*(1-span(s,11,11.4));
+  g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.shadowColor=rgb(c);g.shadowBlur=20*D;
+  g.font=`300 ${Math.min(W*(land?.035:.07),30)}px -apple-system,"Segoe UI",sans-serif`;
+  g.fillText(['Come closer…','Stay a little longer…','Exclusive. Intimate. Real.'][q],tx,land?H*.2:Math.max(104,cy-R*2.5-34),land?W*.46:W*.92);g.restore();
+  const merge=ease(span(s,10,10.9));
+  g.lineJoin=g.lineCap='round';
+  for(let i=0;i<6;i++){
+    const a=Math.PI/3*i-Math.PI*2/3,d=Math.sqrt(3)*R*(1-merge);
+    const x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d;
+    const born=ease(span(s,.5+i*.08,1.1+i*.08)),at=1.4+i*1.43,lit=ease(span(s,at,at+.4)),now=s>=at&&s<at+1.43;
+    g.globalAlpha=born*(1-merge*.8);
+    hex(x,y,(R-4)*(.7+.3*born)*(now?1+.06*Math.sin(Math.PI*lit):1));
+    g.fillStyle=rgb(c,now?.42:.2*lit);g.fill();
+    g.strokeStyle=rgb(c,.3+.7*lit);g.lineWidth=now?3:1.5;g.stroke();
+    g.save();g.translate(x,y-R*.3*lit);g.scale(R/(52+22*lit),R/(52+22*lit));g.strokeStyle=`rgba(255,255,255,${.18+.82*lit})`;g.lineWidth=2.4;g.stroke(ICONS[i]);g.restore();
+    const fs=Math.max(9,Math.min(R*.2,15));
+    g.globalAlpha=lit*(1-merge);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font=`700 ${fs}px -apple-system,"Segoe UI",sans-serif`;
+    ITEMS[i].forEach((w,j)=>g.fillText(w,x,y+R*.16+j*fs*1.15,R*1.5));
+    g.globalAlpha=born*(1-merge*.8);
+    // a bead of honey runs from the centre to the next cell
+    const run=span(s,at-.35,at);
+    if(run>0&&run<1){g.globalAlpha=1;drop(cx+(x-cx)*run,cy+(y-cy)*run,R/600,c);}
+  }
+  g.globalAlpha=1;
+  // centre drop falls, then grows into the mark as the cells pour back in
+  const fall=span(s,0,.7);
+  drop(cx,-60+(cy+60)*fall*fall,R/260*(1+merge*.9),c);
+  if(merge>0){g.shadowColor=rgb(c);g.shadowBlur=20*D;g.strokeStyle=rgb(c);
+    g.globalAlpha=merge;g.lineWidth=R*.14;hex(cx,cy,R*(1+.9*merge));g.stroke();
+    g.lineWidth=R*.08;hex(cx,cy,R*(.7+.55*merge));g.stroke();g.shadowBlur=0;g.globalAlpha=1;}
+  // the name: normal font, always white
+  const top=land?H*.38:cy+R*2.5+38,f=Math.min(W*.1,H*.055,44);
+  g.save();g.globalAlpha=span(s,.8,1.6);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';
+  g.font=`700 ${f}px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif`;g.fillText('Natural Meli',tx,top,land?W*.46:W*.92);g.restore();
+  // the notice writes itself under the name
+  const notice=['The website you are about to view','contains adult content.'];
+  let left=Math.floor(span(s,2,5)*notice.join('').length);
+  // a pane of glass that the words sit inside
+  const pw=Math.min(land?W*.48:W*.92,360),py=top+f*.5+4,px=tx-pw/2;
+  g.save();g.globalAlpha=span(s,1.7,2.4);
+  const pane=g.createLinearGradient(px,py,px+pw,py+132);
+  pane.addColorStop(0,'rgba(255,255,255,.09)');pane.addColorStop(.45,'rgba(255,255,255,.025)');pane.addColorStop(1,rgb(c,.14));
+  g.beginPath();g.roundRect?g.roundRect(px,py,pw,132,18):g.rect(px,py,pw,132);
+  g.fillStyle=pane;g.fill();g.strokeStyle='rgba(255,255,255,.14)';g.lineWidth=1;g.stroke();g.restore();
+  g.save();g.fillStyle='rgba(205,82,104,.8)';g.textAlign='left';g.textBaseline='middle';
+  g.font=`700 ${Math.min(W*.045,19)}px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif`;
+  notice.forEach((line,n)=>{g.fillText(line.slice(0,left),tx-g.measureText(line).width/2,top+f*.5+22+n*24);left=Math.max(0,left-line.length);});
+  g.restore();
+  // disclaimer, held on screen to the end
+  g.save();g.globalAlpha=span(s,4.6,5.4);g.fillStyle='rgba(255,255,255,.55)';g.textAlign='center';g.textBaseline='middle';
+  g.font=`400 ${Math.min(W*.033,14)}px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif`;
+  ['You chose to enter through our consent page.','We are not responsible for that choice.','Entered by mistake? Kindly tap Exit.'].forEach((line,n)=>g.fillText(line,tx,top+f*.5+78+n*19,pw-20));
+  g.restore();
+  g.fillStyle='rgba(255,255,255,.12)';g.fillRect(cx-60,H-34,120,2);g.fillStyle=rgb(c);g.fillRect(cx-60,H-34,10*s,2);
+  document.getElementById('flash').style.opacity=calm?0:span(s,11.2,12);
+}
+let left=false;
+document.getElementById('exit').addEventListener('click',()=>{left=true;location.replace(EXIT_URL);});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+function frame(now){
+  if(left||done)return;
+  const elapsed=now-t0;
+  const s=clamp(elapsed/12000)*12;draw(s);
+  if(elapsed<12000)return requestAnimationFrame(frame);
+}
+function finish(){
+  if(left||done)return;
+  done=true;dispatchEvent(new Event('preloader:done'));
+  if(NEXT_URL)location.replace(NEXT_URL);else document.body.style.opacity=0;
+}
+addEventListener('resize',()=>{size();if(done)draw(12)});
+size();t0=performance.now();requestAnimationFrame(frame);setTimeout(finish,12000);
+})();
+</script></body></html>
