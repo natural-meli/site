@@ -16,7 +16,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>Sign up | Natural MELI</title>
 <script>window.nmBlocked=function(){try{if(localStorage.getItem("nm_age_blocked")==="yes")return!0}catch{}try{if(sessionStorage.getItem("nm_age_blocked")==="yes")return!0}catch{}return/(?:^|;\s*)nm_age_blocked=yes/.test(document.cookie)},window.nmBlock=function(){try{localStorage.setItem("nm_age_blocked","yes"),localStorage.removeItem("nm_age_confirmed")}catch{}try{sessionStorage.setItem("nm_age_blocked","yes"),sessionStorage.removeItem("nm_age_confirmed")}catch{}try{document.cookie="nm_age_blocked=yes; max-age=31536000; path=/; SameSite=Lax",document.cookie="nm_age_confirmed=; max-age=0; path=/"}catch{}},addEventListener("pageshow",function(e){e.persisted&&window.nmBlocked()&&location.reload()}),window.nmAgeOk=function(){if(window.nmBlocked())return!1;try{if(localStorage.getItem("nm_age_confirmed")==="yes")return!0}catch{}try{if(sessionStorage.getItem("nm_age_confirmed")==="yes")return!0}catch{}return/(?:^|;\s*)nm_age_confirmed=yes/.test(document.cookie)},window.nmAgeSet=function(){if(!window.nmBlocked()){try{localStorage.setItem("nm_age_confirmed","yes")}catch{}try{sessionStorage.setItem("nm_age_confirmed","yes")}catch{}try{document.cookie="nm_age_confirmed=yes; max-age=31536000; path=/; SameSite=Lax"}catch{}}},window.nmNext=function(){return"index.html"},window.nmGate=function(){if(!window.nmAgeOk()){var e=location.pathname.split("/").pop()||"index.html";location.replace("consent.html")}};
 window.nmGate=function(){};
-document.documentElement.className=window.nmBlocked()?"is-blocked":window.nmAgeOk()?"":"need-age";</script>
+if(window.nmBlocked())document.documentElement.className="is-blocked";else window.nmGate();</script>
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/images/x-f3d86f2d66.ico">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
 
@@ -459,32 +459,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section></main>
 
 <footer><div class="soc"><a id="s-instagram" target="_blank" rel="noopener">Instagram</a><a id="s-tiktok" target="_blank" rel="noopener">Tiktok</a><a id="s-pinterest" target="_blank" rel="noopener">Pinterest</a><a id="s-youtube" target="_blank" rel="noopener">Youtube</a></div>♥ Real desires. Beautifully written. Always Natural Meli.<br>18+ only. Private and confidential.<div class="flinks"><a href="app.html?start=terms">Terms</a><a href="app.html?start=privacy">Privacy</a><a href="page.html?p=about">About</a></div></footer>
-<div id="ageView">
-<div class="x-photo" aria-hidden="true"></div><div class="x-aurora" aria-hidden="true"></div><div class="x-scrim" aria-hidden="true"></div>
-<div class="x-wrap">
- <svg class="x-leaf" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 59 19v34L32 69 5 53V19L32 3Z" fill="none" stroke="#b466cc" stroke-width="3.5"/><path d="M32 13 50 24v24L32 59 14 48V24l18-11Z" fill="none" stroke="#b466cc" stroke-width="2.4" opacity=".75"/><path d="M32 25c-7 8-10 13-10 18a10 10 0 0 0 20 0c0-5-3-10-10-18Z" fill="#b466cc"/></svg>
- <h2 class="x-brand notranslate" style="margin:0">NATURAL <span>MELI</span></h2>
- <div class="x-sub">DESIRE, UNFILTERED</div>
- <div class="x-badge" aria-hidden="true"><div class="x-t"><b>18+</b><small>ADULT ONLY</small></div></div>
- <div class="x-card" role="dialog" aria-modal="true" aria-labelledby="t">
-  <h1 id="t"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9zm3 4a1.8 1.8 0 0 1 1 3.3V19h-2v-1.7A1.8 1.8 0 0 1 12 14z"/></svg>AGE VERIFICATION</h1>
-  <p class="x-l1">This website is intended for adults 18 years or older.</p>
-  <div class="x-div"><i>✦</i></div>
-  <p class="x-l2">Please confirm your age to continue.</p>
-  <p class="x-l3">By continuing, you agree that you are 18+ years of age.</p>
-  <div class="x-btns">
-   <button class="x-b x-yes" type="button" onclick="nmConfirm()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Yes, I am 18 or older</button>
-   <button class="x-b x-no" type="button" onclick="nmLeave()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke-linecap="round"/></svg>No, I am under 18</button>
-  </div>
-  <div class="x-trust">
-   <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke-linecap="round"/></svg>Privacy respected</span>
-   <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure &amp; encrypted</span>
-   <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l8-8" stroke-linecap="round" stroke-linejoin="round"/></svg>Adults only</span>
-  </div>
- </div>
- <div class="x-foot"><span>Natural pleasure. Refined experience.</span><i></i><span>Consent &bull; Respect &bull; Discretion</span></div>
-</div>
-</div>
+
 <div id="exitView">
 <div class="x-eh">
  <svg class="x-leaf" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 59 19v34L32 69 5 53V19L32 3Z" fill="none" stroke="#b466cc" stroke-width="3.5"/><path d="M32 13 50 24v24L32 59 14 48V24l18-11Z" fill="none" stroke="#b466cc" stroke-width="2.4" opacity=".75"/><path d="M32 25c-7 8-10 13-10 18a10 10 0 0 0 20 0c0-5-3-10-10-18Z" fill="#b466cc"/></svg>

@@ -109,7 +109,44 @@ button{font:inherit}
 @media(min-width:900px) and (max-height:820px){.badge{width:210px}.badge b{font-size:100px}.brand{font-size:48px}.card{padding:20px 26px 16px}.l1{font-size:16px;margin-top:8px}.b{min-height:56px}.foot{display:none}}
 </style><link rel="icon" href="/images/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/images/icon-favicon-96.png"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png"><link rel="stylesheet" href="/final.css?v=4">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script><script>tailwind.config={corePlugins:{preflight:false}}</script><link rel="stylesheet" href="/ui.css?v=1"><script src="/ui.js?v=1" defer></script>
-</head>
+<style>
+.badge{transform:none!important;align-self:center;margin-left:auto;margin-right:auto;border-color:#ff2440!important;background:radial-gradient(circle,#e0112b 0,#a80f22 70%,#6d0714 100%)!important;box-shadow:0 0 0 7px rgba(255,36,64,.25),0 0 44px rgba(255,36,64,.75)!important;animation:nm18 1.8s ease-in-out infinite}
+.badge:before{border-color:rgba(255,255,255,.75)!important}
+.badge b{text-shadow:0 2px 10px rgba(0,0,0,.55)!important}
+@keyframes nm18{50%{box-shadow:0 0 0 14px rgba(255,36,64,.12),0 0 60px rgba(255,36,64,.95)}}
+@media(prefers-reduced-motion:reduce){.badge{animation:none}}
+</style><style>.wrap .leaf{display:block!important;flex:none;width:72px;height:81px}@media(max-height:800px){.wrap .leaf{width:58px;height:65px}}@media(max-height:680px){.wrap .leaf{width:46px;height:52px}}@media(max-height:560px){.wrap .leaf{width:36px;height:40px}}</style><style>
+/* 18+ : red glass circle, everything sized from --d so ADULT ONLY always sits inside */
+.wrap .badge{--d:230px;flex:none;width:var(--d)!important;height:var(--d);background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,36,64,.42) 40%,rgba(140,6,30,.62))!important;border:2px solid rgba(255,255,255,.55)!important;-webkit-backdrop-filter:blur(14px) saturate(170%)!important;backdrop-filter:blur(14px) saturate(170%)!important;box-shadow:inset 0 3px 3px rgba(255,255,255,.6),inset 0 -14px 28px rgba(90,0,18,.55),0 0 0 7px rgba(255,36,64,.24),0 0 46px rgba(255,36,64,.8)!important;animation:none}
+.wrap .badge b{font-size:calc(var(--d)*.37)!important;line-height:1;letter-spacing:-2px;background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.62) 62%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-stroke:1px rgba(255,255,255,.75);text-shadow:none!important;filter:drop-shadow(0 3px 6px rgba(70,0,12,.75))}
+.wrap .badge small{display:inline-block;font-size:calc(var(--d)*.068)!important;letter-spacing:.14em!important;margin-top:calc(var(--d)*.035)!important;padding:.35em .7em!important;border-radius:99px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 1px rgba(255,255,255,.55);color:#fff;white-space:nowrap}
+@media(max-height:800px){.wrap .badge{--d:192px}}
+@media(max-height:680px){.wrap .badge{--d:160px}}
+@media(max-height:560px){.wrap .badge{--d:128px}}
+</style><style>
+/* bigger logo and circle, logo + name sit near the top */
+.wrap{justify-content:flex-start!important;padding-top:calc(env(safe-area-inset-top,0px) + 12px)!important}
+.wrap .leaf{width:104px;height:117px;top:0!important;margin:0}
+.wrap .brand,.wrap .sub{top:0!important}
+.wrap .badge{--d:262px;margin-top:auto;margin-bottom:auto}
+@media(max-height:900px){.wrap .leaf{width:90px;height:101px}.wrap .badge{--d:224px}}
+@media(max-height:740px){.wrap .leaf{width:72px;height:81px}.wrap .badge{--d:190px}}
+@media(max-height:640px){.wrap .leaf{width:56px;height:63px}.wrap .badge{--d:160px}}
+@media(max-height:560px){.wrap .leaf{width:42px;height:47px}.wrap .badge{--d:128px}}
+</style><style>
+/* one tight centred group: the circle rests on top of the age card */
+.wrap{justify-content:center!important;gap:0!important;padding-top:calc(env(safe-area-inset-top,0px) + 8px)!important}
+.wrap .leaf{width:92px;height:103px}
+.wrap .brand{margin-top:8px!important}
+.wrap .sub{margin-top:4px}
+.wrap .badge{--d:232px;position:relative;z-index:3;margin-top:14px;margin-bottom:calc(var(--d)*-.16)}
+.wrap .card{margin-top:0!important;padding-top:calc(232px*.16 + 14px)!important}
+.wrap .foot{margin-top:12px}
+@media(max-height:900px){.wrap .leaf{width:80px;height:90px}.wrap .badge{--d:200px}.wrap .card{padding-top:44px!important}}
+@media(max-height:740px){.wrap .leaf{width:66px;height:74px}.wrap .badge{--d:172px}.wrap .card{padding-top:38px!important}}
+@media(max-height:640px){.wrap .leaf{width:52px;height:58px}.wrap .badge{--d:148px;margin-top:10px}.wrap .card{padding-top:32px!important}}
+@media(max-height:560px){.wrap .leaf{width:40px;height:45px}.wrap .badge{--d:118px}.wrap .card{padding-top:26px!important}}
+</style><style>.wrap .badge{margin-bottom:7px!important}.wrap .card{padding-top:14px!important}</style><style>.wrap .leaf{width:112px;height:126px}@media(max-height:900px){.wrap .leaf{width:100px;height:112px}}@media(max-height:740px){.wrap .leaf{width:80px;height:90px}}@media(max-height:640px){.wrap .leaf{width:64px;height:72px}}@media(max-height:560px){.wrap .leaf{width:46px;height:52px}}</style><style>.wrap .badge{background:radial-gradient(circle at 50% 30%,rgba(213,137,238,.22),rgba(44,14,54,.18) 75%)!important;border-color:rgba(238,207,248,.95)!important;box-shadow:0 0 0 7px rgba(213,137,238,.16),0 0 38px rgba(194,84,231,.6),inset 0 0 26px rgba(213,137,238,.3)!important}.wrap .badge:before{border-color:rgba(235,198,247,.6)!important}.wrap .badge b{filter:drop-shadow(0 2px 6px rgba(0,0,0,.85))!important}</style></head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQJF5X2R"
@@ -117,7 +154,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <div class="photo" aria-hidden="true"></div><div class="aurora" aria-hidden="true"></div><div class="scrim" aria-hidden="true"></div>
 <div class="wrap">
- <svg class="leaf" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 59 19v34L32 69 5 53V19L32 3Z" fill="none" stroke="#c87be2" stroke-width="3.5"/><path d="M32 13 50 24v24L32 59 14 48V24l18-11Z" fill="none" stroke="#c87be2" stroke-width="2.4" opacity=".75"/><path d="M32 25c-7 8-10 13-10 18a10 10 0 0 0 20 0c0-5-3-10-10-18Z" fill="#c87be2"/></svg>
+ <img class="leaf" src="images/logo.svg" alt="Natural Meli logo" width="64" height="72">
  <h2 class="brand notranslate" style="margin:0">NATURAL <span>MELI</span></h2>
  <div class="sub">DESIRE, UNFILTERED</div>
  <div class="badge" aria-hidden="true"><div class="t"><b>18+</b><small>ADULT ONLY</small></div></div>

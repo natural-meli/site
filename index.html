@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(){function has(k){try{if(localStorage.getItem(k)==='yes'||sessionStorage.getItem(k)==='yes')return true}catch(e){}return new RegExp('(?:^|;\\s*)'+k+'=yes').test(document.cookie)}
+if(has('nm_age_blocked'))location.replace('exit.html');else if(!has('nm_age_confirmed'))location.replace('consent.html')})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Natural Meli</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500&family=EB+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500;600&display=swap"><link rel="stylesheet" href="nm/assets/css/theme.css"><link rel="stylesheet" href="nm/assets/css/port.css?v=4"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#140821"><link rel="icon" href="/images/favicon.ico"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png">
 <link rel="stylesheet" href="nm/assets/css/reader.css">
@@ -21,14 +23,6 @@ removeItem:function(k){delete m[k];if(keep[k])try{localStorage.removeItem('nm_'+
 
 
 
-<div id="ag" role="dialog" aria-modal="true" aria-labelledby="ag-t"><div>
-<span style="display:flex;align-items:center;justify-content:center;width:96px;height:96px;margin:0 auto 16px;border:6px solid #e0112b;border-radius:50%;color:#e0112b;font:700 32px Jost,system-ui,sans-serif">18+</span>
-<h2 id="ag-t">Adults Only</h2>
-<p>This website contains adult content. By entering, you confirm that you are at least 18 years old (or the age of majority where you live), that viewing adult content is legal in your location, and that you consent to see it.</p>
-<button id="ag-yes">I am 18 or older. Enter</button>
-<button id="ag-no">Exit</button>
-</div></div>
-<script src="nm/assets/js/app-01.js"></script>
 
   
 
@@ -180,7 +174,7 @@ removeItem:function(k){delete m[k];if(keep[k])try{localStorage.removeItem('nm_'+
 <script src="nm/assets/js/app-31.js"></script>
 <script src="nm/assets/js/port.js"></script>
 
-<script src="nm/assets/js/api.js?v=3"></script>
+<script src="nm/assets/js/api.js?v=4"></script>
 <script src="nm/assets/js/tv-pin-gate.js?v=3"></script>
 <script src="nm/assets/js/member-notifications.js?v=3"></script>
 <script src="nm/assets/js/tiermap.js"></script>

@@ -27,12 +27,12 @@ function show(kind,ms){
 addEventListener('message',function(e){if(e.origin===location.origin&&e.data==='nm-book-done')close()});
 var fresh=nav!=='reload'&&nav!=='back_forward';
 if(get('nm_load')==='auth'){set('nm_load',null);show('auth',6000)}
-else if(signed&&fresh&&file==='stories')show('book',9600);
 else if(signed&&fresh&&file==='gallery')show('media',7000);
 /* fetch a page early, as soon as a finger lands on its link */
 var got={};
 d.addEventListener('pointerdown',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||got[a.pathname])return;got[a.pathname]=1;var l=d.createElement('link');l.rel='prefetch';l.href=a.href;d.head.appendChild(l)},true);
 addEventListener('load',function(){
+ var signed=false;
  if(file&&file!=='index')return;
  var body=d.body,saved=get('nm_page'),last=body.dataset.page||'home',ready=false,lib=d.getElementById('lib');
  plan();
