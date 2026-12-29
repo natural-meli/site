@@ -1,7 +1,9 @@
 /* Everything that depends on the signed-in member: plan, rooms, books, story categories, CMS media, wallet and shop. */
 (function(){
 var API='https://api.melinatural.com',RANK={Regular:1,Premium:2,VIP:3},NAMES=['Regular','Premium','VIP'];
-window.nmRank=1;window.nmEnt=null;
+window.nmRank=(function(){try{return +localStorage.getItem('nm_rank')||1}catch(e){return 1}})();window.nmEnt=null;
+function keepRank(r){try{r?localStorage.setItem('nm_rank',r):localStorage.removeItem('nm_rank')}catch(e){}}
+window.nmForgetPlan=function(){keepRank(0);setRank(1)};
 function api(p,d,m){return window.nmApi(p,d,m)}
 function get(p){return api(p,0,'GET')}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -12,10 +14,10 @@ function dialog(title){var d=el('dialog','nmd');d.append(btn('Close',function(){
 
 /* ---------- plan and tokens: always from the server ---------- */
 function setTokens(n){window.nmStore.setItem('nmTokens',n);document.querySelectorAll('.tk').forEach(function(t){t.textContent=n+' tokens'})}
-function setRank(r){if(r===window.nmRank)return;window.nmRank=r;dispatchEvent(new Event('nmplan'));books();media()}
+function setRank(r){if(window.nmHasToken&&window.nmHasToken())keepRank(r);if(r===window.nmRank)return;window.nmRank=r;dispatchEvent(new Event('nmplan'));books();media()}
 window.nmRefresh=function(){if(!signed())return Promise.resolve();return get('/api/member/entitlements').then(function(j){
 window.nmEnt=j;setTokens(j.token_balance||0);setRank(j.rank==='vip'?3:j.rank==='premium'?2:1)}).catch(function(){})};
-addEventListener('nmsession',function(){if(window.nmStore.getItem('nmSession')==='1')return;window.nmEnt=null;setTokens(0);['nmName','nmPhoto','nmEmail'].forEach(function(k){window.nmStore.removeItem(k)});setRank(1)});
+addEventListener('nmsession',function(){if(window.nmStore.getItem('nmSession')==='1')return;window.nmEnt=null;keepRank(0);setTokens(0);['nmName','nmPhoto','nmEmail'].forEach(function(k){window.nmStore.removeItem(k)});setRank(1)});
 setInterval(function(){if(!document.hidden)window.nmRefresh()},60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)window.nmRefresh()});
 window.nmSaveProfile=function(d){if(signed())api('/api/member/me',d,'PATCH').catch(function(x){say(x.message)})};
@@ -35,10 +37,12 @@ if(!id){ /* Noir Suite and After Hours are private one-to-one chat */
 var load=function(){if(!alive())return;get('/api/member/chat').then(function(j){if(current!==c)return;feed(log,j.messages.map(function(m){return[m.from==='fan'?'You':'Natural Meli',m.text||'[attachment]',m.from==='fan',m.id]}),'No messages yet.');if(j.unread)api('/api/member/chat/read').catch(function(){})}).catch(function(x){feed(log,[],x.message)})};
 form.onsubmit=function(e){e.preventDefault();var v=input.value.trim();if(!v||v==='Custom request:')return;input.value='';api('/api/member/chat/messages',{message_body:v}).then(function(){log.dataset.sig='';load()},function(x){input.value=v;warn(x.message)})};
 load();c.timer=setInterval(load,5000);return}
-var tray=el('div','quick');tray.hidden=true;form.before(tray);var gifts=[];
+var wrap=el('div','nm-sheet-wrap'),panel=el('div','nm-sheet'),tray=el('div','nm-sheet-grid'),head=el('div','nm-sheet-head'),ttl=el('strong'),gifts=[];wrap.hidden=true;
+head.append(ttl,btn('\u2715',function(){wrap.hidden=true},'nm-sheet-x'));panel.append(head,tray);wrap.append(panel);room.append(wrap);
+wrap.onclick=function(e){if(e.target===wrap)wrap.hidden=true};
 var bal=null,paying=false;
-function pay(what){if(paying)return;paying=true;api('/api/rooms/'+id+'/tip',what).then(function(j){paying=false;bal=j.balance;setTokens(j.balance);tray.hidden=true;warn((what.gift?what.gift+' sent':what.amount+' TK tip sent')+'. Balance: '+j.balance+' TK');poll()},function(x){paying=false;warn(x.message)})}
-function open(kind){if(!tray.hidden&&tray.dataset.k===kind){tray.hidden=true;return}tray.dataset.k=kind;tray.textContent='';tray.hidden=false;
+function pay(what){if(paying)return;paying=true;api('/api/rooms/'+id+'/tip',what).then(function(j){paying=false;bal=j.balance;setTokens(j.balance);wrap.hidden=true;warn((what.gift?what.gift+' sent':what.amount+' TK tip sent')+'. Balance: '+j.balance+' TK');poll()},function(x){paying=false;warn(x.message)})}
+function open(kind){tray.textContent='';ttl.textContent=kind==='gift'?'Send a gift':'Send a tip';wrap.hidden=false;
 if(bal!=null)tray.append(el('span','tkbal','You have '+bal+' TK'));
 if(kind==='gift'&&!gifts.length)tray.append(el('span','tkbal','No gifts are available yet.'));
 if(kind==='gift')gifts.forEach(function(g){tray.append(btn(g[0]+' '+g[1]+' \u00b7 '+g[2]+' TK',function(){pay({gift:g[1]})}))});

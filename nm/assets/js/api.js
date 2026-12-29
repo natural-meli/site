@@ -19,7 +19,7 @@ if(v('password')!==v('confirm')){m.textContent='Passwords do not match.';return}
 var email=v('email');api('/api/auth/register',{full_name:v('name'),username:v('username'),email:email,password:v('password'),country:v('country'),date_of_birth:v('dob'),captcha_token:c}).then(function(j){m.textContent=j.message;verify(email,m)},fail)},true);
 addEventListener('nmsession',function(){if(token&&window.nmStore.getItem('nmSession')!=='1'){api('/api/auth/logout').catch(function(){});token=window.nmToken='';try{sessionStorage.removeItem('nm_api_token');sessionStorage.removeItem('nm_fan');sessionStorage.removeItem('nm_next')}catch(e){}}});
 
-api('/api/auth/session',0,'GET').then(function(j){token=j.token;signedIn(j.member)}).catch(function(){if(location.hash==='#login')window.nmAuth('login')});
+api('/api/auth/session',0,'GET').then(function(j){token=j.token;signedIn(j.member)}).catch(function(){if(window.nmForgetPlan)window.nmForgetPlan();if(location.hash==='#login')window.nmAuth('login')});
 window.nmStories=function(){if(token){location.href='stories.html';return}try{sessionStorage.setItem('nm_next','stories.html')}catch(e){}window.nmAuth('signup')};
 function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e}
 function btn(x,fn){var b=el('button',x);b.type='button';b.onclick=fn;return b}

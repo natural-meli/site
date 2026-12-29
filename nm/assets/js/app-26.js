@@ -11,7 +11,8 @@ document.addEventListener('click',function(e){
 var b=e.target.closest('#nmf button');
 if(b){
 var k=b.dataset.k||(b.dataset.k=b.textContent.trim());
-if(TEXT[k]){e.stopPropagation();box.querySelector('h2').textContent=k;box.querySelector('p').textContent=TEXT[k];box.hidden=false}
+if(k==='Terms'||k==='Privacy'){e.stopPropagation();window.open('/'+k.toLowerCase()+'.html','_blank','noopener')}
+else if(TEXT[k]){e.stopPropagation();box.querySelector('h2').textContent=k;box.querySelector('p').textContent=TEXT[k];box.hidden=false}
 else if(LINKS[k]){e.stopPropagation();window.open(LINKS[k],'_blank','noopener')}
 return;
 }

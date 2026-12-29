@@ -17,13 +17,15 @@ function reset(){map=null;saved.forEach(function(o,n){Object.keys(o).forEach(fun
 var t=document.getElementById('nm-tier-css');if(t)t.remove();links.forEach(function(l){l.disabled=false})}
 function apply(){
 var rank=window.nmRank||1,name=['Regular','Premium','VIP'][rank-1],av=document.querySelector('#yw .av');
-document.documentElement.dataset.plan=name;if(document.body)document.body.dataset.view=name;reset();if(av)av.textContent=['\u2B50','\uD83D\uDC51','\uD83D\uDC8E'][rank-1];
-if(rank===1)return;
+document.documentElement.dataset.plan=name;if(document.body)document.body.dataset.view=name;if(av)av.textContent=['\u2B50','\uD83D\uDC51','\uD83D\uDC8E'][rank-1];
+if(rank===1){reset();window.nmTierReady=true;return}
+if(map&&document.getElementById('nm-tier-css')&&apply.rank===rank){window.nmTierReady=true;return}
+window.nmTierReady=false;
 sheets().then(function(css){
 if((window.nmRank||1)!==rank)return;reset();
 map=window.nmTierMap[name];rx=new RegExp('(?<!\\\\)(?:'+Object.keys(map).sort(function(a,b){return b.length-a.length}).map(esc).join('|')+')','gi');
 var s=document.createElement('style');s.id='nm-tier-css';s.textContent=paint(css.join('\n'));
-links[links.length-1].after(s);links.forEach(function(l){l.disabled=true});walk(document.documentElement)})}
+links[links.length-1].after(s);links.forEach(function(l){l.disabled=true});walk(document.documentElement);apply.rank=rank;window.nmTierReady=true}).catch(function(){window.nmTierReady=true})}
 addEventListener('nmplan',apply);
 apply();
 })();

@@ -40,7 +40,7 @@ var bar=el('div','acts'),like=el('button','','\u2661 0');like.setAttribute('aria
 room.append(el('div','rule',r.rule));
 var log=el('div','log'),foot=el('div','foot');room.append(log,foot);paintT();
 function gate(text,label,fn){log.append(el('div','empty',text));var b=el('button','go',label);b.onclick=fn;foot.append(b)}
-if(HAVE<r.need)return gate(r.n+' is for '+TIER[r.need]+(r.need===2?' and VIP':'')+' members.','See plans',function(){room.hidden=true;window.nmGo('plans')});
+if(HAVE<r.need)return gate(r.n+' is for '+TIER[r.need]+(r.need===2?' and VIP':'')+' members.','Upgrade plan',function(){window.nmCheckout(TIER[r.need])});
 var q=el('div','quick'),f=el('form'),i=el('input'),s=el('button','go','Send');i.placeholder=r.ph;i.maxLength=240;i.setAttribute('aria-label',r.ph);
 log.append(el('div','empty','Connecting\u2026'));
 r.q.forEach(function(x){var b=el('button','',x);b.type='button';b.onclick=function(){i.value=x;i.focus()};q.append(b)});

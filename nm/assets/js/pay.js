@@ -44,7 +44,7 @@ Promise.all([get(tok?'/api/token-packages':'/api/plans'),get('/api/member/checko
 return extras(r[1]||{}).then(function(more){
 if(!body.live())return;body.textContent='';
 var items=((tok?r[0].packages:r[0].plans)||[]).filter(function(x){return Number(x.price)>0}),o=r[1]||{},bal=Number(r[2].token_balance||0);
-var tabs=el('div','ptabs');tabs.append(btn('Membership',function(){shop(false)},tok?'':'on'),btn('Tokens',function(){shop(true)},tok?'on':''),btn('My wallet',wallet,''));
+var tabs=el('div','ptabs');tabs.append(btn('Membership',function(){upgrade('')},tok?'':'on'),btn('Tokens',function(){shop(true)},tok?'on':''),btn('My wallet',wallet,''));
 body.append(tabs,el('p','pbal','Balance: '+bal+' tokens'));
 if(!items.length)return note(body,'Nothing is available to buy right now.');
 var w=String(want||'').toLowerCase(),list=el('div','pgrid');
@@ -59,9 +59,33 @@ body.append(list)})}).catch(function(x){if(body.live())fail(body,x,again)})}
 function cost(s){var i=s.item,v=Number(s.o.token_value);return Number(i.token_price)||(v>0?Math.ceil(Number(i.price)/v):0)}
 function summary(body,s){var d=el('div','psum');d.append(el('span','',s.item.name),el('strong','',money(s.item)));body.append(d)}
 
+/* upgrade / extend: opens over the current page */
+var TIERS=['Regular','Premium','VIP'],FEATURES={Premium:['All premium photos','Full videos','All stories','Early access'],VIP:['Everything in Premium','Private sessions','Daily new content','24/7 access']};
+function upgrade(want){
+var body=sheet('Upgrade plan');loading(body);
+Promise.all([get('/api/plans'),get('/api/member/checkout/options'),get('/api/member/wallet').catch(function(){return {}}),get('/api/member/entitlements').catch(function(){return window.nmEnt||{}})]).then(function(r){
+return extras(r[1]||{}).then(function(more){
+if(!body.live())return;body.textContent='';
+var o=r[1]||{},bal=Number(r[2].token_balance||0),ent=r[3]||{},rank=ent.rank==='vip'?3:ent.rank==='premium'?2:ent.rank?1:(window.nmRank||1);
+var end=ent.expires_at&&new Date(ent.expires_at);if(end&&end<new Date())rank=1;
+var plans=(r[0].plans||[]).filter(function(x){return Number(x.price)>0});
+var tabs=el('div','ptabs');tabs.append(btn('Membership',function(){upgrade(want)},'on'),btn('Tokens',function(){shop(true)},''),btn('My wallet',wallet,''));
+body.append(tabs,el('p','pnow','Your plan: '+TIERS[rank-1]+(rank>1&&end?' \u00b7 active until '+end.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'')));
+var shown=0,grid=el('div','ptiers');
+[2,3].forEach(function(n){if(n<rank)return;var name=TIERS[n-1],mine=plans.filter(function(x){return String(x.name).toLowerCase().indexOf(name.toLowerCase())>-1}).sort(function(a,b){return a.price-b.price});
+if(!mine.length)return;shown++;
+var box=el('section','ptier'+(String(want).toLowerCase()===name.toLowerCase()?' on':''));box.dataset.t=name;
+box.append(el('h3','',n===rank?'Extend your '+name+' plan':'Upgrade to '+name));
+var ul=el('ul');var f=mine[0].features;if(typeof f==='string'){try{f=JSON.parse(f)}catch(e){f=f.split(/\n|,/)}}
+(f&&f.length?f:FEATURES[name]).forEach(function(x){ul.append(el('li','',String(x)))});box.append(ul);
+mine.forEach(function(x){var days=x.duration_days?x.duration_days+' days':'';var c=btn('',function(){methods({tok:false,item:x,o:o,bal:bal,want:name,more:more,up:true})},'pbtn');
+c.textContent=(n===rank?'Add ':'Get ')+(days||x.name)+' \u00b7 '+money(x);box.append(c)});
+grid.append(box)});
+body.append(grid);if(!shown)note(body,'Nothing is available to buy right now.')})}).catch(function(x){if(body.live())fail(body,x,function(){upgrade(want)})})}
+
 /* step 2: choose how to pay */
 function methods(s){
-var body=sheet('How do you want to pay?',function(){shop(s.tok,s.want)});summary(body,s);
+var body=sheet('How do you want to pay?',function(){s.up?upgrade(s.want):shop(s.tok,s.want)});summary(body,s);
 var list=el('div','plist'),any=false;
 ['crypto','gift','card','tokens'].forEach(function(k){
 var on=k==='tokens'?!s.tok&&!!(s.o.tokens||s.o.tokens_on):!!s.o[k];if(!on)return;any=true;
@@ -141,7 +165,7 @@ var body=sheet('Wallet & payments',function(){shop(false)});loading(body);
 Promise.all([get('/api/member/wallet'),get('/api/member/payment-requests')]).then(function(r){
 if(!body.live())return;body.textContent='';if(window.nmRefresh)window.nmRefresh();
 var top=el('div','psum');top.append(el('span','','Token balance'),el('strong','',r[0].token_balance+' tokens'));
-var two=el('div','ptabs');two.append(btn('Buy tokens',function(){shop(true)},''),btn('Upgrade plan',function(){shop(false)},''),btn('Refresh',wallet,''));
+var two=el('div','ptabs');two.append(btn('Buy tokens',function(){shop(true)},''),btn('Upgrade plan',function(){upgrade('')},''),btn('Refresh',wallet,''));
 body.append(top,two,el('h3','','Payment requests'));
 var rows=r[1].items||[];if(!rows.length)note(body,'No requests yet.');
 rows.forEach(function(q){
@@ -161,7 +185,7 @@ tx.forEach(function(t){var p=el('div','ptx');p.append(el('span','',String(t.crea
 /* entry points used by the rest of the site */
 window.nmCheckout=function(name,isTok){
 if(!signed())return window.nmAuth('signup');
-var tok=isTok||/token|\btk\b/i.test(name||'');shop(tok,/^(plans?|tokens?)$/i.test(name||'')?'':name)};
+var tok=isTok||/token|\btk\b/i.test(name||'');if(tok)shop(true,'');else upgrade(/^plans?$/i.test(name||'')?'':name||'')};
 window.nmWallet=function(){if(!signed())return window.nmAuth('signup');wallet()};
 addEventListener('nmsession',function(){if(!signed()&&dlg)dlg.close()});
 /* links such as index.html#pay=VIP (from the stories page) open checkout once signed in */
@@ -175,3 +199,9 @@ var bar=document.createElement('div');bar.id='nm-paybar';
 [['Upgrade plan',function(){window.nmCheckout('')}],['Buy tokens',function(){window.nmCheckout('Tokens')}],['Wallet',function(){window.nmWallet()}]].forEach(function(a){var b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=a[1];bar.appendChild(b)});
 at.before(bar);
 })();
+/* every "plans" link: a signed-in member gets the pop-up where they are */
+addEventListener('load',function(){
+var go=window.nmGo;window.nmGo=function(g){if(g==='plans'&&window.nmHasToken&&window.nmHasToken())return window.nmCheckout('');return go&&go.apply(this,arguments)};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-go="plans"],[data-to="plans"]');if(b&&window.nmHasToken&&window.nmHasToken()){e.preventDefault();e.stopImmediatePropagation();window.nmCheckout('')}},true);
+if(window.nmRank>1)dispatchEvent(new Event('nmplan'));
+});

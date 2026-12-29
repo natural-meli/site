@@ -15,7 +15,7 @@ function label(){var t=(cur==='en'?'ENG':cur.split('-')[0].toUpperCase())+' '+fl
 function tell(t){msg.textContent=t;setTimeout(function(){msg.textContent=''},3500)}
 function load(){
 if(loading)return;loading=true;
-window.nmGT=function(){new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'nm-gt')};
+window.nmGT=function(){window.nmGTI=new google.translate.TranslateElement({pageLanguage:'en',autoDisplay:false},'nm-gt')};
 var s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=nmGT';
 s.onerror=function(){loading=false;s.remove();tell('Connect to the internet to translate')};
 document.head.appendChild(s);
@@ -29,9 +29,11 @@ function pick(code){
 cur=code;p.hidden=true;
 try{window.nmStore.setItem('nmLang',code)}catch(e){}
 if(code==='en'){
-var past='=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
-document.cookie='googtrans'+past;if(location.hostname)document.cookie='googtrans'+past+';domain=.'+location.hostname.replace(/^www\./,'');
-location.reload();return;
+var clear=function(){var past='=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';document.cookie='googtrans'+past;if(location.hostname)document.cookie='googtrans'+past+';domain=.'+location.hostname.replace(/^www\./,'')};
+label();clear();
+try{(window.nmGTI||google.translate.TranslateElement.getInstance()).restore()}catch(e){}
+setTimeout(function(){if(cur!=='en')return;clear();if(/translated-(ltr|rtl)/.test(document.documentElement.className))location.reload()},800);
+return;
 }
 label();load();apply(code,0);
 }

@@ -26,7 +26,7 @@ head.textContent=d.title;bk.hidden=false;body.replaceChildren();
 body.append(el('span','plan',(locked?'\uD83D\uDD12 ':'')+PLANS[d.need]),el('p','ds-tag',d.tag),el('p','',d.about),el('p','line',d.line));
 var t=el('div','when'),days=[0,1,2].map(function(k){return new Date(nmNight(k)+d.slot*36e5).toLocaleDateString('en-US',{weekday:'long'})});
 t.append(el('small','','SHOW TIME'),el('strong','','Tuesday, Thursday and Sunday'),el('strong','',(20+d.slot)+':00 to '+(20+d.slot)+':30 GMT'),el('small','','YOUR LOCAL TIME'),el('strong','',days[0]+', '+days[1]+' and '+days[2]),el('strong','',hm(ref)+' to '+hm(end)+' '+zone(ref)),el('span','',next?'Next: Episode '+next.n+', '+date(next.at)+' at '+hm(next.at):'This series has ended.'));body.append(t);
-if(locked){var u=el('button','go unlock','Unlock with '+(d.need===3?'VIP':'Premium'));u.type='button';u.onclick=function(){shut();window.nmGo('plans')};body.append(u)}
+if(locked){var u=el('button','go unlock','Unlock with '+(d.need===3?'VIP':'Premium'));u.type='button';u.onclick=function(){if(window.nmHasToken&&window.nmHasToken())return window.nmCheckout('');shut();window.nmGo('plans')};body.append(u)}
 body.append(el('h3','',list.length+' Episodes'));
 var ol=el('ol',locked?'locked':'');list.forEach(function(e){var li=el('li'),p=el('p','',locked?'Subscribe to read what happens in this episode.':e.text);if(locked)p.setAttribute('aria-hidden','true');li.append(el('strong','',e.n+'. '+e.name),el('small','',date(e.at)+', '+hm(e.at)),p);ol.append(li)});body.append(ol);
 body.scrollTop=0;bk.focus()}
