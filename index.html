@@ -4,10 +4,31 @@
 <meta charset="utf-8">
 <script>(function(){function has(k){try{if(localStorage.getItem(k)==='yes'||sessionStorage.getItem(k)==='yes')return true}catch(e){}return new RegExp('(?:^|;\\s*)'+k+'=yes').test(document.cookie)}
 if(has('nm_age_blocked'))location.replace('exit.html');else if(!has('nm_age_confirmed'))location.replace('consent.html')})();</script>
+<script>(function(){var h=document.documentElement,S;try{S=sessionStorage}catch(e){return}
+/* Coming back to TV after sign-in: never paint the dashboard on the way */
+if(/[?&]tv=1/.test(location.search)||S.getItem('nm_tv_return')==='1'){h.classList.add('nm-tv-direct');var off=function(){h.classList.remove('nm-tv-direct')};setTimeout(off,6000);
+document.addEventListener('DOMContentLoaded',function(){new MutationObserver(function(){if(document.body.dataset.page==='lives')off()}).observe(document.body,{attributes:true,attributeFilter:['data-page']})})}
+if(S.getItem('nm_intro')!=='1')return;
+/* After consent: the site loads underneath while the preloader plays, then opens on the home page */
+S.removeItem('nm_tv_return');S.removeItem('nm_page');history.scrollRestoration='manual';h.classList.add('nm-land');
+var f=document.createElement('iframe');f.src='preloader.html';f.title='Natural Meli is loading';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;background:#000;z-index:2147483600';h.appendChild(f);
+var loaded=false,done=false,gone=false;
+function open(){if(gone)return;gone=true;S.removeItem('nm_intro');scrollTo(0,0);f.remove()}
+addEventListener('load',function(){loaded=true;if(done)open()});
+addEventListener('message',function(e){if(e.source===f.contentWindow&&e.data==='nm-intro-done'){done=true;if(loaded)open();else setTimeout(open,4000)}});
+setTimeout(open,20000);
+/* Leaving the landing view restores the normal member layout */
+function leave(){h.classList.remove('nm-land')}
+document.addEventListener('click',function(e){if(e.target.closest('[data-go="account"]'))leave()},true);
+document.addEventListener('submit',leave,true);
+document.addEventListener('DOMContentLoaded',function(){new MutationObserver(function(){if((document.body.dataset.page||'home')!=='home')leave()}).observe(document.body,{attributes:true,attributeFilter:['data-page']})});
+})();</script>
+<style>html.nm-tv-direct{background:#030205}html.nm-tv-direct body>*:not(#nm-tv-pin-gate):not(#nm-tv-cinematic-preloader){visibility:hidden!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Natural Meli</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500&family=EB+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500;600&display=swap"><link rel="stylesheet" href="nm/assets/css/theme.css"><link rel="stylesheet" href="nm/assets/css/port.css?v=4"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#140821"><link rel="icon" href="/images/favicon.ico"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png">
+<title>Natural Meli</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500&family=EB+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500;600&display=swap"><link rel="stylesheet" href="nm/assets/css/theme.css?v=102"><link rel="stylesheet" href="nm/assets/css/port.css?v=4"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#140821"><link rel="icon" href="/images/favicon.ico"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png">
 <link rel="stylesheet" href="nm/assets/css/reader.css">
 <script src="/nmload.js?v=1"></script>
+<style>.nm-google{container-type:inline-size;display:flex;justify-content:center;width:100%;min-height:58px;margin:12px 0;color-scheme:light}.nm-google>div{zoom:1.45}@container(max-width:289px){.nm-google>div{zoom:1.2}}@container(max-width:239px){.nm-google>div{zoom:1}}</style>
 </head>
 <body >
 
@@ -174,8 +195,8 @@ removeItem:function(k){delete m[k];if(keep[k])try{localStorage.removeItem('nm_'+
 <script src="nm/assets/js/app-31.js"></script>
 <script src="nm/assets/js/port.js"></script>
 
-<script src="nm/assets/js/api.js?v=4"></script>
-<script src="nm/assets/js/tv-pin-gate.js?v=3"></script>
+<script src="nm/assets/js/api.js?v=5"></script>
+<script src="nm/assets/js/tv-pin-gate.js?v=4"></script>
 <script src="nm/assets/js/member-notifications.js?v=3"></script>
 <script src="nm/assets/js/tiermap.js"></script>
 <script src="nm/assets/js/theme-tier.js"></script>

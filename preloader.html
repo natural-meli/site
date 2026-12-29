@@ -142,7 +142,7 @@ function draw(s){
   document.getElementById('flash').style.opacity=calm?0:span(s,11.2,12);
 }
 let left=false;
-document.getElementById('exit').addEventListener('click',()=>{left=true;location.replace(EXIT_URL);});
+document.getElementById('exit').addEventListener('click',()=>{left=true;top.location.replace(EXIT_URL);});
 addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 function frame(now){
   if(left||done)return;
@@ -153,7 +153,8 @@ function frame(now){
 function finish(){
   if(left||done)return;
   done=true;dispatchEvent(new Event('preloader:done'));
-  if(NEXT_URL)location.replace(NEXT_URL);else document.body.style.opacity=0;
+  if(window.parent!==window)parent.postMessage('nm-intro-done',location.origin);
+  else if(NEXT_URL)location.replace(NEXT_URL);else document.body.style.opacity=0;
 }
 addEventListener('resize',()=>{size();if(done)draw(12)});
 size();t0=performance.now();requestAnimationFrame(frame);setTimeout(finish,11590);

@@ -17,7 +17,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script>window.nmBlocked=function(){try{if(localStorage.getItem("nm_age_blocked")==="yes")return!0}catch{}try{if(sessionStorage.getItem("nm_age_blocked")==="yes")return!0}catch{}return/(?:^|;\s*)nm_age_blocked=yes/.test(document.cookie)},window.nmBlock=function(){try{localStorage.setItem("nm_age_blocked","yes"),localStorage.removeItem("nm_age_confirmed")}catch{}try{sessionStorage.setItem("nm_age_blocked","yes"),sessionStorage.removeItem("nm_age_confirmed")}catch{}try{document.cookie="nm_age_blocked=yes; max-age=31536000; path=/; SameSite=Lax",document.cookie="nm_age_confirmed=; max-age=0; path=/"}catch{}},addEventListener("pageshow",function(e){e.persisted&&window.nmBlocked()&&location.reload()}),window.nmAgeOk=function(){if(window.nmBlocked())return!1;try{if(localStorage.getItem("nm_age_confirmed")==="yes")return!0}catch{}try{if(sessionStorage.getItem("nm_age_confirmed")==="yes")return!0}catch{}return/(?:^|;\s*)nm_age_confirmed=yes/.test(document.cookie)},window.nmAgeSet=function(){if(!window.nmBlocked()){try{localStorage.setItem("nm_age_confirmed","yes")}catch{}try{sessionStorage.setItem("nm_age_confirmed","yes")}catch{}try{document.cookie="nm_age_confirmed=yes; max-age=31536000; path=/; SameSite=Lax"}catch{}}},window.nmNext=function(){return"index.html"},window.nmGate=function(){if(!window.nmAgeOk()){var e=location.pathname.split("/").pop()||"index.html";location.replace("consent.html")}};
 window.nmGate=function(){};
 if(window.nmBlocked())document.documentElement.className="is-blocked";else window.nmGate();</script>
-<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/images/x-f3d86f2d66.ico">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/images/favicon.ico">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -387,14 +387,16 @@ html.need-age #nm-get-app,html.is-blocked #nm-get-app{display:none!important}
 </style>
 <link rel="stylesheet" href="/final.css?v=4">
 <style>body>footer,#homeView{display:none!important}</style>
-<script src="https://cdn.tailwindcss.com/3.4.17"></script><script>tailwind.config={corePlugins:{preflight:false}}</script><link rel="stylesheet" href="/ui.css?v=1"><script src="/ui.js?v=1" defer></script>
+<link rel="stylesheet" href="/ui.css?v=1"><script src="/ui.js?v=1" defer></script>
+<style>.nm-google{container-type:inline-size;display:flex;justify-content:center;width:100%;min-height:58px;margin:12px 0;color-scheme:light}.nm-google>div{zoom:1.45}@container(max-width:289px){.nm-google>div{zoom:1.2}}@container(max-width:239px){.nm-google>div{zoom:1}}@media(min-width:700px){#loginBox,#registerBox,#signupBox{box-sizing:content-box;width:340px;max-width:80vw;margin-inline:auto}}</style>
+<style>.grid{display:grid}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.px-4{padding-left:1rem;padding-right:1rem}.w-full{width:100%}</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQJF5X2R"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<header><a class="logo nm-brand" href="#home"><span class="nm-brand-mark"><img class="lr" src="/images/x-ded065f2f5.webp" alt=""></span><span class="nm-name">Natural Meli</span></a>
+<header><a class="logo nm-brand" href="#home"><span class="nm-brand-mark"><img class="lr" src="/images/logo.svg" alt=""></span><span class="nm-name">Natural Meli</span></a>
 <nav><a href="#home">Home</a><a href="#gallery">Gallery</a><a href="#videos">Videos</a><a href="#stories">Stories</a><a href="#lives">Lives</a><a href="#account">Account</a></nav>
 <div class="tools"><button class="lang notranslate" id="nmLangPill" type="button" translate="no" aria-haspopup="true" aria-expanded="false" aria-label="Translate"><span class="lp-c">ENG</span><span class="lp-f">🇺🇸</span></button><a class="me" href="#login" aria-label="Log in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-10 16-10 16 0"/></svg></a></div></header>
 <i id="nmMenuDropdown" hidden></i><i id="nmMenuTrigger" hidden></i><div class="notranslate" id="nmLangPop" translate="no" hidden><input id="nmLq" type="text" placeholder="Search language" aria-label="Search language" autocomplete="off"><div id="nmLlist"></div></div>
@@ -952,7 +954,7 @@ let gsiAsked=false;
 function gsi(box,err){
   const draw=()=>{if(box.dataset.done||!(window.google&&google.accounts))return;box.dataset.done='1';
     google.accounts.id.initialize({client_id:GID,callback:async c=>{try{enter(await api('/api/auth/google',{credential:c.credential,age_confirmed:true,rules_accepted:true}))}catch(x){$(location.hash==='#signup'?'rerr':'lerr').textContent=x.message}}});
-    google.accounts.id.renderButton(box,{type:'standard',theme:'filled_black',size:'large',text:'continue_with',shape:'pill',width:Math.min(360,Math.max(220,box.clientWidth||300))})};
+    box.classList.add('nm-google');const g=document.createElement('div');box.replaceChildren(g);google.accounts.id.renderButton(g,{type:'standard',theme:'outline',size:'large',text:'continue_with',shape:'pill',logo_alignment:'center',width:199})};
   if(window.google&&google.accounts)return draw();
   if(!gsiAsked){gsiAsked=true;const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;document.head.appendChild(s)}
   let n=0;const t=setInterval(()=>{if(window.google&&google.accounts){clearInterval(t);draw()}else if(++n>50){clearInterval(t);box.textContent='Google sign-in could not load. Use email below.'}},200);
