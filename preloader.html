@@ -31,6 +31,7 @@ canvas,#flash{position:fixed;inset:0;width:100%;height:100%}
 const NEXT_URL='index.html'; // Natural Meli homepage
 const EXIT_URL='exit.html'; // Natural Meli exit page
 const COL=[[92,48,158],[12,108,74],[132,14,46]];
+try{const R=+localStorage.getItem('nm_rank');if(R)COL.fill(COL[R-1])}catch(e){}
 const ITEMS=[['Photos &','videos'],['Live','chat'],['One-on-one','with models'],['Content','requests'],['Adult','stories'],['Drama','series']];
 const DROP=new Path2D('M0 -88 C30 -52 80 6 80 56 C80 101 44 136 0 136 C-44 136 -80 101 -80 56 C-80 6 -30 -52 0 -88Z');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -87,7 +88,7 @@ function draw(s){
   const q=Math.floor(Math.min(s,11.9)/4),u=Math.min(s,11.9)-q*4;
   g.save();g.globalAlpha=Math.min(span(u,.3,1.2),q<2?1-span(u,3.4,4):1)*(1-span(s,11,11.4));
   g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.shadowColor=rgb(c);g.shadowBlur=20*D;
-  g.font=`300 ${Math.min(W*(land?.035:.07),30)}px -apple-system,"Segoe UI",sans-serif`;
+  g.font=`300 ${Math.min(W*(land?.042:.082),38)}px -apple-system,"Segoe UI",sans-serif`;
   g.fillText(['Come closer…','Stay a little longer…','Exclusive. Intimate. Real.'][q],tx,land?H*.2:Math.max(116,cy-R*2.5-34),land?W*.46:W*.92);g.restore();
   const merge=ease(span(s,10,10.9));
   g.lineJoin=g.lineCap='round';
@@ -100,7 +101,7 @@ function draw(s){
     g.fillStyle=rgb(c,now?.42:.2*lit);g.fill();
     g.strokeStyle=rgb(c,.3+.7*lit);g.lineWidth=now?3:1.5;g.stroke();
     g.save();g.translate(x,y-R*.3*lit);g.scale(R/(52+22*lit),R/(52+22*lit));g.strokeStyle=`rgba(255,255,255,${.18+.82*lit})`;g.lineWidth=2.4;g.stroke(ICONS[i]);g.restore();
-    const fs=Math.max(9,Math.min(R*.2,15));
+    const fs=Math.max(12,Math.min(R*.23,19));
     g.globalAlpha=lit*(1-merge);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font=`700 ${fs}px -apple-system,"Segoe UI",sans-serif`;
     ITEMS[i].forEach((w,j)=>g.fillText(w,x,y+R*.16+j*fs*1.15,R*1.5));
     g.globalAlpha=born*(1-merge*.8);
@@ -123,20 +124,20 @@ function draw(s){
   const notice=['The website you are about to view','contains adult content.'];
   let left=Math.floor(span(s,2,5)*notice.join('').length);
   // a pane of glass that the words sit inside
-  const pw=Math.min(land?W*.48:W*.92,360),py=top+f*.5+4,px=tx-pw/2;
+  const pw=Math.min(land?W*.48:W*.92,360),py=top+f*.5+18,px=tx-pw/2;
   g.save();g.globalAlpha=span(s,1.7,2.4);
   const pane=g.createLinearGradient(px,py,px+pw,py+132);
   pane.addColorStop(0,'rgba(255,255,255,.09)');pane.addColorStop(.45,'rgba(255,255,255,.025)');pane.addColorStop(1,rgb(c,.14));
-  g.beginPath();g.roundRect?g.roundRect(px,py,pw,132,18):g.rect(px,py,pw,132);
+  g.beginPath();g.roundRect?g.roundRect(px,py,pw,150,18):g.rect(px,py,pw,150);
   g.fillStyle=pane;g.fill();g.strokeStyle='rgba(255,255,255,.14)';g.lineWidth=1;g.stroke();g.restore();
   g.save();g.fillStyle='rgba(205,82,104,.8)';g.textAlign='left';g.textBaseline='middle';
-  g.font=`700 ${Math.min(W*.045,19)}px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif`;
-  notice.forEach((line,n)=>{g.fillText(line.slice(0,left),tx-g.measureText(line).width/2,top+f*.5+22+n*24);left=Math.max(0,left-line.length);});
+  g.font=`700 ${Math.min(W*.052,24)}px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif`;
+  notice.forEach((line,n)=>{g.fillText(line.slice(0,left),tx-g.measureText(line).width/2,top+f*.5+38+n*24);left=Math.max(0,left-line.length);});
   g.restore();
   // disclaimer, held on screen to the end
   g.save();g.globalAlpha=span(s,4.6,5.4);g.fillStyle='rgba(255,255,255,.55)';g.textAlign='center';g.textBaseline='middle';
-  g.font=`400 ${Math.min(W*.033,14)}px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif`;
-  ['You chose to enter through our consent page.','We are not responsible for that choice.','Entered by mistake? Kindly tap Exit.'].forEach((line,n)=>g.fillText(line,tx,top+f*.5+78+n*19,pw-20));
+  g.font=`400 ${Math.min(W*.04,18)}px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif`;
+  ['You chose to enter through our consent page.','We are not responsible for that choice.','Entered by mistake? Kindly tap Exit.'].forEach((line,n)=>g.fillText(line,tx,top+f*.5+94+n*23,pw-20));
   g.restore();
   g.fillStyle='rgba(255,255,255,.12)';g.fillRect(cx-60,H-34,120,2);g.fillStyle=rgb(c);g.fillRect(cx-60,H-34,10*s,2);
   document.getElementById('flash').style.opacity=calm?0:span(s,11.2,12);

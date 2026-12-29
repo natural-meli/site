@@ -16,22 +16,22 @@ main{height:100%;display:flex;flex-direction:column;align-items:center;justify-c
 .pic{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,var(--d),#050308 75%);animation:power 1s cubic-bezier(.7,0,.2,1) both}
 @keyframes power{0%{transform:scale(0,.006);filter:brightness(9)}45%{transform:scale(1,.006);filter:brightness(9)}}
 canvas{position:absolute;inset:0;width:100%;height:100%}
-.bug{position:absolute;top:3.5cqw;font:700 max(8px,2cqw) system-ui,sans-serif;letter-spacing:.2em;color:#fff}
+.bug{position:absolute;top:3.5cqw;font:700 max(12px,2.8cqw) system-ui,sans-serif;letter-spacing:.2em;color:#fff}
 .series{left:4cqw;color:var(--c)}
 .live{right:4cqw}.live::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:.6em;border-radius:50%;background:#ff2d46;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.2}}
-.tag{position:absolute;bottom:4cqw;width:100%;text-align:center;font-style:italic;font-size:max(12px,3.4cqw);animation:wipe .9s both}
+.tag{position:absolute;bottom:4cqw;width:100%;text-align:center;font-style:italic;font-size:max(16px,4.3cqw);animation:wipe .9s both}
 @keyframes wipe{from{opacity:0;clip-path:inset(0 50%)}to{clip-path:inset(0)}}
 .dots{display:flex;gap:9px}
 .dots i{width:8px;height:8px;border-radius:50%;background:#ffffff26;transition:.4s}
 .dots i.on{background:var(--c);box-shadow:0 0 10px var(--c)}
 header{position:absolute;top:calc(env(safe-area-inset-top,0px) + 4vh);display:flex;align-items:center;gap:9px;white-space:nowrap;padding:9px 16px;border-radius:99px;background:linear-gradient(135deg,#ffffff1c,#ffffff06);border:1px solid #ffffff30;box-shadow:inset 0 1px 0 #ffffff30,0 0 26px -8px var(--c)}
 header i{width:26px;height:26px;background:var(--c);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-header h1{font-size:17px}
+header h1{font-size:21px}
 header b{display:flex;align-items:center;gap:6px;padding-left:10px;border-left:1px solid #ffffff40;font:800 12px system-ui,sans-serif;letter-spacing:.14em;color:#ff2d46;text-shadow:0 0 10px #ff2d46;animation:blink 1s infinite}
 header b::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff2d46;box-shadow:0 0 10px 2px #ff2d46}
 button{font:16px Georgia,serif;color:#fff;background:#ffffff12;border:1px solid var(--c);border-radius:99px;padding:10px 28px}
-</style></head>
+</style><script>try{var R=+localStorage.getItem('nm_rank');if(R){var c=[['#b98cff','#2a0c52'],['#4ee89a','#0b3d22'],['#ff5c7a','#5a0820']][R-1],t=document.createElement('style');t.textContent='body,body[data-s]{--c:'+c[0]+'!important;--d:'+c[1]+'!important}';document.head.appendChild(t)}}catch(e){}</script></head>
 <body><main>
 <header><i></i><h1>Natural Meli</h1><b>TV CHANNEL</b></header>
 <div class="tv"><div class="screen"><div class="pic">

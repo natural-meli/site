@@ -41,7 +41,7 @@ back=back||'index.html';sessionStorage.setItem(BK,back)}catch(e){back='index.htm
 window.nmBack=function(){location.assign(back||'index.html')};
 var out=false,g=function(p){return nmBooks.call(p).catch(function(e){if(e===401)out=true;return null})};
 function ready(fn){document.readyState==='loading'?addEventListener('DOMContentLoaded',fn):fn()}
-window.NM_READY=new Promise(function(go){Promise.all([g('/api/member/entitlements'),g('/api/auth/me'),nmBooks.catalog().catch(function(){return null})]).then(function(x){if(out){toLogin();return}var n=x[0]&&(x[0].entitlements||x[0])||{},m=x[1]&&x[1].member||{},k=String(n.rank||n.tier||'').toLowerCase();if(n.expires_at&&Date.parse(n.expires_at)<Date.now())k='';window.NM_PLAN=/vip/.test(k)?'VIP':/premium|plus/.test(k)?'Premium':'Regular';window.NM_CATALOG=x[2];
+window.NM_READY=new Promise(function(go){Promise.all([g('/api/member/entitlements'),g('/api/auth/me'),nmBooks.catalog().catch(function(){return null})]).then(function(x){if(out){toLogin();return}var n=x[0]&&(x[0].entitlements||x[0])||{},m=x[1]&&x[1].member||{},k=String(n.rank||n.tier||'').toLowerCase();if(n.expires_at&&Date.parse(n.expires_at)<Date.now())k='';window.NM_PLAN=/vip/.test(k)?'VIP':/premium|plus/.test(k)?'Premium':'Regular';window.NM_CATALOG=x[2];document.documentElement.dataset.plan=window.NM_PLAN;try{localStorage.setItem('nm_rank',{Regular:1,Premium:2,VIP:3}[window.NM_PLAN])}catch(e){}
 window.NM_ME=m;ready(function(){var q=function(i){return document.getElementById(i)};if(x[2]&&x[2].books.length)go();else q('root').innerHTML='<p style="color:#fff;background:#1c0b2b;padding:40px 20px;text-align:center">'+(x[2]?'No stories published yet.':'Stories could not load. Please try again shortly.')+'</p>'})})})})();</script>
 <style data-metaai-safe-area>:root { scroll-padding-top: var(--safe-area-scroll-padding-top, 0px); }
 [data-safe-area-inset-root]::before {
@@ -3771,5 +3771,6 @@ addEventListener("pointerup",()=>{if(el)el.classList.remove("dragging");el=null}
 addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
 addEventListener("dragstart",e=>{if(e.target.closest(".ns-strip"))e.preventDefault()})})();</script>
 <style>body{overflow:visible!important}</style>
+<script>try{var r=+localStorage.getItem("nm_rank");if(r)document.documentElement.dataset.plan=["Regular","Premium","VIP"][r-1]}catch(e){}</script><link rel="stylesheet" href="/launch.css?v=1">
 </body>
 </html>

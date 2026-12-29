@@ -1,0 +1,52 @@
+/* One colour per plan: Regular royal purple, Premium royal emerald, VIP ruby red. */
+:root{--nm-a:#6d35d0;--nm-a2:#c4a7ff;--nm-d:#10091c;--nm-s:#1c1030}
+:root[data-plan=Premium]{--nm-a:#0d7a52;--nm-a2:#8ff0c4;--nm-d:#04150f;--nm-s:#0b2a1c}
+:root[data-plan=VIP]{--nm-a:#b0123b;--nm-a2:#ffb3c1;--nm-d:#1b0710;--nm-s:#300d1a}
+/* rooms: live screen stays put, only the chat scrolls */
+html body #room[data-room],html body #room{--c:var(--nm-a2)!important;height:100vh;height:100dvh;overflow:hidden!important;background:radial-gradient(ellipse at top,var(--nm-s),var(--nm-d) 70%)!important;color:#fff}
+html body #room[data-room] .log,html body #room .log{flex:1 1 0!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overscroll-behavior:contain}
+html body #room .lounge,html body #room .vcard{flex:1 1 0!important;min-height:0!important;overflow:hidden}
+html body #room .col2{min-height:0}
+html body #room[data-room=mirage] .col2 .rule{order:1}
+html body #room[data-room=mirage] .col2 .log{order:2}
+html body #room[data-room=mirage] .col2 .foot{order:3}
+html body #room .note:not([hidden]){flex:1 1 0;min-height:0;overflow-y:auto}
+html body #room[data-room] .acts{flex-wrap:nowrap;overflow-x:auto}
+html body #room .rail{overflow-y:auto}
+html body #room .m small{color:var(--nm-a2)!important}
+html body #room .m.me{background:var(--nm-a)!important;color:#fff}
+html body #room button.go,html body #room .gold,html body #room .big2 .gold,html body #room .react button:last-child{background:var(--nm-a)!important;color:#fff!important}
+html body #room header{border-bottom-color:var(--nm-a)!important}
+@media(max-height:760px){html body #room[data-room] .stage{height:25vh!important;min-height:130px}html body #room .title,html body #room .fans,html body #room .rule,html body #room .foot>small{display:none}html body #room .big2 button{padding:9px}html body #room .acts,html body #room .bar{padding-top:4px;padding-bottom:4px}}
+@media(max-height:500px){html body #room[data-room] .stage{height:30vh!important;min-height:90px}html body #room .react,html body #room .big2,html body #room .tabs{display:none}}
+/* gift and tip container */
+html body #room .nm-sheet-wrap{position:fixed;inset:0;z-index:300;max-width:none;margin:0;display:flex;align-items:flex-end;justify-content:center;background:#0008}
+html body #room .nm-sheet-wrap[hidden]{display:none}
+.nm-sheet{width:min(560px,100%);max-height:62vh;max-height:62dvh;display:flex;flex-direction:column;background:var(--nm-s);border:1px solid var(--nm-a);border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));box-sizing:border-box;color:#fff}
+.nm-sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:18px}
+.nm-sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;overflow-y:auto;overscroll-behavior:contain;min-height:0}
+html body #room .nm-sheet-grid button{padding:14px 8px;border-radius:14px;background:#ffffff14;border:1px solid var(--nm-a);white-space:normal;color:#fff}
+.nm-sheet-grid .tkbal{grid-column:1/-1;color:var(--nm-a2)}
+/* upgrade pop-up and payments */
+html body .nmpay{background:var(--nm-d);border-color:var(--nm-a);color:#fff}
+html body .nmpay header{background:var(--nm-d)}
+html body .nmpay h2,html body .nmpay h3{color:var(--nm-a2)!important}
+html body .nmpay .pbtn:not(.ghost){background:var(--nm-a)!important;color:#fff}
+html body .nmpay .pbtn.ghost{border-color:var(--nm-a2)}
+html body .nmpay .ptabs button.on{background:var(--nm-a);border-color:var(--nm-a2)}
+html body .nmpay .pcard,html body .nmpay .prow{background:var(--nm-s);border-color:var(--nm-a)}
+.nmpay .pnow{margin:14px 0 10px;font-weight:600;color:#fff}
+.nmpay .ptiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.nmpay .ptier{background:#ffffff0d;border:1px solid #ffffff2e;border-radius:18px;padding:14px;display:flex;flex-direction:column}
+.nmpay .ptier.on{border:2px solid var(--nm-a2)}
+.nmpay .ptier h3{margin:0 0 8px;font-size:18px}
+.nmpay .ptier ul{margin:0 0 4px;padding-left:18px;line-height:1.7;flex:1;color:#f4f1f7}
+/* plan colour on buttons, live page, install card and loaders */
+html[data-plan] body #nm-paybar button,html[data-plan] body #nm-install-prompt button:not(#nm-install-dismiss),html[data-plan] body #nm-get-app button:first-of-type{background:var(--nm-a)!important;color:#fff!important;border-color:var(--nm-a2)!important}
+html[data-plan] body #nm-install-prompt,html[data-plan] body #nm-get-app{background:var(--nm-s)!important;border-color:var(--nm-a)!important}
+html[data-plan] body #live-c{--a:var(--nm-a)}
+html[data-plan] body #live-c .send{background:var(--nm-a)}
+html[data-plan] #nm-busy,html[data-plan] #nml{background:var(--nm-d)}
+/* stories page */
+html[data-plan=Premium]{--bg:#04150f!important;--bg2:#072015!important;--surface:#0b2a1c!important;--surface2:#123a28!important;--wine:#0e4a30!important;--crimson:#0d7a52!important;--rose:#8ff0c4!important;--rose-soft:#c4f7df!important;--muted:#c9e6d6!important;--faint:#8fb8a3!important}
+html[data-plan=VIP]{--bg:#1b0710!important;--bg2:#250a15!important;--surface:#300d1a!important;--surface2:#451426!important;--wine:#6e0f29!important;--crimson:#b0123b!important;--rose:#ffb3c1!important;--rose-soft:#ffd3da!important;--muted:#f0cdd4!important;--faint:#c393a0!important}

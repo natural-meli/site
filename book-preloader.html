@@ -21,7 +21,7 @@ html,body{height:100%;overflow:hidden;background:#070308;font-family:"Playfair D
 .glass{display:flex;align-items:center;gap:12px;padding:12px 22px;border-radius:24px;background-color:var(--base);border:1px solid var(--lite);box-shadow:inset 0 1px 0 #fff5,inset 0 18px 24px #ffffff14,0 14px 34px #0009;transition:background-color .8s,border-color .8s}
 .logo{width:calc(var(--w)*.5);aspect-ratio:1;background-color:var(--lite);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transition:background-color .8s}
 .glass .logo{width:clamp(36px,7vh,58px)}
-h1{font-size:clamp(26px,4.6vh,44px);white-space:nowrap}
+h1{font-size:clamp(31px,5.4vh,52px);white-space:nowrap}
 .book{width:calc(var(--w)*2);height:calc(var(--w)*1.55);margin:auto 0;flex:none}
 .play .book{animation:centre .8s .6s ease-in-out both}
 .pg{position:absolute;top:0;width:var(--w);height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 7%;overflow:hidden;color:var(--base);transition:color .8s,border-color .8s;border:3px solid var(--base)}
@@ -58,7 +58,7 @@ h2 em{display:block;font-style:normal}
 .book s{position:absolute;z-index:5;left:calc(var(--w) - 4px);top:-6px;width:8px;height:112%;background:var(--base);opacity:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 96%,0 100%);box-shadow:inset 0 0 0 9px #0003;transition:background-color .8s}
 .play .book s{animation:show .3s 1.3s forwards}
 @keyframes show{to{opacity:1}}
-</style>
+</style><script>try{var R=+localStorage.getItem('nm_rank');if(R){var c=[['#4b1d78','#dcc2ff'],['#14532d','#b9e8c6'],['#8c0f2e','#ffc2cc']][R-1],s=document.createElement('style');s.textContent='#stage{--base:'+c[0]+'!important;--lite:'+c[1]+'!important}';document.head.appendChild(s)}}catch(e){}</script>
 </head>
 <body>
 <!-- Put your main page content in place of this block -->
