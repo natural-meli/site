@@ -1960,9 +1960,9 @@ html.ag-locked .ads{visibility:hidden}
 
 
 #dash,#dash-wait,#dash-menu{display:none}
-body.member:not([data-page=lives]) #nm,body.member #hero{display:none!important}
-body.member:not([data-page=lives]) #dash{display:block}
-body.member[data-page=home] #dash-wait{display:block;max-width:1100px;margin:0 auto;padding:6px clamp(12px,2vw,24px) 0;box-sizing:border-box;font:15px Jost,system-ui,sans-serif;color:#d9cde2}
+html:not(.nm-land) body.member:not([data-page=lives]) #nm,html:not(.nm-land) body.member #hero{display:none!important}
+html:not(.nm-land) body.member:not([data-page=lives]) #dash{display:block}
+html:not(.nm-land) body.member[data-page=home] #dash-wait{display:block;max-width:1100px;margin:0 auto;padding:6px clamp(12px,2vw,24px) 0;box-sizing:border-box;font:15px Jost,system-ui,sans-serif;color:#d9cde2}
 body.member:not([data-page=home]) #dash .card2{display:none}
 html.ag-locked #dash{visibility:hidden}
 #dash{--a:#7c3aed;max-width:1100px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) clamp(12px,2vw,24px) 8px;box-sizing:border-box;font-family:Jost,system-ui,sans-serif;color:#fff}
@@ -2582,7 +2582,7 @@ html body{top:0!important}
 #nm-info button{font:600 15px Jost,system-ui,sans-serif;background:#e8c28a;color:#1c0b22;border:0;border-radius:999px;padding:10px 24px;cursor:pointer}
 
 
-body.member:not([data-page=lives]) #dash{display:grid;position:sticky;top:0;z-index:120;max-width:none;background:#0b2116;border-bottom:1px solid #4a4a22;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,calc((100% - 1100px)/2)) 10px}
+html:not(.nm-land) body.member:not([data-page=lives]) #dash{display:grid;position:sticky;top:0;z-index:120;max-width:none;background:#0b2116;border-bottom:1px solid #4a4a22;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,calc((100% - 1100px)/2)) 10px}
 #dash .card2{display:none!important}#dash .r{margin:0 0 8px;gap:8px}#dash .r2{margin:0;justify-content:flex-start;gap:12px}
 #dash .sq{background:#10281b;border-color:#4a4a22;color:#fff}#dash [data-d=theme],#dash [data-d=menu]{color:#e8c28a}
 #dash .brand{color:#e8c28a;font-style:italic;font-weight:700;min-width:0;overflow:hidden;font-size:clamp(18px,5.6vw,34px)}#dash .brand b{font-style:normal}#dash .brand svg{color:#e8c28a}
@@ -2612,7 +2612,7 @@ html.day #dash{background:#0b2116;color:#fff}html.day #dash .sq{background:#1028
 #dash .lv2 span:not(.pct){grid-area:2/2;align-self:center;font-size:13px;line-height:1}
 #dash .bar2{grid-area:2/1;align-self:center}
 @media(max-width:600px){
-body.member:not([data-page=lives]) #dash{padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px}
+html:not(.nm-land) body.member:not([data-page=lives]) #dash{padding:calc(6px + env(safe-area-inset-top,0px)) 10px 6px}
 #dash .r{margin:0 0 4px;gap:8px}#dash .r2{margin:0}
 #dash .sq{min-width:38px;height:36px;padding:0 9px;border-radius:11px;font-size:13px;gap:5px;white-space:nowrap;flex:none}
 #dash .sq svg{width:18px;height:18px}
@@ -2623,7 +2623,7 @@ body.member:not([data-page=lives]) #dash{padding:calc(6px + env(safe-area-inset-
 #dash .badge{font-size:8px;padding:0 7px}
 }
 #dash{--a:#a855f7;--hi:#e8c28a;--hb:#140821}#dash[data-plan]{--a:#a855f7}
-body.member:not([data-page=lives]) #dash,html.day #dash{background:var(--hb);border-bottom-color:var(--a)}
+html:not(.nm-land) body.member:not([data-page=lives]) #dash,html.day #dash{background:var(--hb);border-bottom-color:var(--a)}
 #dash .sq,html.day #dash .sq,#dash .badge{background:var(--hb);border-color:var(--a)}
 #dash [data-d=theme],#dash [data-d=menu],#dash .brand,#dash .badge,#dash .lv2 span{color:var(--hi)}#dash .brand svg{color:var(--a);width:44px;height:44px}
 #dash .pic,#dash .av button{border-color:var(--a)}#dash .av .star{display:none}
@@ -2811,3 +2811,6 @@ html.day #rooms-c .door small,#rooms-c .door small{color:#e6dfee}
 
 /* no picture uploaded yet: show the plain background, never a broken image */
 img:not([src]),img[src=""]{visibility:hidden}
+
+/* iPad and small laptops: logo and buttons on one row, menu centred beneath */
+@media(min-width:700px) and (max-width:1099px){#nm nav{order:3;width:100%;justify-content:center;gap:clamp(18px,3vw,32px);margin:0}#nm .theme{margin-left:auto}}
