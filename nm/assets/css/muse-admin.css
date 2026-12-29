@@ -1,0 +1,387 @@
+/* ================================================================
+   NATURAL MELI — MUSE ADMIN / CMS LAYER  (EPIC restyle v2)
+   Loaded LAST, only on: cms.html · cms-content.html ·
+   cms-design.html · drama-broadcast-studio.html ·
+   ebook-workshop.html
+   STYLE ONLY. No JS, no logic, no selector/layout contract is
+   changed: this sheet never sets display/position/transform/
+   visibility on shell, sidebar, modal, menu or view elements
+   (the CMS JS owns those), and [hidden] always wins.
+   Obsidian-sapphire glass + champagne-gold hairlines
+   (chosen palette: Admin is plan-neutral luxury; tiers stay
+   distinct — Regular sapphire/platinum, Premium emerald/gold,
+   VIP obsidian/rose-gold). Where a page already owns
+   theme variables (CMS monthly themes, Ebook Workshop), the
+   glass is mixed from those variables so the CMS theme picker
+   keeps working exactly as before — deep jewel in dark months,
+   porcelain jewel in light months — instead of being overridden.
+   Bare pages (content/design editors, broadcast studio) fall
+   back to the dark jewel palette below.
+   ================================================================ */
+
+:root{
+  --adm-bg:#050914; --adm-bg2:#0b1530;
+  --adm-surface:#101c3a; --adm-surface2:#182a52;
+  --adm-ink:#f4f6ff; --adm-muted:#b9c4e2;
+  --adm-gem:#4f7df0; --adm-gem2:#a9c2ff; --adm-deep:#1e3a8a;
+  --adm-gold:#e8c87a; --adm-gold2:#f6e3ae;
+  --adm-line:rgba(216,183,120,.4);
+  --adm-glow:rgba(59,110,246,.42);
+  --adm-grad:linear-gradient(120deg,#1e3a8a,#3b6ef6 55%,#8fb0ff);
+  --adm-goldgrad:linear-gradient(100deg,#b58b45,#e8c87a 45%,#f6e3ae 60%,#c9a24f);
+  --adm-shadow:0 24px 60px rgba(2,0,10,.5),0 0 0 1px rgba(232,200,122,.1) inset;
+  --adm-r:20px;
+  /* Page-owned vars win where they exist (CMS themes / ebook). */
+  --adm-page-bg:var(--bg,var(--adm-bg));
+  --adm-page-ink:var(--ink,var(--adm-ink));
+  --adm-page-muted:var(--muted,var(--mute,var(--adm-muted)));
+  --adm-page-surface:var(--surface,var(--panel,var(--adm-surface)));
+  --adm-page-line:var(--line,rgba(169,194,255,.3));
+}
+
+/* ---------- Canvas: re-anchor to each page's own theme ----------
+   (muse-lux paints a dark canvas everywhere; on the CMS that
+   fights light monthly themes, so the admin layer restores the
+   page's own background/ink and adds jewel ambience on top.) */
+html{background:var(--adm-page-bg)!important;scrollbar-color:var(--adm-gem) var(--adm-page-bg)}
+html,body{overflow-x:clip}
+body{
+  background:
+    radial-gradient(110% 55% at 50% -10%,color-mix(in srgb,var(--adm-gem) 26%,transparent),transparent 60%),
+    radial-gradient(75% 45% at 100% 15%,color-mix(in srgb,var(--adm-gold) 12%,transparent),transparent 65%),
+    radial-gradient(70% 45% at 0% 90%,color-mix(in srgb,var(--adm-deep) 32%,transparent),transparent 65%),
+    var(--adm-page-bg)!important;
+  background-attachment:fixed!important;
+  color:var(--adm-page-ink);
+  -webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility;
+}
+::selection{background:var(--adm-gem);color:#fff}
+::-webkit-scrollbar{width:10px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--adm-deep),var(--adm-gem));border-radius:99px;border:2px solid var(--adm-page-bg)}
+:focus-visible{outline:2px solid var(--adm-gold)!important;outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+img,iframe,video{max-width:100%}
+.mut,.muted{color:var(--adm-page-muted)!important}
+a{color:var(--link,var(--adm-gem2))}
+
+/* Headings: editorial serif where the page already loads one,
+   graceful Georgia elsewhere. Sizes are left to each page. */
+h1,h2,h3{letter-spacing:.01em}
+.page-h h2,.sec-h h3,.login-card h1,.hdr .brand b{
+  font-family:var(--display,"Cormorant Garamond",Georgia,serif)!important}
+.page-h h2{color:var(--head,var(--adm-page-ink))!important}
+.page-h::after{background:linear-gradient(90deg,var(--adm-gold),var(--adm-gem),transparent)!important;height:2px!important}
+.sec-h h3{color:var(--adm-page-ink)}
+
+/* ---------- Glass surfaces + gold hairlines (paint only) ---- */
+.card,.panel,.tile,.login-card,.card.md,.thp,.pop,#menu,dialog{
+  background:linear-gradient(155deg,
+    color-mix(in srgb,var(--adm-page-surface) 92%,var(--adm-gem) 8%),
+    var(--adm-page-surface))!important;
+  color:var(--adm-page-ink)!important;
+  border:1px solid color-mix(in srgb,var(--adm-gold) 45%,var(--adm-page-line))!important;
+  border-radius:var(--adm-r)!important;
+  box-shadow:var(--adm-shadow)!important;
+}
+.card::before{background:linear-gradient(90deg,transparent,var(--adm-gold),var(--adm-gem2),transparent)!important}
+@media(min-width:768px){
+  .card,.panel,.login-card,.card.md,.thp{backdrop-filter:blur(16px) saturate(1.35);
+    -webkit-backdrop-filter:blur(16px) saturate(1.35)}
+}
+.card.flat{box-shadow:none!important}
+.warn-card{border-color:color-mix(in srgb,#e11d48 55%,var(--adm-gold))!important}
+
+/* Stat / KPI cards */
+.kpi{border-radius:var(--adm-r)!important;overflow:hidden}
+.kpi::after{background:linear-gradient(180deg,var(--adm-gold2),var(--adm-gold),var(--adm-gem))!important;width:5px!important}
+.kv{font-variant-numeric:tabular-nums;color:var(--adm-page-ink)}
+.kl{letter-spacing:.14em;text-transform:uppercase;color:var(--adm-page-muted)}
+.empty{color:var(--adm-page-muted)}
+.empty .i{color:var(--adm-gold)}
+
+/* ---------- Topbar / header (paint only, never position) ---- */
+.hdr,header{
+  background:linear-gradient(95deg,
+    color-mix(in srgb,var(--b9,#070f26) 92%,#000),
+    var(--b7,#16264d) 62%,
+    color-mix(in srgb,var(--b6,#1e3a8a) 88%,var(--adm-gem)))!important;
+  color:var(--goldsoft,var(--adm-gold2))!important;
+  border-bottom:1px solid var(--adm-line)!important;
+  box-shadow:0 18px 44px rgba(2,0,10,.45)!important;
+}
+.hdr::after{background:linear-gradient(90deg,transparent,var(--adm-gold),var(--adm-gem2),transparent)!important}
+.hdr .brand b,header h1{
+  background:linear-gradient(100deg,#fff,var(--adm-gold2) 60%,var(--adm-gem2));
+  -webkit-background-clip:text;background-clip:text;color:transparent!important}
+.hdr .clock{color:var(--goldsoft,var(--adm-gold2));font-variant-numeric:tabular-nums}
+#themeBtn{border:1px solid var(--adm-line)!important;border-radius:999px!important;
+  background:color-mix(in srgb,var(--adm-gem) 22%,transparent)!important;color:var(--adm-gold2)!important}
+
+/* ---------- Sidebar / nav rail (paint only) ------------------
+   Display, transform, visibility and width stay with the page:
+   the CMS slide-in rail and the ebook nav must behave as built. */
+.side,nav{
+  background:linear-gradient(180deg,
+    color-mix(in srgb,var(--b9,#070f26) 94%,#000),
+    var(--b8,#101c3a) 65%,
+    var(--b7,#16264d))!important;
+  border-right:1px solid var(--adm-line)!important;
+  color:var(--goldsoft,#eef1ff)!important;
+  scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--adm-gold) 55%,transparent) transparent;
+}
+.side .grp{letter-spacing:.18em;text-transform:uppercase;color:color-mix(in srgb,var(--adm-gold2) 78%,transparent)!important}
+.side .grp::after{background:linear-gradient(90deg,var(--adm-line),transparent)!important}
+.nv,nav button{
+  border:1px solid transparent!important;border-radius:14px!important;
+  min-height:44px;color:color-mix(in srgb,var(--goldsoft,#eef1ff) 88%,transparent)!important;
+  transition:background .22s,color .22s,border-color .22s,transform .22s}
+.nv:hover,nav button:hover{color:#fff!important;
+  background:color-mix(in srgb,var(--adm-gem) 20%,transparent)!important;
+  border-color:color-mix(in srgb,var(--adm-gold) 40%,transparent)!important}
+.nv.on,.nv.on:hover,nav button[aria-current="true"]{
+  color:#fff!important;background:var(--adm-grad)!important;
+  border-color:color-mix(in srgb,var(--adm-gold) 65%,transparent)!important;
+  box-shadow:0 12px 30px var(--adm-glow),0 1px 0 rgba(255,255,255,.3) inset!important}
+.nv .i{color:var(--adm-gold2)}
+.nv.on .i{color:#fff}
+nav button small{color:inherit;opacity:.75}
+.sidefoot{border-top:1px solid var(--adm-line)}
+.m-who{color:var(--goldsoft,#eef1ff)}
+.av{border:1.5px solid var(--adm-gold)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--adm-gem) 35%,transparent)}
+.scrim{background:rgba(4,2,12,.66)!important}
+@media(min-width:768px){.scrim{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}}
+
+/* ---------- Buttons: 44px targets, jewel + gold ------------- */
+button{min-height:44px;touch-action:manipulation}
+.btn,.btn-gold,.btn-red,button.primary,.go,#save,form#login button,#bar button{
+  border-radius:999px!important;font-weight:700!important;letter-spacing:.02em;
+  transition:transform .2s,box-shadow .2s,filter .2s,background .2s,border-color .2s}
+.btn.pri,.btn.light,.btn-gold,button.primary,.go,#save{
+  background:var(--adm-grad)!important;color:#fff!important;
+  border:1px solid color-mix(in srgb,var(--adm-gold) 60%,transparent)!important;
+  box-shadow:0 14px 34px var(--adm-glow),0 1px 0 rgba(255,255,255,.35) inset!important}
+.btn.pri:hover,.btn.light:hover,.btn-gold:hover,button.primary:hover,#save:hover{
+  transform:translateY(-2px);filter:brightness(1.08);
+  box-shadow:0 20px 44px var(--adm-glow),0 1px 0 rgba(255,255,255,.4) inset!important}
+.btn:active,button.primary:active,#save:active{transform:translateY(0) scale(.98)}
+.btn.ghost,.btn:not(.pri):not(.light):not(.danger):not(.btn-gold):not(.btn-red){
+  background:color-mix(in srgb,var(--adm-page-surface) 82%,transparent)!important;
+  color:var(--adm-page-ink)!important;
+  border:1px solid color-mix(in srgb,var(--adm-gold) 45%,var(--adm-page-line))!important}
+.btn.ghost:hover,.btn:not(.pri):not(.light):not(.danger):hover{
+  border-color:var(--adm-gold)!important;color:var(--adm-page-ink)!important;
+  background:color-mix(in srgb,var(--adm-gem) 16%,var(--adm-page-surface))!important}
+.side .btn.ghost{background:color-mix(in srgb,#fff 8%,transparent)!important;color:var(--goldsoft,#eef1ff)!important}
+.btn.danger,.btn-red,button.danger{
+  background:linear-gradient(120deg,#881337,#e11d48)!important;color:#fff!important;
+  border:1px solid color-mix(in srgb,var(--adm-gold) 45%,transparent)!important;
+  box-shadow:0 12px 30px rgba(225,29,72,.35)!important}
+.btn:disabled,button:disabled{opacity:.5;transform:none!important;filter:saturate(.6)}
+.btn.sm{min-height:44px;padding-inline:16px!important}
+.ib{min-width:44px!important;min-height:44px!important;border-radius:14px!important;
+  border:1px solid color-mix(in srgb,var(--adm-gold) 40%,var(--adm-page-line))!important;
+  background:color-mix(in srgb,var(--adm-page-surface) 85%,transparent)!important;
+  color:var(--adm-page-ink)!important;transition:transform .2s,border-color .2s,background .2s}
+.hdr .ib,header .ib{background:color-mix(in srgb,#fff 9%,transparent)!important;color:var(--adm-gold2)!important}
+.ib:hover{border-color:var(--adm-gold)!important;transform:translateY(-1px)}
+.lnk{color:var(--link,var(--adm-gem2))!important;min-height:44px}
+.acts{gap:10px}
+
+/* Badges & chips keep their tier/status meaning, jewel finish */
+.badge{background:linear-gradient(120deg,#be123c,#e11d48)!important;color:#fff!important;
+  border-color:var(--adm-gold)!important;box-shadow:0 6px 16px rgba(225,29,72,.45)}
+.chip,.tag{min-height:0;border:1px solid color-mix(in srgb,var(--adm-gold) 40%,transparent)!important;
+  border-radius:999px!important;font-weight:700;letter-spacing:.04em}
+/* chip dot keeps currentColor from the page */
+.t-regular,.tag.Regular{background:linear-gradient(120deg,#1e3a8a,#4f7df0 60%,#c7d2e8)!important;color:#fff!important}
+.t-premium,.tag.Premium{background:linear-gradient(120deg,#064e3b,#10a36b 60%,#d8b778)!important;color:#fff!important}
+.t-vip,.tag.VIP{background:linear-gradient(120deg,#0a0a0c,#3a2a2e 55%,#e8b4a0)!important;color:#fff!important}
+.s-ok{background:color-mix(in srgb,#2fbf71 22%,transparent)!important;color:#34d399!important}
+.s-warn{background:color-mix(in srgb,var(--adm-gold) 24%,transparent)!important;color:var(--adm-gold)!important}
+.s-bad{background:color-mix(in srgb,#e11d48 22%,transparent)!important;color:#fb7185!important}
+.s-mute{background:color-mix(in srgb,var(--adm-page-muted) 20%,transparent)!important;color:var(--adm-page-muted)!important}
+
+/* Switches: size/knob geometry stays exactly as built */
+.tg{min-height:0;background:var(--track,color-mix(in srgb,var(--adm-page-muted) 40%,transparent))!important;
+  border:1px solid color-mix(in srgb,var(--adm-gold) 35%,transparent)}
+.tg.on{background:var(--adm-grad)!important;box-shadow:0 6px 18px var(--adm-glow)}
+.tg::after{background:#fff!important;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+
+/* ---------- Forms -------------------------------------------- */
+label{color:var(--adm-page-muted);font-weight:600}
+.fl small{color:var(--adm-page-muted)}
+input,select,textarea,.field{
+  border:1px solid color-mix(in srgb,var(--adm-gold) 38%,var(--adm-page-line))!important;
+  border-radius:14px!important;min-height:48px;padding:12px 15px!important;
+  background:color-mix(in srgb,var(--adm-page-surface) 88%,transparent)!important;
+  color:var(--adm-page-ink)!important;font-size:16px!important;max-width:100%;
+  transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--adm-page-muted) 75%,transparent)!important}
+input:focus,select:focus,textarea:focus,.field:focus{
+  border-color:var(--adm-gold)!important;outline:none!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--adm-gem) 38%,transparent)!important}
+select option{background:var(--adm-page-surface);color:var(--adm-page-ink)}
+textarea{line-height:1.55;resize:vertical}
+input[type=file]{padding:10px 12px!important}
+input[type=file]::file-selector-button{min-height:40px;border-radius:999px;border:1px solid var(--adm-line);
+  background:var(--adm-grad);color:#fff;font-weight:700;padding:8px 16px;margin-right:10px;cursor:pointer}
+input[type=checkbox],input[type=radio]{
+  width:22px!important;height:22px!important;min-height:22px!important;
+  padding:0!important;accent-color:var(--adm-deep);flex:none;vertical-align:middle}
+input[type=color]{width:48px!important;min-height:44px;padding:4px!important}
+label.pick,.checks label,#secs label{
+  border:1px solid color-mix(in srgb,var(--adm-gold) 35%,var(--adm-page-line));
+  border-radius:14px;background:color-mix(in srgb,var(--adm-page-surface) 80%,transparent);
+  min-height:44px;transition:border-color .2s,background .2s}
+label.pick:hover{border-color:var(--adm-gold)}
+.up-state{color:var(--adm-page-muted)}
+.up-prev{border:1px solid var(--adm-line)!important;border-radius:16px!important}
+.err{color:#fb7185!important;font-weight:600}
+
+/* ---------- Tables: gold rules, jewel hover, never sideways - */
+.tw{max-width:100%;overflow-x:auto;border-radius:16px;
+  border:1px solid color-mix(in srgb,var(--adm-gold) 35%,var(--adm-page-line));
+  scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{color:var(--adm-page-muted)!important;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px!important;
+  background:color-mix(in srgb,var(--adm-gem) 14%,var(--adm-page-surface))!important;
+  border-bottom:2px solid color-mix(in srgb,var(--adm-gold) 65%,transparent)!important}
+td{border-bottom:1px solid color-mix(in srgb,var(--adm-page-line) 70%,transparent)!important;
+  color:var(--adm-page-ink);overflow-wrap:anywhere}
+tbody tr{transition:background .18s}
+tbody tr:hover{background:color-mix(in srgb,var(--adm-gem) 10%,transparent)!important}
+td select{min-height:44px;padding:8px 10px!important;font-size:14px!important}
+
+/* ---------- Dialogs, modals, toasts, popovers ----------------
+   Backdrop/positioning stays with the page; paint + glow only. */
+.mb{background:rgba(4,2,12,.68)!important}
+@media(min-width:768px){.mb{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
+.mh{border-bottom:1px solid var(--adm-line)}
+.mh h3{font-family:var(--display,Georgia,serif)!important;color:var(--adm-page-ink)}
+.mf{border-top:1px solid var(--adm-line)}
+dialog::backdrop{background:rgba(4,2,12,.68)}
+#toastRoot .toast,.toast,#toast{
+  background:linear-gradient(120deg,var(--b9,#101c3a),var(--b7,#16264d))!important;
+  color:var(--goldsoft,var(--adm-gold2))!important;
+  border:1px solid var(--adm-gold)!important;border-radius:999px!important;
+  box-shadow:0 18px 44px rgba(2,0,10,.55)!important;font-weight:700}
+.pop{border-left:5px solid #e11d48!important}
+.alrow{color:var(--adm-page-ink)!important;border-bottom:1px solid color-mix(in srgb,var(--adm-page-line) 70%,transparent)!important;min-height:44px}
+.alrow.un{background:color-mix(in srgb,var(--adm-gem) 12%,transparent)}
+.alrow small{color:var(--adm-page-muted)}
+#menu{box-shadow:var(--adm-shadow)!important}
+#menu button{min-height:44px;border-radius:12px!important;color:var(--adm-page-ink)!important}
+#menu button:hover{background:color-mix(in srgb,var(--adm-gem) 18%,transparent)!important}
+
+/* Theme picker keeps every monthly swatch; jewel frame only */
+.thp{border:1.5px solid var(--adm-gold)!important}
+.thp-h b{font-family:var(--display,Georgia,serif)!important}
+.thp-i{border-radius:14px!important;min-height:44px;transition:background .2s,border-color .2s}
+.thp-i:hover{background:color-mix(in srgb,var(--adm-gem) 12%,transparent)}
+.thp-i.on{border-color:var(--adm-gold)!important;box-shadow:0 0 0 1px var(--adm-gold) inset}
+.thp-ck{color:var(--adm-gold)!important}
+.thp-f{border-top:1px solid var(--adm-line)}
+
+/* ---------- Sign-in ------------------------------------------ */
+#login{color:var(--adm-page-ink)}
+.login-card{border:1.5px solid var(--adm-gold)!important;
+  box-shadow:0 0 0 7px color-mix(in srgb,var(--adm-gold) 16%,transparent),0 46px 90px -26px rgba(0,0,0,.65)!important}
+.login-card::before{background:linear-gradient(90deg,transparent,var(--adm-gold),var(--adm-gem2),transparent)!important}
+.crest{color:var(--adm-gold)!important;filter:drop-shadow(0 8px 22px var(--adm-glow))}
+.brandname{letter-spacing:.22em;text-transform:uppercase;color:var(--adm-page-muted)!important}
+.login-card h1{color:var(--adm-page-ink)}
+
+/* ---------- Bare editor pages (content / design) -------------
+   No shell here: give the form a centred jewel column. The
+   design preview iframe keeps its full width/height contract. */
+#f{max-width:880px;margin-inline:auto}
+#f h2{font-family:Georgia,serif;color:var(--adm-gold2);
+  border-bottom:1px solid var(--adm-line);padding-bottom:6px}
+#f label{color:var(--adm-muted)}
+#msg{max-width:880px;margin-inline:auto;color:var(--adm-gold2);font-weight:600}
+#save{margin-top:18px;padding:13px 30px!important}
+form#login,#bar{
+  background:linear-gradient(120deg,color-mix(in srgb,var(--adm-surface2) 88%,transparent),
+    color-mix(in srgb,var(--adm-surface) 88%,transparent));
+  border-bottom:1px solid var(--adm-line);color:var(--adm-ink)}
+form#login{padding:14px;gap:10px}
+form#login button{background:var(--adm-grad)!important;color:#fff!important;
+  border:1px solid color-mix(in srgb,var(--adm-gold) 60%,transparent)!important;padding:12px 26px!important;
+  box-shadow:0 12px 30px var(--adm-glow)!important}
+#reset{background:color-mix(in srgb,#fff 8%,transparent)!important;color:var(--adm-ink)!important;
+  border:1px solid var(--adm-line)!important;padding:11px 20px!important}
+#bar label{color:var(--adm-muted);display:inline-flex;align-items:center;gap:8px;min-height:44px}
+#secs label{padding:6px 12px;margin:2px}
+iframe#view{border-top:2px solid var(--adm-gold);background:#000}
+iframe#site{border:0}
+
+/* ---------- Broadcast studio --------------------------------- */
+.panel{border-color:color-mix(in srgb,var(--adm-gold) 45%,transparent)!important}
+.h2{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:.02em}
+.tag{color:var(--adm-gold2)}
+#bottom{border-top:1px solid var(--adm-line)!important;border-right:0!important;
+  background:color-mix(in srgb,#081711 92%,transparent)!important}
+@media(min-width:768px){#bottom{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
+#modal{background:rgba(2,8,5,.72)!important}
+
+/* ---------- Ebook workshop -----------------------------------
+   The writing paper stays porcelain for readability — only its
+   frame is jewelled. Toolbar/editor chrome goes dark glass. */
+#tools{background:linear-gradient(120deg,color-mix(in srgb,var(--adm-surface2) 92%,transparent),
+    color-mix(in srgb,var(--adm-surface) 92%,transparent))!important;
+  border:1px solid var(--adm-line)!important;border-radius:16px!important;
+  box-shadow:0 16px 40px rgba(2,0,10,.4)!important}
+#tools select{font-size:14px!important;padding:8px 10px!important}
+#tools button,#tools select{min-height:44px;border-radius:12px!important;
+  border:1px solid color-mix(in srgb,var(--adm-gold) 32%,transparent)!important;
+  background:color-mix(in srgb,#fff 7%,transparent)!important;color:var(--adm-ink)!important;
+  transition:background .18s,border-color .18s,transform .18s}
+#tools button:hover{border-color:var(--adm-gold)!important;background:color-mix(in srgb,var(--adm-gem) 24%,transparent)!important}
+#tools button:active{transform:scale(.96)}
+.tool-sep{background:var(--adm-line)!important}
+.paper{background:linear-gradient(180deg,#fffdf6,#fdf6e7)!important;color:#241b2d!important;
+  border:1px solid color-mix(in srgb,var(--adm-gold) 65%,transparent)!important;
+  border-radius:14px!important;
+  box-shadow:0 30px 70px rgba(2,0,10,.55),0 0 0 6px color-mix(in srgb,var(--adm-gold) 12%,transparent)!important}
+.paper blockquote{border-left:4px solid var(--adm-gold)!important}
+#chTitle{font-family:Georgia,serif;color:#241b2d!important;background:transparent!important;
+  border-color:transparent!important;box-shadow:none!important}
+#chTitle:focus{border-color:var(--adm-gold)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--adm-gold) 30%,transparent)!important}
+#text{color:#241b2d}
+#banner img,.read>img{border-radius:12px;border:1px solid var(--adm-line)}
+.tile{overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
+.tile:hover,.card:not(.md):hover{transform:translateY(-3px);border-color:var(--adm-gold)!important;
+  box-shadow:0 28px 60px rgba(2,0,10,.5),0 0 0 1px color-mix(in srgb,var(--adm-gold) 35%,transparent) inset!important}
+.card img,.tile img,.art img{border-radius:12px}
+.actions{gap:10px}
+.insight,.editor-tip{border:1px solid var(--adm-line)!important;border-radius:14px!important;
+  background:color-mix(in srgb,var(--adm-gem) 12%,transparent)!important;color:var(--adm-ink)}
+.insight b{color:var(--adm-gold2)}
+#state{color:var(--adm-gold2);font-variant-numeric:tabular-nums}
+.pg button{min-height:44px;border-radius:12px!important}
+#greet strong{color:var(--adm-gold2)}
+
+/* ---------- Responsive tightening (paint/spacing only) ------- */
+@media(max-width:767px){
+  body{background-attachment:scroll!important}
+  .card,.panel{border-radius:16px!important}
+  .btn{padding-inline:18px}
+  .mf>.btn{flex:1}
+  th,td{padding:11px 10px!important}
+  #f{max-width:100%}
+  form#login input{flex:1 1 160px;min-width:0}
+}
+@media(min-width:768px) and (max-width:1180px){
+  .card,.panel{border-radius:18px!important}
+}
+@media(hover:none){
+  .btn.pri:hover,.btn-gold:hover,button.primary:hover,.tile:hover,.card:not(.md):hover{transform:none}
+}
+
+/* ---------- Reduced motion ----------------------------------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .btn.pri:hover,.tile:hover,.card:not(.md):hover,.ib:hover{transform:none!important}
+}

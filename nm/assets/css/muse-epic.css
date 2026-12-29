@@ -1,0 +1,477 @@
+/* ================================================================
+   NATURAL MELI — MUSE EPIC LAYER v2 (2026-12-29)
+   Loaded LAST, after muse-lux.css. Paint + ambience only:
+   no function, auth, payment, reader, TV or CMS logic is touched.
+   Plan worlds (Burl gave full theme freedom; tiers stay distinct):
+   Regular = amethyst velvet + champagne gold
+   Premium = emerald lacquer + platinum
+   VIP     = ruby-black lacquer + rose gold
+   via html[data-plan] hooks.
+   Day mode = same jewel on porcelain (html.day).
+   ================================================================ */
+
+/* ---------- Epic tokens per plan world ---------- */
+:root{
+  --ep-bg:#070213; --ep-bg2:#150830; --ep-deep:#3b1470;
+  --ep-gem:#9b72e8; --ep-gem2:#d3baff; --ep-gem3:#6d3fd4;
+  --ep-gold:#e9c979; --ep-gold2:#f7e7b8;
+  --ep-ink:#f8f3ff; --ep-muted:#cdbde4;
+  --ep-line:rgba(211,186,255,.30); --ep-hair:rgba(233,201,121,.55);
+  --ep-glass:linear-gradient(150deg,rgba(88,52,160,.42),rgba(30,16,64,.55) 55%,rgba(16,8,38,.62));
+  --ep-glow:rgba(139,79,224,.55); --ep-aurora1:rgba(124,58,237,.50);
+  --ep-aurora2:rgba(217,70,239,.26); --ep-aurora3:rgba(233,201,121,.20);
+  --ep-shadow:0 30px 70px rgba(2,0,12,.60),0 0 0 1px rgba(211,186,255,.10) inset,0 1px 0 rgba(255,255,255,.14) inset;
+  --ep-grad:linear-gradient(115deg,var(--ep-deep),var(--ep-gem3) 45%,var(--ep-gem) 75%,var(--ep-gold));
+  --ep-radius:24px;
+}
+html[data-plan="Premium"]{
+  --ep-gold:#dfe9e2; --ep-gold2:#f4faf6; --ep-hair:rgba(223,233,226,.55);
+  --ep-bg:#02100a; --ep-bg2:#06231a; --ep-deep:#06402a;
+  --ep-gem:#35c47c; --ep-gem2:#a9ecc6; --ep-gem3:#0e7a4c;
+  --ep-ink:#f0fbf3; --ep-muted:#bcdcc8;
+  --ep-line:rgba(169,236,198,.30);
+  --ep-glass:linear-gradient(150deg,rgba(18,96,62,.42),rgba(6,40,28,.55) 55%,rgba(3,24,16,.62));
+  --ep-glow:rgba(31,157,91,.55); --ep-aurora1:rgba(16,150,90,.48);
+  --ep-aurora2:rgba(52,211,153,.24); --ep-aurora3:rgba(233,201,121,.20);
+  --ep-shadow:0 30px 70px rgba(0,8,4,.62),0 0 0 1px rgba(169,236,198,.10) inset,0 1px 0 rgba(255,255,255,.14) inset;
+}
+html[data-plan="VIP"]{
+  --ep-gold:#eda98c; --ep-gold2:#ffd9c4; --ep-hair:rgba(237,169,140,.58);
+  --ep-bg:#0d0106; --ep-bg2:#24040f; --ep-deep:#6d0f2c;
+  --ep-gem:#e63a63; --ep-gem2:#ffb3c2; --ep-gem3:#b3123f;
+  --ep-ink:#fff3f6; --ep-muted:#e8c4cf;
+  --ep-line:rgba(255,179,194,.32);
+  --ep-glass:linear-gradient(150deg,rgba(140,24,58,.42),rgba(64,10,28,.55) 55%,rgba(36,4,16,.62));
+  --ep-glow:rgba(225,29,72,.55); --ep-aurora1:rgba(190,18,60,.50);
+  --ep-aurora2:rgba(244,114,182,.24); --ep-aurora3:rgba(233,201,121,.22);
+  --ep-shadow:0 30px 70px rgba(12,0,6,.64),0 0 0 1px rgba(255,179,194,.10) inset,0 1px 0 rgba(255,255,255,.14) inset;
+}
+/* Day: porcelain + jewel ink, aurora becomes a soft wash */
+html.day{
+  --ep-bg:#f7f2fd; --ep-bg2:#eee4fa; --ep-ink:#251636; --ep-muted:#5e4c78;
+  --ep-line:rgba(104,65,165,.28); --ep-hair:rgba(176,138,44,.55);
+  --ep-glass:linear-gradient(150deg,rgba(255,255,255,.88),rgba(243,236,255,.78));
+  --ep-glow:rgba(155,114,232,.32); --ep-aurora1:rgba(155,114,232,.30);
+  --ep-aurora2:rgba(217,70,239,.14); --ep-aurora3:rgba(233,201,121,.26);
+  --ep-shadow:0 22px 50px rgba(70,40,130,.16),0 0 0 1px rgba(104,65,165,.08) inset,0 1px 0 rgba(255,255,255,.8) inset;
+}
+html.day[data-plan="Premium"]{--ep-bg:#f0f8f2;--ep-bg2:#e2f1e7;--ep-ink:#173b29;--ep-muted:#4f6d5b;
+  --ep-line:rgba(23,99,61,.28);--ep-glow:rgba(47,191,113,.30);--ep-aurora1:rgba(47,191,113,.28);--ep-aurora2:rgba(52,211,153,.14)}
+html.day[data-plan="VIP"]{--ep-bg:#fcf1f3;--ep-bg2:#f7e2e8;--ep-ink:#3a1220;--ep-muted:#74505d;
+  --ep-line:rgba(148,27,61,.28);--ep-glow:rgba(225,29,72,.30);--ep-aurora1:rgba(225,29,72,.26);--ep-aurora2:rgba(244,114,182,.14)}
+
+/* ---------- Canvas: no sideways scroll, ever ---------- */
+html{overflow-x:clip;background:var(--ep-bg)}
+body{overflow-x:clip;max-width:100vw;color:var(--ep-ink);
+  background:
+    radial-gradient(120% 55% at 50% -8%,var(--ep-glow),transparent 62%),
+    radial-gradient(75% 45% at 105% 18%,color-mix(in srgb,var(--ep-gem) 24%,transparent),transparent 66%),
+    radial-gradient(70% 45% at -5% 88%,color-mix(in srgb,var(--ep-deep) 52%,transparent),transparent 66%),
+    linear-gradient(180deg,var(--ep-bg2),var(--ep-bg) 42%)!important;
+  background-attachment:fixed!important}
+@media(max-width:767px){body{background-attachment:scroll!important}}
+img,video,iframe{max-width:100%}
+::selection{background:var(--ep-gem);color:#fff}
+:focus-visible{outline:2px solid var(--ep-gold)!important;outline-offset:3px}
+
+/* Animated aurora ambience (injected by muse-epic.js, decorative) */
+.ep-aurora{position:fixed;inset:-18% -12%;z-index:0;pointer-events:none;overflow:hidden;
+  mix-blend-mode:screen;opacity:.85;contain:strict}
+html.day .ep-aurora{mix-blend-mode:normal;opacity:.55}
+.ep-aurora i{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+.ep-aurora i:nth-child(1){width:62vmax;height:62vmax;left:-14vmax;top:-26vmax;
+  background:radial-gradient(circle,var(--ep-aurora1),transparent 65%);animation:ep-drift 26s ease-in-out infinite alternate}
+.ep-aurora i:nth-child(2){width:52vmax;height:52vmax;right:-18vmax;top:6vmax;
+  background:radial-gradient(circle,var(--ep-aurora2),transparent 65%);animation:ep-drift 34s ease-in-out infinite alternate-reverse}
+.ep-aurora i:nth-child(3){width:44vmax;height:44vmax;left:26vmax;bottom:-28vmax;
+  background:radial-gradient(circle,var(--ep-aurora3),transparent 65%);animation:ep-drift 42s ease-in-out infinite alternate}
+@keyframes ep-drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(7vmax,4vmax,0) scale(1.14)}}
+/* Mobile speed: capped blur, no blend cost */
+@media(max-width:767px){.ep-aurora{opacity:.6}.ep-aurora i{filter:blur(38px)}}
+
+/* ---------- Display type: magazine serif + gold rule ---------- */
+h1,h2,h3,.col h2,#lib h2,#plans h2,#drama-c h2,#live-c h2,#stories-c h2,#auth h2{
+  font-family:"Playfair Display","EB Garamond",Georgia,serif!important;letter-spacing:.005em}
+#hero h1{font-size:clamp(42px,8.5vw,96px)!important;line-height:1.02!important;font-weight:800!important;
+  text-shadow:0 4px 44px rgba(0,0,0,.55)}
+#hero h1 em,#hero em{font-style:italic;
+  background:linear-gradient(100deg,var(--ep-gem2),var(--ep-gold2) 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent!important}
+#hero small{letter-spacing:.42em!important;color:var(--ep-gold2)!important;font-weight:700}
+.col h2,#drama-c h2,#live-c h2,#stories-c h2,#lib h2{font-size:clamp(30px,4.8vw,50px)!important;font-weight:800!important}
+.col h2::after,#drama-c h2::after{content:"";display:block;width:88px;height:2px;margin-top:12px;border-radius:99px;
+  background:linear-gradient(90deg,var(--ep-gold),var(--ep-gem),transparent);
+  box-shadow:0 0 14px var(--ep-glow)}
+#stories-c h2::after{margin-inline:auto;background:linear-gradient(90deg,transparent,var(--ep-gold),var(--ep-gem),transparent)}
+
+/* ---------- Glass jewel cards + gold hairlines ---------- */
+#nm,#dash .card2,#dash .sq,.box,.nmd,#plans article,#auth form,#live-c .room,
+#drama-c article,.bk article,#lib .w,#dash-menu>div,.tvbox,dialog,#nm-info>div,
+.row article,.rail article,.slot{
+  border:1px solid var(--ep-line)!important;border-radius:var(--ep-radius)!important;
+  box-shadow:var(--ep-shadow)!important}
+.box,.nmd,#plans article,#auth form,#live-c .room,#drama-c article,.bk article,
+#lib .w,dialog,#nm-info>div,.slot{
+  background:var(--ep-glass)!important;color:var(--ep-ink)!important}
+@media(min-width:768px){
+  .box,#auth form,#dash .card2,#nm{backdrop-filter:blur(16px) saturate(150%);
+    -webkit-backdrop-filter:blur(16px) saturate(150%)}
+}
+@media(max-width:767px){ /* capped blur for speed */
+  .box,#auth form,#dash .card2,#nm{backdrop-filter:blur(7px) saturate(130%);
+    -webkit-backdrop-filter:blur(7px) saturate(130%)}
+}
+#plans article{position:relative;overflow:hidden}
+#plans article::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--ep-grad)}
+#plans article::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(80% 55% at 50% 0%,var(--ep-glow),transparent 65%);opacity:.5}
+
+/* Header: floating glass bar, gold underline */
+#nm{background:color-mix(in srgb,var(--ep-bg2) 72%,transparent)!important;color:var(--ep-ink)!important;
+  border-bottom:1px solid var(--ep-hair)!important}
+#nm .logo{font-family:"Playfair Display",Georgia,serif!important;font-weight:800;
+  background:linear-gradient(100deg,var(--ep-ink),var(--ep-gem2) 55%,var(--ep-gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent!important}
+#nm nav button{min-height:44px;border-radius:999px;transition:color .25s,background .25s,transform .25s}
+#nm nav button:hover{transform:translateY(-1px)}
+#nm nav button.on{color:var(--ep-gold2)!important;box-shadow:inset 0 -2px 0 var(--ep-gold)}
+#nm .theme,#nm .acc,#nm .lang{min-width:44px;min-height:44px;border:1px solid var(--ep-line)!important;
+  border-radius:999px!important;background:color-mix(in srgb,var(--ep-bg2) 55%,transparent)!important;color:var(--ep-ink)!important}
+
+/* Marquee ticker (injected, home only, decorative) */
+.ep-marquee{display:none;overflow:hidden;white-space:nowrap;padding:10px 0;user-select:none;
+  border-block:1px solid var(--ep-hair);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ep-deep) 45%,transparent),transparent);
+  font-family:"Playfair Display",Georgia,serif;font-style:italic;
+  letter-spacing:.34em;font-size:12px;color:var(--ep-gold2);text-transform:uppercase}
+body:not([data-page]) .ep-marquee,body[data-page="home"] .ep-marquee{display:block}
+.ep-marquee span{display:inline-block;padding-right:2.5em;animation:ep-tick 36s linear infinite}
+@keyframes ep-tick{to{transform:translateX(-100%)}}
+
+/* Hero: cinematic vignette + slow sheen */
+#hero{position:relative;overflow:hidden}
+#hero .shade{background:linear-gradient(to bottom,transparent 30%,
+  color-mix(in srgb,var(--ep-bg) 66%,transparent) 72%,var(--ep-bg))!important}
+#hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(90% 70% at 50% 38%,transparent 55%,rgba(0,0,0,.42));
+  box-shadow:inset 0 -1px 0 var(--ep-hair)}
+#hero button,.go,#plans article button,#live-c button,#drama-c button,.bk button{
+  background:var(--ep-grad)!important;color:#fff!important;min-height:50px;
+  border:1px solid color-mix(in srgb,var(--ep-gold) 65%,transparent)!important;border-radius:999px!important;
+  font-weight:700!important;letter-spacing:.03em;
+  box-shadow:0 16px 38px var(--ep-glow),inset 0 1px 0 rgba(255,255,255,.4)!important;
+  transition:transform .22s,filter .22s,box-shadow .22s}
+#hero button:hover,.go:hover,#plans article button:hover{transform:translateY(-2px);filter:brightness(1.09)}
+#hero button:active,.go:active{transform:scale(.98)}
+
+/* ---------- Swipe rows: light flick, snap, centre zoom ---------- */
+.ep-row,.row,.rail,.shelf-scroll{
+  -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;
+  overscroll-behavior-x:contain;scroll-padding-inline:6vw}
+.ep-row::-webkit-scrollbar,.row::-webkit-scrollbar,.rail::-webkit-scrollbar,
+.shelf-scroll::-webkit-scrollbar{display:none}
+.ep-row>*,.row>*,.rail>*,.shelf-scroll>*{scroll-snap-align:center;
+  transition:transform .38s cubic-bezier(.2,.8,.25,1),box-shadow .38s,filter .38s}
+.ep-row>.ep-on,.row>.ep-on,.rail>.ep-on,.shelf-scroll>.ep-on{
+  transform:scale(1.045);filter:saturate(1.14);
+  box-shadow:0 26px 56px rgba(0,0,0,.5),0 0 0 1px var(--ep-hair),0 0 34px var(--ep-glow)!important}
+.row img,.rail img,.shelf-scroll img,.bk img{border-radius:18px!important;object-fit:cover}
+.pill,.chips button{min-height:44px;border:1px solid var(--ep-line)!important;border-radius:999px!important;
+  background:var(--ep-glass)!important;color:var(--ep-gem2)!important;font-weight:600!important}
+.chips button[aria-pressed="true"],.chips button.on{background:var(--ep-grad)!important;color:#fff!important}
+#tiers button{min-height:48px;border:1px solid var(--ep-line)!important;border-radius:999px!important;
+  background:var(--ep-glass)!important;color:var(--ep-ink)!important;font-weight:700!important;letter-spacing:.05em}
+#tiers button[aria-pressed="true"]{background:var(--ep-grad)!important;color:#fff!important;
+  border-color:var(--ep-gold)!important;box-shadow:0 14px 34px var(--ep-glow)!important}
+.tier,#drama-c .tier,#live-c .tier{border:1px solid var(--ep-gold)!important;color:var(--ep-gold2)!important;
+  border-radius:999px!important;padding:5px 13px!important;font-weight:700!important;letter-spacing:.07em;
+  background:color-mix(in srgb,var(--ep-deep) 55%,transparent)!important}
+
+/* ---------- Dashboard upgrade ---------- */
+#dash{color:var(--ep-ink)!important}
+#dash .brand{font-family:"Playfair Display",Georgia,serif!important;font-size:clamp(21px,3vw,29px)!important}
+#dash .brand b{background:linear-gradient(100deg,var(--ep-gem2),var(--ep-gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent!important}
+#dash .card2{position:relative;overflow:hidden;padding:clamp(18px,3vw,32px)!important;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--ep-gem3) 34%,transparent),
+    color-mix(in srgb,var(--ep-bg2) 72%,transparent) 58%,color-mix(in srgb,var(--ep-deep) 60%,transparent))!important}
+#dash .card2::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(72% 95% at 86% 0%,var(--ep-glow),transparent 62%)}
+#dash .card2::after{content:"";position:absolute;inset:auto 0 0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--ep-gold),var(--ep-gem),transparent)}
+#dash .pic{border:3px solid var(--ep-gold)!important;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--ep-gem) 45%,transparent),0 18px 42px rgba(0,0,0,.5)!important}
+#dash .badge{background:var(--ep-grad)!important;color:#fff!important;border:1px solid var(--ep-gold)!important;
+  border-radius:999px!important;padding:6px 15px!important;font-weight:800!important;letter-spacing:.08em;
+  box-shadow:0 10px 28px var(--ep-glow)}
+#dash .who strong{font-family:"Playfair Display",Georgia,serif;font-size:clamp(23px,3.4vw,35px)}
+#dash .who small{color:var(--ep-muted)!important;letter-spacing:.16em;text-transform:uppercase}
+#dash .bar2{height:10px!important;border-radius:99px!important;overflow:hidden;
+  background:color-mix(in srgb,var(--ep-bg) 70%,transparent)!important;border:1px solid var(--ep-line)!important}
+#dash .bar2 i{background:linear-gradient(90deg,var(--ep-gem),var(--ep-gold))!important;border-radius:99px;
+  box-shadow:0 0 16px var(--ep-glow)}
+#dash .sq,#dash .round{min-width:44px;min-height:46px;border:1px solid var(--ep-line)!important;
+  background:var(--ep-glass)!important;color:var(--ep-ink)!important;border-radius:16px!important;
+  transition:transform .2s,background .2s}
+#dash .sq:hover,#dash .round:hover{transform:translateY(-2px)}
+#dash-wait{color:var(--ep-muted)!important;font-family:"Playfair Display",Georgia,serif;font-style:italic;
+  font-size:clamp(18px,2.6vw,25px);text-align:center}
+#dash-menu>div{background:var(--ep-glass)!important;color:var(--ep-ink)!important}
+
+/* ---------- Cinematic TV / live / drama ---------- */
+.tvbox{overflow:hidden;padding:0!important;background:#000!important;
+  box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 60px var(--ep-glow),0 0 0 1px var(--ep-hair)!important}
+.tvbox .screen{border-bottom:2px solid var(--ep-gold)}
+#live-c .tag,#live-c .tag2{background:var(--ep-grad)!important;color:#fff!important;border-radius:999px!important;
+  padding:5px 13px!important;font-weight:800!important;letter-spacing:.09em}
+#live-c .bar i{background:linear-gradient(90deg,var(--ep-gem),var(--ep-gold))!important}
+#live-c .msgs{background:color-mix(in srgb,var(--ep-bg) 55%,transparent);border-radius:16px}
+#live-c .ctl button{min-width:44px;min-height:44px}
+#drama-c .rail{gap:18px}
+#drama-c article img{border-radius:20px 20px 0 0!important}
+
+/* ---------- Forms / auth ---------- */
+#auth{background:rgba(4,2,10,.74)!important}
+@media(min-width:768px){#auth{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
+@media(max-width:767px){#auth{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}}
+#auth form{padding:clamp(22px,4vw,42px)!important}
+#auth h2{font-size:clamp(29px,4vw,42px)!important;text-align:center}
+input,select,textarea{min-height:48px;border:1px solid var(--ep-line)!important;border-radius:14px!important;
+  background:color-mix(in srgb,var(--ep-bg) 60%,transparent)!important;color:var(--ep-ink)!important;
+  padding:12px 15px!important;font-size:16px!important;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--ep-gem)!important;outline:none!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--ep-gem) 35%,transparent)!important}
+label{color:var(--ep-muted);font-weight:600}
+button,a{-webkit-tap-highlight-color:transparent}
+#back{min-height:44px}
+
+/* ---------- Ad slots: real ads only, collapse when empty ---------- */
+.ads,.ad,.ep-ad{border:1px solid color-mix(in srgb,var(--ep-gold) 38%,transparent)!important;
+  border-radius:18px!important;background:color-mix(in srgb,var(--ep-bg2) 55%,transparent)!important;
+  overflow:hidden;text-align:center}
+.ads:empty,.ad:empty,.ep-ad:empty{display:none!important}
+.ads:not(:has(iframe,img,a)),.ad:not(:has(iframe,img,a)){display:none!important}
+.ads iframe,.ep-ad iframe{width:100%;border:0;display:block}
+.ads img,.ep-ad img{max-width:100%;height:auto;display:block;margin-inline:auto}
+.ep-ad{position:relative;margin:18px auto;max-width:min(970px,94vw)}
+.ep-ad .ep-ad-label{display:block;padding:5px 0 3px;font:700 10px/1.4 system-ui,sans-serif;
+  letter-spacing:.32em;color:var(--ep-muted)}
+.ep-ad-sticky{position:fixed;left:50%;transform:translateX(-50%);z-index:60;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:min(468px,94vw);margin:0;
+  box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px var(--ep-hair)}
+.ep-ad-sticky iframe{max-height:110px}
+.ep-ad-close{position:absolute;top:2px;right:2px;z-index:2;width:44px;height:44px;border:0;
+  border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:18px;cursor:pointer}
+@media(min-width:900px){.ep-ad-sticky{display:none!important}} /* sticky is mobile-only */
+body[data-page="lives"] .ep-ad-sticky,body[data-page="account"] .ep-ad-sticky{display:none!important}
+/* Paid plans see no ads (plan known via data-plan) */
+html[data-plan="Premium"] .ads,html[data-plan="Premium"] .ad,html[data-plan="Premium"] .ep-ad,
+html[data-plan="VIP"] .ads,html[data-plan="VIP"] .ad,html[data-plan="VIP"] .ep-ad{display:none!important}
+
+/* Footer */
+#nmf{border-top:1px solid var(--ep-hair)!important;color:var(--ep-muted)!important;
+  background:radial-gradient(85% 130% at 50% 0%,var(--ep-glow),transparent 66%)!important}
+#nmf button{min-height:44px}
+#nmf-note{color:var(--ep-gem2)!important}
+#big{background:rgba(3,1,8,.95)!important}
+#big img{border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+
+/* ---------- Scroll reveal (JS adds .ep-in; failsafe in JS) ---------- */
+.ep-reveal{opacity:0;transform:translateY(28px);
+  transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.25,1)}
+.ep-reveal.ep-in{opacity:1;transform:none}
+
+/* ---------- Responsive: mobile / iPad / desktop ---------- */
+@media(max-width:767px){
+  :root{--ep-radius:19px}
+  #nm{margin:6px 8px 0}
+  #nm nav button{padding:8px 11px!important}
+  .col h2,#drama-c h2{font-size:clamp(27px,7.4vw,36px)!important}
+  .ep-ad{margin:14px auto}
+}
+@media(min-width:768px) and (max-width:1180px){ /* iPad */
+  .col .w,#drama-c .shell{max-width:96vw}
+  #hero h1{font-size:clamp(52px,8vw,78px)!important}
+}
+@media(min-width:1400px){.col .w,#drama-c .shell{max-width:1440px}}
+
+/* ---------- Reduced motion: calm everything ---------- */
+@media(prefers-reduced-motion:reduce){
+  .ep-aurora i,.ep-marquee span{animation:none!important}
+  .ep-reveal{opacity:1;transform:none;transition:none}
+  .ep-row>*,.row>*,.rail>*,.shelf-scroll>*{transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* Burl v2 flow: page scrolls vertically section-to-section;
+   options/cards inside sections slide horizontally, light-touch */
+.row,.row2,.rail,.shelf-scroll{cursor:default!important;touch-action:pan-x pan-y;
+  scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.row2{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;
+  scrollbar-width:none;padding-bottom:12px;overscroll-behavior-x:contain}
+.row2::-webkit-scrollbar{display:none}
+.row2>*{scroll-snap-align:center;flex:none}
+@media(max-width:767px){
+  .chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;padding-bottom:6px}
+  .chips::-webkit-scrollbar{display:none}
+  .chips>*{flex:none}
+}
+/* Existing CMS ad placements: clean labelled presentation, collapse when empty */
+.ads:has(iframe,img,a)::before,.ad:has(iframe,img,a)::before{
+  content:"ADVERTISEMENT";display:block;padding:5px 0 3px;text-align:center;
+  font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.22em;opacity:.55}
+.ads,.ad{margin-inline:auto;max-width:min(970px,94vw);overflow:hidden;border-radius:14px}
+/* Speed: skip off-screen section rendering */
+main>section,.col>section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+
+/* ================================================================
+   v3 COMPACT PASS (Burl's example density, 2026-12-29)
+   Example metrics adopted: contained 1440px wrap, 12px side
+   gutters, 16px gaps, compact section rhythm (h2 margin ~34/14),
+   swipe cards ~340px/82vw, card media ~280px (190px mobile),
+   2-col mobile grids. Header: slim sticky bar IN FLOW — never
+   fixed/floating over content, safe-area aware.
+   ================================================================ */
+:root{--ep-radius:20px}
+/* Contained width like example .wrap */
+.col .w,#drama-c .shell,#live-c .w,#stories-c .w,#plans .w,main>.w,footer .w{
+  width:min(1440px,100% - 24px)!important;max-width:1440px!important;margin-inline:auto!important}
+@media(min-width:1400px){.col .w,#drama-c .shell{max-width:1440px!important}}
+/* Compact vertical rhythm: sections tight, not cavernous */
+.col,main>section,#drama-c,#live-c,#stories-c,#plans{padding-block:clamp(18px,3.2vw,34px)!important}
+.col h2,#drama-c h2,#live-c h2,#stories-c h2,#lib h2{font-size:clamp(26px,4vw,44px)!important;margin-block:0 12px!important}
+.col h2::after,#drama-c h2::after{margin-top:8px;width:64px}
+.col .hd{margin-bottom:12px!important;gap:10px}
+.chips{gap:8px!important;margin-bottom:12px!important}
+.chips button,.pill{min-height:40px;padding:7px 14px!important;font-size:13.5px!important}
+/* Hero compact-cinematic like example (560px, tighter type) */
+#hero{min-height:min(560px,88svh)!important}
+#hero h1{font-size:clamp(40px,7.5vw,84px)!important}
+#hero .in,#hero .w{padding:clamp(18px,4vw,48px)!important}
+/* Horizontal slide rows: compact cards, 16px gap, snap */
+.row,.row2,.rail,.shelf-scroll,.ep-row{gap:16px!important;padding-bottom:8px!important;scroll-padding-inline:12px}
+.row>*,.row2>*,.rail>*,.shelf-scroll>*{flex:0 0 min(340px,82vw)!important;max-width:min(340px,82vw)}
+.row article,.rail article{border-radius:20px!important}
+.row img,.rail img,.shelf-scroll img{height:280px!important;width:100%;object-fit:cover}
+.bk img{height:340px!important}
+.grid{gap:16px!important}
+#dash .card2{padding:clamp(14px,2.4vw,24px)!important}
+.box,.nmd{padding:clamp(14px,2.4vw,22px)!important}
+.ep-marquee{padding:7px 0;font-size:11px}
+.ep-ad{margin:12px auto}
+/* SLIM HEADER — in-flow sticky, never covers content.
+   Kills floating offset/margins from lux layer; content starts
+   below it always; safe-area top respected. */
+#nm{position:sticky!important;top:0!important;z-index:900;
+  margin:0!important;border-radius:0!important;
+  padding:calc(8px + env(safe-area-inset-top,0px)) clamp(12px,3vw,28px) 8px!important;
+  gap:4px 14px!important;
+  background:color-mix(in srgb,var(--ep-bg2) 88%,transparent)!important;
+  box-shadow:0 1px 0 var(--ep-hair),0 10px 30px rgba(0,0,0,.35)!important}
+#nm .logo{font-size:clamp(19px,3.4vw,27px)!important;line-height:1.1}
+#nm nav button{min-height:40px;padding:7px 12px!important;font-size:14px!important}
+#nm .theme,#nm .acc,#nm .lang{min-width:40px;min-height:40px}
+html{scroll-padding-top:calc(96px + env(safe-area-inset-top,0px))}
+/* Mobile compact: 2-col grids, shorter media, slim header */
+@media(max-width:767px){
+  .col .w,#drama-c .shell{width:calc(100% - 20px)!important}
+  .col,main>section{padding-block:16px!important}
+  .row img,.rail img,.shelf-scroll img{height:200px!important}
+  .bk img{height:260px!important}
+  .grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  #hero{min-height:min(520px,86svh)!important}
+  #nm{padding-inline:12px!important}
+  #nm nav button{padding:6px 9px!important;font-size:13.5px!important}
+  html{scroll-padding-top:calc(88px + env(safe-area-inset-top,0px))}
+}
+/* iPad: contained, 3-up feel via narrower row cards */
+@media(min-width:768px) and (max-width:1180px){
+  .row>*,.row2>*,.rail>*,.shelf-scroll>*{flex-basis:min(300px,44vw)!important;max-width:min(300px,44vw)}
+  .row img,.rail img{height:240px!important}
+}
+
+/* ================================================================
+   v4 KINGLY MAGAZINE PASS (Burl, 2026-12-29)
+   Single-model magazine presented like a royal cover story.
+   Regular amethyst velvet + champagne gold stays the default;
+   elevated: deep royal backdrop, gold-foil editorial rules,
+   Playfair masthead, cover-story hero frame, portrait
+   magazine-cover cards (NOT the example's wide cards).
+   Styling only — no logic touched.
+   ================================================================ */
+:root{
+  --ep-bg:#050110; --ep-bg2:#12062b; --ep-deep:#2c0d57;
+  --ep-foil:linear-gradient(100deg,#8a6420,#e9c979 30%,#fff3cf 50%,#e9c979 70%,#8a6420);
+  --ep-radius:18px;
+}
+body{background:
+  radial-gradient(1100px 520px at 50% -120px,rgba(233,201,121,.14),transparent 60%),
+  radial-gradient(900px 600px at 85% 8%,var(--ep-aurora1),transparent 62%),
+  linear-gradient(180deg,var(--ep-bg2),var(--ep-bg) 420px,var(--ep-bg))!important;
+  background-attachment:fixed}
+/* Masthead header: magazine nameplate, slim, never covering */
+#nm{border-bottom:3px double var(--ep-hair)!important;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--ep-bg2) 94%,transparent),color-mix(in srgb,var(--ep-bg) 88%,transparent))!important}
+#nm .logo{font-family:"Playfair Display",Georgia,serif!important;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;
+  background:var(--ep-foil);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+#nm nav button{letter-spacing:.12em;text-transform:uppercase;font-size:12.5px!important;font-weight:600}
+/* Editorial section heads: kicker rule + serif display + foil rule */
+.col h2,#drama-c h2,#live-c h2,#stories-c h2,#lib h2{
+  font-family:"Playfair Display",Georgia,serif!important;font-weight:800;
+  letter-spacing:.01em;line-height:1.08}
+.col h2::after,#drama-c h2::after{height:3px!important;width:88px!important;
+  background:var(--ep-foil)!important;border-radius:2px}
+.col .hd{border-top:1px solid var(--ep-hair);padding-top:14px}
+.col .hd .more,.more{letter-spacing:.16em;text-transform:uppercase;font-size:11.5px!important;font-weight:700}
+/* Cover-story hero: framed like a magazine cover */
+#hero{position:relative}
+#hero::before{content:"THE COVER STORY";position:absolute;z-index:3;
+  top:18px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font:700 11px/1 Jost,system-ui,sans-serif;letter-spacing:.42em;text-indent:.42em;
+  color:var(--ep-gold2);text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#hero::after{content:"";position:absolute;inset:12px;z-index:2;pointer-events:none;
+  border:1px solid var(--ep-hair);outline:1px solid rgba(233,201,121,.22);outline-offset:5px;
+  border-radius:6px}
+#hero h1{font-family:"Playfair Display",Georgia,serif!important;font-weight:800;line-height:.98}
+#hero .pill,#hero .chip{letter-spacing:.2em;text-transform:uppercase}
+/* Portrait magazine-cover cards in horizontal slide rows.
+   Desktop 300px wide, media 3:4 portrait (400px tall). */
+.row,.row2,.rail,.shelf-scroll,.ep-row{gap:18px!important;align-items:stretch}
+.row>*,.row2>*,.rail>*,.shelf-scroll>*{
+  flex:0 0 300px!important;max-width:300px!important;width:300px}
+.row article,.rail article,.row2 article,.shelf-scroll article{
+  border-radius:14px!important;border:1px solid var(--ep-hair)!important;
+  box-shadow:0 24px 50px rgba(0,0,0,.5),0 0 0 1px rgba(255,243,207,.06) inset!important;
+  overflow:hidden}
+.row img,.rail img,.shelf-scroll img,.row2 img{
+  width:100%!important;height:auto!important;aspect-ratio:3/4;object-fit:cover;object-position:top center}
+.bk img{aspect-ratio:2/3!important;height:auto!important}
+.row h3,.rail h3,.row2 h3{font-family:"Playfair Display",Georgia,serif!important;
+  font-size:19px!important;line-height:1.2}
+.row .tag,.rail .tag,.tag2{letter-spacing:.18em;text-transform:uppercase;font-size:10.5px!important}
+/* Grid cards: same portrait cover proportion, auto-fit columns */
+.grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important;gap:18px!important}
+.grid img{width:100%!important;height:auto!important;aspect-ratio:3/4;object-fit:cover;object-position:top center}
+.grid article{border-radius:14px!important;border:1px solid var(--ep-hair)!important;overflow:hidden}
+/* Plans as magazine subscription covers */
+.tier{border-radius:16px!important;border:1px solid var(--ep-hair)!important}
+.tier h2{font-family:"Playfair Display",Georgia,serif!important}
+/* Footer nameplate */
+footer{border-top:3px double var(--ep-hair)}
+/* iPad: 260px portrait covers */
+@media(min-width:768px) and (max-width:1180px){
+  .row>*,.row2>*,.rail>*,.shelf-scroll>*{flex-basis:260px!important;max-width:260px!important;width:260px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important}
+}
+/* Mobile: 72vw portrait covers (next cover peeks), 2-col grids stay */
+@media(max-width:767px){
+  .row>*,.row2>*,.rail>*,.shelf-scroll>*{
+    flex-basis:min(280px,72vw)!important;max-width:min(280px,72vw)!important;width:min(280px,72vw)}
+  .grid{grid-template-columns:1fr 1fr!important;gap:12px!important}
+  #hero::before{top:14px;font-size:10px;letter-spacing:.34em}
+  #hero::after{inset:8px}
+  #nm .logo{letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){body{background-attachment:scroll}}
