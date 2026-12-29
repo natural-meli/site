@@ -31,7 +31,7 @@ a.onclick=function(e){var b=e.target.closest('[data-k]');if(!b)return;var k=b.da
 if(k==='cam'){$('input').click()}
 else if(k==='edit'){var n=prompt('Your display name',get('nmName'));if(n&&n.trim()){put('nmName',n.trim());if(window.nmSaveProfile)window.nmSaveProfile({full_name:n.trim()});dispatchEvent(new Event('nmsession'));open()}}
 else if(k==='wallet'){a.hidden=true;window.nmWallet()}
-else if(k==='plans'){a.hidden=true;window.nmGo('plans')}
+else if(k==='plans'){a.hidden=true;window.nmCheckout?window.nmCheckout(''):window.nmGo('plans')}
 else if(k==='bell'){a.hidden=true;$('[data-d=bell]').click()}
 else if(k==='out'){a.hidden=true;$('[data-d=out]').click()}
 else if(k==='close'){a.hidden=true}

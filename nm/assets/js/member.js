@@ -36,11 +36,14 @@ var load=function(){if(!alive())return;get('/api/member/chat').then(function(j){
 form.onsubmit=function(e){e.preventDefault();var v=input.value.trim();if(!v||v==='Custom request:')return;input.value='';api('/api/member/chat/messages',{message_body:v}).then(function(){log.dataset.sig='';load()},function(x){input.value=v;warn(x.message)})};
 load();c.timer=setInterval(load,5000);return}
 var tray=el('div','quick');tray.hidden=true;form.before(tray);var gifts=[];
-function pay(what){api('/api/rooms/'+id+'/tip',what).then(function(j){setTokens(j.balance);tray.hidden=true;poll()},function(x){warn(x.message)})}
+var bal=null,paying=false;
+function pay(what){if(paying)return;paying=true;api('/api/rooms/'+id+'/tip',what).then(function(j){paying=false;bal=j.balance;setTokens(j.balance);tray.hidden=true;warn((what.gift?what.gift+' sent':what.amount+' TK tip sent')+'. Balance: '+j.balance+' TK');poll()},function(x){paying=false;warn(x.message)})}
 function open(kind){if(!tray.hidden&&tray.dataset.k===kind){tray.hidden=true;return}tray.dataset.k=kind;tray.textContent='';tray.hidden=false;
+if(bal!=null)tray.append(el('span','tkbal','You have '+bal+' TK'));
+if(kind==='gift'&&!gifts.length)tray.append(el('span','tkbal','No gifts are available yet.'));
 if(kind==='gift')gifts.forEach(function(g){tray.append(btn(g[0]+' '+g[1]+' \u00b7 '+g[2]+' TK',function(){pay({gift:g[1]})}))});
-else [5,10,20,50,100,250].forEach(function(n){tray.append(btn(n+' TK',function(){pay({amount:n})}))});
-tray.append(btn('Buy TK',null))}
+else [1,2,3,5,10,20,50,100].forEach(function(n){tray.append(btn(n+' TK',function(){pay({amount:n})}))});
+tray.append(btn('Buy TK',function(){window.nmCheckout('Tokens')}))}
 var stage=room.querySelector('.stage'),badge=stage&&stage.querySelector('.off'),note=stage&&stage.querySelector('b'),bg=stage&&stage.style.backgroundImage;
 room.querySelectorAll('button').forEach(function(b){var t=b.textContent,n=/(\d+) TK/.exec(t);
 if(t==='Buy TK')return;
@@ -65,7 +68,7 @@ v.onclick=function(){v.muted=!v.muted};
 if(hls&&!v.canPlayType('application/vnd.apple.mpegurl')){var s=el('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';s.onload=function(){var h=new window.Hls();h.loadSource(url);h.attachMedia(v)};document.head.append(s)}else v.src=url}
 function counts(n){var w=document.createTreeWalker(room,NodeFilter.SHOW_TEXT),x;while((x=w.nextNode())){if(log.contains(x))continue;x.nodeValue=x.nodeValue.replace(/^(\u25C9 |\uD83D\uDD34 |\uD83D\uDC65 |\uD83D\uDC41 |\uD83D\uDC41\n)\d+/,'$1'+n)}}
 var busy=false;
-function poll(){if(!alive()||busy)return;busy=true;get('/api/rooms/'+id).then(function(d){busy=false;if(current!==c)return;gifts=d.gifts||[];setTokens(d.balance);screen(d);counts(d.viewers);
+function poll(){if(!alive()||busy)return;busy=true;get('/api/rooms/'+id).then(function(d){busy=false;if(current!==c)return;gifts=d.gifts||[];bal=d.balance;setTokens(d.balance);screen(d);counts(d.viewers);
 feed(log,d.messages.map(function(m){return[m.name+(m.from==='host'?' \u00b7 host':''),m.text,false,m.id]}),'No messages yet. Say hello.')},function(x){busy=false;feed(log,[],x.message)})}
 form.onsubmit=function(e){e.preventDefault();var v=input.value.trim();if(!v)return;input.value='';api('/api/rooms/'+id+'/messages',{text:v}).then(poll,function(x){input.value=v;warn(x.message)})};
 poll();c.timer=setInterval(function(){if(!document.hidden)poll()},3000)};
@@ -125,30 +128,6 @@ D[kind]=D[kind].filter(function(a){return gone.indexOf(kind+':'+a.name)<0});
 D[kind].forEach(function(a){var k=kind+':'+a.name;if(has(k))a.cover=swap[k]||null})})})})}
 media();
 
-/* ---------- wallet ---------- */
-window.nmWallet=function(){
-if(!signed())return window.nmAuth('signup');
-var d=dialog('Wallet & payments'),body=el('div');d.append(body);
-function load(){body.textContent='Loading\u2026';Promise.all([get('/api/member/wallet'),get('/api/member/payment-requests')]).then(function(r){
-body.textContent='';setTokens(r[0].token_balance);body.append(el('h3','',r[0].token_balance+' tokens'),btn('Buy tokens',function(){d.close();window.nmCheckout('Tokens')}));
-body.append(el('h3','','Payment requests'));if(!r[1].items.length)body.append(el('p','','No requests yet.'));
-r[1].items.forEach(function(q){var box=el('div');box.style.cssText='border-top:1px solid #ffffff26;padding:8px 0';
-box.append(el('p','',(q.item_title||q.purchase_type)+' \u00b7 '+(q.amount||q.token_cost||'')+' '+(q.currency||'')+' \u00b7 '+String(q.status).replace(/_/g,' ')));
-if(q.admin_instructions){var i=el('p','',q.admin_instructions);i.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';box.append(i)}
-if(q.admin_response)box.append(el('p','',q.admin_response));
-if(['pending','under_review','awaiting_payment'].indexOf(q.status)>-1){
-var f=el('form'),ref=el('input'),file=el('input'),msg=el('p');ref.placeholder='Transaction reference';ref.setAttribute('aria-label','Transaction reference');file.type='file';file.accept='image/*';file.setAttribute('aria-label','Receipt picture');
-f.append(ref,file,el('button','','Send proof'));
-f.onsubmit=function(e){e.preventDefault();var pic=file.files[0];if(pic&&pic.size>1048576){msg.textContent='Choose a picture smaller than 1 MB.';return}
-function send(data){api('/api/member/payment-requests/'+q.id+'/receipt',{transaction_reference:ref.value,receipt_file_url:data}).then(load,function(x){msg.textContent=x.message})}
-if(!pic)return send('');var rd=new FileReader();rd.onload=function(){send(rd.result)};rd.readAsDataURL(pic)};
-box.append(f,msg);if(q.status!=='awaiting_payment')box.append(btn('Cancel request',function(){api('/api/member/payment-requests/'+q.id+'/cancel').then(load,function(x){msg.textContent=x.message})}))}
-body.append(box)});
-body.append(el('h3','','Token history'));if(!r[0].transactions.length)body.append(el('p','','No transactions yet.'));
-r[0].transactions.forEach(function(t){body.append(el('p','',String(t.created_at).slice(0,10)+' \u00b7 '+(t.description||t.transaction_type)+' \u00b7 '+t.token_amount+' TK'))})
-}).catch(function(x){body.textContent=x.message})}
-load()};
-
 /* ---------- shop and membership cards: prices come from the server ---------- */
 var price={};
 function prices(){var root=document.getElementById('root');if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;
@@ -162,8 +141,8 @@ var root=document.getElementById('root');if(root){prices();new MutationObserver(
 if(!list)return;list.textContent='';
 packs.forEach(function(x){var a=el('article');a.append(el('h3','',x.name),el('p','',money(x)),btn('Buy',function(){window.nmCheckout(x.name,true)}));list.append(a)});
 sec.hidden=!list.children.length}).catch(function(){});
-document.addEventListener('click',function(e){var b=e.target.closest('#root button');if(!b)return;var t=b.textContent.trim().toUpperCase();
-var name=t==='SUBSCRIBE NOW'?'Premium':t==='BECOME VIP'?'VIP':t==='START FREE'?'':null;if(name===null)return;
+document.addEventListener('click',function(e){var b=e.target.closest('#root button');if(!b)return;var card=b.closest('#plans article');if(!card)return;
+var name=['','Premium','VIP'][[].indexOf.call(card.parentNode.querySelectorAll('article'),card)];if(name===undefined)return;
 e.preventDefault();e.stopPropagation();
 if(!signed())return window.nmAuth('signup');if(name)window.nmCheckout(name);else window.nmGo('home')},true);
 })();

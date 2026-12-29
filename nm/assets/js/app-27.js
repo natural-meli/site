@@ -25,7 +25,7 @@ else if(a==='theme')document.querySelector('#nm .theme').click();
 else if(a==='out')logout();
 else if(a==='menu')menu.classList.add('open');
 else if(a==='lang')window.nmLang(b);
-else if(a==='star')window.nmGo('plans');
+else if(a==='star')window.nmCheckout?window.nmCheckout(''):window.nmGo('plans');
 else if(a==='cam')file.click();
 else if(a==='chat')window.nmGo('lives');
 });

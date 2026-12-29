@@ -13,7 +13,7 @@ d.querySelector('form').addEventListener('submit',function(e){e.preventDefault()
 document.addEventListener('submit',function(e){var f=e.target;if(f.id!=='f-login'&&f.id!=='f-signup')return;e.preventDefault();e.stopPropagation();
 var q=f.elements,m=f.querySelector('.msg'),v=function(n){return q.namedItem(n)?q.namedItem(n).value:''};m.textContent='Please wait…';
 var fail=function(x){m.textContent=x.message;if(f.id==='f-signup'&&cap!==null)grecaptcha.reset(cap)};
-if(f.id==='f-login')return api('/api/auth/login',{email:v('email'),password:v('password')}).then(function(j){token=j.token;m.textContent='Welcome to Natural Meli.';signedIn(j.member);setTimeout(function(){var x=document.querySelector('#f-login').closest('[role=dialog],div[id]');var c=x&&x.querySelector('.x');if(c)c.click()},800)},fail);
+if(f.id==='f-login')return api('/api/auth/login',{email:v('email'),password:v('password')}).then(function(j){token=j.token;m.textContent='Welcome to Natural Meli.';window.nmBusy('Logging in\u2026');signedIn(j.member);setTimeout(function(){var x=document.querySelector('#f-login').closest('[role=dialog],div[id]');var c=x&&x.querySelector('.x');if(c)c.click()},800)},fail);
 var c=cap===null?'':grecaptcha.getResponse(cap);if(!c){m.textContent='Please complete the CAPTCHA.';return}
 if(v('password')!==v('confirm')){m.textContent='Passwords do not match.';return}
 var email=v('email');api('/api/auth/register',{full_name:v('name'),username:v('username'),email:email,password:v('password'),country:v('country'),date_of_birth:v('dob'),captcha_token:c}).then(function(j){m.textContent=j.message;verify(email,m)},fail)},true);
@@ -25,27 +25,16 @@ function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e}
 function btn(x,fn){var b=el('button',x);b.type='button';b.onclick=fn;return b}
 var dlg=el('dialog');dlg.className='nmd';document.body.appendChild(dlg);
 function show(title){dlg.textContent='';dlg.append(btn('Close',function(){dlg.close()}),el('h2',title));var p=el('p','Loading…');p.setAttribute('role','status');dlg.append(p);if(!dlg.open)dlg.showModal();return p}
-/* checkout */
-function checkout(name,isTok){var p=show(name),tok=isTok||/tokens/i.test(name);
-Promise.all([api(tok?'/api/token-packages':'/api/plans',0,'GET'),api('/api/member/checkout/options',0,'GET')]).then(function(r){
-var items=(tok?r[0].packages:r[0].plans).filter(function(x){return Number(x.price)>0}),o=r[1],f=el('form'),it=el('select'),me=el('select'),brand=el('input');
-items.forEach(function(x){it.add(new Option(x.name+' – '+x.price+' '+(x.currency||''),x.id))});var num=parseInt(name,10),exact=items.map(function(x){return String(x.name)}).indexOf(name);if(exact>-1)it.selectedIndex=exact;else items.forEach(function(x,k){if(tok?String(x.name+' '+x.tokens+' '+x.token_amount).indexOf(num)>-1:x.name.toLowerCase().indexOf(name.toLowerCase())>-1)it.selectedIndex=k});
-[['card','Card'],['crypto','Crypto'],['gift','Gift card']].forEach(function(m){if(o[m[0]])me.add(new Option(m[1],m[0]))});
-if(!items.length||!me.length){p.textContent='Nothing is available to buy right now.';return}
-brand.placeholder='Note (for gift cards, say which card)';f.append(it,me,brand,el('button','Continue'));p.textContent='';dlg.append(f);
-f.addEventListener('submit',function(e){e.preventDefault();e.stopPropagation();p.textContent='Please wait…';api('/api/member/checkout',{purchase_type:tok?'tokens':'subscription',purchase_reference:it.value,method:me.value,request_note:brand.value}).then(function(j){
-p.textContent='Request created. You can follow it in your Wallet.';if(j.url&&/^https:/.test(j.url)){var a=el('a','Open secure payment page');a.href=j.url;a.target='_blank';a.rel='noopener';p.append(' ',a)}},function(x){p.textContent=x.message})})}).catch(function(x){p.textContent=x.message})}
 /* private messages: see chat.js */
 function chat(){window.nmChat()}
 function member(){return !!token}
 window.nmApi=api;window.nmHasToken=member;
-window.nmCheckout=function(n,t){if(member())checkout(n,t);else window.nmAuth('signup')};
 window.nmMessages=function(){if(member())chat();else window.nmAuth('signup')};
 addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!member())return;
 if(b.getAttribute('aria-label')==='Messages'){e.stopPropagation();chat()}},true);
 /* Google sign-in */
 var g=document.createElement('script');g.src='https://accounts.google.com/gsi/client';g.async=true;g.onload=function(){
-google.accounts.id.initialize({client_id:'235634259612-pdfqa2m3hv4r4m14856n5854aig4r2ok.apps.googleusercontent.com',callback:function(r){api('/api/auth/google',{credential:r.credential}).then(function(j){token=j.token;signedIn(j.member);var x=document.querySelector('#f-login').closest('[role=dialog],div[id]');var c=x&&x.querySelector('.x');if(c)c.click()},function(x){show('Google sign-in').textContent=x.message})}});
+google.accounts.id.initialize({client_id:'235634259612-pdfqa2m3hv4r4m14856n5854aig4r2ok.apps.googleusercontent.com',callback:function(r){api('/api/auth/google',{credential:r.credential}).then(function(j){token=j.token;window.nmBusy('Logging in\u2026');signedIn(j.member);var x=document.querySelector('#f-login').closest('[role=dialog],div[id]');var c=x&&x.querySelector('.x');if(c)c.click()},function(x){show('Google sign-in').textContent=x.message})}});
 document.querySelectorAll('.nmg').forEach(function(old){var d=el('div'),g=el('div');d.className='nm-google';d.appendChild(g);old.replaceWith(d);google.accounts.id.renderButton(g,{type:'standard',theme:'outline',size:'large',text:'continue_with',shape:'pill',logo_alignment:'center',width:199})})};
 document.head.appendChild(g);
 })();
