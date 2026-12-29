@@ -297,7 +297,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,[contenteditable="
 }
 
 body.solo .fab{display:none}</style>
-</head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="./nm/assets/css/muse-lux.css?v=1"></head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NQJF5X2R"
@@ -547,7 +547,7 @@ $('#draft').onclick=async()=>{if(await commit('draft'))toast('Saved as draft.')}
 $('#pub').onclick=async()=>{if(!$('#chTitle').value.trim()||!(text.innerText.trim()||$('img',text)))return toast('Add a title and some text first.');if(await commit('published'))toast('Marked as published.')};
 $('#exportChapter').onclick=()=>{
  const title=$('#chTitle').value.trim()||'Untitled chapter';
- const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>body{max-width:760px;margin:40px auto;padding:0 20px;font:18px/1.8 Georgia,serif;color:#241b2d}img{max-width:100%;height:auto}h1,h2,h3{line-height:1.25}blockquote{border-left:4px solid #b58b45;padding-left:16px;font-style:italic}</style></head><body><h1>'+esc(title)+'</h1>'+(ch.banner?'<img src="'+ch.banner+'" alt="">':'')+clean(text.innerHTML)+'</body></html>';
+ const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>body{max-width:760px;margin:40px auto;padding:0 20px;font:18px/1.8 Georgia,serif;color:#241b2d}img{max-width:100%;height:auto}h1,h2,h3{line-height:1.25}blockquote{border-left:4px solid #b58b45;padding-left:16px;font-style:italic}</style></head><body><h1>'+esc(title)+'</h1>'+(ch.banner?'<img src="'+ch.banner+'" alt="">':'')+clean(text.innerHTML)+'<script src="./nm/assets/js/muse-lux.js?v=1" defer></script></body></html>';
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.download=title.replace(/[^\w-]+/g,'-').replace(/^-|-$/g,'')+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Chapter exported as a standalone HTML file.');
 };
 $('#see').onclick=()=>{dlg.innerHTML=`<div class="paper read">${ch.banner?`<img src="${ch.banner}" alt="">`:''}<h2>${esc($('#chTitle').value||'Untitled')}</h2><div style="font:17px/1.7 Georgia,serif;margin-top:10px">${clean(text.innerHTML)}</div></div><div class="actions"><button data-x="no">Close</button></div>`;dlg.onclick=e=>{if(e.target.dataset.x)dlg.close()};dlg.showModal()};
