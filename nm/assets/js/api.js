@@ -46,7 +46,7 @@ if(b.getAttribute('aria-label')==='Messages'){e.stopPropagation();chat()}},true)
 /* Google sign-in */
 var g=document.createElement('script');g.src='https://accounts.google.com/gsi/client';g.async=true;g.onload=function(){
 google.accounts.id.initialize({client_id:'235634259612-pdfqa2m3hv4r4m14856n5854aig4r2ok.apps.googleusercontent.com',callback:function(r){api('/api/auth/google',{credential:r.credential}).then(function(j){token=j.token;signedIn(j.member);var x=document.querySelector('#f-login').closest('[role=dialog],div[id]');var c=x&&x.querySelector('.x');if(c)c.click()},function(x){show('Google sign-in').textContent=x.message})}});
-document.querySelectorAll('.nmg').forEach(function(old){var d=el('div');old.replaceWith(d);google.accounts.id.renderButton(d,{theme:'outline',size:'large',width:280})})};
+document.querySelectorAll('.nmg').forEach(function(old){var d=el('div'),g=el('div');d.className='nm-google';d.appendChild(g);old.replaceWith(d);google.accounts.id.renderButton(g,{type:'standard',theme:'outline',size:'large',text:'continue_with',shape:'pill',logo_alignment:'center',width:199})})};
 document.head.appendChild(g);
 })();
 /* signed-in members get the dashboard header, so messages and notifications float above the tabs */

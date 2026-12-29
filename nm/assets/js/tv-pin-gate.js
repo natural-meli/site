@@ -1,6 +1,6 @@
 /* Private Natural Meli TV PIN gate with dashboard-notification recovery. */
 (function(){
-  var page='',unlocked=false,busy=false,gate=null,serial=0,recoveryCode='',tvPreloader=null;
+  var page='',unlocked=false,busy=false,gate=null,serial=0,recoveryCode='',tvPreloader=null,waiting=false,waited=false;
   function api(path,data,method){return window.nmApi(path,data,method||'POST')}
   function member(){return !!(window.nmHasToken&&window.nmHasToken())}
   function rememberReturn(){try{sessionStorage.setItem('nm_tv_return','1')}catch(e){}location.replace('login.html#login')}
@@ -40,6 +40,7 @@
       if(!tvPreloader||e.origin!==location.origin||e.source!==frame.contentWindow||!e.data||e.data.type!=='nm-tv-preloader-done')return;
       clearTimeout(timeout);
       removeEventListener('message',done);
+      window.scrollTo(0,0);
       finishTVPreloader();
     }
     addEventListener('message',done);
@@ -47,7 +48,7 @@
   }
   function unlock(){unlocked=true;if(gate){gate.remove();gate=null}startTVPreloader()}
   function lock(){unlocked=false;if(gate){gate.remove();gate=null}finishTVPreloader()}
-  function enter(){if(unlocked||busy)return;if(!member()){rememberReturn();return}var pending='';try{pending=sessionStorage.getItem('nm_tv_verified_recovery_code')||'';if(pending)sessionStorage.removeItem('nm_tv_verified_recovery_code')}catch(e){}if(/^\d{5}$/.test(pending)){recoveryCode=pending;showNewPin();return}var n=++serial;build();api('/api/member/tv-pin',null,'GET').then(function(j){if(n!==serial||document.body.dataset.page!=='lives')return;if(!j.configured)showSetup();else if(j.locked||j.failed_attempts>=4)showLocked();else showVerify()},function(x){if(gate)gate.querySelector('#nm-tv-pin-error').textContent=x.message||'TV access could not be checked. Please try again.'})}
+  function enter(){if(unlocked||busy)return;if(!member()){var signedBefore=false;try{signedBefore=window.nmStore.getItem('nmSession')==='1'}catch(e){}if(signedBefore&&!waited){if(!waiting){waiting=true;build();var tries=0,t=setInterval(function(){if(member()||++tries>40){clearInterval(t);waiting=false;waited=!member();if(document.body.dataset.page==='lives')enter()}},150)}return}rememberReturn();return}var pending='';try{pending=sessionStorage.getItem('nm_tv_verified_recovery_code')||'';if(pending)sessionStorage.removeItem('nm_tv_verified_recovery_code')}catch(e){}if(/^\d{5}$/.test(pending)){recoveryCode=pending;showNewPin();return}var n=++serial;build();api('/api/member/tv-pin',null,'GET').then(function(j){if(n!==serial||document.body.dataset.page!=='lives')return;if(!j.configured)showSetup();else if(j.locked||j.failed_attempts>=4)showLocked();else showVerify()},function(x){if(gate)gate.querySelector('#nm-tv-pin-error').textContent=x.message||'TV access could not be checked. Please try again.'})}
   function sync(){var next=document.body.dataset.page||'home';if(next!==page){if(page==='lives')lock();page=next}if(page==='lives'&&!unlocked)enter()}
   window.addEventListener('nmtvpinrecoveryverified',function(){if(document.body.dataset.page!=='lives')return;var code='';try{code=sessionStorage.getItem('nm_tv_verified_recovery_code')||'';if(code)sessionStorage.removeItem('nm_tv_verified_recovery_code')}catch(e){}if(!/^\d{5}$/.test(code))return;recoveryCode=code;showNewPin()});
   var priorGo=window.nmGo;window.nmGo=function(target){if(target==='lives'&&!member()){rememberReturn();return}return priorGo&&priorGo(target)};
