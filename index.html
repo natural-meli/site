@@ -24,10 +24,12 @@ document.addEventListener('submit',leave,true);
 document.addEventListener('DOMContentLoaded',function(){new MutationObserver(function(){if((document.body.dataset.page||'home')!=='home')leave()}).observe(document.body,{attributes:true,attributeFilter:['data-page']})});
 })();</script>
 <style>html.nm-tv-direct{background:#030205}html.nm-tv-direct body>*:not(#nm-tv-pin-gate):not(#nm-tv-cinematic-preloader){visibility:hidden!important}</style>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Natural Meli</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500&family=EB+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500;600&display=swap"><link rel="stylesheet" href="nm/assets/css/theme.css?v=102"><link rel="stylesheet" href="nm/assets/css/port.css?v=4"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#140821"><link rel="icon" href="/images/favicon.ico"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png">
 <link rel="stylesheet" href="nm/assets/css/reader.css">
+<link rel="stylesheet" href="nm/assets/css/pay.css?v=5">
 <script src="/nmload.js?v=1"></script>
+<script src="nm/assets/js/busy.js?v=3"></script>
 <style>.nm-google{container-type:inline-size;display:flex;justify-content:center;width:100%;min-height:58px;margin:12px 0;color-scheme:light}.nm-google>div{zoom:1.45}@container(max-width:289px){.nm-google>div{zoom:1.2}}@container(max-width:239px){.nm-google>div{zoom:1}}</style>
 </head>
 <body >
@@ -185,22 +187,23 @@ removeItem:function(k){delete m[k];if(keep[k])try{localStorage.removeItem('nm_'+
 <script src="nm/assets/js/app-26.js"></script>
 <script src="nm/assets/js/app-27.js"></script>
 <script src="nm/assets/js/app-28.js"></script>
-<script src="nm/assets/js/app-29.js"></script>
+<script src="nm/assets/js/app-29.js?v=3"></script>
 
 
 
 <script src="nm/assets/js/app-30.js"></script>
 
 
-<script src="nm/assets/js/app-31.js"></script>
+<script src="nm/assets/js/app-31.js?v=3"></script>
 <script src="nm/assets/js/port.js"></script>
 
-<script src="nm/assets/js/api.js?v=5"></script>
+<script src="nm/assets/js/api.js?v=6"></script>
 <script src="nm/assets/js/tv-pin-gate.js?v=4"></script>
 <script src="nm/assets/js/member-notifications.js?v=3"></script>
 <script src="nm/assets/js/tiermap.js"></script>
 <script src="nm/assets/js/theme-tier.js"></script>
-<script src="nm/assets/js/member.js?v=2"></script>
+<script src="nm/assets/js/member.js?v=4"></script>
+<script src="nm/assets/js/pay.js?v=4"></script>
 <script src="nm/assets/js/chat.js"></script>
 <script src="nm/assets/js/reader.js"></script>
 <script src="nm/assets/js/nav.js"></script>
