@@ -23,6 +23,7 @@ for(i=1;i<=n;i++){var mine=(chapters||[]).filter(function(c){return (+c.ep||1)==
 list.push({n:i,title:mine[0]&&mine[0].title||'',banner:mine[0]&&mine[0].banner||'',chapters:mine,soon:!!chapters&&!mine.length})}
 return list}
 window.nmRead=function(b){
+if(window.nmStories){window.nmStories();return}
 var shelf=window.nmShelf||{books:[]},full=(shelf.books||[]).filter(function(x){return String(x.id)===String(b.id)})[0]||{};
 var book={};[full,b].forEach(function(o){for(var k in o)if(o[k]!=null&&o[k]!=='')book[k]=o[k]});
 var allowed=signed()&&(RANK[book.tier]||3)<=window.nmRank;

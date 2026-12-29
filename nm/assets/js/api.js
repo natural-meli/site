@@ -5,7 +5,7 @@ function api(path,data,method){method=method||'POST';var h={'Content-Type':'appl
 return fetch(BASE+path,{method:method,headers:h,body:method==='GET'?undefined:JSON.stringify(data||{}),cache:'no-store',credentials:/^\/api\/auth\/(login|google|session|logout)$/.test(path)?'include':'omit'}).then(function(r){return r.json().then(function(j){if(!r.ok||j.success===false)throw new Error(j.message||'Request failed.');return j})},function(){throw new Error('Could not reach the server.')})}
 window.nmCapReady=function(){var n=document.getElementById('nmCap');if(n&&cap===null)cap=grecaptcha.render(n,{sitekey:KEY})};
 var s=document.createElement('script');s.src='https://www.google.com/recaptcha/api.js?onload=nmCapReady&render=explicit';s.async=true;document.head.appendChild(s);
-function signedIn(m){window.nmToken=token;try{if(sessionStorage.getItem('nm_tv_return')==='1'){sessionStorage.removeItem('nm_tv_return');location.replace('index.html?tv=1');return}}catch(e){}window.nmStore.setItem('nmName',m.full_name||m.name||m.username||'Member');window.nmStore.setItem('nmEmail',m.email||'');window.nmStore.setItem('nmSession','1');if(m.profile_image)window.nmStore.setItem('nmPhoto',m.profile_image);dispatchEvent(new Event('nmsession'));window.nmRefresh();
+function signedIn(m){window.nmToken=token;try{sessionStorage.setItem('nm_api_token',token);sessionStorage.setItem('nm_fan',String(m.id||m.email||'1'));var nx=sessionStorage.getItem('nm_next')||'';if(/^stories\.html/.test(nx)){sessionStorage.removeItem('nm_next');location.href=nx;return}}catch(e){}try{if(sessionStorage.getItem('nm_tv_return')==='1'){sessionStorage.removeItem('nm_tv_return');location.replace('index.html?tv=1');return}}catch(e){}window.nmStore.setItem('nmName',m.full_name||m.name||m.username||'Member');window.nmStore.setItem('nmEmail',m.email||'');window.nmStore.setItem('nmSession','1');if(m.profile_image)window.nmStore.setItem('nmPhoto',m.profile_image);dispatchEvent(new Event('nmsession'));window.nmRefresh();
 api('/api/member/notifications',0,'GET').then(function(j){window.nmNotes=(j.items||[]).map(function(n){return [n.title,n.message].filter(Boolean).join(': ')})}).catch(function(){})}
 function verify(email,msg){var d=document.createElement('dialog');d.className='nmd';d.innerHTML='<h2>Verify your email</h2><form><label>6-digit code<input inputmode="numeric" pattern="[0-9]{6}" required></label><button>Verify</button></form><p role="status"></p>';
 (msg.closest('dialog,[role=dialog]')||document.body).appendChild(d);d.showModal();var p=d.querySelector('p');
@@ -17,9 +17,10 @@ if(f.id==='f-login')return api('/api/auth/login',{email:v('email'),password:v('p
 var c=cap===null?'':grecaptcha.getResponse(cap);if(!c){m.textContent='Please complete the CAPTCHA.';return}
 if(v('password')!==v('confirm')){m.textContent='Passwords do not match.';return}
 var email=v('email');api('/api/auth/register',{full_name:v('name'),username:v('username'),email:email,password:v('password'),country:v('country'),date_of_birth:v('dob'),captcha_token:c}).then(function(j){m.textContent=j.message;verify(email,m)},fail)},true);
-addEventListener('nmsession',function(){if(token&&window.nmStore.getItem('nmSession')!=='1'){api('/api/auth/logout').catch(function(){});token=window.nmToken=''}});
+addEventListener('nmsession',function(){if(token&&window.nmStore.getItem('nmSession')!=='1'){api('/api/auth/logout').catch(function(){});token=window.nmToken='';try{sessionStorage.removeItem('nm_api_token');sessionStorage.removeItem('nm_fan');sessionStorage.removeItem('nm_next')}catch(e){}}});
 
-api('/api/auth/session',0,'GET').then(function(j){token=j.token;signedIn(j.member)}).catch(function(){});
+api('/api/auth/session',0,'GET').then(function(j){token=j.token;signedIn(j.member)}).catch(function(){if(location.hash==='#login')window.nmAuth('login')});
+window.nmStories=function(){if(token){location.href='stories.html';return}try{sessionStorage.setItem('nm_next','stories.html')}catch(e){}window.nmAuth('signup')};
 function el(t,x){var e=document.createElement(t);if(x)e.textContent=x;return e}
 function btn(x,fn){var b=el('button',x);b.type='button';b.onclick=fn;return b}
 var dlg=el('dialog');dlg.className='nmd';document.body.appendChild(dlg);
@@ -79,6 +80,7 @@ new MutationObserver(function(m){m.forEach(function(x){apply(x.type==='character
 /* Dashboard notification dropdown: live unread badge, expandable details and TV PIN recovery code. */
 (function(){
 var panel=null,anchor=null,refreshTimer=null,localItems=[];
+function api(p,d,m){return window.nmApi(p,d,m)}
 function isMember(){return !!(window.nmHasToken&&window.nmHasToken())}
 function safeStore(k,v){try{window.nmStore.setItem(k,v)}catch(e){}}
 function readStore(k){try{return window.nmStore.getItem(k)||''}catch(e){return''}}
