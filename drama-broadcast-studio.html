@@ -3,29 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="./nm/assets/css/muse-lux.css?v=1"><link rel="stylesheet" href="./nm/assets/css/muse-admin.css?v=1"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="./nm/assets/css/muse-admin.css?v=7"></head>
 <body>
 <title>Drama Broadcast Studio</title>
 <meta name="claude:search" content="Control room for a drama TV channel. Set the channel live or off air, edit the programme grid, series, episodes and adverts, and moderate comments and messages. Dark green and gold broadcast dashboard.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>
-tailwind.config={theme:{extend:{colors:{bg:'#07130d',panel:'#0c1e15',deep:'#08170f',raise:'#122b1e',gold:'#d4af37',goldb:'#e8c060',mint:'#8fd0aa',rose:'#f0b3bc'},fontFamily:{sans:['Inter','system-ui','sans-serif'],display:['"Space Grotesk"','system-ui','sans-serif']}}}}
-</script>
-<style type="text/tailwindcss">
+<link rel="stylesheet" href="./nm/assets/css/muse-own.css?v=6">
+<style>
+/* Drama Broadcast Studio — Muse own components v6 (hand-written).
+   Utility classes come from muse-own.css; these are the studio's
+   own panel/button/field/tag pieces. Emerald-black + gold. */
 :root{color-scheme:dark}
-body{@apply bg-bg text-slate-50 font-sans antialiased;}
-@layer components{
- .panel{@apply min-w-0 rounded-2xl border border-gold/40 bg-panel p-4 sm:p-6;}
- .btn{@apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-gold/40 bg-raise px-4 py-2 text-[13px] font-bold hover:border-goldb disabled:opacity-50;}
- .btn-gold{@apply btn border-goldb bg-gold text-bg hover:bg-goldb;}
- .btn-red{@apply btn bg-[#2e1a1e] text-rose;}
- .field{@apply mt-1 min-h-[48px] w-full min-w-0 rounded-xl border border-gold/40 bg-deep px-3 py-2 text-base text-white placeholder:text-mint/70 focus:border-goldb focus:outline-none sm:text-sm;}
- .tag{@apply inline-flex items-center whitespace-nowrap rounded-full border border-gold/40 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider;}
- .mut{@apply text-xs text-mint;}
- .h2{@apply font-display text-lg font-bold;}
-}
+body{background:#07130d;color:#f8fafc;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.font-display{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+.panel{min-width:0;border-radius:1rem;border:1px solid rgba(212,175,55,.4);
+  background:#0c1e15;padding:1rem}
+@media(min-width:640px){.panel{padding:1.5rem}}
+.btn{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:.5rem;
+  border-radius:.75rem;border:1px solid rgba(212,175,55,.4);background:#122b1e;
+  padding:.5rem 1rem;font-size:13px;font-weight:700;color:inherit;cursor:pointer}
+.btn:hover{border-color:#e8c060}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-gold{border-color:#e8c060;background:#d4af37;color:#07130d}
+.btn-gold:hover{background:#e8c060}
+.btn-red{background:#2e1a1e;color:#f0b3bc}
+.field{margin-top:.25rem;min-height:48px;width:100%;min-width:0;border-radius:.75rem;
+  border:1px solid rgba(212,175,55,.4);background:#08170f;padding:.5rem .75rem;
+  font-size:1rem;color:#fff}
+.field::placeholder{color:rgba(143,208,170,.7);opacity:1}
+.field:focus{border-color:#e8c060;outline:none}
+@media(min-width:640px){.field{font-size:.875rem}}
+.tag{display:inline-flex;align-items:center;white-space:nowrap;border-radius:9999px;
+  border:1px solid rgba(212,175,55,.4);padding:.25rem .625rem;font-size:10px;
+  font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.mut{font-size:.75rem;color:#8fd0aa}
+.h2{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:1.125rem;font-weight:700}
 button:focus-visible,a:focus-visible{outline:2px solid #e8c060;outline-offset:2px}
 </style>
 

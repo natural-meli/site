@@ -26,14 +26,14 @@ document.addEventListener('DOMContentLoaded',function(){new MutationObserver(fun
 })();</script>
 <style>html.nm-tv-direct{background:#030205}html.nm-tv-direct body>*:not(#nm-tv-pin-gate):not(#nm-tv-cinematic-preloader){visibility:hidden!important}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Natural Meli</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500&family=EB+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500;600&display=swap"><link rel="stylesheet" href="nm/assets/css/theme.css?v=102"><link rel="stylesheet" href="nm/assets/css/port.css?v=4"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#140821"><link rel="icon" href="/images/favicon.ico"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png">
+<title>Natural Meli</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,500&family=EB+Garamond:ital,wght@0,400;1,400&family=Jost:wght@300;400;500;600&display=swap"><link rel="stylesheet" href="nm/assets/css/muse-own.css?v=6"><link rel="stylesheet" href="nm/assets/css/muse-own-site.css?v=6"><link rel="stylesheet" href="nm/assets/css/port.css?v=4"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#04120c"><link rel="icon" href="/images/favicon.ico"><link rel="apple-touch-icon" href="/images/icon-apple-touch-icon.png">
 <link rel="stylesheet" href="nm/assets/css/reader.css">
 <link rel="stylesheet" href="nm/assets/css/pay.css?v=5">
 <script src="/nmload.js?v=20261229"></script>
 <script src="nm/assets/js/busy.js?v=20261229"></script>
 <style>.nm-google{container-type:inline-size;display:flex;justify-content:center;width:100%;min-height:58px;margin:12px 0;color-scheme:light}.nm-google>div{zoom:1.45}@container(max-width:289px){.nm-google>div{zoom:1.2}}@container(max-width:239px){.nm-google>div{zoom:1}}</style>
 <link rel="stylesheet" href="/launch.css?v=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="./nm/assets/css/muse-lux.css?v=1"><link rel="stylesheet" href="./nm/assets/css/muse-epic.css?v=3"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="./nm/assets/css/muse-epic.css?v=19"></head>
 <body >
 
 <script>
@@ -84,6 +84,7 @@ removeItem:function(k){delete m[k];if(keep[k])try{localStorage.removeItem('nm_'+
 </div>
 <div id="dash-menu"><div></div></div>
 <div class="ads" id="ads-top" data-ad-slot="top"></div>
+<div class="ads" id="ads-top-2" data-ad-slot="afterHero"></div>
 
 <section id="hero"><img alt="Natural Meli"><div class="shade"></div><div class="t">
 <small>EXCLUSIVE. INTIMATE. REAL.</small>
@@ -91,19 +92,20 @@ removeItem:function(k){delete m[k];if(keep[k])try{localStorage.removeItem('nm_'+
 <p>A private sanctuary for <em>exclusive intimate content</em>, sensual stories and real connections.</p>
 <button type="button">Join Now &#8594;</button>
 </div></section>
+<section id="gallery-preview" aria-label="What Awaits You"><div class="w"><div class="hd"><h2>What Awaits You</h2></div><div class="row gp-row"><a class="gp-card" href="#gallery-c" data-gp="gallery-c"><span class="gp-media"><img alt="" loading="lazy"></span><span class="gp-t">Photos</span><span class="gp-s">Photo Collections &#8594;</span></a><a class="gp-card" href="#videos-c" data-gp="videos-c"><span class="gp-media"><img alt="" loading="lazy"></span><span class="gp-t">Videos</span><span class="gp-s">Video Collection &#8594;</span></a><a class="gp-card" href="#stories-c" data-gp="stories-c"><span class="gp-media"><img alt="" loading="lazy"></span><span class="gp-t">Stories</span><span class="gp-s">Flirting Stories &#8594;</span></a><a class="gp-card" href="#drama-c" data-gp="drama-c"><span class="gp-media"><img alt="" loading="lazy"></span><span class="gp-t">Drama Series</span><span class="gp-s">Drama TV Series &#8594;</span></a><a class="gp-card" href="#rooms-c" data-gp="rooms-c"><span class="gp-media"><img alt="" loading="lazy"></span><span class="gp-t">Live Chat</span><span class="gp-s">Live Chat Rooms &#8594;</span></a></div></div></section>
 <script src="nm/assets/js/app-04.js"></script>
 
 
 <p id="dash-wait">Here’s what’s waiting for you.</p>
 <div id="tiers" role="group" aria-label="Choose a section"></div>
-<div class="ads" data-ad-slot="afterHero"></div>
 <section class="col" id="gallery-c" data-kind="photos"><div class="w"><div class="hd"><h2>Photo Collections</h2><button type="button" class="pill" data-all>View all &#8594;</button></div><div class="chips"></div><div class="row"></div></div></section>
-<section class="col" id="videos-c" data-kind="videos"><div class="w"><div class="hd"><h2>Video Collections</h2><button type="button" class="pill" data-all>View all &#8594;</button></div><div class="chips"></div><div class="row"></div></div></section>
+<section class="col" id="videos-c" data-kind="videos"><div class="w"><div class="hd"><h2>Video Collection</h2><button type="button" class="pill" data-all>View all &#8594;</button></div><div class="chips"></div><div class="row"></div></div></section>
 <div id="lib" role="dialog" aria-modal="true" hidden><div class="w"><button type="button" class="pill" id="back">&#8592; Back</button><h2 style="margin-top:16px"></h2><div class="grid"></div></div></div>
 <div id="big" hidden><img alt=""></div>
 
 
 
+<div class="ads" data-ad-slot="middle"></div>
 <div id="root"></div>
 <section class="col" id="stories-c" data-kind="stories"><div class="w"><div style="text-align:center;margin-bottom:20px"><div style="color:#d48be0"><svg viewBox="0 0 24 24" width="38" height="38" style="display:block;margin:0 auto 6px" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zm0 0v14"/></svg></div><h2>Flirty Book Stories</h2><p>Seductive stories for your private moments.</p><button type="button" class="pill" data-all>View all &#8594;</button></div><div class="chips"></div><div class="row"></div></div></section>
 
@@ -124,7 +126,6 @@ removeItem:function(k){delete m[k];if(keep[k])try{localStorage.removeItem('nm_'+
 </section>
 <script src="nm/assets/js/app-05.js"></script>
 
-<div class="ads" data-ad-slot="middle"></div>
 <section id="drama-c" aria-labelledby="drama-h"><div class="shell"><div class="head"><span aria-hidden="true">&#127916;</span><h2 id="drama-h">Drama Series</h2><p>Romance, seduction, sexual fantasies and jealousy. Adult short drama series.</p></div><div class="rail" tabindex="0" role="group" aria-label="Drama series"><article><img alt="" draggable="false"><div class="in"><div class="top"><h3>Golden Hour</h3><span class="tier">Regular</span></div><p class="about">A seductive adult drama where stolen glances, slow flirtation and late evening chemistry turn ordinary lives upside down. Old flames return, new temptations arrive, and the softest light hides the boldest desires. Everyone says it was only one drink. Nobody goes home the same.</p><button type="button" class="more" aria-expanded="false" hidden>Read more</button><ul><li class="ev">Every</li><li>Tue</li><li>Thu</li><li>Sun</li></ul><div class="ft"><b>20:00 GMT</b><div><small>Open for everyone</small><button type="button" aria-label="Watch Live: Golden Hour">Watch Live</button></div></div></div></article><article><img alt="" draggable="false"><div class="in"><div class="top"><h3>After Dark</h3><span class="tier">Premium</span></div><p class="about">A daring adult drama filled with forbidden passion, secret affairs, lust, temptation, jealousy and unexpected betrayals. Behind closed doors, hidden desires take control, relationships are tested, and innocent faces reveal their wildest secrets. Every night brings a new temptation, and every secret has a price.</p><button type="button" class="more" aria-expanded="false" hidden>Read more</button><ul><li class="ev">Every</li><li>Tue</li><li>Thu</li><li>Sun</li></ul><div class="ft"><b>21:00 GMT</b><div><small>Premium and VIP</small><button type="button" aria-label="Watch Live: After Dark">Watch Live</button></div></div></div></article><article><img alt="" draggable="false"><div class="in"><div class="top"><h3>Panties on the Floor</h3><span class="tier">VIP</span></div><p class="about">Get ready for a scandalous adult drama packed with wild romances, irresistible attraction, secret hookups, bedroom scandals, cheating, lust and explosive relationship drama. From forbidden encounters to shocking confessions, everyone has a desire, everyone has a secret, and nobody is completely innocent.</p><button type="button" class="more" aria-expanded="false" hidden>Read more</button><ul><li class="ev">Every</li><li>Tue</li><li>Thu</li><li>Sun</li></ul><div class="ft"><b>22:00 GMT</b><div><small>VIP only</small><button type="button" aria-label="Watch Live: Panties on the Floor">Watch Live</button></div></div></div></article></div></div></section>
 <script src="nm/assets/js/app-06.js"></script>
 <div class="ads" id="ads-bottom" data-ad-slot="bottom"></div>
@@ -197,9 +198,9 @@ removeItem:function(k){delete m[k];if(keep[k])try{localStorage.removeItem('nm_'+
 
 
 <script src="nm/assets/js/app-31.js?v=3"></script>
-<script src="nm/assets/js/port.js"></script>
+<script src="nm/assets/js/port.js?v=2"></script>
 
-<script src="nm/assets/js/api.js?v=20261229"></script>
+<script src="nm/assets/js/api.js?v=20261231"></script>
 <script src="nm/assets/js/tv-pin-gate.js?v=4"></script>
 <script src="nm/assets/js/member-notifications.js?v=3"></script>
 <script src="nm/assets/js/tiermap.js"></script>
@@ -211,5 +212,5 @@ removeItem:function(k){delete m[k];if(keep[k])try{localStorage.removeItem('nm_'+
 <script src="nm/assets/js/nav.js"></script>
 <script src="nm/assets/js/cms-extra.js"></script>
 <script src="/pwa.js"></script>
-<script src="./nm/assets/js/muse-lux.js?v=1" defer></script><script src="./nm/assets/js/muse-epic.js?v=2" defer></script></body>
+<script src="./nm/assets/js/muse-lux.js?v=1" defer></script><script src="./nm/assets/js/muse-epic.js?v=7" defer></script></body>
 </html>

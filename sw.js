@@ -1,5 +1,5 @@
 /* Natural MELI PWA shell. API requests and private/member data are never cached. */
-const CACHE_NAME = 'natural-meli-shell-v112';
+const CACHE_NAME = 'natural-meli-shell-v128';
 /* A browser refuses a redirected response for a page load (ERR_FAILED), and hosts redirect /x.html to /x. */
 async function clean(r) {
   if (!r || !r.redirected) return r;
@@ -8,9 +8,9 @@ async function clean(r) {
 
 const CORE_ASSETS = [
   '/',
-  '/index.html', '/consent.html', '/nm/assets/css/theme.css', '/nm/assets/css/port.css',
+  '/index.html', '/consent.html', '/nm/assets/css/muse-own.css', '/nm/assets/css/muse-own-site.css', '/nm/assets/css/port.css',
   '/pwa.js', '/launch.css', '/terms.html', '/privacy.html',
-  '/nmload.js', '/nm/assets/css/muse-lux.css', '/nm/assets/js/muse-lux.js',
+  '/nmload.js', '/nm/assets/js/muse-lux.js',
   '/nm/assets/css/muse-epic.css', '/nm/assets/js/muse-epic.js', '/book-preloader.html', '/preloader.html',
   '/images/favicon.ico',
   '/images/logo.svg',
