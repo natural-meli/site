@@ -181,9 +181,11 @@
         epicSlots.forEach(function (slot) {
           if (paid() || !slot.parentNode) return;
           var ad = items.filter(function (a) {
-            return String(a.placement || "").toLowerCase() === slot.dataset.epPlacement;
+            var code = String(a.ad_code || "").trim();
+            var usable = String(a.ad_type || "").toLowerCase() === "code" ? !!code : !!(code || a.frame_url || a.image_url);
+            return String(a.placement || "").toLowerCase() === slot.dataset.epPlacement && usable;
           })[0];
-          if (!ad || (!ad.frame_url && !ad.image_url)) { slot.hidden = true; return; }
+          if (!ad) { slot.hidden = true; return; }
           var label = doc.createElement("span");
           label.className = "ep-ad-label";
           label.textContent = "ADVERTISEMENT";
@@ -194,8 +196,17 @@
             f.title = "Advertisement";
             f.loading = "lazy";
             f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
-            f.style.height = Math.min(300, Math.max(50, parseInt(ad.ad_height, 10) || 100)) + "px";
+            f.style.height = Math.min(300, Math.max(50, parseInt(ad.ad_height, 10) || 90)) + "px";
             slot.appendChild(f);
+          } else if (String(ad.ad_code || "").trim()) {
+            var f2 = doc.createElement("iframe");
+            f2.title = "Advertisement";
+            f2.loading = "lazy";
+            f2.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms");
+            f2.setAttribute("referrerpolicy", "no-referrer");
+            f2.style.height = Math.min(300, Math.max(50, parseInt(ad.ad_height, 10) || 90)) + "px";
+            f2.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><base target="_blank"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}body{display:flow-root;text-align:center}body>*{margin-left:auto;margin-right:auto}img{max-width:100%;height:auto}</style></head><body>' + ad.ad_code + "</body></html>";
+            slot.appendChild(f2);
           } else {
             var img = doc.createElement("img");
             img.src = ad.image_url;
@@ -250,4 +261,103 @@
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init);
   else init();
+})();
+
+/* ===== v7: Burl section order + hero rule =====
+   Pinned Header -> Ad 1 -> Ad 2 -> Hero (visitors only) ->
+   What Awaits You preview -> 1 Photo -> 2 Video -> Ads -> 3 Plans ->
+   4 Rooms -> 5 Flirting Stories books -> 6 Drama TV -> bottom Ads -> Footer.
+   Moves existing nodes only; ids/handlers/endpoints untouched. */
+(function(){
+"use strict";
+function member(){
+  try{
+    if(document.body&&document.body.classList.contains("member"))return true;
+    if(window.nmHasToken&&window.nmHasToken())return true;
+    if(window.nmStore&&window.nmStore.getItem("nmSession")==="1")return true;
+    if(sessionStorage.getItem("nm_api_token")||sessionStorage.getItem("nm_fan"))return true;
+  }catch(e){}
+  return false;
+}
+function heroRule(){
+  var m=member();
+  document.documentElement.classList.toggle("nm-member",m);
+  var h=document.getElementById("hero");
+  if(h)h.style.display=m?"none":"";
+}
+function order(){
+  var adsTop=document.getElementById("ads-top"),
+      hero=document.getElementById("hero"),
+      photos=document.getElementById("gallery-c"),
+      videos=document.getElementById("videos-c"),
+      root=document.getElementById("root"),
+      rooms=document.getElementById("rooms-c"),
+      stories=document.getElementById("stories-c"),
+      drama=document.getElementById("drama-c"),
+      live=document.getElementById("live-c"),
+      footer=document.getElementById("nmf"),
+      middle=document.querySelector('[data-ad-slot="middle"]'),
+      afterHero=document.querySelector('[data-ad-slot="afterHero"]'),
+      bottom=document.getElementById("ads-bottom"),
+      dash=document.getElementById("dash"),head=document.getElementById("nm");
+  if(!hero||!stories)return;
+  /* Ads directly after header (dash header for members, #nm for visitors) */
+  var anchor=(dash&&getComputedStyle(dash).display!=="none")?dash:head;
+  if(adsTop&&anchor&&adsTop.previousElementSibling!==anchor)anchor.after(adsTop);
+  /* Two ad containers after the header: top, then afterHero, then hero */
+  if(adsTop&&afterHero&&afterHero.previousElementSibling!==adsTop)adsTop.after(afterHero);
+  if(afterHero&&hero.previousElementSibling!==afterHero)afterHero.after(hero);
+  else if(adsTop&&hero.previousElementSibling!==adsTop)adsTop.after(hero);
+  /* Burl final arrangement: Photo Collections -> Video Collection ->
+     Plans (#root) -> Rooms -> middle Ads -> Flirting Stories ->
+     Drama TV (+ live) -> bottom Ads -> Footer.
+     Hero/Photo/Video/Plans: relative order only, so member elements
+     (dash-wait, tiers) between hero and collections are never displaced.
+     Plans onward: adjacency chain, so no section can drift. */
+  function ensureBefore(a,b){
+    if(a&&b&&(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_PRECEDING))a.after(b);
+  }
+  var gp=document.getElementById("gallery-preview");
+  ensureBefore(hero,gp);
+  ensureBefore(gp,photos);
+  ensureBefore(photos,videos);
+  function chain(a,b){if(a&&b&&a.nextElementSibling!==b)a.after(b)}
+  chain(videos,middle);
+  chain(middle,root);
+  chain(root,rooms);
+  chain(rooms,stories);
+  chain(stories,drama);
+  chain(drama,live);
+  chain(live||drama,bottom);
+  chain(bottom,footer);
+}
+function fillGallery(){
+  document.querySelectorAll(".gp-card").forEach(function(card){
+    var sec=document.getElementById(card.getAttribute("data-gp")),img=card.querySelector("img");
+    if(!sec||!img||img.getAttribute("src"))return;
+    var src=sec.querySelector(".row img[src],.rail img[src],img[src]");
+    if(src&&src.getAttribute("src"))img.src=src.getAttribute("src");
+  });
+}
+document.addEventListener("click",function(e){
+  var card=e.target.closest&&e.target.closest(".gp-card");if(!card)return;
+  var sec=document.getElementById(card.getAttribute("data-gp"));
+  if(sec){e.preventDefault();sec.scrollIntoView({behavior:"smooth",block:"start"});}
+});
+function pinHeader(){
+  var h=document.getElementById("nm")||document.querySelector(".sub-head,body>header");
+  var px=0;
+  if(h&&getComputedStyle(h).display!=="none")px=h.offsetHeight;
+  document.documentElement.style.setProperty("--nm-head-h",px+"px");
+}
+function run(){try{pinHeader();heroRule();order();fillGallery()}catch(e){}}
+addEventListener("resize",pinHeader);addEventListener("orientationchange",pinHeader);
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+addEventListener("nmsession",run);addEventListener("nmplan",run);
+setTimeout(run,600);setTimeout(run,1800);
+if("MutationObserver" in window&&document.body){
+  var t=null;
+  new MutationObserver(function(){clearTimeout(t);t=setTimeout(run,250)})
+    .observe(document.body,{childList:true,attributes:true,attributeFilter:["class","data-page"]});
+}
 })();
