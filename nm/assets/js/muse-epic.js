@@ -154,7 +154,7 @@
     return s;
   }
   function addSlots() {
-    if (paid()) return;
+    if (paid() && page === "app.html") return;
     var closed = false;
     try { closed = sessionStorage.getItem("ep_ad_closed") === "1"; } catch (e) {}
     if (page === "app.html") {
@@ -172,14 +172,14 @@
     });
   }
   function fillSlots() {
-    if (!epicSlots.length || paid()) return;
+    if (!epicSlots.length || (paid() && page === "app.html")) return;
     var base = String(window.NATURAL_MELI_API || "https://api.melinatural.com").replace(/\/+$/, "");
     fetch(base + "/api/ads", { cache: "no-store", headers: { Accept: "application/json" } })
       .then(function (r) { if (!r.ok) throw new Error("ads " + r.status); return r.json(); })
       .then(function (j) {
         var items = Array.isArray(j.items) ? j.items : [];
         epicSlots.forEach(function (slot) {
-          if (paid() || !slot.parentNode) return;
+          if ((paid() && page === "app.html") || !slot.parentNode) return;
           var ad = items.filter(function (a) {
             var code = String(a.ad_code || "").trim();
             var usable = String(a.ad_type || "").toLowerCase() === "code" ? !!code : !!(code || a.frame_url || a.image_url);
@@ -231,7 +231,7 @@
   }
   /* If the plan becomes Premium/VIP after load, ads go away. */
   addEventListener("nmplan", function () {
-    if (paid()) epicSlots.forEach(function (s) { s.hidden = true; });
+    if (paid() && page === "app.html") epicSlots.forEach(function (s) { s.hidden = true; });
   });
 
   /* --- Keep up with SPA-rendered content, throttled --- */
@@ -327,16 +327,20 @@ function order(){
      (#root) -> Rooms -> Ads (middle+bottom slots) -> Stories ->
      Drama TV Series -> Footer. */
   var tiers=document.getElementById("tiers"),wait=document.getElementById("dash-wait");
-  if(gp&&tiers&&tiers.previousElementSibling!==gp)gp.after(tiers);
-  if(wait&&gp&&wait.nextElementSibling!==gp)gp.before(wait);
+  /* Owner exact order: Hero -> tiers strip -> Gallary (Photo, Videos)
+     -> Socials/Chat (Rooms) -> Subscription Plans (#root) ->
+     Flirty Stories -> Advertisement (middle slot) -> Tv Drama series
+     -> bottom Ads -> Footer. Ads top/afterHero stay after header. */
+  if(wait&&hero&&wait.previousElementSibling!==hero)hero.after(wait);
+  chain(hero,tiers);
   chain(tiers,photos);
-  chain(videos,root);
-  chain(root,rooms);
-  chain(rooms,middle);
-  chain(middle,bottom);
-  chain(bottom,stories);
-  chain(stories,drama);
-  chain(drama,footer);
+  chain(videos,rooms);
+  chain(rooms,root);
+  chain(root,stories);
+  chain(stories,middle);
+  chain(middle,drama);
+  chain(drama,bottom);
+  chain(bottom,footer);
 }
 function fillGallery(){
   document.querySelectorAll(".gp-card").forEach(function(card){
