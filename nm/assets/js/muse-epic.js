@@ -310,7 +310,7 @@ function order(){
   else if(adsTop&&hero.previousElementSibling!==adsTop)adsTop.after(hero);
   /* Burl final arrangement: Photo Collections -> Video Collection ->
      Plans (#root) -> Rooms -> middle Ads -> Flirting Stories ->
-     Drama TV (+ live) -> bottom Ads -> Footer.
+     Drama TV Series (player/chat inside) -> Footer.
      Hero/Photo/Video/Plans: relative order only, so member elements
      (dash-wait, tiers) between hero and collections are never displaced.
      Plans onward: adjacency chain, so no section can drift. */
@@ -322,14 +322,21 @@ function order(){
   ensureBefore(gp,photos);
   ensureBefore(photos,videos);
   function chain(a,b){if(a&&b&&a.nextElementSibling!==b)a.after(b)}
-  chain(videos,middle);
-  chain(middle,root);
+  /* Burl exact organogram: hint -> padlock strip (tiers, tight below hint)
+     -> Photo Collections -> Video Collection -> subscription plan cards
+     (#root) -> Rooms -> Ads (middle+bottom slots) -> Stories ->
+     Drama TV Series -> Footer. */
+  var tiers=document.getElementById("tiers"),wait=document.getElementById("dash-wait");
+  if(gp&&tiers&&tiers.previousElementSibling!==gp)gp.after(tiers);
+  if(wait&&gp&&wait.nextElementSibling!==gp)gp.before(wait);
+  chain(tiers,photos);
+  chain(videos,root);
   chain(root,rooms);
-  chain(rooms,stories);
+  chain(rooms,middle);
+  chain(middle,bottom);
+  chain(bottom,stories);
   chain(stories,drama);
-  chain(drama,live);
-  chain(live||drama,bottom);
-  chain(bottom,footer);
+  chain(drama,footer);
 }
 function fillGallery(){
   document.querySelectorAll(".gp-card").forEach(function(card){

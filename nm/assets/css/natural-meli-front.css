@@ -1,0 +1,382 @@
+/* Natural Meli FRONT — navy/gold design language (hand-written).
+   Loaded last on front pages only. CMS/Admin + backend untouched.
+   Structure, IDs, handlers, endpoints, plans and ad placements unchanged. */
+:root{
+  --cj-bg:#050914; --cj-bg2:#0a1230; --cj-panel:rgba(16,24,54,.72);
+  --cj-line:rgba(255,209,26,.28); --cj-gold:#ffd11a; --cj-gold2:#ffb300;
+  --cj-ink:#f6f8ff; --cj-muted:#aeb9d9; --cj-radius:22px;
+  --cj-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);
+  --plan-a:#0b5c46; --plan-b:#12a37a; /* Regular emerald/gold */
+}
+html[data-plan="Premium"]{--plan-a:#3a1f10;--plan-b:#8a5426;--cj-gold:#e8b36a;--cj-line:rgba(232,179,106,.4)} /* royal brown */
+html[data-plan="VIP"]{--plan-a:#1d2bff;--plan-b:#00c2a8;--cj-gold:#7df9ff;--cj-line:rgba(0,229,255,.42)} /* Aurora Gradient Betano */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0!important;color:var(--cj-ink)!important;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;
+  background:
+    radial-gradient(60vmax 40vmax at 85% -10%,color-mix(in srgb,var(--plan-b) 34%,transparent),transparent 65%),
+    radial-gradient(50vmax 36vmax at -10% 22%,rgba(255,209,26,.14),transparent 60%),
+    linear-gradient(180deg,var(--cj-bg2),var(--cj-bg) 46%,#03060f)!important;
+  background-attachment:fixed!important;overflow-x:hidden;
+}
+::selection{background:var(--cj-gold);color:#111}
+img,video{max-width:100%}
+a{color:var(--cj-gold)}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.08}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(1px) scale(.99)}
+:focus-visible{outline:3px solid var(--cj-gold);outline-offset:2px}
+
+/* Header: Natural Meli pinned glass bar, never blocks sign-in (auth above) */
+header#nm,#nm,.nm-head,header{
+  position:sticky!important;top:0;z-index:900;
+  background:rgba(5,9,20,.82)!important;backdrop-filter:blur(18px) saturate(1.4);
+  border-bottom:1px solid var(--cj-line)!important;box-shadow:0 10px 34px rgba(0,0,0,.45);
+}
+#auth,[role="dialog"]{z-index:2147483000!important}
+header nav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 4px}
+header nav::-webkit-scrollbar{display:none}
+header nav button,.pill,.chip,.chips button,#tiers button,.gx-tab{
+  border:1px solid var(--cj-line)!important;border-radius:999px!important;
+  background:rgba(255,255,255,.06)!important;color:var(--cj-ink)!important;
+  padding:9px 16px!important;font-weight:700;white-space:nowrap;transition:.22s;
+}
+header nav button:hover,.pill:hover,.chips button:hover,#tiers button:hover{
+  background:linear-gradient(135deg,var(--cj-gold),var(--cj-gold2))!important;color:#161006!important;
+  box-shadow:0 8px 24px rgba(255,209,26,.35)}
+.logo,.brand{font-weight:900!important;letter-spacing:.02em;color:var(--cj-ink)!important;background:none!important;border:0!important}
+.logo em,.brand b{color:var(--cj-gold)!important}
+
+/* Vertical sections, Natural Meli width */
+section,.col,#live-c,#drama-c,footer#nmf{max-width:1280px;margin-inline:auto;padding-inline:clamp(14px,3vw,34px)}
+section{padding-block:clamp(22px,4vw,46px)}
+.hd,.head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.hd h2,.head h2{font-size:clamp(26px,4.4vw,44px);margin:.2em 0;
+  background:linear-gradient(92deg,#fff,var(--cj-gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Hero */
+#hero{position:relative;border-radius:calc(var(--cj-radius) + 10px);overflow:hidden;
+  border:1px solid var(--cj-line);box-shadow:var(--cj-shadow);min-height:min(72vh,640px);
+  display:grid;align-items:end;margin-top:18px;padding:0!important}
+#hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(3,6,15,.92))}
+#hero .t{position:relative;padding:clamp(22px,5vw,56px)}
+#hero h1{font-size:clamp(40px,8vw,84px);margin:.1em 0}
+#hero p{color:var(--cj-muted);max-width:56ch;font-size:clamp(16px,2.2vw,20px)}
+#hero button,.go,.cta,button[type="submit"]{
+  border:0!important;border-radius:999px!important;padding:14px 28px!important;font-weight:900!important;
+  background:linear-gradient(135deg,var(--cj-gold),var(--cj-gold2))!important;color:#161006!important;
+  box-shadow:0 12px 30px rgba(255,209,26,.35);transition:.22s}
+#hero button:hover,.go:hover{transform:translateY(-2px) scale(1.02)}
+
+/* Horizontal light-touch flick rows (native momentum + snap, no drag) */
+.row,.gp-row,.rail,.chips,#tiers{
+  display:flex!important;gap:16px;overflow-x:auto!important;overflow-y:hidden;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  padding:14px 4px 20px;overscroll-behavior-x:contain}
+.row::-webkit-scrollbar,.gp-row::-webkit-scrollbar,.rail::-webkit-scrollbar{display:none}
+.row>* ,.gp-card,.rail>article{
+  scroll-snap-align:center;flex:0 0 min(78vw,340px);
+  transition:transform .28s cubic-bezier(.2,.9,.25,1.2),box-shadow .28s}
+.row>*:hover,.row>*:focus-within,.gp-card:hover,.gp-card:focus-visible,.rail>article:hover{
+  transform:scale(1.035);z-index:2}
+@media(min-width:768px){.row>*,.gp-card,.rail>article{flex-basis:320px}}
+@media(min-width:1200px){.row>*,.gp-card,.rail>article{flex-basis:350px}}
+
+/* Cards / panels: Natural Meli glass */
+.card,.card2,.box,.gp-card,.rail>article,.col .row>* ,#lib .grid>*{
+  background:linear-gradient(160deg,rgba(255,255,255,.09),var(--cj-panel))!important;
+  border:1px solid var(--cj-line)!important;border-radius:var(--cj-radius)!important;
+  box-shadow:var(--cj-shadow);overflow:hidden;color:var(--cj-ink)!important}
+.gp-media img,.row img,.rail img{width:100%;height:100%;object-fit:cover;display:block}
+.gp-card{text-decoration:none;display:block}
+.gp-t{display:block;font-weight:900;font-size:20px;padding:14px 16px 2px;color:#fff}
+.gp-s{display:block;color:var(--cj-gold);font-weight:700;padding:0 16px 16px}
+.tier,.badge,.tag,.tag2{
+  background:linear-gradient(135deg,var(--plan-a),var(--plan-b))!important;color:#fff!important;
+  border:1px solid var(--cj-line);border-radius:999px;padding:4px 12px;font-weight:800;font-size:12px}
+html[data-plan="VIP"] .tier,html[data-plan="VIP"] .badge{
+  background:linear-gradient(120deg,#1d2bff,#00c2a8,#7df9ff,#1d2bff)!important;background-size:220% 100%!important;
+  animation:cj-aurora 6s linear infinite}
+@keyframes cj-aurora{to{background-position:220% 0}}
+
+/* Dashboard strip */
+#dash{max-width:1280px;margin:14px auto 0;padding-inline:clamp(14px,3vw,34px)}
+#dash .card2{display:flex;align-items:center;gap:16px;padding:16px 18px}
+#dash .bar2{height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+#dash .bar2 i{display:block;height:100%;background:linear-gradient(90deg,var(--plan-b),var(--cj-gold))}
+
+/* Ads: existing CMS containers only — glass frame, no invented fill.
+   Empty slots collapse; CMS-filled slots (incl. side/top/middle/bottom) show. */
+.ads,.ad,.ep-ad,.ad-slot-wrap{
+  max-width:1280px;margin:18px auto;padding-inline:clamp(14px,3vw,34px);text-align:center}
+.ads:empty,.ad:empty{display:none!important}
+.ads .ad-slot-inner,.ads .nm-ad-stack,.ad.big{
+  border:1px solid var(--cj-line)!important;border-radius:18px!important;overflow:hidden;
+  background:rgba(255,255,255,.04)!important;box-shadow:var(--cj-shadow)}
+.ads img,.ads iframe,.ad img,.ad iframe{max-width:100%;border:0;display:block;margin-inline:auto}
+.ad-label,.ads .ad-label{display:block;font-size:10px;letter-spacing:.28em;color:var(--cj-muted);padding:7px}
+/* Paid plans: do not hide CMS ads in CSS (placement behaviour unchanged) */
+html[data-plan="Premium"] .ads,html[data-plan="VIP"] .ads,
+html[data-plan="Premium"] .ad,html[data-plan="VIP"] .ad{display:block!important}
+html[data-plan="Premium"] .ads:empty,html[data-plan="VIP"] .ads:empty{display:none!important}
+@media(min-width:1400px){.ads,.ad{max-width:1180px}}
+
+/* Forms / auth */
+input,select,textarea{
+  background:rgba(255,255,255,.07)!important;color:var(--cj-ink)!important;
+  border:1px solid var(--cj-line)!important;border-radius:14px!important;
+  padding:13px 15px!important;font:inherit;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--cj-gold)!important;outline:none;
+  box-shadow:0 0 0 3px rgba(255,209,26,.25)}
+#auth form,.wrap .card{
+  background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(8,13,32,.96))!important;
+  border:1px solid var(--cj-line)!important;border-radius:26px!important;box-shadow:var(--cj-shadow)}
+label{color:var(--cj-muted);font-weight:650}
+
+/* TV / chat / rooms */
+.screen{border-radius:20px;overflow:hidden;border:1px solid var(--cj-line);background:#000}
+.chat .msgs{scrollbar-width:thin}
+.chat form{display:flex;gap:10px}
+.send{border-radius:50%!important;width:50px;height:50px;flex:0 0 50px;
+  background:linear-gradient(135deg,var(--cj-gold),var(--cj-gold2))!important;color:#161006!important;border:0!important;font-weight:900}
+
+/* Footer */
+footer#nmf{border-top:1px solid var(--cj-line);margin-top:40px;padding-block:34px;text-align:center;color:var(--cj-muted)}
+footer .soc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+footer .soc button{border:1px solid var(--cj-line)!important;background:rgba(255,255,255,.06)!important;
+  color:#fff!important;border-radius:999px!important;padding:10px 18px!important;font-weight:750}
+
+/* Auto-fit: iPad / mobile */
+@media(max-width:900px){#hero{min-height:58vh}.row>*,.gp-card{flex-basis:min(82vw,330px)}}
+@media(max-width:560px){
+  section{padding-block:20px}header nav button{padding:8px 13px!important}
+  #hero{border-radius:22px;min-height:54vh}.row>*,.gp-card,.rail>article{flex-basis:84vw}
+  #dash .card2{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Burl exact organogram (2026-12-31) — spacious, not compact ===== */
+section,.col,#live-c,#drama-c{padding-block:clamp(34px,5vw,64px)}
+#gallery-preview{padding-bottom:6px}
+#gallery-preview .gp-row{gap:20px}
+#gallery-preview .gp-card{flex-basis:min(72vw,300px)}
+.gp-media{display:block;height:210px;overflow:hidden;background:linear-gradient(150deg,var(--plan-a),var(--plan-b))}
+.gp-media img{height:100%}
+/* Padlock strip: small full-width rectangle tight under hint row, divided in 3 */
+#tiers{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:0;overflow:hidden;
+  max-width:1280px;margin:10px auto 0;padding:0!important;
+  width:calc(100% - clamp(28px,6vw,68px));
+  border:1px solid var(--cj-line);border-radius:16px;
+  background:linear-gradient(160deg,rgba(255,255,255,.09),var(--cj-panel));box-shadow:var(--cj-shadow)}
+#tiers button{display:flex;align-items:center;justify-content:center;gap:9px;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  padding:15px 8px!important;font-weight:900;font-size:clamp(14px,2.4vw,18px);color:var(--cj-ink)!important}
+#tiers button+button{border-left:1px solid var(--cj-line)!important}
+#tiers button svg{width:20px;height:20px;fill:none;stroke:var(--cj-gold);stroke-width:2;flex:0 0 auto}
+#tiers button[data-tier="Premium"]{background:linear-gradient(150deg,rgba(58,31,16,.85),rgba(138,84,38,.55))!important}
+#tiers button[data-tier="VIP"]{background:linear-gradient(120deg,rgba(29,43,255,.55),rgba(0,194,168,.45))!important}
+#tiers button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--cj-gold)}
+#tiers button[aria-label$="locked"]{opacity:.72}
+#tiers button[aria-label$="locked"] svg{stroke:#ff8fa3}
+/* Collections: tall photo cards, roomy swipe rows */
+#gallery-c .row>*{flex-basis:min(80vw,360px)}
+#gallery-c .lx-pic{height:540px}
+#videos-c .lx-pic{height:400px}
+@media(max-width:900px){#gallery-c .lx-pic{height:520px}#videos-c .lx-pic{height:370px}}
+@media(max-width:560px){#gallery-c .lx-pic{height:500px}#videos-c .lx-pic{height:290px}.gp-media{height:180px}}
+.row,.rail{gap:22px;padding-block:18px 26px}
+/* Rooms doors swipe row */
+#rooms-c .doors{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:18px 4px 26px}
+#rooms-c .doors::-webkit-scrollbar{display:none}
+#rooms-c .door{scroll-snap-align:center;flex:0 0 min(80vw,340px);border-radius:var(--cj-radius);
+  border:1px solid var(--cj-line);background:linear-gradient(160deg,rgba(255,255,255,.09),var(--cj-panel));
+  color:var(--cj-ink);box-shadow:var(--cj-shadow);overflow:hidden;text-align:left;transition:transform .28s}
+#rooms-c .door:hover{transform:scale(1.035)}
+/* Subscription plan benefit cards (#root) */
+#root{max-width:1280px;margin-inline:auto;padding-inline:clamp(14px,3vw,34px)}
+
+/* ===== Burl 2026-12-31: BIG hero, taller photos, unique section cards =====
+   !important used where older sheets force card heights with !important. */
+
+/* Hero: picture almost covers the phone face on mobile, big cinematic desktop.
+   Face-safe crop: focal point high (faces sit upper-third), text at bottom. */
+#hero{min-height:92vh!important;min-height:92svh!important;
+  max-width:none!important;width:calc(100% - clamp(20px,4vw,56px));
+  margin-inline:auto;border-radius:clamp(22px,3vw,38px)}
+#hero img{object-position:50% 18%!important}
+#hero .shade{background:linear-gradient(180deg,rgba(3,6,15,.18) 0%,transparent 34%,rgba(3,6,15,.55) 68%,rgba(3,6,15,.94) 100%)}
+#hero .t{padding:clamp(24px,5vw,64px)}
+@media(max-width:900px){#hero{min-height:92vh!important;min-height:92svh!important}}
+@media(max-width:560px){
+  #hero{min-height:92vh!important;min-height:92svh!important;
+    width:calc(100% - 16px);border-radius:24px;margin-top:10px}
+  #hero img{object-position:50% 12%!important}
+  #hero h1{font-size:clamp(38px,11vw,54px)}}
+
+/* Photo Collections: taller again — clearly taller than Video everywhere */
+#gallery-c .card img,#gallery-c .lx img,#gallery-c .lx-pic{height:600px!important}
+#videos-c .card img,#videos-c .lx img,#videos-c .lx-pic{height:400px!important}
+@media(max-width:900px){
+  #gallery-c .card img,#gallery-c .lx img,#gallery-c .lx-pic{height:580px!important}
+  #videos-c .card img,#videos-c .lx img,#videos-c .lx-pic{height:370px!important}}
+@media(max-width:560px){
+  #gallery-c .card img,#gallery-c .lx img,#gallery-c .lx-pic{height:560px!important}
+  #videos-c .card img,#videos-c .lx img,#videos-c .lx-pic{height:290px!important}}
+
+/* --- Unique card shapes per section --- */
+/* VIDEO: cinematic wide screen — wide 16:9-feel cards, film-strip sprocket
+   holes top/bottom, letterbox bars, glowing play ring. */
+#videos-c .row>*{flex-basis:min(88vw,520px)}
+#videos-c .lx{border-radius:14px!important;background:#05070f!important;
+  border:1px solid rgba(255,209,26,.4)!important;
+  box-shadow:0 22px 54px rgba(0,0,0,.65),0 0 0 6px #0a0d18,0 0 34px rgba(255,209,26,.14)!important}
+#videos-c .lx-pic{position:relative;display:block;overflow:hidden;background:#000}
+#videos-c .lx-pic::before,#videos-c .lx-pic::after{content:"";position:absolute;left:0;right:0;height:16px;z-index:3;
+  background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(255,255,255,.85) 14px 26px,transparent 26px 40px);
+  opacity:.5;pointer-events:none}
+#videos-c .lx-pic::before{top:7px}
+#videos-c .lx-pic::after{bottom:7px}
+#videos-c .lx-play{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+#videos-c .lx-play svg{width:76px;height:76px;padding:20px;border-radius:50%;
+  background:rgba(5,9,20,.55);border:2px solid var(--cj-gold);fill:var(--cj-gold);
+  box-shadow:0 0 0 8px rgba(255,209,26,.16),0 14px 34px rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+#videos-c .lx-info{background:linear-gradient(180deg,#0a0d18,#05070f)}
+
+/* ROOMS: arched doorway cards — tall arch top, double door frame, knob dot. */
+#rooms-c .door{flex-basis:min(76vw,300px);border-radius:170px 170px 20px 20px!important;
+  padding:10px;background:linear-gradient(170deg,rgba(255,209,26,.22),rgba(16,24,54,.9) 42%)!important;
+  border:1px solid var(--cj-line)!important;position:relative}
+#rooms-c .door img{border-radius:160px 160px 14px 14px!important;height:420px!important;
+  width:100%;object-fit:cover;object-position:50% 20%;display:block;background:linear-gradient(160deg,var(--plan-a),var(--plan-b))}
+#rooms-c .door::after{content:"";position:absolute;right:26px;top:56%;width:13px;height:13px;border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,#fff6c9,var(--cj-gold) 55%,#8a6400);
+  box-shadow:0 3px 9px rgba(0,0,0,.65);z-index:3}
+#rooms-c .door span{display:block;text-align:center;padding:14px 10px 8px}
+@media(max-width:560px){#rooms-c .door img{height:380px!important}}
+
+/* BOOKS / STORIES: Muse book-cover cards — spine on the left with
+   page-edge stripes, cover sheen, slight 3D tilt straightening on hover.
+   (Burl 2026-12-31: forget the sent sample, use Muse's own pattern.) */
+#stories-c .row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:10px 4px 22px;scrollbar-width:none}
+#stories-c .row::-webkit-scrollbar{display:none}
+#stories-c .row>*{flex:0 0 min(74vw,300px);scroll-snap-align:start}
+#stories-c .card{border-radius:6px 18px 18px 6px!important;position:relative;overflow:hidden;
+  padding:0;text-align:left;color:var(--cj-ink);
+  border-left:14px solid rgba(0,0,0,.55)!important;
+  box-shadow:14px 20px 44px rgba(0,0,0,.6),inset 4px 0 0 rgba(255,255,255,.16)!important;
+  transform:perspective(900px) rotateY(-4deg);transition:transform .3s}
+#stories-c .card:hover{transform:perspective(900px) rotateY(0deg) scale(1.03)}
+#stories-c .card::before{content:"";position:absolute;top:0;bottom:0;left:0;width:7px;z-index:3;
+  background:repeating-linear-gradient(180deg,rgba(255,209,26,.75) 0 3px,rgba(0,0,0,.35) 3px 26px);opacity:.55;pointer-events:none}
+#stories-c .card::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%)}
+#stories-c .card img{height:440px!important;width:100%;object-fit:cover;object-position:50% 18%;display:block}
+#stories-c .card b{display:block;padding:14px 16px 2px;font-size:20px}
+#stories-c .card i{display:block;padding:0 16px 16px;color:var(--cj-gold);font-style:normal;font-weight:700}
+@media(max-width:900px){#stories-c .card img{height:420px!important}}
+@media(max-width:560px){#stories-c .card img{height:400px!important}}
+@media(prefers-reduced-motion:reduce){#stories-c .card{transition:none;transform:none}}
+
+/* DRAMA TV SERIES: distinct TV-screen cards — dark bezel frame, screen
+   image with scanline sheen + LIVE-style tier pill, schedule + Watch Series
+   below, horizontal flick rail. Sits after Stories, before Footer. */
+#drama-c .head h2{letter-spacing:.01em}
+#drama-c .rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:14px 4px 26px;scrollbar-width:none}
+#drama-c .rail::-webkit-scrollbar{display:none}
+#drama-c .rail article{flex:0 0 min(86vw,430px);scroll-snap-align:start;position:relative;
+  border-radius:22px!important;padding:14px 14px 18px;
+  background:linear-gradient(180deg,#141a30,#05070f)!important;
+  border:1px solid rgba(255,209,26,.45)!important;
+  box-shadow:0 26px 60px rgba(0,0,0,.7),0 0 0 6px #0a0d18,0 0 38px rgba(255,209,26,.14)!important}
+#drama-c .rail article::after{content:"";position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);
+  width:44%;height:10px;border-radius:0 0 14px 14px;background:#0a0d18;
+  border:1px solid rgba(255,209,26,.35);border-top:0}
+#drama-c .rail article>img{width:100%;height:300px!important;object-fit:cover;object-position:50% 18%;
+  display:block;border-radius:14px;background:linear-gradient(160deg,#123a2e,#0a1230 55%,#050914);
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.8)}
+#drama-c .rail .in{padding:16px 6px 2px}
+#drama-c .rail .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#drama-c .rail .top h3{margin:0;font-size:24px}
+#drama-c .rail .tier{flex:0 0 auto;padding:5px 11px;border-radius:99px;font-size:11px;font-weight:800;
+  letter-spacing:.1em;text-transform:uppercase;color:#0a0d18;background:var(--cj-gold)}
+#drama-c .rail .about{color:var(--cj-muted);line-height:1.55}
+#drama-c .rail ul{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:12px 0;padding:0}
+#drama-c .rail ul li{padding:5px 10px;border-radius:99px;border:1px solid var(--cj-line);font-size:12px;font-weight:700}
+#drama-c .rail .ft{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+#drama-c .rail .ft button{padding:11px 18px;border-radius:99px;border:0;cursor:pointer;
+  background:var(--cj-gold);color:#0a0d18;font-weight:900}
+@media(max-width:560px){#drama-c .rail article>img{height:240px!important}}
+
+/* ===== Burl 2027-01-02: fitted plan cards + roomier Drama Series =====
+   Membership cards shorter and sharper (less pill rounding), every
+   feature/button visible; Drama cards wider with real spacing and
+   uncut text. Styling only — handlers/IDs/endpoints unchanged.
+   Ads show on ALL plans (Burl's choice 2027-01-02). */
+html[data-plan] .ads,html[data-plan] .ad,html[data-plan] .ep-ad,
+html[data-plan] .ad-slot-wrap,html[data-plan] [data-ad-slot]{display:block!important}
+html[data-plan] .ads:empty,html[data-plan] .ad:empty,
+html[data-plan] [data-ad-slot][hidden]{display:none!important}
+
+/* --- Membership plans: fitted, sharper --- */
+#plans .rail{gap:18px!important;padding:20px 6px 26px!important}
+#plans article{flex:0 0 min(78vw,320px)!important;min-height:0!important;height:auto!important;
+  padding:34px 24px 24px!important;border-radius:14px!important}
+#plans article::before{height:4px!important}
+#plans article:nth-child(2)::after,#plans article:nth-child(3)::after{top:12px!important;left:12px!important}
+#plans article>span{top:12px!important;right:12px!important}
+#plans article>div:nth-of-type(1){width:58px!important;height:58px!important;margin:2px auto 12px!important;
+  box-shadow:0 0 0 4px rgba(212,175,55,.10),0 10px 22px rgba(0,0,0,.45)!important}
+#plans article>div:nth-of-type(1) svg{width:28px!important;height:28px!important}
+#plans article h3{font-size:clamp(27px,3.4vw,34px)!important;margin:0 0 2px!important}
+#plans article h3+div{font-size:clamp(40px,5vw,50px)!important;margin:6px 0 2px!important}
+#plans article ul{margin:16px 0 18px!important}
+#plans article li{padding:7px 2px!important;font-size:14.5px!important;gap:10px!important}
+#plans article li svg{width:17px!important;height:17px!important}
+#plans article button{padding:13px 18px!important;border-radius:10px!important;letter-spacing:.16em!important}
+@media(min-width:768px){
+  #plans .rail{gap:20px!important;padding:24px 4px 30px!important}
+  #plans article{padding:36px 26px 26px!important}
+  #plans article:nth-child(2){transform:none!important}
+  @media(hover:hover){#plans article:hover{transform:translateY(-6px)!important}
+    #plans article:nth-child(2):hover{transform:translateY(-6px)!important}}}
+@media(max-width:560px){
+  #plans article{flex-basis:76vw!important;padding:32px 20px 22px!important}
+  #plans article li{font-size:14px!important}}
+
+/* --- Drama Series: wider cards, more space, text never squeezed --- */
+#drama-c .rail{gap:28px!important;padding:18px 6px 36px!important}
+#drama-c .rail article{display:block!important;flex:0 0 min(88vw,500px)!important;
+  min-height:0!important;padding:16px 16px 20px!important;border-radius:16px!important;overflow:visible!important}
+#drama-c .rail article>img{position:static!important;height:260px!important;border-radius:10px!important}
+#drama-c .rail .in{position:relative!important;padding:18px 8px 4px!important;background:none!important;
+  display:flex!important;flex-direction:column!important;gap:12px!important;text-shadow:none!important}
+#drama-c .rail .in p.about{max-width:none!important;font-size:15.5px!important;line-height:1.65!important;
+  display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+#drama-c .rail .top h3{font-size:clamp(23px,3vw,28px)!important}
+#drama-c .rail ul{gap:9px!important;margin:2px 0!important}
+#drama-c .rail ul li{padding:6px 12px!important;font-size:12.5px!important}
+#drama-c .rail .ft{flex-wrap:wrap!important;margin-top:8px!important}
+#drama-c .rail .ft b{font-size:clamp(20px,3vw,25px)!important;white-space:nowrap!important}
+#drama-c .rail .ft button{padding:12px 20px!important;border-radius:10px!important;white-space:nowrap!important}
+@media(min-width:900px){#drama-c .rail article{flex-basis:520px!important}
+  #drama-c .rail article>img{height:290px!important}}
+@media(max-width:560px){
+  #drama-c .rail{gap:22px!important}
+  #drama-c .rail article{flex-basis:78vw!important;padding:14px 14px 18px!important}
+  #drama-c .rail article>img{height:220px!important}
+  #drama-c .rail .in p.about{font-size:15px!important}}
+/* Generic .rail>* caps (42vw mobile / 196px iPad) must not squeeze
+   membership or Drama cards — explicit width/max-width wins. */
+#plans .rail>article{width:min(78vw,320px)!important;max-width:min(78vw,320px)!important}
+#drama-c .rail>article{width:min(88vw,500px)!important;max-width:min(88vw,500px)!important}
+@media(min-width:768px){
+  #plans .rail>article{width:auto!important;max-width:none!important}
+  #drama-c .rail>article{width:520px!important;max-width:520px!important}}
+@media(max-width:560px){
+  #plans .rail>article{width:76vw!important;max-width:76vw!important}
+  #drama-c .rail>article{width:78vw!important;max-width:78vw!important}}

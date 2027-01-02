@@ -56,9 +56,14 @@ var hd=sec.querySelector('.hd');hd.querySelector('h2').textContent=TT[k];
 if(!sec.querySelector('.lx-sub'))hd.after(el('p','lx-sub',k==='videos'?'Watch your collections, or unlock the full library.':'Curated exclusive photos for those who appreciate beauty.'));
 ordered(k,f).forEach(function(p){row.append(tile(p[0],k,p[1]))});
 row.scrollLeft=0}
+function bookCard(b){
+var tier=RANK[b.tier]?b.tier:'Regular';
+return card(b.cover||'',b.title,tier,function(){if(window.nmRead)window.nmRead(b);else window.nmStories()},'stories')}
 function draw(sec,f){
 var k=sec.dataset.kind,row=sec.querySelector('.row');row.replaceChildren();sec.dataset.tier=f;if(k!=='stories'){lux(sec,k,row,f);return}
-ordered(k,f).forEach(function(p){var c=p[0],i=p[1];row.append(card(cover(c,k,i),c.name,c.tier,function(){window.nmStories()},k))});
+var seen={},books=[];D.stories.forEach(function(c){(c.items||[]).forEach(function(b){if(b&&b.title&&!seen[b.id]){seen[b.id]=1;books.push(b)}})});
+if(books.length){books.sort(function(a,b){return(b.tier===f)-(a.tier===f)});books.forEach(function(b){row.append(bookCard(b))})}
+else ordered(k,f).forEach(function(p){var c=p[0],i=p[1];row.append(card(cover(c,k,i),c.name,c.tier,function(){window.nmStories()},k))});
 row.scrollLeft=0;
 }
 var secs=[].slice.call(document.querySelectorAll('.col'));

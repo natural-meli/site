@@ -22,7 +22,7 @@
     frame.onload = () => {
       const d = frame.contentDocument; if (!d || !d.body || frame.contentWindow.location.href === 'about:blank') return;
       const secs = q('secs'); secs.innerHTML = '<b>Show on the website:</b>';
-      const SECTIONS = {hero: 'Main picture', 'gallery-c': 'Photo Collections', 'videos-c': 'Video Collections', 'rooms-c': 'Rooms', plans: 'Membership', 'stories-c': 'Story Categories', 'live-c': 'Watch Live', 'drama-c': 'Drama Series'};
+      const SECTIONS = {hero: 'Main picture', 'gallery-c': 'Photo Collections', 'videos-c': 'Video Collections', 'rooms-c': 'Rooms', plans: 'Membership', 'stories-c': 'Story Categories', 'live-c': 'Drama TV Series player', 'drama-c': 'Drama TV Series'};
       Object.keys(SECTIONS).map(id => d.getElementById(id)).filter(Boolean).forEach(s => {
         const l = document.createElement('label'), c = document.createElement('input');
         l.style.cssText = 'display:flex;gap:6px;align-items:center'; c.type = 'checkbox'; c.style.width = 'auto'; c.checked = !data.hide.includes(s.id);
